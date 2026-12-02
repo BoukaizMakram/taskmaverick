@@ -13,12 +13,14 @@ import {sceneAt} from '@/lib/storyboardPlayer.mjs';
 // A pin shows only in the scene it was put in, playing or held, and the picked one always (the user, 2026-10-30: "the comment should last only for the scene where I commented, not the whole last half
 // of video, just the scene"). A comment marked done shows nowhere, picked or not (the user, 2026-11-03). `t`: the second the video is on, `script`: its script ({played, timeline}). Done by the
 // owner each picture, with no React drawing.
-export function showPins(root, list, picked, t, script) {
+// NO PIN WHILE THE VIDEO PLAYS (the user, 2026-11-19: "don't show comments when playing normal, if I move the timeline manually show it it's fine"; written, NOT tested): `playing`: the
+// video is playing by itself; then no pin is on it, the picked one neither. Held, or moved by hand on its bar (a scrub holds it), the pins of its scene are there as before.
+export function showPins(root, list, picked, t, script, playing = false) {
   if (!root || !list) return;
   const {played, timeline} = script ?? {}, scene = sceneAt(played, timeline, t);
   for (const el of root.children) {
     const c = list.find(x => x.id === el.dataset.id);
-    el.hidden = !(c && !c.done && (c.id === picked || (scene && sceneAt(played, timeline, c.at)?.from === scene.from)));
+    el.hidden = playing || !(c && !c.done && (c.id === picked || (scene && sceneAt(played, timeline, c.at)?.from === scene.from)));
   }
 }
 

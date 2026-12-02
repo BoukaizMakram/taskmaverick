@@ -1,0 +1,118 @@
+/* Powering Franchising, the Remotion cut (components/remotion/FranchisingCut.jsx, FranchisingMobile.jsx, lib/remotion/franchisingCut.mjs): .rc-pf-*, a prefix no other file has
+   (the section's own stylesheet is .sec-pf-*). The stage, the words, the title, the outlines and the cursor are every cut's (components/remotion/CutParts.css); the cards and the
+   phone are the section films' (SectionParts.css); the web pages, the board and the audit's panel are the product's own. Everything is set by the clock, nothing here animates by
+   itself. WRITTEN, NOT LOOKED AT. */
+
+/* a person on the phone's island (the sections' .sec-tr-face is a centered column, as wide as the avatar). Over the phone (z-index 3) */
+.rc-pf-face { z-index:12; pointer-events:none; }
+.rc-pf-face .adx-avatar { flex:none; filter:drop-shadow(0 6px 14px rgb(0 0 0 / 45%)); }
+
+/* the purple lines out of the marketplace's card to each franchisee: an svg over the picture (taller than it: the mobile film's stage goes down to y 1106) */
+.rc-pf-lines { position:absolute; left:0; top:0; width:1600px; height:1200px; overflow:visible; }
+
+/* a franchisee, over its copy of the mission: the section's own head (.sec-se-head: a store in a white circle, the name over "Franchisee", white on the dark), centered on its
+   place. THE MOBILE FILM (`is-line`; the user, 2026-11-23: "when avatars are on the right of the mission ... put them on top to use space"): its left at its place, bigger from
+   its top left corner, the name and "Franchisee" side by side in ONE line */
+.rc-pf-place { position:absolute; z-index:10; transform:translateX(-50%); font-family:var(--font-montserrat),sans-serif; pointer-events:none; }
+.rc-pf-place.is-line { transform-origin:0 0; }
+.rc-pf-place.is-line .sec-se-who { flex-direction:row; align-items:baseline; gap:9px; }
+
+/* the brand audits on the phone's board: each pops from its top as it is posted; the one the cursor presses darkens for a moment */
+.rc-sp-device .rc-pf-audit { transform-origin:50% 0; }
+.rc-sp-device .rc-pf-audit.is-pressed .chip { filter:brightness(.93); }
+
+/* THE MISSION BUILDER, edge to edge (the section's stage in its `bare` way, in this box). In a film:
+   - no scroll bars: its form and its preview are cut where the window ends
+   - the Title in use has the web app's own focus ring (.ow-workspace input:focus), set by the clock
+   - ITS PHONE PREVIEW RUNS A STOPWATCH OF ITS OWN (components/OpenedMission.jsx: a tween, in real time) AND SHOWS TODAY'S DATE: neither is by the film's clock, so a picture
+     would not be the same in the Player and in a render. Their own text is not seen (no size) and what the film says is written in its place: the timer still at 00:00:00, as
+     a mission that is not posted has it, and the mission's own day and hour (the catalog's: lib/remotion/franchisingCut.mjs `FRANCHISEES[0].time`) */
+.rc-pf-builder { position:absolute; inset:0; }
+.rc-pf-builder .wa-builder-form, .rc-pf-builder .wa-preview { overflow:hidden; }
+.rc-pf-builder.is-editing [data-iq-target="field-title"] { outline:2px solid #b5dff2; border-color:#1976ae; }
+.rc-pf-builder .wa-preview .chip-pill { font-size:0; }
+.rc-pf-builder .wa-preview .chip-pill::after { content:'00:00:00'; font-size:16px; }
+.rc-pf-builder .wa-preview .om-sum-date { font-size:0; }
+.rc-pf-builder .wa-preview .om-sum-date::after { content:'09-23-26\00a0\00a0 06:00 AM'; font-size:13px; }
+
+/* ================================================================================================================================================================
+   THE MOBILE FILM'S CARDS (components/remotion/FranchisingMobile.jsx; the user, 2026-11-23: "all dashboard have a smaller version where we use vertical space more ... clean and
+   clear"; written, NOT looked at): .rc-pf-m-*. The card itself, its header, its tree, its timers and its monitor are the approved card's (CompactBoard.css, .mcb-*: not
+   changed); here only what these pages add. THE PAGES' OWN FONT (Poppins, the web app's; the marketplace's and the report's are 13 px there, 19 to 26 px here). Every size is in
+   the film's px (a card is 860 wide: the mobile stage). The heights are added up in FranchisingMobile.jsx: change both.
+   ================================================================================================================================================================ */
+
+/* ---- Missions › Marketplace: 84 (the header) + 86 (the filters) + 56 ("Catalogs") + 3 x 236 + 2 x 14 (the catalogs) + 24 = 986 ---- */
+.rc-pf-m-filters { display:flex; align-items:center; gap:16px; height:86px; box-sizing:border-box; padding:0 24px; border-top:1px solid #e4e4e4; }
+.rc-pf-m-select { flex:1; min-width:0; display:flex; align-items:center; gap:10px; height:58px; box-sizing:border-box; padding:0 16px; border:2px solid #c9ced1; border-radius:8px; background:#fff; font:500 22px/1 var(--font-poppins),sans-serif; white-space:nowrap; }
+.rc-pf-m-select.has-value { border-color:#1271b7; }
+.rc-pf-m-select i { font-style:normal; color:#5d656a; }
+.rc-pf-m-select b { flex:1; min-width:0; overflow:hidden; font-weight:500; color:#161919; }
+.rc-pf-m-select svg { flex:none; width:26px; height:26px; color:#5d656a; }
+.rc-pf-m-h { display:flex; align-items:center; gap:12px; height:56px; margin:0; box-sizing:border-box; padding:0 24px; font:600 24px/1 var(--font-poppins),sans-serif; color:#161919; }
+.rc-pf-m-h svg { width:28px; height:28px; color:#1271b7; }
+.rc-pf-m-list { display:flex; flex-direction:column; gap:14px; margin:0 24px; }
+/* a catalog: its picture at the left, then its name (the vendor's logo before it), its count of missions, its description (two lines at most), Import at the bottom right */
+.rc-pf-m-cat { display:flex; gap:18px; height:236px; box-sizing:border-box; padding:14px; border:1.5px solid #dfe3e6; border-radius:14px; background:#fff; transform-origin:50% 50%; }
+.rc-pf-m-pic { flex:none; width:208px; border-radius:10px; background:#eef2f4 center / cover no-repeat; }
+.rc-pf-m-text { flex:1; min-width:0; display:flex; flex-direction:column; }
+.rc-pf-m-text h4 { display:flex; align-items:center; gap:12px; margin:2px 0 6px; font:500 24px/1.2 var(--font-poppins),sans-serif; color:#161919; white-space:nowrap; }
+.rc-pf-m-text h4 span:last-child { min-width:0; overflow:hidden; }
+.rc-pf-m-logo { display:grid; place-items:center; flex:none; width:34px; height:34px; border-radius:7px; color:#fff; font:700 14px/1 var(--font-poppins),sans-serif; letter-spacing:.02em; }
+.rc-pf-m-text small { display:flex; align-items:center; gap:8px; color:#7b848a; font:500 19px/1.2 var(--font-poppins),sans-serif; }
+.rc-pf-m-text small svg { flex:none; width:22px; height:22px; }
+.rc-pf-m-text p { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; margin:10px 0 0; font:400 19px/1.35 var(--font-poppins),sans-serif; color:#30363a; }
+.rc-pf-m-text footer { display:flex; justify-content:flex-end; margin-top:auto; }
+/* Import, and Update once it is imported (the page's own .sec-pf-import: the blue outline, then pale blue) */
+.rc-pf-m-import { display:flex; align-items:center; gap:12px; height:52px; box-sizing:border-box; padding:0 24px; border:2px solid #1271b7; border-radius:10px; color:#1271b7; font:500 22px/1 var(--font-poppins),sans-serif; white-space:nowrap; }
+.rc-pf-m-import b { font-size:30px; font-weight:400; line-height:1; }
+.rc-pf-m-import i { width:1px; height:22px; background:#9cc4e4; }
+.rc-pf-m-import.is-done { border-color:#eef6fc; background:#eef6fc; font-weight:400; }
+
+/* ---- the mission builder: 84 (the header) + 60 (the mission's place) + 60 ("Mission Attributes") + 120 (Title) + 150 (Guide) + 120 (Alert) + 106 (Team, Category) + 26 = 726 ---- */
+.rc-pf-m-crumb { display:flex; align-items:center; height:60px; box-sizing:border-box; padding:0 24px; overflow:hidden; border-top:1px solid #e4e4e4; font:500 21px/1 var(--font-poppins),sans-serif; color:#161919; white-space:nowrap; }
+.rc-pf-m-crumb b { font-weight:500; }
+.rc-pf-m-sec { display:flex; align-items:center; gap:14px; height:60px; box-sizing:border-box; padding:0 24px; border-top:1px solid #e3e6e8; border-bottom:1px solid #e3e6e8; background:#f5fafd; font:500 22px/1 var(--font-poppins),sans-serif; color:#161919; }
+.rc-pf-m-sec i { display:grid; place-items:center; flex:none; width:28px; height:28px; border-radius:6px; background:#1976ae; color:#fff; }
+.rc-pf-m-sec i svg { display:block; width:20px; height:20px; }
+.rc-pf-m-field { padding:18px 24px 0; }
+.rc-pf-m-field label { display:block; height:28px; margin-bottom:8px; font:500 20px/28px var(--font-poppins),sans-serif; color:#4a5358; }
+.rc-pf-m-input { display:flex; align-items:center; gap:12px; box-sizing:border-box; padding:0 18px; border:2px solid #e4e7e9; border-radius:8px; background:#fff; color:#161919; }
+.rc-pf-m-input.is-title { height:66px; font:500 26px/1 var(--font-poppins),sans-serif; white-space:nowrap; }
+.rc-pf-m-input.is-title span { flex:1; min-width:0; overflow:hidden; }
+.rc-pf-m-input.is-title em { flex:none; font-style:normal; font-size:18px; color:#7b848a; }
+.rc-pf-m-input.is-title.is-editing { border-color:#1976ae; box-shadow:0 0 0 3px #b5dff2; }/* (the web app's own focus ring, bigger) */
+.rc-pf-m-input.is-text { align-items:flex-start; padding:14px 18px; font:400 21px/1.4 var(--font-poppins),sans-serif; }
+.rc-pf-m-pair { display:grid; grid-template-columns:1fr 1fr; }
+.rc-pf-m-chips { display:flex; align-items:center; gap:10px; height:52px; }
+.rc-pf-m-chips span { padding:8px 16px; border:1.5px solid #9aa3a9; border-radius:6px; font:500 20px/1 var(--font-poppins),sans-serif; color:#161919; white-space:nowrap; }
+
+/* ---- the Usage Report's gallery: 84 (the header) + 63 (Group by, Gallery View) + 67 (the columns' names) + at most 12 rows of 73 = 1089. The table's rows are grids (a
+   picture opens between two of them); three columns of the page's seven: Name, Proof, Date & Time ---- */
+.rc-pf-m-tools { display:flex; align-items:center; justify-content:space-between; height:62px; padding:0 24px; border-top:1px solid #e4e4e4; font:500 22px/1 var(--font-poppins),sans-serif; color:#181d1f; }
+.rc-pf-m-tools > span { display:inline-flex; align-items:center; gap:12px; white-space:nowrap; }
+.rc-pf-m-tools > span > svg { display:block; flex:none; width:26px; height:26px; color:#50585d; }
+/* Gallery View: the box the cursor ticks (the page's own .iq-ur-checkbox: gray, then blue with a white check) */
+.rc-pf-m-check > i { display:grid; place-items:center; flex:none; box-sizing:border-box; width:28px; height:28px; border:2.5px solid #9aa3a8; border-radius:6px; color:#fff; }
+.rc-pf-m-check > i.is-on { border-color:#1271b7; background:#1271b7; }
+.rc-pf-m-check > i svg { display:block; width:20px; height:20px; }
+.rc-pf-m-head, .rc-pf-m-row { display:grid; grid-template-columns:minmax(0, 1fr) 140px 200px; }
+.rc-pf-m-head { height:64px; border-top:1px solid #e4e4e4; border-bottom:3px solid #1271b7; font:500 22px/1.1 var(--font-poppins),sans-serif; color:#000; }
+.rc-pf-m-head > span { display:flex; align-items:center; gap:4px; min-width:0; padding:0 10px 0 18px; border-right:1px solid #e4e4e4; white-space:nowrap; }
+.rc-pf-m-head > span:last-child, .rc-pf-m-row > div:last-child { border-right:0; }
+.rc-pf-m-head > span > b { flex:1; min-width:0; font-weight:500; }
+.rc-pf-m-head > span > i { flex:none; font-style:normal; font-size:24px; line-height:1; color:#272c2f; }
+.rc-pf-m-rows { overflow:hidden; }
+.rc-pf-m-row { border-bottom:1px solid #e4e4e4; font:500 22px/1.2 var(--font-poppins),sans-serif; color:#181d1f; }
+.rc-pf-m-row > div { border-right:1px solid #e4e4e4; }
+.rc-pf-m-row.is-group > div { background:#f0f9ff; }/* (a checkpoint's row: pale blue, as a group's on the Overview's card) */
+.rc-pf-m-proof { display:inline-flex; align-items:center; gap:8px; color:#1271b7; }
+.rc-pf-m-proof svg { display:block; width:27px; height:27px; }
+.rc-pf-m-date { white-space:nowrap; font-variant-numeric:tabular-nums; }
+/* an answer's picture, under its row once Gallery View is ticked (the page's own pale blue band, .iq-ur-gallery-row); its height opens by the clock */
+.rc-pf-m-media { overflow:hidden; background:#dcedf8; }
+.rc-pf-m-media > div { display:flex; align-items:flex-start; gap:16px; box-sizing:border-box; padding:11px 18px 10px 55px; border-bottom:1px solid #e4e4e4; }
+.rc-pf-m-media small { flex:none; min-width:70px; padding-top:3px; font:500 18px/1.2 var(--font-poppins),sans-serif; color:#3c4347; }
+.rc-pf-m-shot { position:relative; flex:none; display:block; overflow:hidden; border-radius:8px; background:#cfd8de; }
+.rc-pf-m-shot > img { display:block; width:100%; height:100%; object-fit:cover; }
+.rc-pf-m-shot.is-on { box-shadow:0 0 0 5px #1271b7; }/* (the picture the horizontal page has got to on its way down: the card is never scrolled) */

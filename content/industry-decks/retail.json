@@ -1,0 +1,552 @@
+{
+  "version": 1,
+  "industry": "retail",
+  "file": "Release Notes 6.26 - Process.pptx",
+  "uploadedAt": "2026-11-26T00:50:14.428Z",
+  "stamp": "20261126004956",
+  "slideWidth": 960,
+  "slideHeight": 540,
+  "width": 2560,
+  "height": 1440,
+  "sections": [
+    {
+      "name": "Retail",
+      "start": 0,
+      "count": 38,
+      "auto": true
+    }
+  ],
+  "slides": [
+    {
+      "n": 1,
+      "image": "/industries/decks/retail/20261126004956/slide-001.webp",
+      "thumb": "/industries/decks/retail/20261126004956/thumb-001.webp",
+      "title": "Release Notes 6.26",
+      "texts": [
+        "Release Notes 6.26",
+        "ХХ/10/2026",
+        "POWERING BUSINESS",
+        "NEW FEATURES",
+        "LAST UPDATES",
+        "IMPROVEMENTS"
+      ],
+      "notes": "",
+      "videos": []
+    },
+    {
+      "n": 2,
+      "image": "/industries/decks/retail/20261126004956/slide-002.webp",
+      "thumb": "/industries/decks/retail/20261126004956/thumb-002.webp",
+      "title": "1",
+      "texts": [
+        "1",
+        "Process Activity - Transition",
+        "Features:",
+        "2",
+        "“Skip Activity” setting in a Process",
+        "UI/UX Improvements for Process Builder",
+        "3",
+        "4",
+        "5",
+        "Audit Process Activity",
+        "Process Change Requests & Improvements",
+        "6",
+        "Average Calculation by Labels"
+      ],
+      "notes": "",
+      "videos": []
+    },
+    {
+      "n": 3,
+      "image": "/industries/decks/retail/20261126004956/slide-003.webp",
+      "thumb": "/industries/decks/retail/20261126004956/thumb-003.webp",
+      "title": "1. “Skip Activity” setting in a Process:",
+      "texts": [
+        "1. “Skip Activity” setting in a Process:\nKey Points"
+      ],
+      "notes": "",
+      "videos": []
+    },
+    {
+      "n": 4,
+      "image": "/industries/decks/retail/20261126004956/slide-004.webp",
+      "thumb": "/industries/decks/retail/20261126004956/thumb-004.webp",
+      "title": "Key points",
+      "texts": [
+        "Key points",
+        "Conditional Activity Skipping\nAutomatically skip a Process Activity when a specified condition is met in an earlier Activity, ensuring only relevant activities are executed.",
+        "Flexible Precondition Configuration\nDefine a Skip rule directly in the Process Builder by selecting a previous Activity, specifying the condition, and choosing the Skip Activity action.",
+        "Smarter Processes with Conditional Activity Skipping",
+        "We're introducing Skip Activity setting — a new Process Builder capability that allows activities to be automatically skipped based on conditions met in previous activities. This enhancement makes Processes more flexible and adaptive, eliminating unnecessary steps without creating separate Process branches.",
+        "Simplified Process Design\nHandle different operational scenarios within a single Process without creating additional branches or duplicating activities.",
+        "Automatic Process Continuation\nWhen an Activity is skipped, it is not triggered, and the Process automatically proceeds to the next applicable activities."
+      ],
+      "notes": "",
+      "videos": []
+    },
+    {
+      "n": 5,
+      "image": "/industries/decks/retail/20261126004956/slide-005.webp",
+      "thumb": "/industries/decks/retail/20261126004956/thumb-005.webp",
+      "title": "Key Gaps Closed by Skip setting",
+      "texts": [
+        "Key Gaps Closed by Skip setting",
+        "BEFORE",
+        "Separate branch required when an Activity is not always applicable",
+        "Process diagram grows complex with many conditional branches",
+        "Reports show all Activities even when logically irrelevant",
+        "Harder to maintain large Processes with many edge cases",
+        "NOW",
+        "✓  One Activity can now be configured to skip itself conditionally",
+        "✓  Process diagram stays clean — no extra branches needed",
+        "✓  Skipped Activities show a clear Skipped status in reports",
+        "✓  Simpler Processes that are easier to build and maintain"
+      ],
+      "notes": "",
+      "videos": []
+    },
+    {
+      "n": 6,
+      "image": "/industries/decks/retail/20261126004956/slide-006.webp",
+      "thumb": "/industries/decks/retail/20261126004956/thumb-006.webp",
+      "title": "Skip Activity - Example",
+      "texts": [
+        "Skip Activity - Example",
+        "Candy Bar Quality Check Process\n\nA food production Process inspects two types of candy bars: Chocolate and Protein.\n\nStep 1 – Candy Bar Type Check (Audit): The worker identifies whether the batch is Chocolate or Protein.\n\nStep 2 – Chocolate Amount Check: This Activity is configured with a Skip Precondition:\n    If In Activity: Step 1 – Candy Bar Type Check\n    Condition: The Answer is \"Protein\"\n    Action: Skip\n\nResult: When the batch is identified as a Protein bar, the Chocolate Amount Check is automatically skipped — no separate branch needed. The Process continues to the next relevant Activity.\n\nThis keeps the Process clean while handling product-specific logic automatically."
+      ],
+      "notes": "",
+      "videos": []
+    },
+    {
+      "n": 7,
+      "image": "/industries/decks/retail/20261126004956/slide-007.webp",
+      "thumb": "/industries/decks/retail/20261126004956/thumb-007.webp",
+      "title": "1. “Skip Activity” setting in a Process :",
+      "texts": [
+        "1. “Skip Activity” setting in a Process :\nSet up"
+      ],
+      "notes": "",
+      "videos": []
+    },
+    {
+      "n": 8,
+      "image": "/industries/decks/retail/20261126004956/slide-008.webp",
+      "thumb": "/industries/decks/retail/20261126004956/thumb-008.webp",
+      "title": "How to Set Up",
+      "texts": [
+        "How to Set Up",
+        "“Skip Activity” setting in a Process",
+        "Open an Activity on level 2 or later in edit mode.\n\nIn Precondition, click “+” to add a rule.\n\nUse “If In Activity” to choose an earlier Activity on the same branch. Only previous-level Activities on the same Process branch are available.\n\nSelect the supported Condition and set Action to “Skip”. It uses the same Condition options supported by the selected source Activity. Some Conditions require extra values, such as time inputs for “Mission is not closed within”."
+      ],
+      "notes": "",
+      "videos": []
+    },
+    {
+      "n": 9,
+      "image": "/industries/decks/retail/20261126004956/slide-009.webp",
+      "thumb": "/industries/decks/retail/20261126004956/thumb-009.webp",
+      "title": "“Skip Activity” setting in a Process",
+      "texts": [
+        "“Skip Activity” setting in a Process",
+        "If the Precondition is met, the Activity receives a \"Skipped\" status and is not triggered. The next Activities in the branch are triggered automatically.\n\nThe \"Skipped\" / \"Not Skipped\" status is displayed in the Activity View Mode Card in the Process Builder, in the Process Instance View on web, and in the Mobile Process Trail.\n\nThe Activity Frequency report now includes a \"Skipped\" column showing Yes/No for each Activity, making it easy to track how often Activities are bypassed.",
+        "Visibility Across System"
+      ],
+      "notes": "",
+      "videos": []
+    },
+    {
+      "n": 10,
+      "image": "/industries/decks/retail/20261126004956/slide-010.webp",
+      "thumb": "/industries/decks/retail/20261126004956/thumb-010.webp",
+      "title": "2. Process Activity - Transition",
+      "texts": [
+        "2. Process Activity - Transition"
+      ],
+      "notes": "",
+      "videos": []
+    },
+    {
+      "n": 11,
+      "image": "/industries/decks/retail/20261126004956/slide-011.webp",
+      "thumb": "/industries/decks/retail/20261126004956/thumb-011.webp",
+      "title": "Key points",
+      "texts": [
+        "Key points",
+        "Conditional Process Transitions\nAutomatically return to an earlier Process Activity when a specified condition is met.",
+        "Flexible Transition Destinations\nRestart the Process from the beginning or jump back to a specific Activity from a previous level of the same branch.",
+        "Introduce Loops and Repeated Execution Within Processes",
+        "We’ve added Transition — a new Process Activity type that allows workflows to return to previously executed Activities when specific conditions are met, without starting a new Process Instance.",
+        "Repeated Activity Execution\nTrigger selected Activities again within the same Process Instance, enabling iterative workflows and rework scenarios.",
+        "Process Iteration Tracking\nEach Transition creates a new Process Iteration, making it possible to track repeated execution cycles separately.",
+        "Transition Status Visibility\nMonitor Transitions through Planned, Passed, and Skipped statuses, with execution information available in Process overview and reporting."
+      ],
+      "notes": "",
+      "videos": []
+    },
+    {
+      "n": 12,
+      "image": "/industries/decks/retail/20261126004956/slide-012.webp",
+      "thumb": "/industries/decks/retail/20261126004956/thumb-012.webp",
+      "title": "Key Gaps Closed by Transition",
+      "texts": [
+        "Key Gaps Closed by Transition",
+        "BEFORE",
+        "Repeating Process steps required creating a new Process instance",
+        "No way to loop back within the same instance",
+        "History fragmented across multiple separate instances",
+        "No visibility into how many retry cycles occurred",
+        "Retry logic required complex branching or manual workarounds",
+        "NOW",
+        "✓  Jump back to any earlier step within the same Process instance",
+        "✓  No new instance created — all loops tracked as Iterations",
+        "✓  Each Iteration visible in Process Trail, Overview, and Reports",
+        "✓  Full audit trail: how many cycles ran before completion",
+        "✓  Clean Process design — no workarounds or parallel branches needed"
+      ],
+      "notes": "",
+      "videos": []
+    },
+    {
+      "n": 13,
+      "image": "/industries/decks/retail/20261126004956/slide-013.webp",
+      "thumb": "/industries/decks/retail/20261126004956/thumb-013.webp",
+      "title": "Transition - Example",
+      "texts": [
+        "Transition - Example",
+        "Safety Clearance After Maintenance\n\nA manufacturing facility uses a Process to ensure equipment is safe after maintenance.\n\nLevel 1:  Safety Inspection (Audit) — technician audits the equipment post-maintenance.\n\nLevel 2A: Safety Approved (Task) — marks the equipment cleared for use.\n\nLevel 2B: Issues Found (Condition) → Transition Activity\n    Transit To: Start of Process\n    Trigger Reason: Maintenance issues found — restart inspection after fix\n\nIf issues are found, the Transition fires: the technician fixes the problem and the Level 1 Safety Inspection is triggered again — within the same Process instance.\n\nEach retry forms a new Iteration, visible in the Process Trail and Overview so managers can track exactly how many inspection cycles were needed before clearance was given."
+      ],
+      "notes": "",
+      "videos": []
+    },
+    {
+      "n": 14,
+      "image": "/industries/decks/retail/20261126004956/slide-014.webp",
+      "thumb": "/industries/decks/retail/20261126004956/thumb-014.webp",
+      "title": "1. Process Activity - Transition:",
+      "texts": [
+        "1. Process Activity - Transition:\nSet up"
+      ],
+      "notes": "",
+      "videos": []
+    },
+    {
+      "n": 15,
+      "image": "/industries/decks/retail/20261126004956/slide-015.webp",
+      "thumb": "/industries/decks/retail/20261126004956/thumb-015.webp",
+      "title": "Transition",
+      "texts": [
+        "Transition",
+        "How to Set Up",
+        "At level 2 or later, add the Transition Activity type.\n\nOpen the Transition card and configure its Title.\n\nChoose Start of Process or an earlier same-branch Activity. Transit to the start of the Process or to an earlier Activity in the same branch. When a Transition passes, execution restarts at the selected destination within the existing Process instance.\n      \nEnter an explanation or use the suggested reason. It describes why the transition occurs.\n\nPlease note, Transition supports a Skip precondition, like other Activities.\n\nPlease note, only one Transition is allowed per branch. Also, a Transition has no outgoing Conditions and must be the last Activity in its branch. \n\n\n."
+      ],
+      "notes": "",
+      "videos": []
+    },
+    {
+      "n": 16,
+      "image": "/industries/decks/retail/20261126004956/slide-016.webp",
+      "thumb": "/industries/decks/retail/20261126004956/thumb-016.webp",
+      "title": "Transition",
+      "texts": [
+        "Transition",
+        "Transition Iterations",
+        "Each time a Transition fires, a new Iteration is created. Iterations allow each execution cycle to be tracked separately in the Process View Form, Process Trail, and Process Overview.\n\nFrom the Overview and Reporting whenever you open Process instance details by clicking icon      you will be able to see how many iterations for some activities occurred if Transition happened. In the example on the right side each of the activities happened 5 times within one process instance due to transitions.\n\nBy clicking icon              you can view high-level details for all the iterations.  \n\nNevertheless, you can also drill down further\n      and open process instance view form for \n      each iteration separately to see timings of \n      Claim/Close actions for Missions \n      and other details."
+      ],
+      "notes": "",
+      "videos": []
+    },
+    {
+      "n": 17,
+      "image": "/industries/decks/retail/20261126004956/slide-017.webp",
+      "thumb": "/industries/decks/retail/20261126004956/thumb-017.webp",
+      "title": "Transition",
+      "texts": [
+        "Transition",
+        "Transition Statuses",
+        "Within one Process instance a Transition activity may have different statuses depending on whether it occurred or not:\n\nPlanned - Execution has not reached the Transition.\n\nPassed - The Transition occurred and redirected the Process.\n\nSkipped - The branch was not reached, or its Skip precondition was met.",
+        "v"
+      ],
+      "notes": "",
+      "videos": []
+    },
+    {
+      "n": 18,
+      "image": "/industries/decks/retail/20261126004956/slide-018.webp",
+      "thumb": "/industries/decks/retail/20261126004956/thumb-018.webp",
+      "title": "Transition",
+      "texts": [
+        "Transition",
+        "Where Transitions are visible",
+        "Process Library\nTransition appears as an Activity in the Process structure.\n\nMobile\nIncluded in the Process Trail and On-Demand Process preview.\n\n\nProcess Overview\nReview Transition status, trigger reason and iterations in Process History.\n\n\nReporting\nTransition data appears in Process Details, Summary, Average Duration and Activity Frequency."
+      ],
+      "notes": "",
+      "videos": []
+    },
+    {
+      "n": 19,
+      "image": "/industries/decks/retail/20261126004956/slide-019.webp",
+      "thumb": "/industries/decks/retail/20261126004956/thumb-019.webp",
+      "title": "3. UI/UX Improvements for Process Builder",
+      "texts": [
+        "3. UI/UX Improvements for Process Builder"
+      ],
+      "notes": "",
+      "videos": []
+    },
+    {
+      "n": 20,
+      "image": "/industries/decks/retail/20261126004956/slide-020.webp",
+      "thumb": "/industries/decks/retail/20261126004956/thumb-020.webp",
+      "title": "Key points",
+      "texts": [
+        "Key points",
+        "Refreshed Process Builder Interface\nA modernized layout with improved visual organization, making complex Processes easier to navigate and understand.",
+        "Simplified Activity Configuration\nUpdated Activity and Condition Cards with dedicated View and Edit modes, making it easier to review and modify Process settings.",
+        "A More Intuitive Way to Build and Manage Processes",
+        "We've redesigned the Process Builder to provide a cleaner, more structured, and user-friendly experience for creating and managing Processes.",
+        "Improved Navigation & Controls\nA new toolbar provides convenient access to Process Triggers, Process Settings, and Process Map, while numbered levels help users navigate complex workflows.",
+        "Clearer Process Setup Guidance\nUpdated Process Guidelines, a more intuitive starting point, and improved visibility of incomplete configurations help users build Processes more efficiently.",
+        "Flexible Process Visualization\nMultiple Process views provide different perspectives on workflow structure, helping users manage Processes of varying complexity."
+      ],
+      "notes": "",
+      "videos": []
+    },
+    {
+      "n": 21,
+      "image": "/industries/decks/retail/20261126004956/slide-021.webp",
+      "thumb": "/industries/decks/retail/20261126004956/thumb-021.webp",
+      "title": "New modern design of Process Builder with a left-side navigation, different view modes,…",
+      "texts": [
+        "New modern design of Process Builder with a left-side navigation, different view modes, improved builder performance and clarity of connections between different activities.",
+        "UI/UX Improvements for Process Builder",
+        "Old Interface",
+        "New Interface",
+        "New Look & Feel"
+      ],
+      "notes": "",
+      "videos": []
+    },
+    {
+      "n": 22,
+      "image": "/industries/decks/retail/20261126004956/slide-022.webp",
+      "thumb": "/industries/decks/retail/20261126004956/thumb-022.webp",
+      "title": "UI/UX Improvements for Process Builder",
+      "texts": [
+        "UI/UX Improvements for Process Builder",
+        "New Background. More distinctive, with a grid to clearly follow the lines.",
+        "Left Toolbar. Includes \"Process Triggers\", \"Process Settings\", and \"Process Map\" icons.",
+        "Extended Activity Card. Whenever Activity has multiple conditions the card gets extended.",
+        "View Modes. Switch between compact, detailed and expanded view of Activities and Conditions cards.",
+        "Process Levels. Clear visibility of Levels within a Process and its lines."
+      ],
+      "notes": "",
+      "videos": []
+    },
+    {
+      "n": 23,
+      "image": "/industries/decks/retail/20261126004956/slide-023.webp",
+      "thumb": "/industries/decks/retail/20261126004956/thumb-023.webp",
+      "title": "UI/UX Improvements for Process Builder",
+      "texts": [
+        "UI/UX Improvements for Process Builder",
+        "Other Improvements",
+        "\"Our Recommendations\" is changed to \"Process Guidelines\" with the updated text in it. \n\n\"Start the Process\" button is added on the first level instead of \"+\" button, when no activities are added yet.\n\nPossibility to \"Pin Panel“ with the additional Process configurations like Settings, Triggers etc. When the Toolbar is pinned, it will not cover the rest of the Process Builder.\n\nThe \"Missing Parameters\" is renamed to \"Incomplete\".\n\nAlready added Activity is displayed in the view mode Card. The card has the \"Edit\" button.\n\nWhen an Activity has more than 1 Condition Card, the Activity card is stretched with white background.\n\nCondition Card can now contain Description, where the user can explain what the Condition means."
+      ],
+      "notes": "",
+      "videos": []
+    },
+    {
+      "n": 24,
+      "image": "/industries/decks/retail/20261126004956/slide-024.webp",
+      "thumb": "/industries/decks/retail/20261126004956/thumb-024.webp",
+      "title": "4. Audit Process Activity",
+      "texts": [
+        "4. Audit Process Activity"
+      ],
+      "notes": "",
+      "videos": []
+    },
+    {
+      "n": 25,
+      "image": "/industries/decks/retail/20261126004956/slide-025.webp",
+      "thumb": "/industries/decks/retail/20261126004956/thumb-025.webp",
+      "title": "Key points",
+      "texts": [
+        "Key points",
+        "Audit as a Process Activity\nAdd existing Audit Missions to Processes alongside other Mission types.",
+        "Audit-Based Conditions\nTrigger subsequent Activities based on Audit Scores or incorrect answers to specific Audit questions.",
+        "Integrate Quality Audits into Automated Workflows",
+        "Audit Missions can now be added as Activities within Processes, enabling organizations to incorporate quality assessments, compliance checks, and performance evaluations into automated operational workflows.",
+        "Flexible Workflow Triggers\nCombine Audit-specific conditions with existing Timer, Rating, Response, and Mission Closed conditions.",
+        "Integrated Mobile Experience\nAudit Activities are included in the Mobile Process Trail and Process On-Demand Preview.",
+        "Audit Monitoring & Reporting\nTrack Audit execution and results through Process Overview and Reporting."
+      ],
+      "notes": "",
+      "videos": []
+    },
+    {
+      "n": 26,
+      "image": "/industries/decks/retail/20261126004956/slide-026.webp",
+      "thumb": "/industries/decks/retail/20261126004956/thumb-026.webp",
+      "title": "Audit Process Activity",
+      "texts": [
+        "Audit Process Activity",
+        "How to Set Up",
+        "Audit Mission is available in Missions chooser when adding a new Activity.\n\nAudit supports all standard existing conditions. Also, when adding a Condition after an Audit Activity, two Audit-specific options are available:\n• The Answer is Incorrect (per step)\n• The Audit Score is (threshold comparison)\n\nAudit was also added to Process Report, Process Overview, Mobile Process Trail.\n\nA new \"Audit Report\" checkbox in the Process section of Reporting generates a standard Audit Section in the sidebar. Tables are filtered to show only Audits belonging to the selected Processes."
+      ],
+      "notes": "",
+      "videos": []
+    },
+    {
+      "n": 27,
+      "image": "/industries/decks/retail/20261126004956/slide-027.webp",
+      "thumb": "/industries/decks/retail/20261126004956/thumb-027.webp",
+      "title": "5. Process Change Requests & Improvements",
+      "texts": [
+        "5. Process Change Requests & Improvements"
+      ],
+      "notes": "",
+      "videos": []
+    },
+    {
+      "n": 28,
+      "image": "/industries/decks/retail/20261126004956/slide-028.webp",
+      "thumb": "/industries/decks/retail/20261126004956/thumb-028.webp",
+      "title": "5.1 Activities Reorder",
+      "texts": [
+        "5.1 Activities Reorder",
+        "Process Managers can now reorder Activity Cards on the same level within the Process Builder, making it easier to organize the flow and keep connections logical and readable.\n\n- How to reorder: Click any Activity Card to select it. All Activities on the same level are labeled A, B, C… Arrow buttons < > appear on the top-right corner of the selected card. Click left or right to move the Activity one slot. \n\n- All Condition Cards linked to a moved Activity move with it automatically — the logical relationships are preserved when reordering."
+      ],
+      "notes": "",
+      "videos": []
+    },
+    {
+      "n": 29,
+      "image": "/industries/decks/retail/20261126004956/slide-029.webp",
+      "thumb": "/industries/decks/retail/20261126004956/thumb-029.webp",
+      "title": "5.2 Replace a Mission",
+      "texts": [
+        "5.2 Replace a Mission",
+        "Airtable CR Reference: \n\nhttps://airtable.com/appnZpUuAjqzkzsHb/tblBcRK5pSBjFm5G8/viwaX7a7ysmdqZk0a/reclIW1inn173oKrw?blocks=hide \n\nChange the Mission in an Activity while retaining Activity attributes.\n\nClick on the three dots in Activity card and choose Replace Mission option.\n\nSelect any other Mission from the Library.\n\nThe new Mission will appear while all the related Conditions will remain unchanged and can be changed manually if needed.",
+        "v"
+      ],
+      "notes": "",
+      "videos": []
+    },
+    {
+      "n": 30,
+      "image": "/industries/decks/retail/20261126004956/slide-030.webp",
+      "thumb": "/industries/decks/retail/20261126004956/thumb-030.webp",
+      "title": "5.3 Possibility to add up to 8 digits to numeric Responses",
+      "texts": [
+        "5.3 Possibility to add up to 8 digits to numeric Responses",
+        "Airtable CR Reference: \n\nhttps://airtable.com/appnZpUuAjqzkzsHb/tblBcRK5pSBjFm5G8/viwaX7a7ysmdqZk0a/rec5Hsd4LF8uxQPiN?blocks=hide \n\nWhen the user adds a Response Condition with the Less Than/More Than options (Number Statement), the number input field has now 8 digits (instead of the previous 5 digits)."
+      ],
+      "notes": "",
+      "videos": []
+    },
+    {
+      "n": 31,
+      "image": "/industries/decks/retail/20261126004956/slide-031.webp",
+      "thumb": "/industries/decks/retail/20261126004956/thumb-031.webp",
+      "title": "5.4 On-Demand Restrictions Improvement",
+      "texts": [
+        "5.4 On-Demand Restrictions Improvement",
+        "Airtable CR Reference: \n\nhttps://airtable.com/appnZpUuAjqzkzsHb/tblBcRK5pSBjFm5G8/viwaX7a7ysmdqZk0a/recEjVlLH0rwK1Rfp?blocks=hide \n\nAdded an additional parameter to the On-Demand Process Setting - \"Available To\" where you can select Team/Personal board. \n\nWhen the user is on the respective Team/Personal board on Mobile, they should be able to see such a Process in the list. \n\nWhen the user selects \"Add Process\", they should first select the current board or any other board, similar to the Mission On-Demand flow"
+      ],
+      "notes": "",
+      "videos": []
+    },
+    {
+      "n": 32,
+      "image": "/industries/decks/retail/20261126004956/slide-032.webp",
+      "thumb": "/industries/decks/retail/20261126004956/thumb-032.webp",
+      "title": "5.5 Placeholder in Process Library",
+      "texts": [
+        "5.5 Placeholder in Process Library",
+        "Airtable CR Reference: \n\nhttps://airtable.com/appnZpUuAjqzkzsHb/tblBcRK5pSBjFm5G8/viwaX7a7ysmdqZk0a/recBmlMvv1rO9PYo3?blocks=hide \n\nWhen opening Process Library - \"Within Processes\" page, and there are no Processes yet, the placeholder was added."
+      ],
+      "notes": "",
+      "videos": []
+    },
+    {
+      "n": 33,
+      "image": "/industries/decks/retail/20261126004956/slide-033.webp",
+      "thumb": "/industries/decks/retail/20261126004956/thumb-033.webp",
+      "title": "5.6 Reuse from previous activity",
+      "texts": [
+        "5.6 Reuse from previous activity",
+        "Airtable CR Reference: \n\nhttps://airtable.com/appnZpUuAjqzkzsHb/tblBcRK5pSBjFm5G8/viwaX7a7ysmdqZk0a/reclIW1inn173oKrw?blocks=hide \n\nReuse Destinations and Parameters from another Activity",
+        "v"
+      ],
+      "notes": "",
+      "videos": []
+    },
+    {
+      "n": 34,
+      "image": "/industries/decks/retail/20261126004956/slide-034.webp",
+      "thumb": "/industries/decks/retail/20261126004956/thumb-034.webp",
+      "title": "5.7 Change Default Option on \"If Process Completed\"",
+      "texts": [
+        "5.7 Change Default Option on \"If Process Completed\"",
+        "Airtable CR Reference: \n\nhttps://airtable.com/appnZpUuAjqzkzsHb/tblBcRK5pSBjFm5G8/viwaX7a7ysmdqZk0a/reco1Z8RhgPH9eXLD?blocks=hide  \n\n\"If Process Completed:\" line made \"Keep Activity\" as the default selection instead of \"Cancel Activity\"."
+      ],
+      "notes": "",
+      "videos": []
+    },
+    {
+      "n": 35,
+      "image": "/industries/decks/retail/20261126004956/slide-035.webp",
+      "thumb": "/industries/decks/retail/20261126004956/thumb-035.webp",
+      "title": "6. Average Calculation by Labels",
+      "texts": [
+        "6. Average Calculation by Labels"
+      ],
+      "notes": "",
+      "videos": []
+    },
+    {
+      "n": 36,
+      "image": "/industries/decks/retail/20261126004956/slide-036.webp",
+      "thumb": "/industries/decks/retail/20261126004956/thumb-036.webp",
+      "title": "Key points",
+      "texts": [
+        "Key points",
+        "New Average Calculation Option\nCalculate the arithmetic mean of all numeric responses sharing the same Label within a Mission instance. Each Label is calculated independently, providing category-specific averages.",
+        "Calculate Average by Label — More Insights from Mission Responses",
+        "We're extending the existing Calculate Totals by Label functionality with a new Calculate Average by Label option, allowing organizations to automatically calculate the average of numeric responses grouped under the same Label. This enhancement provides greater flexibility in analyzing Mission data, helping teams track performance, evaluate results, and identify trends across different categories.",
+        "Flexible Calculation Settings\nChoose between Calculate Totals by Label and Calculate Average by Label directly in the Mission Builder on Web or Mobile. Only one calculation method can be enabled at a time.",
+        "Real-Time Average Visibility on Mobile\nAutomatically display calculated averages while employees complete Missions, with the option to show Label results at the top of the Mission for quick reference.",
+        "Enhanced Overview & Reporting\nView both Total and Average values in Response Analysis and Reporting, regardless of which calculation method is enabled in the Mission Builder."
+      ],
+      "notes": "",
+      "videos": []
+    },
+    {
+      "n": 37,
+      "image": "/industries/decks/retail/20261126004956/slide-037.webp",
+      "thumb": "/industries/decks/retail/20261126004956/thumb-037.webp",
+      "title": "How to Set Up",
+      "texts": [
+        "How to Set Up",
+        "Average Calculation by Labels",
+        "Available in all Missions where Labels are present and can be calculated (for Number statement type)\n\nWhenever Labels are present with numerical type – a new section appears in the Mission Content Builder with setting up calculations for labels.\n\nIn addition to Total, we’ve added also Average. Please note, you can choose EITHER OR.\n\nThe calculation is displayed in real time when a user responds to mission questions."
+      ],
+      "notes": "",
+      "videos": []
+    },
+    {
+      "n": 38,
+      "image": "/industries/decks/retail/20261126004956/slide-038.webp",
+      "thumb": "/industries/decks/retail/20261126004956/thumb-038.webp",
+      "title": "Thank You For Attention",
+      "texts": [
+        "Thank You For Attention",
+        "POWERING BUSINESS",
+        "Taskmaverick Team 🤍"
+      ],
+      "notes": "",
+      "videos": []
+    }
+  ]
+}

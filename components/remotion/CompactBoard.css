@@ -1,0 +1,69 @@
+/* A dashboard in the mobile film (components/remotion/CompactBoard.jsx; the user, 2026-11-23, with two pictures of their own design: "a smaller version where we use vertical space more
+   like what I sent, like clean and clear"; then, of the first card, "it looks crammed ... name is too long, and the orange there is not like real dashboardd, real dashboard has blue
+   with L shapes"; written, NOT looked at): .mcb-*, a prefix no other file has. The card is the user's picture: white, round corners, the logo at its top left, a bold header with a
+   blue line under it, big rows with thin gray lines between them and between the columns, the timers as big pills in the product's own colors (green #007a33, orange #ed7f04, red
+   #bd1f59, gray #686f76). THE TREE AND THE GROUPS ARE THE REAL DASHBOARD'S (components/LiveOversightDemo.css .iq-ow: a blue square #1271b7 with a white arrow, thin gray lines
+   #a2acb5, an L into each row, a group's row pale blue #f0f9ff, its totals brown #bd4b00), bigger as the rows are. Every size is in the film's px (the card is 860 wide: the mobile
+   picture's width, less its margins). Nothing here leans on the board's own stylesheet: the classes it shares with the board (.ow-table-scroll, .iq-ow-rows, .sec-lm-cell) are
+   there for the films to find things, and are set again here. */
+/* THE DESKTOP BOARD'S OWN FONT AND WEIGHTS (the user, 2026-11-23: "the font used is not like desktop version, desktop version looks cleaner and bolder, do not change font"):
+   Poppins, medium, everywhere (app/globals.css .ow-workspace: 13 px / 500; here 22 px, the rows being 1.75 times the desktop's); the timers semibold with figures of one width,
+   as .ow-timer. It was Inter, regular, 19 px: thinner and smaller than the board it stands for. NEVER ANOTHER FONT IN A CARD. */
+.mcb { position:absolute; left:0; top:0; width:1600px; height:0; font-family:var(--font-poppins),sans-serif; font-weight:500; color:#181d1f; }
+/* (the window the board was in is 1600 x 744, white, and cuts what is outside it: here it holds a card taller than it, on the films' dark) */
+.iq2-report:has(.mcb) { overflow:visible !important; border:0 !important; background:none !important; box-shadow:none !important; }
+.iq2-report-page:has(.mcb) { background:none !important; }
+
+.mcb-card { position:absolute; display:none; overflow:hidden; border-radius:30px; background:#fff; box-shadow:0 22px 50px rgb(0 0 0 / 42%); transform-origin:50% 28%; }
+.mcb-top { display:flex; align-items:center; gap:16px; height:84px; padding:0 24px; }
+.mcb-top img { display:block; width:40px; height:40px; }
+.mcb-top b { font:600 23px/1 var(--font-poppins),sans-serif; color:#111; }
+.mcb .mcb-scroll { display:block; overflow:hidden; width:auto; height:auto; max-height:none; }
+.mcb .mcb-rows { display:block; flex:none; overflow:hidden; min-height:0; }
+.mcb-table { width:100%; border-collapse:collapse; border-spacing:0; table-layout:fixed; }
+/* the header: a column's name is never cut (the columns are wide enough for the board's names: "Closed At" is 96 px of 145) */
+.mcb-head th { height:64px; padding:0 10px 0 18px; border-top:1px solid #e4e4e4; border-right:1px solid #e4e4e4; border-bottom:3px solid #1271b7; text-align:left; font:500 22px/1.1 var(--font-poppins),sans-serif; color:#000; vertical-align:middle; }
+.mcb-head th:last-child, .mcb-row td:last-child { border-right:0; }
+.mcb-head th > div { display:flex; align-items:center; gap:4px; }
+.mcb-head th > div > span { flex:1; min-width:0; white-space:nowrap; }
+.mcb-head th > div > i { flex:none; font-style:normal; font-size:24px; line-height:1; color:#272c2f; }
+.mcb-row td { padding:0; border-right:1px solid #e4e4e4; border-bottom:1px solid #e4e4e4; border-top:0; border-left:0; vertical-align:middle; font:500 22px/1.2 var(--font-poppins),sans-serif; color:#181d1f; }
+/* the columns beside the names go and come back as they change (CompactBoard.jsx `compactShows`): their headers and their cells, not their lines */
+.mcb-head th:not(.is-name) > div, .mcb-row td:not(.is-name) > .mcb-cell > * { opacity:var(--mcb-cols, 1); }
+.mcb .mcb-cell { position:relative; display:flex; align-items:center; overflow:hidden; box-sizing:border-box; padding:0 10px 0 18px; }
+.mcb .mcb-cell.is-center { justify-content:center; padding:0 6px; }
+.mcb-row.is-person td, .mcb-row.is-course td { background:#f0f9ff; }
+
+/* the names: a group (a person, the group of their missions): its blue square, its number, its name, how many it holds; a mission under it, further in. A name too long for
+   its column goes on a second line: it is never cut with dots */
+.mcb-name { display:flex; align-items:center; gap:8px; flex:1; min-width:0; }
+.mcb-label, .mcb-title { flex:0 1 auto; min-width:0; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }/* (two lines of 22 px fit in a row of 72) */
+.mcb-count { flex:none; margin-left:auto; padding-left:8px; color:#6a6a6a; }/* (how many a group holds: gray, at the right of its cell, as on the board) */
+.mcb-chevron { position:relative; z-index:1; flex:none; display:grid; place-items:center; width:26px; height:26px; border-radius:6px; background:#1271b7; color:#fff; }
+.mcb-chevron svg { display:block; width:19px; height:19px; }
+.mcb-chevron.is-shut { background:#fff; box-shadow:inset 0 0 0 2px #1271b7; color:#1271b7; }
+.mcb-chevron.is-shut svg { transform:rotate(-90deg); }
+/* the tree's lines (the real board's .iq-ow-branch, .ow-tree and the line under .ow-collapse-icon): an L from the row's top to its middle, then to the right, its corner round;
+   the line that goes down from an open group's square to the row's bottom, where the next row's L goes on */
+.mcb-l { position:absolute; top:0; height:50%; box-sizing:border-box; border-left:1.5px solid #a2acb5; border-bottom:1.5px solid #a2acb5; border-radius:0 0 0 9px; }
+.mcb-stem { position:absolute; top:calc(50% + 13px); bottom:0; border-left:1.5px solid #a2acb5; }
+
+/* the timers: big pills, the product's colors; a total (how many missions of a group are in a state): the board's brown number */
+.mcb-pill { display:inline-block; min-width:136px; box-sizing:border-box; padding:4px 14px; border-radius:20px; background:#007a33; color:#fff; font:600 22px/1.25 var(--font-poppins),sans-serif; font-variant-numeric:tabular-nums; text-align:center; white-space:nowrap; }
+.mcb-pill.is-red { background:#bd1f59; }
+.mcb-pill.is-orange { background:#ed7f04; }
+.mcb-pill.is-gray { background:#6a6a6a; }
+.mcb-pill.is-outline { padding:2px 12px; border:2px solid #6a6a6a; background:#fff; color:#6a6a6a; font-weight:500; }
+.mcb-total { color:#bd4b00; }
+.mcb-dash { color:#9aa1a6; }
+.mcb-state { display:inline-flex; align-items:center; gap:8px; white-space:nowrap; }
+.mcb-state i { display:block; width:11px; height:11px; border-radius:50%; background:#bd1f59; }
+.mcb-state.is-claimed i { background:#1271b7; }
+.mcb-state.is-closed i { background:none; box-shadow:inset 0 0 0 2px #9aa1a6; }
+
+/* the desktop the board is first seen on: a monitor, flat black as the films' tablet, the board whole on its screen (the board is laid out 1600 x 744 and seen smaller); it grows
+   and goes as the card comes */
+.mcb-desk { position:absolute; transform-origin:50% 62%; }
+.mcb-screen { position:relative; overflow:hidden; box-sizing:content-box; border-style:solid; border-color:#0b0b0c; border-radius:20px; background:#fff; box-shadow:0 22px 50px rgb(0 0 0 / 42%); }
+.mcb-page { position:absolute; left:0; top:0; width:1600px; height:744px; transform-origin:0 0; }
+.mcb-stand { display:block; width:190px; height:58px; margin:0 auto; background:linear-gradient(#17191c, #0b0b0c); clip-path:polygon(30% 0, 70% 0, 76% 76%, 100% 76%, 100% 100%, 0 100%, 0 76%, 24% 76%); }

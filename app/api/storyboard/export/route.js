@@ -62,12 +62,12 @@ function start(board, title, options, origin) {
 }
 
 // A board's Remotion cut: the command that renders it is `cd "<the Remotion project>" && npx remotion render <composition> <file>` (lib/remotion/cuts.mjs); it is run there, as it is written
-const RENDER = /^cd "(.+?)" && npx remotion render (\S+) (\S+)$/;
+const RENDER = /^cd "(.+?)" && npx remotion render (\S+) (\S+)((?: --[\w=-]+)*)$/; // (its flags: a mobile film is rendered with --concurrency=1, lib/remotion/cuts.mjs `mobileRender`)
 function startCut(board, title, command) {
-  const [, dir, composition, out] = command.match(RENDER), file = path.join(dir, out);
+  const [, dir, composition, out, flags] = command.match(RENDER), file = path.join(dir, out);
   const id = Math.random().toString(36).slice(2, 10);
   const job = { id, state: 'running', board, title, done: 0, total: 0, name: path.basename(out), file: null, error: null, child: null };
-  const child = spawn('npx', ['remotion', 'render', composition, out], { cwd: dir, shell: true, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true }); // (npx is a .cmd on Windows: through the shell)
+  const child = spawn('npx', ['remotion', 'render', composition, out, ...flags.trim().split(' ').filter(Boolean)], { cwd: dir, shell: true, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true }); // (npx is a .cmd on Windows: through the shell)
   job.child = child;
   let said = '';
   const take = chunk => {

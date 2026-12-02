@@ -1,0 +1,10 @@
+/* Live Oversight, the Remotion cut: the rules of its own (components/remotion/OversightCut.jsx; .rc-lov-*). OversightCut.css is every page film's (.rc-lo-board, .rc-lo-page):
+   not here. Everything is set by the clock, nothing here animates by itself. */
+
+/* THE WEB APP'S OWN OVERVIEW, OVER THE FILM'S OWN TEAM BOARD (the user, 2026-11-23: the Training films' rules applied to Operations; while the view is Running the board under it
+   is the film's, with its units collapsed and one opened): its page lets the board show through and its own bars and table are not seen. What is seen of it is what only it has:
+   the mission's details (.iq-od) and the photo and video viewer (.iq-mv), which are not inside the parts hidden here. Its bars are still laid out, in the same places as the
+   board's own: the cursor presses Reports and History there. From the History view on the class is gone and it is the page itself. */
+.rc-lo-page.rc-lov-ghost { background:transparent; }
+.rc-lov-ghost .ow-workspace { background:transparent; }
+.rc-lov-ghost .ow-topbar, .rc-lov-ghost .ow-subnav, .rc-lov-ghost .ow-toolbar, .rc-lov-ghost .ow-table-scroll { visibility:hidden; }

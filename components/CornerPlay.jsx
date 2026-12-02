@@ -3,18 +3,19 @@
 import { useT } from '@/lib/i18n/LanguageProvider';
 
 // Blue "Play" button tucked inside the video's bottom-right corner. Shared by the
-// landing reel (DesktopReel) and the industry reel (IndustrySlides). Clicking it
-// plays whatever is in the enclosing `.video-frame-wrap` — a coded scene (which
-// toggles play/pause on click) or a plain <video>.
+// landing reels (DesktopReel, MobileReel) and the industry reel (IndustrySlides).
+// Clicking it plays whatever is in the enclosing `.video-frame-wrap` — a Remotion
+// film (components/LandingFilm.jsx: a click loads and starts it), a coded scene
+// (which toggles play/pause on click) or a plain <video>.
 export default function CornerPlay() {
   const t = useT();
 
   const onClick = (e) => {
     const wrap = e.currentTarget.closest('.video-frame-wrap');
     if (!wrap) return;
-    const scene = wrap.querySelector('.scene, .ad-stage');
+    const scene = wrap.querySelector('.lf-film, .scene, .ad-stage');
     if (scene) {
-      scene.click(); // the scene / demo stage toggles play/pause on click
+      scene.click(); // the film starts on a click; the scene / demo stage toggles play/pause
       return;
     }
     const video = wrap.querySelector('video');

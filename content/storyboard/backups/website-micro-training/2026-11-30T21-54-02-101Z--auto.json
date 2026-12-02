@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "frames": {},
+  "copies": {},
+  "rows": {},
+  "library": {},
+  "deleted": [],
+  "trash": [],
+  "lines": {
+    "added": {},
+    "titles": {},
+    "deleted": []
+  },
+  "comments": {
+    "Micro-Training · Remotion cut [v3]": {
+      "items": [
+        {
+          "id": "comment-1",
+          "x": 1570.7,
+          "y": 846.6,
+          "at": 29.97,
+          "text": "small pauses between daily, weekly",
+          "done": true,
+          "created": "2026-11-27T20:38:10.835Z"
+        },
+        {
+          "id": "comment-2",
+          "x": 481,
+          "y": 149.9,
+          "at": 29.97,
+          "text": "add these statements:\non this day only these two lessons are assigned\n\neach one will take less than one minute\n\nbut over time this can add up to significant knowledge without ever distrupting the work",
+          "done": true,
+          "created": "2026-11-27T20:38:42.519Z"
+        },
+        {
+          "id": "comment-5",
+          "x": 559.8,
+          "y": 708.5,
+          "at": 40.07,
+          "text": "add:\ncritical lessons can be repeated more often to ensure learning and retention",
+          "done": true,
+          "created": "2026-11-27T20:42:46.156Z"
+        },
+        {
+          "id": "comment-6",
+          "x": 699.1,
+          "y": 460,
+          "at": 97.33,
+          "text": "show reports not this.\nalso show the video in details from other videos",
+          "done": true,
+          "created": "2026-11-27T20:55:55.374Z"
+        },
+        {
+          "id": "comment-7",
+          "x": 990.4,
+          "y": 133.6,
+          "at": 44.8,
+          "text": "no need for this art, show dashboard",
+          "done": true,
+          "created": "2026-11-27T20:56:29.760Z"
+        },
+        {
+          "id": "comment-8",
+          "x": 645.9,
+          "y": 274.8,
+          "at": 50.97,
+          "text": "show the mission and highlight it's type before going inside it, always in all videos we have to be clear\n\nso the next missions we show the mission highlight what matters then get inside",
+          "done": true,
+          "created": "2026-11-27T20:56:42.924Z"
+        },
+        {
+          "id": "comment-9",
+          "x": 673.3,
+          "y": 408.4,
+          "at": 63.9,
+          "text": "quiz before training, makes it more clear",
+          "done": true,
+          "created": "2026-11-27T20:57:44.122Z"
+        },
+        {
+          "id": "comment-10",
+          "x": 667.2,
+          "y": 561.7,
+          "at": 82.07,
+          "text": "video here more sense that it's a lesson",
+          "done": true,
+          "created": "2026-11-27T20:58:09.027Z"
+        },
+        {
+          "id": "comment-11",
+          "x": 593,
+          "y": 164.5,
+          "at": 31.23,
+          "text": "expand on each time period to show more details",
+          "done": true,
+          "created": "2026-11-27T20:58:34.204Z"
+        },
+        {
+          "id": "comment-3",
+          "x": 719.8,
+          "y": 630.6,
+          "at": 17.43,
+          "text": "here no need for this, show text, audio and video in same phone after clicking on mission, and play audio and play video",
+          "done": true,
+          "created": "2026-11-27T23:31:43.657Z"
+        },
+        {
+          "id": "comment-4",
+          "x": 681.5,
+          "y": 773,
+          "at": 47.4,
+          "text": "show mission chips of training",
+          "created": "2026-11-30T20:34:14.571Z"
+        }
+      ],
+      "updated": "2026-11-30T20:34:24.685Z"
+    }
+  },
+  "variations": {
+    "list": [
+      {
+        "id": "v2",
+        "name": "Variation 2 · Remotion cut",
+        "look": "remotion"
+      },
+      {
+        "id": "v3",
+        "name": "Variation 3 · Narrator",
+        "look": "remotion-narrator"
+      },
+      {
+        "id": "v4",
+        "name": "Mobile (vertical)",
+        "look": "remotion-mobile"
+      },
+      {
+        "id": "v5",
+        "name": "Variation 5 · Key words + captions",
+        "look": "remotion-narrator-words"
+      }
+    ],
+    "active": "v4",
+    "at": "2026-11-30T21:13:24.829Z"
+  },
+  "cuts": {
+    "MT-Cut": {
+      "words": {
+        "dashboards:voice": "For any given time period, training can be distributed on a daily, [pause] weekly, [pause] and\nmonthly basis"
+      },
+      "at": "2026-11-30T20:34:14.507Z"
+    }
+  },
+  "rev": 157
+}

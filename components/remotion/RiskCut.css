@@ -1,0 +1,75 @@
+/* Risk & Liability, the Remotion cut (components/remotion/RiskCut.jsx, lib/remotion/riskCut.mjs; written, NOT looked at): .rc-rk-*, a prefix no other file has. The stage, the
+   words, the title, the outlines and the cursor are every cut's (components/remotion/CutParts.css); the cards, the phone and the lesson paged in it are the section films'
+   (SectionParts.css); the survey's, the alert's and the report's own looks are the sections'. Everything is set by the clock, nothing here animates by itself. */
+
+/* a person: on a phone's island (no name), or at the right of a mission's card, its name under it (the sections' .sec-tr-face is a centered column; its box is as wide as the
+   avatar, so a name wider than it overflows the same on both sides). Over the phone (z-index 3) and the cards (9) */
+.rc-rk-face { z-index:12; transform-origin:50% 40%; pointer-events:none; }
+.rc-rk-face .adx-avatar { flex:none; filter:drop-shadow(0 6px 14px rgb(0 0 0 / 45%)); }
+.rc-rk-face b { flex:none; padding:2px 9px; font-size:13px; }
+/* THE MOBILE FILM (the user, 2026-11-23: "when avatars are on the right of the mission ... put them on top to use space"; written, NOT looked at): a mission's person OVER its
+   card, at its left: the avatar and its name side by side in one line (the box is then as wide as both: the inline width is the avatar's), the name bigger as the cards are;
+   it pops from its left (components/remotion/RiskCut.jsx `Face`, `over`; `MOB`) */
+.rc-rk-face.is-over { flex-direction:row; align-items:center; gap:10px; width:max-content !important; transform-origin:0 60%; }
+.rc-rk-face.is-over b { padding:4px 14px; font-size:20px; }
+/* a box the size of the picture that only holds pieces (the mobile film's phone and what is under it go and come back as one: its opacity by the clock) */
+.rc-rk-sub { position:absolute; inset:0; }
+/* the horizontal film's arrow out of the phone's edge to the ticket (the section films' .rc-sp-arrow): over the phone's shadow (the phone is z 3), which would dim its start */
+.rc-rk-sub > .rc-sp-arrow { z-index:4; }
+/* THE MOBILE FILM's arrow out of an answer (components/remotion/RiskCut.jsx `AnswerDown`): an svg the picture's size, over the phone's shadow (the phone is z 3), under the
+   cards (9) and the people (12) */
+.rc-rk-line { position:absolute; left:0; top:0; z-index:4; width:1600px; height:900px; overflow:visible; }
+
+/* ---- THE REPORT IN THE MOBILE FILM: ITS SMALLER CARD (components/remotion/RiskRecordsCard.jsx; the user, 2026-11-23: "all dashboard have a smaller version where we use
+   vertical space more ... clean and clear"; of the Overview's card: "it looks crammed", "real dashboard has blue with L shapes", "the font used is not like desktop version
+   ... do not change font"; written, NOT looked at): .rc-rk-rec-*. The card's shell (white, round corners, the logo and the page's name) and the monitor of the desktop are the
+   Overview card's (.mcb, .mcb-card, .mcb-top, .mcb-desk ...: CompactBoard.css, not edited). Every size is in the film's px: the card is 860 wide, the mobile stage's width.
+   THE PAGE'S OWN FONT AND WEIGHT (components/ImprovedQualityDemo.css .iq-ur: Poppins medium, 13 px), 1.7 times bigger: 22 px. The tree is the real dashboard's: a blue square
+   #1271b7 with a white arrow at a group (white with a blue edge while it is shut), thin gray lines #a2acb5 with an L into each row under it, a group's row pale blue #f0f9ff. ---- */
+/* the header: Name, Closed, Type (the page's own names), never cut; the board's blue line under it. 67 px with its lines */
+.rc-rk-rec-head { display:flex; height:67px; box-sizing:border-box; border-top:1px solid #e4e4e4; border-bottom:3px solid #1271b7; }
+.rc-rk-rec-head > span { flex:none; display:flex; align-items:center; gap:4px; box-sizing:border-box; min-width:0; padding:0 10px 0 18px; border-right:1px solid #e4e4e4; white-space:nowrap; color:#000; }
+.rc-rk-rec-head > span:last-child { border-right:0; }
+.rc-rk-rec-head > span > b { flex:1; min-width:0; font:500 22px/1.1 var(--font-poppins),sans-serif; }
+.rc-rk-rec-head > span > i { flex:none; font-style:normal; font-size:24px; line-height:1; color:#272c2f; }
+/* the list: never scrolled; what does not fit under the card's last row is not seen (the page's own list would scroll) */
+.rc-rk-rec-rows { position:relative; display:block; overflow:hidden; min-height:0; }
+.rc-rk-rec-block { position:relative; }
+/* what is shut is folded to nothing, by the film's clock (the page's .iq2-reveal) */
+.rc-rk-rec-fold { display:grid; overflow:hidden; }
+.rc-rk-rec-fold > div { min-height:0; }
+/* a row: 72 px and its line; a person's row, and the survey that was opened, are pale blue */
+.rc-rk-rec-row { position:relative; display:flex; height:73px; box-sizing:border-box; border-bottom:1px solid #e4e4e4; background:#fff; font:500 22px/1.2 var(--font-poppins),sans-serif; color:#181d1f; }
+.rc-rk-rec-row.is-grp, .rc-rk-rec-row.is-on { background:#f0f9ff; }
+.rc-rk-rec-row > span { position:relative; flex:none; display:flex; align-items:center; box-sizing:border-box; min-width:0; border-right:1px solid #e4e4e4; white-space:nowrap; }
+.rc-rk-rec-row > span:last-child { flex:1; border-right:0; }
+.rc-rk-rec-name > b { flex:0 1 auto; min-width:0; font-weight:500; }
+.rc-rk-rec-name > small { flex:none; margin-left:auto; padding:0 14px 0 8px; font-size:22px; font-weight:500; color:#6a6a6a; }/* (how many a person holds: gray, at the right of its cell, as on the page) */
+.rc-rk-rec-num { justify-content:center; font-variant-numeric:tabular-nums; }
+.rc-rk-rec-type { padding:0 10px 0 18px; }
+/* a group's square: blue with a white arrow when open; white with a blue edge, its arrow to the right, when shut (the real board's) */
+.rc-rk-rec-toggle { position:absolute; top:50%; z-index:1; display:grid; place-items:center; width:26px; height:26px; margin:-13px 0 0; border-radius:6px; background:#1271b7; color:#fff; }
+.rc-rk-rec-toggle svg { display:block; width:19px; height:19px; }
+.rc-rk-rec-toggle.is-shut { background:#fff; box-shadow:inset 0 0 0 2px #1271b7; color:#1271b7; }
+.rc-rk-rec-toggle.is-shut svg { transform:rotate(-90deg); }
+/* the tree's lines: one that goes on down past a row; an L from the row's top to its middle, then to the right, its corner round; the line down from an open group's square */
+.rc-rk-rec-pipe, .rc-rk-rec-l, .rc-rk-rec-stem { position:absolute; box-sizing:border-box; pointer-events:none; }
+.rc-rk-rec-pipe { top:-1px; bottom:-1px; width:0; border-left:1.5px solid #a2acb5; }
+.rc-rk-rec-l { top:-1px; height:calc(50% + 1px); border-left:1.5px solid #a2acb5; border-bottom:1.5px solid #a2acb5; border-radius:0 0 0 9px; }
+.rc-rk-rec-stem { top:calc(50% + 13px); bottom:-1px; width:0; border-left:1.5px solid #a2acb5; }
+/* an opened survey's answers: a box under its row, further in (the page's), the person's line going on at its left. 292 px with its room and its line: four rows' height, so
+   the card's last row is still whole (8 + 1 + 54 + 3 x 73 + 1 + 8 + 1) */
+.rc-rk-rec-stwrap { position:relative; padding:8px 12px 8px 90px; border-bottom:1px solid #e4e4e4; background:#fff; }
+.rc-rk-rec-st { overflow:hidden; border:1px solid #9aa3a8; border-radius:8px; font:500 21px/1.2 var(--font-poppins),sans-serif; color:#181d1f; }
+.rc-rk-rec-st-head, .rc-rk-rec-st-row { display:grid; grid-template-columns:minmax(0, 1fr) 140px; box-sizing:border-box; }
+.rc-rk-rec-st-head { height:54px; border-bottom:1px solid #d4d9dc; }
+.rc-rk-rec-st-head > span { display:flex; align-items:center; min-width:0; padding:0 16px; border-right:1px solid #e3e6e8; font-size:17px; letter-spacing:.02em; text-transform:uppercase; white-space:nowrap; color:#3c4347; }
+.rc-rk-rec-st-row { height:73px; border-bottom:1px solid #e3e6e8; }
+.rc-rk-rec-st-row:last-of-type { border-bottom:0; }
+.rc-rk-rec-st-row > span { display:flex; align-items:center; min-width:0; padding:0 16px; border-right:1px solid #e3e6e8; white-space:nowrap; }
+.rc-rk-rec-st-head > span:last-child, .rc-rk-rec-st-row > span:last-child { border-right:0; }
+.rc-rk-rec-st-row > .is-mid { justify-content:center; padding:0; }
+.rc-rk-rec-st-row > .is-mid > b { font-size:22px; font-weight:500; }
+/* what the film outlines, a VERTICAL block: an empty box over the names of a block's rows, or over the Response column of the answers (RiskRecordsCard.jsx puts it a little
+   inside its column: an outline is drawn 5 px outside it) */
+.rc-rk-rec-pick { position:absolute; top:6px; bottom:7px; pointer-events:none; }

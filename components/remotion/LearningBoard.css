@@ -1,0 +1,19 @@
+/* Learning Efficiency's History page in the MOBILE film (components/remotion/LearningBoard.jsx; the user, 2026-11-23: "all dashboard have a smaller version where we use vertical
+   space more ... clean and clear"; written, NOT looked at): .rc-le-hb-*, a prefix no other file has. The card's look is the approved card's (CompactBoard.css, .mcb-*: not
+   changed); here only what this page adds to it. Every size is in the film's px. Nothing animates by itself: everything is set by the clock. */
+
+/* the header and the rows hold things placed on them (the outlined column's box, the side window) */
+.rc-le-hb-scroll { position:relative; }
+.rc-le-hb-rows { position:relative; }
+/* the tree's line going on down from a lesson to the next one (the page's own .sec-le-branch.is-deep::after), from where the lesson's L starts to turn to the row's bottom */
+.rc-le-hb-rail { position:absolute; top:calc(50% - 9px); bottom:0; border-left:1.5px solid #a2acb5; }
+/* a column the film outlines with its title: an empty box over it, from the column's title down to the last row (LearningBoard.jsx puts it a little inside the card's edges) */
+.rc-le-hb-col { position:absolute; top:5px; bottom:9px; pointer-events:none; }
+
+/* THE LESSON'S SIDE WINDOW, PART OF THE CARD: a sheet over the rows under the lesson that was clicked, down to the card's bottom (the card cuts its lower corners round). In it,
+   the page's own side window (.iq-od, components/LiveOversightDemo.css, with the History page's own rules, learning-efficiency.css .sec-le-drawer), drawn in a box of the
+   page's px and seen bigger: on the page it is 440 px wide at the page's right, under the top bar; here it fills its box, with no edge of its own */
+.rc-le-hb-sheet { position:absolute; left:0; right:0; bottom:0; z-index:2; overflow:hidden; border-radius:26px 26px 0 0; background:#fff; box-shadow:0 -10px 28px rgb(0 0 0 / 22%); }
+.rc-le-hb-sheet-in { position:absolute; left:0; top:0; transform-origin:0 0; }
+.rc-le-hb-sheet-in .ow-workspace { position:absolute; inset:0; background:none; }
+.rc-le-hb-sheet-in .iq-od.sec-le-drawer { position:absolute; inset:0; width:auto; border:0; border-radius:0; box-shadow:none; }

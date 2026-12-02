@@ -1,0 +1,35 @@
+/* Content Adaptation, the Remotion cut (components/remotion/AdaptationCut.jsx, lib/remotion/adaptationCut.mjs; written 2026-11-24, NOT looked at): .rc-ca-*, a prefix no
+   other film has. The stage, the words, the title, the outlines and the cursor are every cut's (components/remotion/CutParts.css); the cards and the phone are the section
+   films' (SectionParts.css); a state, a schedule, the mission and the Units page are the section's own (components/sections/content-adaptation.css). Everything is set by the
+   clock, nothing here animates by itself. */
+
+/* the layers, one over the other: a phone's is over the tree's cards (each card is z 9 in the art: ImprovedQualityV2Demo.css .iq2-iso-layer), so a state's mission goes
+   UNDER its phone as the phone comes over its column; the Units page's is over the phones (the page itself is z 4, a phone 3: .iq2-report, .rc-sp-device) */
+.rc-ca-front { z-index:10; }
+.rc-ca-page { z-index:11; }
+
+/* the library's name over its card (the section films' .rc-sp-name: white on the dark, its left at its place, its middle at its height) */
+.rc-ca-name { pointer-events:none; }
+/* the purple lines of the tree: an svg the picture's size (the mobile film draws past its 900 px) */
+.rc-ca-lines { position:absolute; left:0; top:0; width:1600px; height:900px; overflow:visible; pointer-events:none; }
+/* a state of the tree: a box its outline's size, placed by the clock (the outline itself is the section's .sec-ca-state, laid out in it) */
+.rc-ca-state { position:absolute; pointer-events:none; }
+/* a state on its phone's island, small (where the other films have a person's face): over the phone (z 3), scaled with it about its middle; its code alone, smaller, a
+   thicker white line round it for its size (the outline's line is 5 units of an outline about 300 units tall, drawn here 92 px tall), a shadow of its own size */
+.rc-ca-badge { position:absolute; z-index:12; transform-origin:50% 50%; pointer-events:none; }
+.rc-ca-badge .sec-ca-state svg { filter:drop-shadow(0 4px 9px rgb(0 0 0 / 50%)); }
+.rc-ca-badge .sec-ca-state path { stroke-width:11; }
+.rc-ca-badge .sec-ca-state path.sec-ca-land { stroke:none; }
+.rc-ca-badge .sec-ca-name b { font-size:26px; }
+
+/* THE UNITS PAGE'S SMALLER CARD, the mobile film's (components/remotion/AdaptationUnitsCard.jsx; the user, 2026-11-23: "all dashboard have a smaller version where we use
+   vertical space more ... clean and clear"; written, NOT looked at): .rc-ca-uc-*. The card's look is the approved card's (CompactBoard.css, .mcb-*: not changed); here only
+   what this page adds to it. Every size is in the film's px. */
+/* the header and the rows hold the outlined columns' boxes */
+.rc-ca-uc-scroll { position:relative; }
+/* a column the film outlines with its title: an empty box over it, from the column's title down to the last location (AdaptationUnitsCard.jsx puts it inside the column's lines) */
+.rc-ca-uc-col { position:absolute; top:5px; bottom:9px; pointer-events:none; }
+/* a location's state, county or city: the page's own text, at the left of its cell as on the page, on one line */
+.rc-ca-uc .mcb-cell.rc-ca-uc-val { padding:0 8px 0 14px; }
+.rc-ca-uc-val > span { white-space:nowrap; }
+.rc-ca-uc .mcb-title { white-space:nowrap; }

@@ -2,82 +2,26 @@
 
 // ---------------------------------------------------------------------------
 // MobileReel — the mobile landing hero as a TikTok-style vertical pager.
-// One full-screen page per chapter (the chapter's video/scene + its title),
+// The home page first (the industries: the user, 2026-11-27), then one full-screen
+// page per film, section after section (a heading and the video, as big as the
+// page allows; lib/chapters.js),
 // vertical scroll-snap so each swipe moves one page. A persistent chapter
 // selector stays pinned at the top: it updates as you swipe (Intersection
 // Observer) and jumps to a page (or to the Use Cases section) when changed.
 // Shown only <=900px; desktop keeps the two-column hero.
 // ---------------------------------------------------------------------------
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
-import CoverPlayer from '@/components/CoverPlayer';
-import CtaPoster from '@/components/CtaPoster';
-import PostedMissionsScene from '@/components/scenes/PostedMissionsScene';
-import AutomationDemoScene from '@/components/scenes/AutomationDemoScene';
-import { BADGES, BadgeIcon } from '@/components/HeroVideo';
-import { PHILOSOPHY } from '@/lib/chapters';
+import CornerPlay from '@/components/CornerPlay';
+import ReelMedia, { HomeIndustries, ReelHead, groupPlaces, nextOf } from '@/components/ReelMedia';
+import IndustryGrid from '@/components/IndustryGrid';
 import { useT } from '@/lib/i18n/LanguageProvider';
-
-const SCENES = {
-  'posted-missions': PostedMissionsScene,
-  'automation-demo': AutomationDemoScene,
-};
-
-function ChapterMedia({ chapter, src, poster }) {
-  // A coded scene wins; the cover image is its poster (shown until you hit play).
-  const Scene = chapter.scene ? SCENES[chapter.scene] : null;
-  if (Scene) return <Scene poster={chapter.cover} title={chapter.heroTitle || chapter.title} />;
-
-  const video = chapter.src || src;
-  if (video) {
-    return (
-      <CoverPlayer
-        cover={chapter.cover}
-        video={video}
-        poster={poster}
-        alt={chapter.heroTitle || chapter.title}
-      />
-    );
-  }
-
-  // No coded scene and no video → a black poster with the chapter's CTA inside
-  // the frame, matching the Automating Management scene poster.
-  return <CtaPoster title={chapter.heroTitle || chapter.title} bg={chapter.bg} />;
-}
-
-// Blue "Play" button pushed to the bottom-right corner, protruding outside the
-// video frame. Shown on every chapter. Clicking it plays whatever is in the
-// frame — the animation scene, a real video, or nothing (placeholder).
-function CornerPlay() {
-  const t = useT();
-  const onClick = (e) => {
-    const wrap = e.currentTarget.closest('.video-frame-wrap');
-    if (!wrap) return;
-    const scene = wrap.querySelector('.scene, .ad-stage');
-    if (scene) {
-      scene.click(); // the scene / demo stage toggles play/pause on click
-      return;
-    }
-    const video = wrap.querySelector('video');
-    if (video) {
-      if (video.paused) video.play().catch(() => {});
-      else video.pause();
-    }
-  };
-  return (
-    <button type="button" className="corner-play corner-play--inside" aria-label="Play video" onClick={onClick}>
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-        <path d="M8 5.14v13.72c0 .9 1 1.45 1.75.95l10.29-6.86a1.14 1.14 0 000-1.9L9.75 4.19A1.14 1.14 0 008 5.14z" />
-      </svg>
-      {t('Play')}
-    </button>
-  );
-}
 
 export default function MobileReel({
   chapters = [],
-  philosophy,
+  useCases, // the Use Cases section's words ({kicker, sub}): the home page's heading
+  films,
   activeId,
   onSelect,
   atUseCases = false,
@@ -87,18 +31,12 @@ export default function MobileReel({
   poster,
 }) {
   const t = useT();
-  // Field-level fallback: a partially-saved philosophy (e.g. only heroTitle)
-  // must still fall back to the seed badges/title, never hide them.
-  const phil = {
-    ...PHILOSOPHY,
-    ...(philosophy || {}),
-    badges: philosophy?.badges?.length ? philosophy.badges : PHILOSOPHY.badges,
-  };
+  const places = useMemo(() => groupPlaces(chapters), [chapters]);
+  const nexts = useMemo(() => nextOf(chapters), [chapters]); // (the video after each one: a film that ends goes on to it)
   const reelRef = useRef(null);
   const pages = useRef({});
   const [menuOpen, setMenuOpen] = useState(false);
   const pad = (n) => String(n).padStart(2, '0');
-  const total = chapters.length;
 
   // Alt+2 vertically centers the active reel page's content (mobile); Alt+1
   // reverts to the default top alignment. Toggles a class on <html>.
@@ -115,6 +53,34 @@ export default function MobileReel({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  // F4 toggles the full-video reel (the user, 2026-11-25): on every reel page the
+  // film fills the whole page on its own dark color, with no heading and no
+  // "Cases by Industry" link (`reel-full` on <html>; the styles are mobile-only,
+  // app/globals.css). Remembered across reloads; F4 again goes back.
+  // (It was F2 until 2026-11-27, when the user gave F2 and F3 to the section
+  // titles' two other ways: components/LandingToc.jsx `useTitleModes`.)
+  useEffect(() => {
+    const root = document.documentElement;
+    const KEY = 'tm:reel-full';
+    try {
+      if (window.localStorage.getItem(KEY) === '1') root.classList.add('reel-full');
+    } catch {}
+    const onKey = (e) => {
+      if (e.key !== 'F4' || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
+      if (e.target.closest?.('input, textarea, select, [contenteditable="true"]')) return;
+      e.preventDefault();
+      const on = root.classList.toggle('reel-full');
+      try {
+        window.localStorage.setItem(KEY, on ? '1' : '0');
+      } catch {}
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      root.classList.remove('reel-full');
+    };
   }, []);
 
   // Back-up button: clear the industries state and scroll back to the chapter
@@ -138,7 +104,7 @@ export default function MobileReel({
           const raw = best.target.dataset.id;
           const id = raw === 'philosophy' ? 'philosophy' : Number(raw);
           if (id) onSelect?.(id);
-          // Mark the most-visible page so its badges animate in; clearing the
+          // Mark the most-visible page so it animates in; clearing the
           // others lets them re-animate when swiped back to.
           Object.values(pages.current).forEach((el) => {
             if (el) el.classList.toggle('is-in-view', el === best.target);
@@ -232,40 +198,11 @@ export default function MobileReel({
 
       {/* one snap page per chapter */}
       <div className="reel" ref={reelRef}>
-        {/* Intro page — Taskmaverick's philosophy — before Operations. */}
-        <section className="reel-page" data-id="philosophy" ref={(el) => (pages.current.philosophy = el)}>
-          <div className="reel-media video-frame-wrap">
-            <div className="video-frame">
-              <CtaPoster title={phil.heroTitle} editPath={['philosophy', 'heroTitle']} bg={phil.bg} bgPath={['philosophy', 'bg']} />
-            </div>
-            <CornerPlay />
-          </div>
-          <ul className="stage-badges reel-badges">
-            {(phil.badges || []).map((b, bi) => (
-              <li className="stage-badge" key={bi} style={{ '--bi': bi }}>
-                <span className="stage-badge-icon">
-                  <BadgeIcon name={b.icon} />
-                </span>
-                <span className="stage-badge-text">
-                  <b>{t(b.title)}</b>
-                  <small>{t(b.sub)}</small>
-                </span>
-              </li>
-            ))}
-          </ul>
-          <a
-            className="stage-uc reel-uc"
-            href="#use-cases"
-            onClick={(e) => {
-              e.preventDefault();
-              onIndustries?.();
-            }}
-          >
-            <span>{t('Cases')} <span className="uc-by">{t('by')}</span> {t('Industry')}</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M12 5v14M5 12l7 7 7-7" />
-            </svg>
-          </a>
+        {/* Home page: the industries (the cases by industry), before the sections. */}
+        <section className="reel-page reel-page--home" data-id="philosophy" ref={(el) => (pages.current.philosophy = el)}>
+          <HomeIndustries kicker={t(useCases?.kicker || 'Use Cases By Industry')} sub={t(useCases?.sub || '')}>
+            <IndustryGrid />
+          </HomeIndustries>
         </section>
         {chapters.map((c) => (
           <section
@@ -276,28 +213,15 @@ export default function MobileReel({
               pages.current[c.id] = el;
             }}
           >
-            {/* Every page reads like the hero: centered video with the corner
-                Play button, then the trust-badge cards. */}
+            {/* Every page reads like the hero: its heading, the centered video
+                with the corner Play button (no badges under it: the frame takes the room). */}
+            <ReelHead chapter={c} {...places[c.id]} />
             <div className="reel-media video-frame-wrap">
               <div className="video-frame">
-                <ChapterMedia chapter={c} src={src} poster={poster} />
+                <ReelMedia chapter={c} film={films?.[c.film]} next={nexts[c.id]} src={src} poster={poster} />
               </div>
               <CornerPlay />
             </div>
-
-            <ul className="stage-badges reel-badges">
-              {(c.badges || BADGES).slice(0, 2).map((b, bi) => (
-                <li className="stage-badge" key={b.title} style={{ '--bi': bi }}>
-                  <span className="stage-badge-icon">
-                    <BadgeIcon name={b.icon} />
-                  </span>
-                  <span className="stage-badge-text">
-                    <b>{t(b.title)}</b>
-                    <small>{t(b.sub)}</small>
-                  </span>
-                </li>
-              ))}
-            </ul>
 
             <a
               className="stage-uc reel-uc"

@@ -1,13 +1,14 @@
 /* All videos (/storyboard?video=all-videos; components/StoryboardAllVideos.jsx): a board like the others (the user, 2026-10-29: "the all video board should be like the other boards, with figma style
    paning etc"): the canvas, the green label of each group, and the videos side by side, each as a video of a board is (.sb-pl, .sb-pl-head, .sb-pl-bar...), in the board's own world px, under a pill that
    says In progress or Final. */
-.sb-av-cell .sb-pl-head { grid-template-columns:minmax(420px, auto) 1fr 150px; column-gap:20px; }/* (the first column: the status, and the Export button beside it: as wide as they are) */
-.sb-av-cell .sb-fvtitle { font-size:54px; }
+.sb-av-cell .sb-pl-head { grid-template-columns:1fr auto; column-gap:30px; }/* (the name at the left; the status, the Export button and the length at the right, as wide as they are: the user, 2026-11-18, "remove that in progress/export and put them to the right") */
+.sb-av-cell .sb-fvtitle { font-size:54px; justify-self:start; max-width:100%; text-align:left; }
 .sb-av-cell.is-selected .sb-pl-head { outline:12px solid var(--sb-blue); }/* (the video selected: a blue stroke round its purple title, as thick as a selected line's) */
 
 /* the status pill in the video's bar (amber while it is being fixed, green when it is final) */
-/* the head's left: the status, then the Export button (StoryboardExport.jsx ExportAllButton; the page is drawn far away, so it is as big as the status) */
-.sb-av-left { justify-self:start; display:inline-flex; align-items:center; gap:26px; }
+/* the head's right: the status, the Export button (StoryboardExport.jsx ExportAllButton; the page is drawn far away, so it is as big as the status), then the video's length */
+.sb-av-right { justify-self:end; display:inline-flex; align-items:center; gap:26px; }
+.sb-av-right .sb-ftime { overflow:visible; }
 .sb-root .sb-av-export { display:inline-flex; align-items:center; gap:14px; padding:8px 30px 8px 24px; border:3px solid rgb(120 180 255 / 70%); border-radius:999px; background:rgb(12 24 48 / 55%); color:#9cc8ff; font:600 38px/1.35 var(--font-inter),sans-serif; letter-spacing:.02em; cursor:pointer; white-space:nowrap; }
 .sb-root .sb-av-export svg { width:40px; height:40px; }
 .sb-root .sb-av-export:hover { background:rgb(30 60 110 / 70%); color:#fff; }
@@ -115,3 +116,22 @@
 .sb-av-title-go.is-quiet { background:rgb(255 255 255 / 10%); }
 .sb-av-title-go:disabled { opacity:.4; cursor:default; }
 .sb-av-titles-error { margin:0; padding:6px 8px; border-radius:6px; background:rgb(189 31 89 / 25%); font-size:11px; }
+/* AN ILLUSTRATION OF A FILM, a clip of its own at the right of the videos (lib/storyboardIllustrations.mjs; the user, 2026-12-01: "alll illustrations in videos put them to the
+   right side of the videos ... so I can comment on them"; written, NOT looked at): a video's cell, its title bar a teal one (a film's is purple) with "Illustration · <film>"
+   at its right in place of the status */
+.sb-av-cell.is-clip .sb-pl-head { background:#0f6f78; }
+.sb-av-status.is-clip { color:#bff3f7; background:rgb(4 34 38 / 55%); border-color:rgb(150 232 240 / 60%); }
+
+/* THE VOICES LIST of the inspector (components/StoryboardAllVideos.jsx `voicesPanel`; the user, 2026-12-02: "give me different voices with samples to the right side"; written,
+   NOT looked at): a row a voice: a round play button, its name over what it sounds like, Use at its right; the film's own voice has a blue edge */
+.sb-av-voices { display:flex; flex-direction:column; gap:6px; padding:8px 12px 4px; }
+.sb-root .sb-av-voice { display:flex; align-items:center; gap:10px; padding:7px 8px; border:1px solid #3d3d3d; border-radius:8px; background:#2f2f2f; }
+.sb-root .sb-av-voice.is-on { border-color:var(--sb-blue); background:#26323d; }
+.sb-root .sb-av-voice > span { flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.sb-root .sb-av-voice b { font-size:12px; font-weight:600; color:#f1f1f1; }
+.sb-root .sb-av-voice small { font-size:10.5px; line-height:1.3; color:#a9a9a9; }
+.sb-root .sb-av-voice-play { flex:0 0 30px; height:30px; padding:0; border:0; border-radius:50%; background:#0d99ff; color:#fff; font-size:11px; line-height:1; cursor:pointer; }
+.sb-root .sb-av-voice-play:hover { background:#2aa6ff; }
+.sb-root .sb-av-voice-use { flex:none; padding:5px 10px; border:1px solid #4a4a4a; border-radius:6px; background:#3a3a3a; color:#fff; font-size:11px; font-weight:600; cursor:pointer; }
+.sb-root .sb-av-voice-use:hover:not(:disabled) { background:var(--sb-blue); border-color:var(--sb-blue); }
+.sb-root .sb-av-voice-use:disabled { opacity:.5; cursor:default; }

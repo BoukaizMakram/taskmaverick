@@ -166,12 +166,18 @@ const ROSTER = [['anna', 'Anna F', 'FD Staff', [['Lunch Break 30 min', 5, 5], ['
   ['leo', 'Leo T', 'Cook', [['Meal Break 30 min', 5, 5], ['Rest Break 10 min', 10, 10]]], ['maya', 'Maya R', 'Prep Cook', [['Meal Break 30 min', 5, 4], ['Rest Break 10 min', 10, 10]]],
   ['sam', 'Sam P', 'Cook', [['Meal Break 30 min', 5, 5], ['Rest Break 10 min', 10, 10]]], ['nina', 'Nina L', 'FD Staff', [['Lunch Break 30 min', 5, 5], ['Rest Break 10 min', 10, 10]]],
   ['omar', 'Omar B', 'FD Staff', [['Lunch Break 30 min', 5, 5], ['Rest Break 10 min', 10, 10]]], ['tess', 'Tess W', 'Housekeeper', [['Lunch Break 30 min', 5, 5], ['Rest Break 10 min', 10, 10]]]];
-function Report({s}) {
-  const win = useRef(null);
+export const BREAKS_ROSTER = ROSTER; // (the same people and breaks for the mobile film's smaller report: components/remotion/BreaksReportCard.jsx)
+// THE REMOTION CUT'S WAY (components/remotion/BreaksCut.jsx, lib/remotion/breaksCut.mjs; 2026-11-24, written, NOT looked at; without them the report is drawn exactly as before):
+//   `bare` {w, h}          the page edge to edge, its 1600 px across a window of that size (no border, corners or shadow: .rc-lo-board), a piece of its own on the board All
+//                          storyboards ("Report")
+//   `s.fold` {open, p}     every person is folded but `open` (a person's id), whose breaks unfold by `p` (0 to 1, the film's clock): the cursor opens ONE person, the list
+//                          is never scrolled. None: every person open, as the section's slides have it
+function Report({s, bare = null}) {
+  const win = useRef(null), fold = s.fold ?? null;
   useCenter(win, {focus: s.focus, pan: s.pan, scroller: '.sec-br-scroll', scrollTo: s.scrollTo});
   const sum = (list, i) => list.reduce((a, r) => a + r[i], 0);
-  return <div ref={win} className="iq2-report" data-sec-part="Report" style={{left: 24, top: 62, width: 1110, height: 776}}>
-    <div className="iq2-report-page" style={{transform: `translateX(${-s.pan}px)`, height: 760}}><div className="iq-ol-page">
+  return <div ref={win} className={`iq2-report${bare ? ' rc-lo-board' : ''}`} data-sec-part="Report" data-cut-part={bare ? 'Report' : undefined} style={bare ? {left: 0, top: 0, width: bare.w, height: bare.h} : {left: 24, top: 62, width: 1110, height: 776}}>
+    <div className={`iq2-report-page${bare ? ' rc-lo-page' : ''}`} style={{transform: `translateX(${-s.pan}px)`, height: bare ? bare.h : 760}}><div className="iq-ol-page">
       <div className="iq-ur iq-dr" aria-label="Taskmaverick web: Break Compliance">
         <header className="iq-ur-topbar"><img src="/logo.svg" alt="taskmaverick"/><nav>{NAV.map(n => <span key={n} className={n === 'Reports' ? 'is-active' : undefined}>{n}</span>)}</nav><div><Icon name="bell"/><Icon name="gear"/><span className="iq-ur-avatar">JM</span></div></header>
         <div className="iq-ur-page"><Sidebar/>
@@ -182,10 +188,15 @@ function Report({s}) {
             <div className="iq-dr-table sec-table">
               <div className="iq-dr-row is-head">{HEAD.map(h => <span key={h}>{h}<Icon name="dots"/></span>)}</div>
               <div className="sec-br-scroll sec-scroll"><div className="iq-dr-body">
-                {ROSTER.map(([id, name, position, breaks], i) => <div key={id} className="sec-block" data-iq-target={`person-${id}`}>
-                  <ReportGroup depth={0} index={i + 1} label={name} count={breaks.length} posted={sum(breaks, 1)} closed={sum(breaks, 2)} pct={(sum(breaks, 2) / sum(breaks, 1)) * 100} position={position}/>
-                  {breaks.map(([label, posted, closed], k) => <div key={label} className="iq-dr-row is-mission"><span><i className="iq-dr-branch"/><em>{k + 1}.</em><b>{label}</b><small>1</small></span><span/><span className="is-num">{posted}</span><span className="is-num">{closed}</span><span><Pct pct={(closed / posted) * 100}/></span><span/><span>Task</span><span>Breaks</span><span/><span/></div>)}
-                </div>)}
+                {ROSTER.map(([id, name, position, breaks], i) => {
+                  // (`fold`: how far this person is open, 1 with none; a folded person's breaks are folded to nothing, by a grid row of that share of their height)
+                  const p = !fold ? 1 : fold.open === id ? Math.min(1, Math.max(0, fold.p ?? 0)) : 0;
+                  const rows = breaks.map(([label, posted, closed], k) => <div key={label} className="iq-dr-row is-mission"><span><i className="iq-dr-branch"/><em>{k + 1}.</em><b>{label}</b><small>1</small></span><span/><span className="is-num">{posted}</span><span className="is-num">{closed}</span><span><Pct pct={(closed / posted) * 100}/></span><span/><span>Task</span><span>Breaks</span><span/><span/></div>);
+                  return <div key={id} className="sec-block" data-iq-target={`person-${id}`}>
+                    <ReportGroup depth={0} index={i + 1} label={name} count={breaks.length} posted={sum(breaks, 1)} closed={sum(breaks, 2)} pct={(sum(breaks, 2) / sum(breaks, 1)) * 100} position={position} open={p > 0}/>
+                    {!fold ? rows : p > 0 ? <div style={{display: 'grid', gridTemplateRows: `${p}fr`, overflow: 'hidden', opacity: p}}><div style={{minHeight: 0}}>{rows}</div></div> : null}
+                  </div>;
+                })}
               </div></div>
             </div>
           </main>
@@ -195,10 +206,11 @@ function Report({s}) {
   </div>;
 }
 
-export default function BreaksStage({state}) {
+// `bare` {w, h} (the Remotion cut): the report edge to edge (`Report`); the other views do not take it
+export default function BreaksStage({state, bare = null}) {
   const s = {...BREAKS_BASE, ...state};
   if (s.view === 'flow') { const f = flowOf(s.flow); return <FlowPart chips={f.chips} lines={f.lines}/>; }
   if (s.view === 'dash') return <Dashboard s={s}/>;
-  if (s.view === 'report') return <Report s={s}/>;
+  if (s.view === 'report') return <Report s={s} bare={bare}/>;
   return <Board s={s}/>;
 }

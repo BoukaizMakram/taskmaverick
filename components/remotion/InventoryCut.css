@@ -1,0 +1,34 @@
+/* Replenishing Inventory, the Remotion cut (components/remotion/InventoryCut.jsx, lib/remotion/inventoryCut.mjs): .rc-ri-*. The stage, the words, the title, the outlines and the
+   cursor are every cut's (components/remotion/CutParts.css); the tab, the cards, the arrows and the phone are the section films' (SectionParts.css); the panels are the section's
+   own (components/sections/InventoryStage.jsx). Everything is set by the clock, nothing here animates by itself. */
+
+/* whose phone it is: a face on the phone, over its island (as Automated Coaching's .rc-co-face and Automated Certification's .rc-ce-face): over the phone (z-index 3) */
+.rc-ri-face { position:absolute; z-index:4; pointer-events:none; }
+.rc-ri-face .adx-avatar { filter:drop-shadow(0 6px 14px rgb(0 0 0 / 45%)); }
+
+/* THE MOBILE FILM'S ARROW OUT OF THE COUNT THAT RAISED THE ORDER (InventoryCut.jsx `AnswerArrow`; the user, 2026-11-23: "also make sure arrow coming out of the answer not the
+   phone", "in mobile version"; written, NOT looked at): an svg sized to its line by the picture, each picture (out of the phone's side at the count's height, then down beside
+   the phone to the mission under it). Over the phone (z-index 3), so the phone's shadow does not darken the part of it that is beside the phone; it never crosses the phone's
+   body. Nothing is used by the horizontal film. */
+.rc-ri-bent { position:absolute; z-index:4; overflow:visible; pointer-events:none; }
+
+/* THE MOBILE FILM'S WEB REPORT (components/remotion/InventoryWebCard.jsx; the user, 2026-11-23: "all dashboard have a smaller version where we use vertical space more ... clean
+   and clear"; written, NOT looked at): the card's look is the Overview board's card (.mcb-*, CompactBoard.css); here only what this page adds, in the page's own font (Poppins
+   medium, 22 px for the page's 13) and its own colors (components/ImprovedQualityDemo.css .iq-ur-*): the Gallery View tool at the right of the card's top, a response's proof
+   count and its date, and the gallery's row under a response (light blue, "Images" over the picture). Every size is in the film's px. Nothing is used by the horizontal film. */
+.rc-ri-mcb { z-index:4; }/* (where the page it stands for is: .iq2-report) */
+.rc-ri-gv { display:flex; align-items:center; gap:12px; margin-left:auto; color:#2c3134; font:500 22px/1 var(--font-poppins),sans-serif; white-space:nowrap; }
+.rc-ri-gv-box { display:grid; place-items:center; box-sizing:border-box; width:28px; height:28px; border:2.5px solid #9aa3a8; border-radius:6px; color:#fff; font-style:normal; }
+.rc-ri-gv-box.is-on { border-color:#1271b7; background:#1271b7; }
+.rc-ri-gv-box svg { display:block; width:20px; height:20px; }
+/* a name is on ONE line (the card's own names are short; one it does not know is cut with dots rather than put on two lines) */
+.mcb .rc-ri-one { display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.rc-ri-proof { display:inline-flex; align-items:center; gap:8px; color:#1271b7; }
+.rc-ri-proof svg { display:block; width:28px; height:28px; }
+.rc-ri-date { white-space:nowrap; font-variant-numeric:tabular-nums; }
+/* a response's proof, opened by Gallery View: a row of its own under the response, as tall as the clock says (its box cuts what is not open yet) */
+.rc-ri-shot-row td { padding:0; border:0 solid #e4e4e4; background:#dcedf8; }
+.rc-ri-shot { overflow:hidden; }
+.rc-ri-shot-in { box-sizing:border-box; padding-top:12px; }
+.rc-ri-shot-in small { display:block; margin:0 0 6px; color:#3c4347; font:500 19px/24px var(--font-poppins),sans-serif; }
+.rc-ri-shot-in img { display:block; width:164px; height:164px; border-radius:8px; object-fit:cover; background:#cfd8de; }

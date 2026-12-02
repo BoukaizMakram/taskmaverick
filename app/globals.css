@@ -22,6 +22,12 @@
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
   --shadow-md: 0 10px 30px rgba(15, 40, 80, 0.1);
   --shadow-lg: 0 24px 60px rgba(15, 40, 80, 0.16);
+  /* The Remotion films' look (components/remotion/CutParts.css: .rc-bg, .rc-kicker,
+     the yellow line), for what the landing page draws round them. */
+  --film-ink: #0e1013;
+  --film-bg: radial-gradient(ellipse 70% 62% at 50% 42%, #2a3037 0%, #181b20 58%, #0e1013 100%);
+  --film-label: #8fc7f2;
+  --film-yellow: #ffec00;
 }
 
 * {
@@ -428,14 +434,6 @@ html.uc-arrow-left .nav-industries .uc-chev-left {
   padding: 24px;
 }
 
-.burger-nav-footer {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 0 24px 24px;
-  flex-shrink: 0;
-}
-
 .burger-nav-link {
   display: flex;
   align-items: center;
@@ -643,7 +641,11 @@ html.uc-arrow-left .nav-industries .uc-chev-left {
 }
 /* Landing-reel badges: soft "plates" instead of bordered boxes — no border, a
    gentle shadow, and a light colored tint (the two badges get complementary
-   colors, with matching icon chips). */
+   colors, with matching icon chips). Their COLORS are the page's own, as they
+   always were (the user, 2026-11-23, of a first version on the films' dark:
+   "remove black background from badges, keep them as they were in terms of
+   color"); only their words are set as a film sets them: the badge's title as a
+   label (uppercase, letter-spaced Montserrat) over its sentence. */
 .dreel-page .stage-badge,
 .reel-page .stage-badge {
   gap: 12px;
@@ -676,6 +678,218 @@ html.uc-arrow-left .nav-industries .uc-chev-left {
 .reel-page .stage-badge:nth-child(2) .stage-badge-icon {
   background: #d7e6f8;
   color: var(--blue);
+}
+/* (the words keep the page's ink: .stage-badge-text b / small) */
+.dreel-page .stage-badge-text,
+.reel-page .stage-badge-text {
+  gap: 5px;
+  font-family: var(--font-montserrat), sans-serif;
+}
+.dreel-page .stage-badge-text b,
+.reel-page .stage-badge-text b {
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.dreel-page .stage-badge-text small,
+.reel-page .stage-badge-text small {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+/* ---- Landing films (components/LandingFilm.jsx, components/ReelMedia.jsx): .lf-* ----
+   A reel page's video is a Remotion film. Until it is played its frame is a
+   POSTER made of text in the films' own look: their dark background, the group
+   and the film's name as the blue label, the film's title in white Montserrat
+   with the yellow line under it. Sizes are in cqw (the frame is a query
+   container), so the poster is the film's first picture at any frame size. */
+.lf-film {
+  position: absolute;
+  inset: 0;
+  background: var(--film-ink);
+}
+.lf-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5cqw;
+  margin: 0;
+  padding: 0 6%;
+  border: 0;
+  cursor: pointer;
+  background: var(--film-bg);
+  color: #fff;
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+  text-align: center;
+}
+/* ON A PHONE HELD UPRIGHT THE FILM IS ITS VERTICAL VERSION (the user, 2026-11-24: "add mobile vertical video variation version to work on website on mobiles"; written, NOT
+   looked at): the frame is a 9:16 box, as tall as its reel page has left once the badges under it have their room (`--lf-tall`, below: at most 58% of the screen), in the
+   middle of its column; components/LandingFilm.jsx gives the Player
+   a 1080 x 1920 picture on the SAME media query (`PHONE` there: change both together). It is in the stylesheet, not the script, so the frame does not jump when the page
+   comes alive. The poster's words are bigger there (they are in cqw of a narrow frame) and the title wraps. */
+@media (max-width: 640px) and (orientation: portrait) {
+  /* HOW TALL THE FRAME IS ON THE PHONE REEL (`--lf-tall`). A reel page there is exactly one screen (its height is fixed: the screen less the nav and the pinned selector).
+     Since 2026-11-25 there are no badges under the frame (the user: "remove badges ... and use the space by making the video bigger"): under it is only the "Cases by
+     Industry" link (39), one gap (14) and the page's padding (36): 89 px, 100 with a little air. So the frame is what the page has left, never less than 220 px nor more
+     than 80% of the screen. The heading over the frame is not shown there (the pinned selector already names the section and the film): its 36 px go to the film.
+     (With `vh` for a browser that has no `dvh`: a custom property takes any words, so the newer unit is given only where it is known.) Anywhere else a film's frame is 58%
+     of the screen tall. */
+  .reel-page {
+    --lf-tall: clamp(220px, calc(100vh - var(--nav-h) - var(--reel-bar-h) - 100px - env(safe-area-inset-bottom, 0px)), 80vh);
+  }
+  @supports (height: 100dvh) {
+    .reel-page {
+      --lf-tall: clamp(220px, calc(100dvh - var(--nav-h) - var(--reel-bar-h) - 100px - env(safe-area-inset-bottom, 0px)), 80vh);
+    }
+  }
+  .reel-page .lf-head { display: none; }
+  /* (the wrapper is what is sized and centered: the corner Play button hangs on it, so it stays at the frame's corner; a frame with no wrapper is sized itself) */
+  .video-frame-wrap.video-frame-wrap:has(.lf-film) {
+    width: 100%;
+    max-width: min(100%, calc(var(--lf-tall, 58vh) * 9 / 16));
+    margin-inline: auto;
+  }
+  .video-frame:has(.lf-film),
+  .reel-media > .video-frame:has(.lf-film) {
+    aspect-ratio: 9 / 16;
+    width: 100%;
+    max-width: min(100%, calc(var(--lf-tall, 58vh) * 9 / 16));
+    margin-inline: auto;
+  }
+  .video-frame-wrap > .video-frame:has(.lf-film) {
+    max-width: 100%;
+  }
+  .lf-film .lf-poster { gap: 4.2cqw; padding: 0 7%; }
+  .lf-film .lf-label { font-size: clamp(9px, 3.6cqw, 20px); line-height: 1.4; letter-spacing: 0.14em; }
+  /* the title's own lines are too long for a narrow frame: there they run on as ONE text (a space after each), broken where the box ends, in lines of nearly the same
+     length; a word wider than the box breaks rather than run out of its sides */
+  .lf-film .lf-title { display: block; font-size: clamp(15px, 7.6cqw, 60px); text-wrap: balance; overflow-wrap: anywhere; }
+  .lf-film .lf-title-line { display: inline; }
+  .lf-film .lf-title-line::after { content: ' '; }
+  .lf-film .lf-rule { width: clamp(60px, 42cqw, 340px); height: clamp(3px, 1cqw, 6px); }
+  .lf-film .lf-play { margin-top: 1.6cqw; font-size: clamp(11px, 4cqw, 20px); }
+}
+.lf-poster:focus-visible {
+  outline: 3px solid var(--film-label);
+  outline-offset: -3px;
+}
+.lf-label {
+  font-weight: 700;
+  font-size: clamp(9px, 1.35cqw, 20px);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--film-label);
+}
+.lf-title {
+  display: flex;
+  flex-direction: column;
+  font-weight: 700;
+  font-size: clamp(15px, 3.75cqw, 60px);
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+}
+.lf-title-line {
+  display: block;
+}
+.lf-rule {
+  width: clamp(60px, 22cqw, 340px);
+  height: clamp(3px, 0.4cqw, 6px);
+  border-radius: 4px;
+  background: var(--film-yellow);
+  box-shadow: 0 0 14px rgb(255 236 0 / 45%);
+}
+/* how long the film is, under the title; while it loads, a spinner in the glyph's place */
+.lf-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-top: 0.4cqw;
+  font-weight: 600;
+  font-size: clamp(11px, 1.4cqw, 20px);
+  color: rgb(255 255 255 / 78%);
+}
+.lf-play svg,
+.lf-spinner {
+  display: block;
+  width: 1em;
+  height: 1em;
+}
+.lf-spinner {
+  border-radius: 50%;
+  border: 2px solid rgb(255 255 255 / 35%);
+  border-top-color: #fff;
+  animation: lf-spin 0.8s linear infinite;
+}
+@keyframes lf-spin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lf-spinner { animation-duration: 2.4s; }
+}
+/* Once the film is there it has its own controls, so drop the corner Play. */
+.video-frame-wrap:has(.lf-film.is-started) .corner-play {
+  display: none;
+}
+
+/* The heading over a page's frame (ReelHead), laid out as the films lay out their
+   words: the group as the blue label, a thin line, the film's name; at the far
+   end, where the film stands in its group. */
+.lf-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  font-family: var(--font-montserrat), sans-serif;
+}
+.lf-head-group {
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.lf-head-rule {
+  flex: none;
+  width: 2px;
+  height: 18px;
+  border-radius: 1px;
+  background: rgb(18 113 183 / 45%);
+}
+.lf-head-name {
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.lf-head-count {
+  margin-inline-start: auto;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--muted);
+}
+/* The mobile reel's column is narrower; on a short phone the heading goes (the
+   selector pinned over the reel already names the section and the film) so the
+   page still fits one screen. */
+.reel-page .lf-head {
+  max-width: 440px;
+  gap: 9px;
+}
+.reel-page .lf-head-group {
+  font-size: 11px;
+}
+.reel-page .lf-head-name {
+  font-size: 16px;
+}
+@media (max-height: 700px) {
+  .reel-page .lf-head { display: none; }
 }
 
 .stage-badge-icon {
@@ -1425,16 +1639,23 @@ html.cover-mask .cover-play:hover {
   max-width: 100%;
   margin: 0;
 }
+/* HOW BIG THE FILM IS ON THE DESKTOP REEL (the user, 2026-11-25: "remove badges ... and use the space by
+   making the video bigger"). A page is one screen under the nav; it holds the heading (~28 px), the frame, the
+   "Cases by Industry" link (~45), two gaps (36), the page's padding (72) and the corner Play button's hang (15):
+   about 200 px that are not the frame. So the frame is as tall as the rest, never under 300 px, and as wide as
+   that height allows at 16:9, never wider than its column (the outline sidebar keeps its strip). */
+.dreel {
+  --dreel-frame-h: max(300px, calc(100vh - var(--nav-h) - 200px));
+}
 .dreel .video-frame-wrap {
   width: 100%;
-  max-width: min(100%, calc(63vh * 16 / 9));
+  max-width: min(100%, calc(var(--dreel-frame-h) * 16 / 9));
   margin: 0 auto;
 }
-/* Match the content column to the video width so the two badges align with the
-   video's left/right edges and the "Use Cases by Industry" link sits at its
-   right edge. */
+/* Match the content column to the video width so the heading spans the frame
+   and the "Use Cases by Industry" link sits at its right edge. */
 .dreel .stage-inner {
-  max-width: min(100%, calc(63vh * 16 / 9));
+  max-width: min(100%, calc(var(--dreel-frame-h) * 16 / 9));
 }
 
 /* Big blue "Play" button pushed to the bottom-right corner, outside the frame. */
@@ -1486,10 +1707,14 @@ html.cover-mask .cover-play:hover {
   .reel-media > .video-frame {
     aspect-ratio: 16 / 10;
   }
-  /* Centered, narrower column for the video + cards. */
+  /* Centered column for the video, as wide as the page's height lets a 16:10 frame be (no badges under it
+     since 2026-11-25: the page holds the heading, the frame, the link, two gaps and its padding, ~140 px),
+     never wider than 720 px. (vh first for a browser that has no dvh: it drops the second line.) */
   .reel-media,
-  .reel-badges {
-    max-width: 440px;
+  .reel-badges,
+  .reel-page .lf-head {
+    max-width: min(100%, 720px, calc((100vh - var(--nav-h) - var(--reel-bar-h) - 140px) * 16 / 10));
+    max-width: min(100%, 720px, calc((100dvh - var(--nav-h) - var(--reel-bar-h) - 140px) * 16 / 10));
     margin-left: auto;
     margin-right: auto;
   }
@@ -1508,7 +1733,7 @@ html.cover-mask .cover-play:hover {
     height: 18px;
   }
   .reel-badges .stage-badge-text b {
-    font-size: 15px;
+    font-size: 11px;
   }
   .reel-badges .stage-badge-text small {
     font-size: 13px;
@@ -4851,11 +5076,11 @@ html:has(.ireel) {
   /* Width lane reserved on the right of the cover for the up/down arrows, so
      they sit beside the image (not on top of its content). */
   --ireel-nav-lane: 92px;
-  /* Shared width of the cover frame and the ideas list below it, so the ideas
-     align to the cover's edges. One idea (title + short text) sits underneath
-     each cover, so the cover can use most of the page — cap the height budget
-     high and let the width fill the content column minus the arrow lane. */
-  --ireel-cover-w: min(calc(100% - var(--ireel-nav-lane)), calc(70vh * 1920 / 1345));
+  /* Width of the cover frame. Since 2026-11-25 nothing sits under the cover (the
+     idea box was removed), so its height budget is the whole page less the
+     page's padding and the corner buttons (~90 px), and the width fills the
+     content column minus the arrow lane. */
+  --ireel-cover-w: min(calc(100% - var(--ireel-nav-lane)), calc((100vh - var(--nav-h) - 90px) * 1920 / 1345));
 }
 .ireel-page {
   /* One page = one full screen below the sticky nav; grows for long text.
@@ -9088,3 +9313,1160 @@ button.th-row { cursor: pointer; }
   .ow-group-row.is-nested .ow-group-button { padding-left:24px; }
 }
 .ow-table td.ow-timer-cell { padding:0 8px; text-align:center; text-overflow:clip; }
+
+/* ============================================================
+   An industry's uploaded PowerPoint (components/IndustryDeck.jsx, /industries/<id> when
+   /admin/industries has a deck for it): PowerPoint's Normal view, Slide Sorter and Slide Show
+   under the site's navbar. The colors are PowerPoint's own (Microsoft 365, light); the
+   selection's orange-red is `--ppt-accent` (one line to make it the site's blue).
+   ============================================================ */
+.ppt {
+  --ppt-accent: #c43e1c;
+  --ppt-ink: #262626;
+  --ppt-soft: #616161;
+  --ppt-chrome: #f3f3f3;
+  --ppt-canvas: #e6e6e6;
+  --ppt-line: #d1d1d1;
+  --ppt-pane-w: 236px;
+  --ppt-status-h: 30px;
+  height: calc(100vh - var(--nav-h));
+  height: calc(100dvh - var(--nav-h));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--ppt-chrome);
+  color: var(--ppt-ink);
+  font-family: 'Segoe UI', var(--font-inter), system-ui, -apple-system, Arial, sans-serif;
+  font-size: 13px;
+}
+/* The deck is the whole page: nothing scrolls but the pane, the canvas and the sorter. */
+html:has(.ppt-page),
+html:has(.ppt-page) body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.ppt-page .nav {
+  position: sticky;
+  top: 0;
+}
+.ppt-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+/* --- the Slides pane --- */
+.ppt-pane {
+  flex: none;
+  width: var(--ppt-pane-w);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 10px 8px 24px 4px;
+  background: var(--ppt-chrome);
+  border-right: 1px solid var(--ppt-line);
+  scrollbar-width: thin;
+}
+.ppt-sec + .ppt-sec {
+  margin-top: 4px;
+}
+.ppt-sec-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 5px 6px 5px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ppt-ink);
+  font: inherit;
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+}
+.ppt-sec-head:hover {
+  background: #e5e5e5;
+}
+.ppt-sec-chev {
+  display: inline-flex;
+  color: var(--ppt-soft);
+  transition: transform 0.15s ease;
+}
+.ppt-sec-chev.is-collapsed {
+  transform: rotate(-90deg);
+}
+.ppt-sec-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ppt-sec-count {
+  color: var(--ppt-soft);
+}
+.ppt-thumbs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ppt-thumbs.is-collapsed {
+  display: none;
+}
+.ppt-thumb {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  padding: 6px 4px 6px 0;
+  border: 0;
+  background: transparent;
+  color: var(--ppt-soft);
+  font: inherit;
+  cursor: pointer;
+}
+.ppt-thumb-num {
+  flex: none;
+  width: 26px;
+  padding-top: 1px;
+  text-align: right;
+  font-size: 12px;
+}
+.ppt-thumb-pic {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  aspect-ratio: var(--ppt-ratio, 16 / 9);
+  background: #fff;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--ppt-line);
+  transition: box-shadow 0.12s ease;
+}
+.ppt-thumb-pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 2px;
+}
+.ppt-thumb:hover .ppt-thumb-pic {
+  box-shadow: 0 0 0 2px #b5b5b5;
+}
+.ppt-thumb.is-active {
+  color: var(--ppt-accent);
+  font-weight: 600;
+}
+.ppt-thumb.is-active .ppt-thumb-pic {
+  box-shadow: 0 0 0 3px var(--ppt-accent);
+}
+.ppt-thumb:focus-visible {
+  outline: none;
+}
+.ppt-thumb:focus-visible .ppt-thumb-pic {
+  box-shadow: 0 0 0 3px var(--ppt-accent), 0 0 0 5px #fff, 0 0 0 6px var(--ppt-ink);
+}
+.ppt-thumb-video {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.62);
+  color: #fff;
+}
+
+/* --- the canvas with the slide, and the notes --- */
+.ppt-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ppt-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: var(--ppt-canvas);
+  /* while the slide fits, a horizontal swipe is ours (slide to slide); zoomed in, it pans */
+  touch-action: pan-y pinch-zoom;
+  scrollbar-width: thin;
+}
+.ppt-stage.is-zoomed {
+  touch-action: auto;
+}
+.ppt-canvas {
+  display: grid;
+  place-items: center;
+}
+.ppt-slide {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  background: #fff;
+}
+.ppt-stage .ppt-slide {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18), 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+.ppt-slide > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.ppt-video {
+  position: absolute;
+  display: block;
+  object-fit: contain;
+  background: #000;
+}
+.ppt-notes {
+  flex: none;
+  height: 112px;
+  overflow-y: auto;
+  padding: 10px 18px;
+  background: #fff;
+  border-top: 1px solid var(--ppt-line);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.ppt-notes p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+.ppt-notes .is-empty {
+  color: #8a8a8a;
+}
+
+/* --- Slide Sorter --- */
+.ppt-sorter {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 18px 26px 40px;
+  background: var(--ppt-canvas);
+}
+.ppt-sorter .ppt-sec + .ppt-sec {
+  margin-top: 14px;
+}
+.ppt-sorter .ppt-sec-head {
+  width: auto;
+  margin-bottom: 4px;
+  font-size: 13.5px;
+}
+.ppt-sorter .ppt-sec-head:hover {
+  background: #d9d9d9;
+}
+.ppt-sorter .ppt-thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 22px 26px;
+  padding: 6px 4px;
+}
+.ppt-sorter .ppt-thumbs.is-collapsed {
+  display: none;
+}
+.ppt-sorter .ppt-thumb {
+  flex-direction: column-reverse;
+  align-items: stretch;
+  gap: 5px;
+  padding: 0;
+}
+.ppt-sorter .ppt-thumb-num {
+  width: auto;
+  text-align: left;
+}
+
+/* --- the status bar --- */
+.ppt-status {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: var(--ppt-status-h);
+  padding: 0 10px 0 12px;
+  background: var(--ppt-chrome);
+  border-top: 1px solid var(--ppt-line);
+  color: var(--ppt-soft);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.ppt-st-text {
+  padding: 0 6px;
+}
+.ppt-st-sec {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 30vw;
+  border-left: 1px solid var(--ppt-line);
+}
+.ppt-st-gap {
+  flex: 1;
+}
+.ppt-st-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 26px;
+  height: 24px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ppt-soft);
+  font: inherit;
+  cursor: pointer;
+}
+.ppt-st-btn:hover:not(:disabled) {
+  background: #e1e1e1;
+  color: var(--ppt-ink);
+}
+.ppt-st-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.ppt-st-btn.is-on {
+  background: #dcdcdc;
+  color: var(--ppt-ink);
+}
+.ppt-st-label {
+  padding: 0 8px;
+}
+.ppt-st-nav {
+  display: none;
+}
+.ppt-st-views,
+.ppt-st-zoom {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding-left: 8px;
+  margin-left: 4px;
+  border-left: 1px solid var(--ppt-line);
+}
+.ppt-st-range {
+  width: 110px;
+  height: 14px;
+  margin: 0 2px;
+  accent-color: #6b6b6b;
+  cursor: pointer;
+}
+.ppt-st-pct {
+  min-width: 40px;
+  text-align: right;
+  padding-right: 4px;
+}
+
+/* --- Slide Show --- */
+.ppt-show {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  display: grid;
+  place-items: center;
+  background: #000;
+  cursor: none;
+  outline: none;
+  touch-action: none;
+  user-select: none;
+}
+.ppt-show.has-chrome {
+  cursor: default;
+}
+.ppt-show-slide {
+  width: min(100vw, calc(100vh * var(--ppt-ratio, 1.7778)));
+  aspect-ratio: var(--ppt-ratio, 16 / 9);
+}
+@supports (height: 100dvh) {
+  .ppt-show-slide {
+    width: min(100vw, calc(100dvh * var(--ppt-ratio, 1.7778)));
+  }
+}
+.ppt-show-end {
+  margin: 0;
+  align-self: start;
+  justify-self: center;
+  padding-top: 18px;
+  color: #fff;
+  font-family: 'Segoe UI', var(--font-inter), system-ui, sans-serif;
+  font-size: 15px;
+}
+.ppt-show-bar {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: rgba(32, 32, 32, 0.72);
+  color: #fff;
+  font-family: 'Segoe UI', var(--font-inter), system-ui, sans-serif;
+  font-size: 13px;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+.ppt-show.has-chrome .ppt-show-bar {
+  opacity: 1;
+  pointer-events: auto;
+}
+.ppt-show-bar button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+.ppt-show-bar button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.16);
+}
+.ppt-show-bar button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.ppt-show-count {
+  min-width: 54px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- phones and narrow windows: the slide on top, the thumbnails as a strip under it,
+   the status bar with the previous / next buttons (the views and the zoom go; Slide Show stays) --- */
+@media (max-width: 860px) {
+  .ppt {
+    --ppt-status-h: 44px;
+  }
+  .ppt-body {
+    flex-direction: column;
+  }
+  .ppt-main {
+    order: 1;
+    flex: 1;
+    min-height: 0;
+  }
+  .ppt-pane {
+    order: 2;
+    width: auto;
+    height: 92px;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 6px 8px;
+    border-right: 0;
+    border-top: 1px solid var(--ppt-line);
+  }
+  .ppt-pane .ppt-sec {
+    display: contents;
+  }
+  .ppt-pane .ppt-sec-head {
+    display: none;
+  }
+  .ppt-pane .ppt-thumbs,
+  .ppt-pane .ppt-thumbs.is-collapsed {
+    display: flex;
+    gap: 2px;
+  }
+  .ppt-pane .ppt-thumb {
+    width: auto;
+    padding: 4px;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 2px;
+  }
+  .ppt-pane .ppt-thumb-num {
+    width: auto;
+    padding: 0;
+    font-size: 11px;
+    text-align: center;
+  }
+  .ppt-pane .ppt-thumb-pic {
+    flex: none;
+    height: 56px;
+    width: auto;
+  }
+  .ppt-notes {
+    height: 96px;
+    padding: 8px 12px;
+  }
+  .ppt-st-nav {
+    display: inline-flex;
+    min-width: 36px;
+    height: 34px;
+  }
+  .ppt-st-sec,
+  .ppt-st-zoom,
+  .ppt-st-views .ppt-st-btn:not(.ppt-st-play) {
+    display: none;
+  }
+  .ppt-st-views {
+    border-left: 0;
+  }
+  .ppt-st-btn {
+    height: 34px;
+  }
+  .ppt-sorter {
+    padding: 12px 12px 30px;
+  }
+  .ppt-sorter .ppt-thumbs {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 14px;
+  }
+}
+
+/* ============================================================
+   Admin dashboard: Industries (components/AdminIndustries.jsx, /admin/industries, local-only)
+   ============================================================ */
+.adm {
+  min-height: 100vh;
+  background: #f5f7fa;
+  color: var(--ink);
+  font-family: var(--font-inter), system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+}
+.adm-top {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 60px;
+  padding: 0 clamp(16px, 3vw, 32px);
+  background: #fff;
+  border-bottom: 1px solid var(--nav-border);
+}
+.adm-brand img {
+  display: block;
+  height: 24px;
+  width: auto;
+}
+.adm-top-label {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-family: var(--font-poppins), sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+}
+.adm-tabs {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+.adm-tab {
+  padding: 8px 14px;
+  border-radius: 8px;
+  color: var(--ink-soft);
+  font-family: var(--font-poppins), sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  text-decoration: none;
+}
+.adm-tab:hover {
+  background: #f1f5f9;
+}
+.adm-tab.is-active {
+  background: var(--blue);
+  color: #fff;
+}
+.adm-main {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 28px clamp(16px, 3vw, 32px) 80px;
+}
+.adm-intro h1 {
+  margin: 0 0 6px;
+  font-family: var(--font-poppins), sans-serif;
+  font-weight: 600;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+}
+.adm-intro p {
+  margin: 0 0 6px;
+  max-width: 820px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.adm-note {
+  font-size: 13px;
+}
+.adm-note code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #e9eef4;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+.adm-jump {
+  position: sticky;
+  top: 60px;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 18px 0;
+  padding: 10px 0;
+  background: #f5f7fa;
+}
+.adm-jump a {
+  padding: 6px 12px;
+  border: 1px solid var(--divider);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.adm-jump a:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.adm-jump a.has-deck::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #c43e1c;
+  vertical-align: 1px;
+}
+.adm-card {
+  position: relative;
+  margin-bottom: 18px;
+  padding: 18px 20px 20px;
+  border: 1px solid #e4eaf1;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(15, 40, 80, 0.05);
+  scroll-margin-top: 120px;
+}
+.adm-card.is-over {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(18, 113, 183, 0.18);
+}
+.adm-card-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.adm-card-img {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: #e9eef4;
+}
+.adm-card-heading {
+  flex: 1;
+  min-width: 220px;
+}
+.adm-card-heading h2 {
+  margin: 0 0 4px;
+  font-family: var(--font-poppins), sans-serif;
+  font-weight: 600;
+  font-size: 19px;
+}
+.adm-card-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.adm-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #eef2f6;
+  color: var(--ink-soft);
+  font-weight: 600;
+  font-size: 12px;
+}
+.adm-tag--ppt {
+  background: #fbece7;
+  color: #a5330f;
+}
+.adm-card-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.adm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--divider);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink-soft);
+  font-family: var(--font-poppins), sans-serif;
+  font-weight: 500;
+  font-size: 13.5px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.adm-btn:hover:not(:disabled) {
+  border-color: #c5d0dc;
+  background: #f8fafc;
+}
+.adm-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.adm-btn--primary {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: #fff;
+}
+.adm-btn--primary:hover:not(:disabled) {
+  border-color: var(--blue-dark);
+  background: var(--blue-dark);
+}
+.adm-btn--quiet {
+  color: #b42318;
+}
+.adm-toggle {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.adm-toggle:hover {
+  background: #f1f5f9;
+}
+.adm-toggle:not(.is-open) {
+  transform: rotate(-90deg);
+}
+.adm-progress {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--blue-soft);
+  color: var(--blue-dark);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.adm-progress.is-error {
+  background: #fdecea;
+  color: #b42318;
+}
+.adm-progress-text {
+  flex: 1;
+}
+.adm-progress-bar {
+  flex: none;
+  width: min(260px, 40%);
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(18, 113, 183, 0.16);
+  overflow: hidden;
+}
+.adm-progress-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--blue);
+  transition: width 0.4s ease;
+}
+.adm-drop {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: rgba(239, 248, 255, 0.92);
+  color: var(--blue);
+  font-family: var(--font-poppins), sans-serif;
+  font-weight: 600;
+  font-size: 17px;
+  pointer-events: none;
+}
+.adm-secs {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.adm-sec-name {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.adm-sec-name span {
+  margin-left: 4px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.adm-slides {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+.adm-slide {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.adm-slide-pic {
+  position: relative;
+  aspect-ratio: 1920 / 1345;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #e9eef4;
+  box-shadow: 0 0 0 1px #dfe5ec;
+}
+.adm-slide-pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.adm-slide-video {
+  position: absolute;
+  left: 5px;
+  bottom: 5px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.62);
+  color: #fff;
+  font-style: normal;
+  font-size: 10.5px;
+}
+.adm-slide-title {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.35;
+}
+.adm-slide-title b {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* F4 on the mobile reel (it was F2 until 2026-11-27): the full-video reel (`reel-full` on <html>, components/MobileReel.jsx; the
+   user, 2026-11-25: "remove the cases by industry and put all video on the whole reel-page ... without
+   white background"). Every reel page is its film, edge to edge, on the film's own dark color: no
+   heading, no "Cases by Industry" link, no padding, no frame border. The film keeps its shape inside
+   (the Player fits it; the dark color fills the rest). F4 again brings the page back. Mobile only. */
+@media (max-width: 900px) {
+  html.reel-full .reel-page {
+    padding: 0;
+    gap: 0;
+    justify-content: center;
+    background: var(--film-ink);
+  }
+  html.reel-full .reel-page .lf-head,
+  html.reel-full .reel-page .reel-uc {
+    display: none;
+  }
+  html.reel-full .reel-page .reel-media.video-frame-wrap {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+  html.reel-full .reel-page .reel-media > .video-frame {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    aspect-ratio: auto;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: var(--film-ink);
+  }
+  /* the Play button tucked inside the bottom-right corner (it hung outside the frame) */
+  html.reel-full .reel-page .corner-play {
+    right: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* F4 (the full-video reel): the mobile menu has the blue "Cases by Industry" entry (LandingToc),
+   since the link under the films is hidden then; it takes you down to the Use Cases section. */
+html:not(.reel-full) .lp-menu-industries {
+  display: none;
+}
+
+/* ============================================================
+   THE LANDING PAGE OF 2026-11-27 (the user: "put in home industries instead of the introduction
+   video, and on the right put the sections I sent in the world document ... put just the first word
+   like training instead of training inovation ... F2 ... F3 ... a blue circle play button in the
+   begining of each subsection and turns red pause button on click ... when video ends scroll to
+   next automatically, maybe a small 1 second countdown"). Written, NOT looked at.
+   ============================================================ */
+
+/* ---- A SECTION'S SECOND WORD (`.lp-sec-rest`: components/LandingToc.jsx `SectionName`,
+   components/ReelMedia.jsx `ReelHead`). The page shows a section by its first word alone
+   ("Training"). F2 (`lp-title-2` on <html>): the second word too, REGULAR beside the bold first
+   one. F3 (`lp-title-3`): both words as the title, the second as bold as the first. ---- */
+.lp-sec-rest { display: none; }
+html.lp-title-2 .lp-sec-rest { display: inline; font-weight: 400; }
+html.lp-title-3 .lp-sec-rest { display: inline; font-weight: inherit; }
+
+/* ---- THE PLAY BUTTON AT THE BEGINNING OF A SUBSECTION (components/LandingToc.jsx `ItemPlay`):
+   a blue circle with a white triangle; RED with the pause bars while its video plays. The item's
+   row is the button then the item (`.lp-item-li`), in the outline and in the mobile menu. ---- */
+.lp-play {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.lp-play svg { display: block; width: 12px; height: 12px; }
+.lp-play:hover:not(:disabled) { background: #0f5f9c; transform: scale(1.1); }
+.lp-play.is-playing { background: #e02424; }
+.lp-play.is-playing:hover:not(:disabled) { background: #b91c1c; }
+.lp-play:disabled { opacity: 0.4; cursor: default; }
+.lp-toc .ireel-toc-item-li.lp-item-li,
+.lp-menu .ch-menu-sub-li.lp-item-li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+/* (the item takes the row's room after the button: it had a column of its own width) */
+.lp-toc .lp-item-li > .ireel-toc-item,
+.lp-menu .lp-item-li > .ch-menu-sub {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+}
+.lp-menu .lp-play { width: 28px; height: 28px; }
+.lp-menu .lp-play svg { width: 15px; height: 15px; }
+
+/* ---- THE HOME PAGE OF THE REEL: THE INDUSTRIES (components/ReelMedia.jsx `HomeIndustries`,
+   with IndustryGrid): the Use Cases heading over the nine industries, three across. On the
+   desktop reel the grid takes the page's height (what the film's frame, its heading and the link
+   under it had: `--dreel-frame-h`), its three rows sharing it, each card's picture taking what
+   its row has left. On a phone the cards are small, their arrow gone. ---- */
+.home-ind {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 2vh, 22px);
+  width: 100%;
+}
+.home-ind-head { text-align: center; }
+.home-ind-title {
+  margin: 0;
+  font-family: var(--font-poppins), sans-serif;
+  font-weight: 700;
+  font-size: clamp(22px, 2.4vw, 34px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.home-ind-sub {
+  margin: 6px 0 0;
+  font-size: clamp(14px, 1.1vw, 17px);
+  line-height: 1.35;
+  color: var(--muted);
+}
+.home-ind .ind-grid {
+  width: 100%;
+  max-width: none;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.6vh, 18px);
+}
+.dreel .home-ind .ind-grid {
+  height: calc(var(--dreel-frame-h) + 20px);
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+}
+.dreel .home-ind .ind-card { min-height: 0; }
+.dreel .home-ind .ind-card-media { flex: 1 1 auto; min-height: 0; aspect-ratio: auto; }
+.dreel .home-ind .ind-card-body { flex: none; padding: 9px 14px; }
+.dreel .home-ind .ind-card-name { font-size: clamp(0.88rem, 1vw, 1.05rem); }
+@media (max-width: 900px) {
+  .reel-page--home { justify-content: center; }
+  .home-ind { max-width: 560px; }
+  .home-ind .ind-grid { gap: 10px; }
+  .home-ind .ind-card { border-radius: 10px; }
+  .home-ind .ind-card-body { padding: 8px 9px; }
+  .home-ind .ind-card-name { font-size: 0.8rem; line-height: 1.2; }
+  .home-ind .ind-card-meta { display: none; }
+  /* (the full-video reel, F4: the home page has no film; it keeps its light page) */
+  html.reel-full .reel-page--home {
+    padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, #ffffff 0%, #f2f7fb 100%);
+  }
+}
+
+/* ---- "UP NEXT" (components/LandingFilm.jsx): a film has ended; a small card over its lower right
+   corner names the next video, its ring filling for the second the page waits before it goes
+   there and plays it. A press on the card goes at once; the cross keeps the reader here. ---- */
+.lf-next {
+  position: absolute;
+  right: 3%;
+  bottom: 12%;
+  z-index: 5;
+  display: flex;
+  align-items: stretch;
+  max-width: 80%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgb(14 16 19 / 88%);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 45%), inset 0 0 0 1px rgb(255 255 255 / 12%);
+  color: #fff;
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+}
+.lf-next-go {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 10px 14px 10px 10px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.lf-next-go:hover { background: rgb(255 255 255 / 8%); }
+.lf-next-ring { position: relative; flex: none; width: 40px; height: 40px; }
+.lf-next-ring > svg:first-child { display: block; width: 100%; height: 100%; transform: rotate(-90deg); }
+.lf-next-track { fill: none; stroke: rgb(255 255 255 / 22%); stroke-width: 3; }
+.lf-next-fill {
+  fill: none;
+  stroke: #ffec00;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: lf-next-fill 1s linear forwards;
+}
+@keyframes lf-next-fill { to { stroke-dashoffset: 0; } }
+.lf-next-play { position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; transform: translate(-42%, -50%); }
+.lf-next-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.lf-next-text small { font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #8fc7f2; }
+.lf-next-text b { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lf-next-stay {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid rgb(255 255 255 / 12%);
+  background: transparent;
+  color: rgb(255 255 255 / 70%);
+  cursor: pointer;
+}
+.lf-next-stay:hover { background: rgb(255 255 255 / 8%); color: #fff; }
+.lf-next-stay svg { width: 14px; height: 14px; }
+@media (prefers-reduced-motion: reduce) {
+  .lf-next-fill { animation: none; stroke-dashoffset: 0; }
+}
+
+/* ---- SECTIONS ONLY, NO SUBSECTIONS (the user, 2026-11-27, of the outline that listed our films
+   under the sections: "we don't have subsection, we have only sections like training Certification
+   workflow etc.. there is no automated coaching nothing"; components/LandingToc.jsx `.lp-flat`;
+   written, NOT looked at). A section that is one video is ONE ROW: its round play button, then its
+   name, bold. The row of the video the page is on has the blue box the items had. ---- */
+.lp-toc .lp-flat { margin: 3px 0; }
+.lp-toc .lp-flat-row,
+.lp-menu .lp-flat-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lp-toc .lp-flat-row { margin-right: 14px; padding-left: 4px; }
+.lp-toc .lp-flat .lp-play { width: 24px; height: 24px; }
+.lp-toc .lp-flat .lp-play svg { width: 13px; height: 13px; }
+.lp-toc .lp-flat-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-right: 0;
+  border: 3px solid transparent; /* reserved so the active box adds no shift */
+  font-size: 17px;
+}
+.lp-toc .lp-flat.is-active .lp-flat-name {
+  border-color: #1271b7;
+  color: #000;
+}
+.lp-toc .lp-flat-name:disabled { cursor: default; opacity: 0.5; }
+.lp-menu .lp-flat-row {
+  padding: 0 16px;
+  border-bottom: 1px solid var(--divider);
+}
+.lp-menu .lp-flat-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+  padding-left: 4px;
+  border-bottom: 0;
+}
+.lp-menu .lp-flat.is-active .ch-menu-title { color: var(--blue); }
+
+/* ---- THE CAPTIONS' BUTTON ON A FILM OF THE LANDING PAGE (components/LandingFilm.jsx; the user,
+   2026-11-27: "add caption control to training in website"; written, NOT looked at): "CC" over
+   the picture's top right corner, on a film whose telling has captions (Training's key words).
+   White when the captions are on, dark with a white edge when they are off. ---- */
+.lf-cc {
+  position: absolute;
+  top: 3%;
+  right: 2.5%;
+  z-index: 5;
+  padding: 5px 9px 4px;
+  border: 1.5px solid rgb(255 255 255 / 80%);
+  border-radius: 7px;
+  background: rgb(14 16 19 / 70%);
+  color: #fff;
+  font: 700 13px/1 var(--font-inter), system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.lf-cc:hover { background: rgb(14 16 19 / 90%); }
+.lf-cc.is-on { background: #fff; color: #111; }
+.lf-cc.is-on:hover { background: #e9e9e9; }

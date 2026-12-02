@@ -1,0 +1,14 @@
+/* Exception Management, the Remotion cut (components/remotion/ExceptionsCut.jsx, lib/remotion/exceptionsCut.mjs): .rc-em-*. The stage, the words, the title, the outlines and
+   the cursor are every cut's (components/remotion/CutParts.css); the cards, the tab, the names, the level arrow and the phone are the section films' (SectionParts.css); the
+   missions and the tickets are the section's own. Everything is set by the clock, nothing here animates by itself. */
+
+/* whose phone it is: a face on the phone, over its island (as the Training films': .rc-co-face, .rc-ce-face); over the phone (z-index 3) */
+.rc-em-face { position:absolute; z-index:4; pointer-events:none; }
+.rc-em-face .adx-avatar { filter:drop-shadow(0 6px 14px rgb(0 0 0 / 45%)); }
+/* the purple arrow out of a phone to the alert ticket its mission raises: an svg sized to its line by the picture (ExceptionsCut.jsx `Links`) */
+.rc-em-link { position:absolute; overflow:visible; }
+/* THE MOBILE FILM'S ARROW OUT OF AN ANSWER (ExceptionsCut.jsx `Bends`; the user, 2026-11-23: "also make sure arrow coming out of the answer not the phone", "in mobile version";
+   written, NOT looked at): an svg sized to its line by the picture, each picture (out of the phone's side at the answer's height, down beside the phone, into the side of the
+   ticket under it). Over the phone (z-index 3), so the phone's shadow does not darken the part of it that is beside the phone; it never crosses the phone's body. Nothing is
+   used by the horizontal film. */
+.rc-em-bent { position:absolute; z-index:4; overflow:visible; pointer-events:none; }

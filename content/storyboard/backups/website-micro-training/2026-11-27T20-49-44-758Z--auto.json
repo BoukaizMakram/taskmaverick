@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "frames": {},
+  "copies": {},
+  "rows": {},
+  "library": {},
+  "deleted": [],
+  "trash": [],
+  "lines": {
+    "added": {},
+    "titles": {},
+    "deleted": []
+  },
+  "comments": {
+    "Micro-Training · Remotion cut [v3]": {
+      "items": [
+        {
+          "id": "comment-1",
+          "x": 1569.6,
+          "y": 895.2,
+          "at": 29.97,
+          "text": "small pauses between daily, weekly",
+          "created": "2026-11-27T20:38:10.835Z"
+        },
+        {
+          "id": "comment-2",
+          "x": 1505.4,
+          "y": 789,
+          "at": 29.97,
+          "text": "on this day only these two lessons are assigned",
+          "created": "2026-11-27T20:38:42.519Z"
+        },
+        {
+          "id": "comment-3",
+          "x": 1471.4,
+          "y": 893.8,
+          "at": 29.97,
+          "text": "each one will take less than one minute",
+          "created": "2026-11-27T20:39:04.555Z"
+        },
+        {
+          "id": "comment-4",
+          "x": 1427.5,
+          "y": 805.1,
+          "at": 29.97,
+          "text": "but over time this can add up to significant knowledge without ever distrupting the work",
+          "created": "2026-11-27T20:39:23.186Z"
+        },
+        {
+          "id": "comment-5",
+          "x": 559.8,
+          "y": 708.5,
+          "at": 40.07,
+          "text": "add:\ncritical lessons can be repeated more often to ensure learning and retention",
+          "created": "2026-11-27T20:42:46.156Z"
+        }
+      ],
+      "updated": "2026-11-27T20:43:18.662Z"
+    }
+  },
+  "variations": {
+    "list": [
+      {
+        "id": "v2",
+        "name": "Variation 2 · Remotion cut",
+        "look": "remotion"
+      },
+      {
+        "id": "v3",
+        "name": "Variation 3 · Narrator",
+        "look": "remotion-narrator"
+      },
+      {
+        "id": "v4",
+        "name": "Mobile (vertical)",
+        "look": "remotion-mobile"
+      },
+      {
+        "id": "v5",
+        "name": "Variation 5 · Key words + captions",
+        "look": "remotion-narrator-words"
+      }
+    ],
+    "active": "v3",
+    "at": "2026-11-27T20:27:09.627Z"
+  },
+  "cuts": {
+    "MT-Cut": {
+      "words": {
+        "dashboards:voice": "For any given time period, the workload can be distributed on a daily, weekly, and monthly basis"
+      },
+      "at": "2026-11-27T20:38:10.007Z"
+    }
+  },
+  "rev": 47
+}

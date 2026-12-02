@@ -76,6 +76,37 @@
 .sec-le-drawer .iq-od-value b { font-size:15px; font-weight:600; }
 .sec-le-under { padding:2px 8px; border-radius:20px; background:#e3f5ea; color:#13723a; font-size:12px; font-weight:600; }
 
+/* ---- the film's History page (`History` in its `bare` way, `.is-full`; the Remotion cut, components/remotion/LearningCut.jsx; 2026-11-23, written, NOT looked at): 1600 px wide a
+   px for a px, the same seven columns wider (FULL_COLS in LearningStage.jsx: change both), and the product's own heights, the ones measured on its pictures for Automated
+   Coaching's Timeline (automated-coaching.css `.sec-co-tl`): the top bar 42, the boards' tabs 38, the toolbar 46, the header 36 with a gray line over it, every row 37 ---- */
+.sec-pl.iq-ow.sec-le-web.is-full .ow-topbar { height:42px; min-height:42px; padding:0 18px 0 20px; gap:0; border-bottom-color:#dadada; }
+.sec-pl.iq-ow.sec-le-web.is-full .ow-logo { flex:0 0 235px; }
+.sec-pl.iq-ow.sec-le-web.is-full .ow-logo img { width:140px; }
+.sec-pl.iq-ow.sec-le-web.is-full .ow-topbar nav { gap:33px; }
+.sec-pl.iq-ow.sec-le-web.is-full .ow-topbar nav span { padding:0; line-height:18px; }
+.sec-pl.iq-ow.sec-le-web.is-full .ow-topbar nav .is-active { border-width:2px; border-radius:6px; padding:2px 6px; margin:0 -8px; }
+.sec-pl.iq-ow.sec-le-web.is-full .ow-account { gap:11px; }
+.sec-pl.iq-ow.sec-le-web.is-full .ow-avatar { width:26px; height:26px; }
+.sec-pl.iq-ow.sec-le-web.is-full .ow-subnav { height:38px; min-height:38px; padding:0 22px 0 19px; border-bottom-color:#e0e0e0; }
+.sec-pl.iq-ow.sec-le-web.is-full .ow-subnav nav { gap:15px; }
+.sec-pl.iq-ow.sec-le-web.is-full .ow-toolbar { min-height:46px; padding:0 10px 0 23px; gap:0 23px; }
+.sec-le-web.is-full .sec-le-row { grid-template-columns:430px 200px 180px 180px 260px 150px 200px; height:37px; border-bottom-color:#e8eaed; }
+.sec-le-web.is-full .sec-le-row > span { border-right-color:#e8e8e8; }
+.sec-le-web.is-full .sec-le-row.is-head { height:36px; border-top:1px solid #dedede; border-bottom:2px solid #1271b7; }
+.sec-le-web.is-full .sec-le-drawer { top:42px; border-radius:0; }
+
 /* ---- the work mission and the training popped out beside it ---- */
 .sec-le-work { position:absolute; left:0; top:0; width:1600px; height:900px; pointer-events:none; }
+.sec-le-work .iq2-m-tile.is-pressed { filter:brightness(.93); } /* (the training's tile pressed by the film's cursor: components/remotion/LearningCut.jsx) */
 .sec-le-side { transform-origin:50% 50%; }
+
+/* the checklist's training opened in place (Training Innovation's film, 2026-11-30): the subtitle line under the video, the quiz's note */
+.sec-le-work .sec-le-subs { margin:6px 2px 0; color:#333; font-size:12px; font-weight:500; line-height:1.35; text-align:center; }
+.sec-le-work .iq2-m-quiz p.sec-le-qnote { display:block; margin:0 0 9px; padding:7px 9px; border-radius:7px; background:#fdecef; color:#bd1f59; font-size:12px; font-weight:600; }
+.sec-le-work .iq2-m-quiz p.sec-le-qnote.is-pass { background:#e6f2ea; color:#007a33; }
+/* the lesson's card that TURNS OVER into its quiz, its back, and back again (LearningStage `Work`'s `s.flip`; Training Innovation's film, the CEO's review of 2026-11-30: "flip
+   into the quiz and flip back into the lesson"). Its height is set as it turns, from the front's to the back's (LearningStage.jsx `flipBox`) */
+.sec-le-flip { perspective:1100px; }
+.sec-le-flip-card { position:relative; display:grid; transform-style:preserve-3d; }
+.sec-le-flip-face { grid-area:1 / 1; align-self:start; backface-visibility:hidden; -webkit-backface-visibility:hidden; }
+.sec-le-flip-face.is-back { transform:rotateY(180deg); }

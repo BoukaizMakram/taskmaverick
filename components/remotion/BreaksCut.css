@@ -1,0 +1,84 @@
+/* Meal & Rest Breaks, the Remotion cut (components/remotion/BreaksCut.jsx, lib/remotion/breaksCut.mjs): .rc-bk-*, a prefix no other file has. The stage, the words, the title,
+   the outlines and the cursor are every cut's (components/remotion/CutParts.css); the tablet's frame is theirs too (.rc-device), its cards' motion MotionBoard.css; the cards on
+   their own and the avatar that takes a card are the section films' (SectionParts.css); the web pages are the sections' own. Everything is set by the clock, nothing here animates
+   by itself. Written, NOT looked at. */
+
+/* THE LAYERS, ONE OVER THE OTHER IN THIS ORDER, each a stacking context of its own: what a piece says of itself inside one (a card's layer is z 9, a web page z 4, the tablet
+   z 5 where another film's stylesheet is on the page too) is settled inside its own layer and never puts it over the next one. The picture, the tablet, the avatars that take
+   its cards, the tree of cards, the web pages */
+.rc-bk-z1 { z-index:1; }
+.rc-bk-z2 { z-index:2; }
+.rc-bk-z3 { z-index:3; }
+.rc-bk-z4 { z-index:4; }
+.rc-bk-web { position:absolute; inset:0; z-index:5; }
+/* a web page of the two (the Team Board, the report): a box of its own, so one comes in over the other */
+.rc-bk-sheet { position:absolute; inset:0; }
+
+/* the break area's photograph: a card with round corners, the picture's top left part in it; placed and scaled from its top left corner (it pushes in to its tablet).
+   Its shadow is TIGHT: the card ends 20 px over the band of the words (y 744, a straight edge), and a shadow that went further would be cut along that line */
+.rc-bk-room { position:absolute; left:0; top:0; overflow:hidden; border-radius:26px; background:#d8d0c4; box-shadow:0 6px 10px rgb(0 0 0 / 40%); transform-origin:0 0; }
+.rc-bk-room img { position:absolute; left:0; top:0; display:block; max-width:none; }
+
+/* the break board's tablet: a card whose avatar is the film's own (components/remotion/SectionParts.jsx Rider: it pops, takes the card and sits where the name is) keeps the
+   performer's place and does not show its own (SectionParts.css `.is-bare` hides every card's: here the breaks taken before the film keep theirs) */
+.rc-bk-tablet.is-riding-lunch .mi-card-button[data-mission-id="lunch"] .chip-performer-avatar,
+.rc-bk-tablet.is-riding-rest .mi-card-button[data-mission-id="rest"] .chip-performer-avatar { opacity:0; }
+/* the break that was lifted out of the board is the card of the tree: the board's own is not seen while the tablet goes (the horizontal film) */
+.rc-bk-tablet.is-lifted .mi-card-button[data-mission-id="lunch"] { visibility:hidden; }
+
+/* a person a card is for: at the right of the card, its name under it (the sections' .sec-tr-face is a centered column, its box as wide as the avatar, so a name wider than
+   it overflows the same on both sides). Over the cards (z 9) */
+.rc-bk-face { z-index:12; transform-origin:50% 40%; pointer-events:none; }
+.rc-bk-face .adx-avatar { flex:none; filter:drop-shadow(0 6px 14px rgb(0 0 0 / 45%)); }
+.rc-bk-face b { flex:none; padding:2px 9px; font-size:13px; }
+/* THE MOBILE FILM (the user, 2026-11-23: "when avatars are on the right of the mission ... put them on top to use space"): the person OVER the card, at its left: the avatar
+   and its name side by side in one line, the name bigger as the cards are; it pops from its left */
+.rc-bk-face.is-over { flex-direction:row; align-items:center; gap:10px; width:max-content !important; transform-origin:0 60%; }
+.rc-bk-face.is-over b { padding:4px 14px; font-size:20px; }
+/* the purple lines out of the break to what it raises: an svg the picture's size (the mobile film draws past it: nothing is cut) */
+.rc-bk-lines { position:absolute; left:0; top:0; width:1600px; height:900px; overflow:visible; }
+
+/* ---- THE REPORT IN THE MOBILE FILM (components/remotion/BreaksReportCard.jsx; the user, 2026-11-23: "all dashboard have a smaller version where we use vertical space more
+   ... clean and clear", "real dashboard has blue with L shapes", "the font used is not like desktop version ... do not change font"). The card's shell and the monitor of the
+   desktop are the approved card's (.mcb, .mcb-card, .mcb-top, .mcb-desk ...: CompactBoard.css, not edited). Every size is in the film's px: the card is 860 wide, the mobile
+   stage's width. THE PAGE'S OWN FONT AND WEIGHT (components/ImprovedQualityDemo.css .iq-ur: Poppins medium, 13 px), 1.7 times bigger: 22 px; the page's own tree: a blue square
+   #1271b7 with a white arrow at a person, a gray L into each of their breaks, a person's row pale blue; the share closed is the Data Board's own number and bar. The classes it
+   shares with the page (.iq-ur-toggle, .iq-dr-pct) are there for the film to find things and for the bar's own colors; what the page's stylesheets say of them is set again
+   here, by heavier selectors ---- */
+/* the header: Name, Posted, Closed, Closed % (the page's own names), a column's name never cut; the board's blue line under it. 67 px with its lines */
+.rc-bk-rep-head { display:flex; height:67px; box-sizing:border-box; border-top:1px solid #e4e4e4; border-bottom:3px solid #1271b7; }
+.rc-bk-rep-head > span { flex:none; display:flex; align-items:center; gap:4px; box-sizing:border-box; min-width:0; padding:0 10px 0 18px; border-right:1px solid #e4e4e4; white-space:nowrap; color:#000; }
+.rc-bk-rep-head > span:last-child { flex:1; border-right:0; }
+.rc-bk-rep-head > span > b { flex:1; min-width:0; font:500 22px/1.1 var(--font-poppins),sans-serif; }
+.rc-bk-rep-head > span > i { flex:none; font-style:normal; font-size:24px; line-height:1; color:#272c2f; }
+/* the list: never scrolled (ten people and the two breaks of the one that is opened: twelve rows) */
+.rc-bk-rep-rows { display:block; overflow:hidden; }
+.rc-bk-rep-block { position:relative; }
+/* a person's breaks are folded to nothing until the cursor opens that person, by the film's clock (a grid row of that share of their height) */
+.rc-bk-rep-fold { display:grid; overflow:hidden; }
+.rc-bk-rep-fold > div { min-height:0; }
+/* a row: 72 px and its line; a person's is pale blue */
+.rc-bk-rep-row { position:relative; display:flex; height:73px; box-sizing:border-box; border-bottom:1px solid #e4e4e4; background:#fff; font:500 22px/1.2 var(--font-poppins),sans-serif; color:#181d1f; }
+.rc-bk-rep-row.is-grp { background:#f0f9ff; }
+.rc-bk-rep-row > span { position:relative; flex:none; display:flex; align-items:center; box-sizing:border-box; min-width:0; border-right:1px solid #e4e4e4; white-space:nowrap; }
+.rc-bk-rep-row > span:last-child { border-right:0; }
+.rc-bk-rep-name { padding-right:8px; }
+.rc-bk-rep-name > b { flex:0 1 auto; min-width:0; font-weight:500; }
+.rc-bk-rep-name > small { flex:none; margin-left:auto; padding-left:8px; font-size:22px; font-weight:500; color:#6a6a6a; }/* (how many breaks a person has: gray, at the right of the cell, as on the page) */
+.rc-bk-rep-num { justify-content:center; font-variant-numeric:tabular-nums; }
+.rc-bk-rep-pct { flex:1 !important; padding:0 24px; }
+/* the share closed: the Data Board's own number over its bar (green, orange or red by the share), bigger */
+.rc-bk-rep .iq-dr-pct { gap:7px; }
+.rc-bk-rep .iq-dr-pct b { font-size:22px; line-height:1; font-weight:500; overflow:visible; }
+.rc-bk-rep .iq-dr-pct i { height:6px; border-radius:3px; }
+/* a person's square: blue with a white arrow when open; white with a blue edge, its arrow to the right, when shut (the real board's). It is also the page's `.iq-ur-toggle`
+   (18 px, in the text's line): set again */
+.rc-bk-rep .rc-bk-rep-toggle { position:absolute; top:50%; z-index:1; flex:none; display:grid; place-items:center; width:26px; height:26px; margin:-13px 0 0; border:0; border-radius:6px; background:#1271b7; color:#fff; }
+.rc-bk-rep .rc-bk-rep-toggle svg { display:block; width:19px; height:19px; }
+.rc-bk-rep .rc-bk-rep-toggle.is-shut { background:#fff; box-shadow:inset 0 0 0 2px #1271b7; color:#1271b7; }
+.rc-bk-rep .rc-bk-rep-toggle.is-shut svg { transform:rotate(-90deg); }
+/* the tree's lines: the line down from an open person's square; one that goes on down past a break to the next one; an L from the row's top to its middle, then to the right */
+.rc-bk-rep-stem, .rc-bk-rep-pipe, .rc-bk-rep-l { position:absolute; box-sizing:border-box; pointer-events:none; }
+.rc-bk-rep-stem { top:calc(50% + 13px); bottom:-1px; width:0; border-left:1.5px solid #a2acb5; }
+.rc-bk-rep-pipe { top:-1px; bottom:-1px; width:0; border-left:1.5px solid #a2acb5; }
+.rc-bk-rep-l { top:-1px; height:calc(50% + 1px); border-left:1.5px solid #a2acb5; border-bottom:1.5px solid #a2acb5; border-radius:0 0 0 9px; }

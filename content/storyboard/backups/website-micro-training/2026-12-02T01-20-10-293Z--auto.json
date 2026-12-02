@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "frames": {},
+  "copies": {},
+  "rows": {},
+  "library": {},
+  "deleted": [],
+  "trash": [],
+  "lines": {
+    "added": {},
+    "titles": {},
+    "deleted": []
+  },
+  "comments": {
+    "Micro-Training · Remotion cut [v3]": {
+      "items": [
+        {
+          "id": "comment-1",
+          "x": 1570.7,
+          "y": 846.6,
+          "at": 29.97,
+          "text": "small pauses between daily, weekly",
+          "done": true,
+          "created": "2026-11-27T20:38:10.835Z"
+        },
+        {
+          "id": "comment-2",
+          "x": 481,
+          "y": 149.9,
+          "at": 29.97,
+          "text": "add these statements:\non this day only these two lessons are assigned\n\neach one will take less than one minute\n\nbut over time this can add up to significant knowledge without ever distrupting the work",
+          "done": true,
+          "created": "2026-11-27T20:38:42.519Z"
+        },
+        {
+          "id": "comment-5",
+          "x": 559.8,
+          "y": 708.5,
+          "at": 40.07,
+          "text": "add:\ncritical lessons can be repeated more often to ensure learning and retention",
+          "done": true,
+          "created": "2026-11-27T20:42:46.156Z"
+        },
+        {
+          "id": "comment-6",
+          "x": 699.1,
+          "y": 460,
+          "at": 97.33,
+          "text": "show reports not this.\nalso show the video in details from other videos",
+          "done": true,
+          "created": "2026-11-27T20:55:55.374Z"
+        },
+        {
+          "id": "comment-7",
+          "x": 990.4,
+          "y": 133.6,
+          "at": 44.8,
+          "text": "no need for this art, show dashboard",
+          "done": true,
+          "created": "2026-11-27T20:56:29.760Z"
+        },
+        {
+          "id": "comment-8",
+          "x": 645.9,
+          "y": 274.8,
+          "at": 50.97,
+          "text": "show the mission and highlight it's type before going inside it, always in all videos we have to be clear\n\nso the next missions we show the mission highlight what matters then get inside",
+          "done": true,
+          "created": "2026-11-27T20:56:42.924Z"
+        },
+        {
+          "id": "comment-9",
+          "x": 673.3,
+          "y": 408.4,
+          "at": 63.9,
+          "text": "quiz before training, makes it more clear",
+          "done": true,
+          "created": "2026-11-27T20:57:44.122Z"
+        },
+        {
+          "id": "comment-10",
+          "x": 667.2,
+          "y": 561.7,
+          "at": 82.07,
+          "text": "video here more sense that it's a lesson",
+          "done": true,
+          "created": "2026-11-27T20:58:09.027Z"
+        },
+        {
+          "id": "comment-11",
+          "x": 593,
+          "y": 164.5,
+          "at": 31.23,
+          "text": "expand on each time period to show more details",
+          "done": true,
+          "created": "2026-11-27T20:58:34.204Z"
+        },
+        {
+          "id": "comment-3",
+          "x": 719.8,
+          "y": 630.6,
+          "at": 17.43,
+          "text": "here no need for this, show text, audio and video in same phone after clicking on mission, and play audio and play video",
+          "done": true,
+          "created": "2026-11-27T23:31:43.657Z"
+        },
+        {
+          "id": "comment-4",
+          "x": 681.5,
+          "y": 773,
+          "at": 47.4,
+          "text": "show mission chips of training",
+          "created": "2026-11-30T20:34:14.571Z"
+        }
+      ],
+      "updated": "2026-11-30T20:34:24.685Z"
+    },
+    "Micro-Training · Remotion cut [v7]": {
+      "items": [
+        {
+          "id": "comment-1",
+          "x": 951.9,
+          "y": 883.5,
+          "at": 23.6,
+          "text": "show micro-trainings in board then open it.",
+          "created": "2026-12-02T00:31:40.545Z"
+        }
+      ],
+      "updated": "2026-12-02T00:31:54.468Z"
+    }
+  },
+  "variations": {
+    "list": [
+      {
+        "id": "v2",
+        "name": "Variation 2 · Remotion cut",
+        "look": "remotion"
+      },
+      {
+        "id": "v3",
+        "name": "Variation 3 · Narrator",
+        "look": "remotion-narrator"
+      },
+      {
+        "id": "v4",
+        "name": "Mobile (vertical)",
+        "look": "remotion-mobile"
+      },
+      {
+        "id": "v6",
+        "name": "Variation 6 · Lesson screen, quiz page",
+        "look": "remotion-narrator-swipe"
+      },
+      {
+        "id": "v7",
+        "name": "Variation 7 · Motion look",
+        "look": "remotion-narrator-motion"
+      }
+    ],
+    "active": "v7",
+    "at": "2026-12-02T00:23:47.967Z"
+  },
+  "cuts": {
+    "MT-Cut": {
+      "words": {
+        "dashboards:voice": "For any given time period, training can be distributed on a daily, [pause] weekly, [pause] and\nmonthly basis",
+        "divided:voice": "Long trainings can be divided into micro-trainings, and automatically assigned to educate staff,\n[pause 1] a micro-training can be in the form of a video, [pause 2] or a micro-training can be in\nthe form of text, [pause 3] Taskmaverick automatically converts all text to audio, making it\npossible to read a lesson, or to hear it as a podcast.",
+        "day:voice": "On day 1 of this month, only two lessons are assigned. One on fire safety, and one on emergency\nprocedures",
+        "minute:voice": "Each lesson is short, making it possible to train people in small increments, without pulling them\naway for too long from their work.",
+        "knowledge:voice": "As teams are guided to perform missions on their team boards, information is readily accessible\nthem, in the Knowledge Base. Here, they can quicly access company information, or retrieve training\nlessons in the context of their work.",
+        "checkOpen:voice": "For example, a training can be injected into a checklist to inform people while they perform.",
+        "steps:voice": "People can be guided step-by-step to ensure precision. But prior to performing a critical step, a\nmicro-training is injected to ensure their competence before proceeding.",
+        "checklists:voice": "This training is focused on a specific issue, and can only take a few seconds to complete.",
+        "translate:voice": "In support of multi-lingual environments, anything displayed can be instantly translated, at a press\nof a button.",
+        "quiz:voice": "After any training, passing a quiz can be required to confirm the person's full understanding, prior\nto proceeding to a critical action.",
+        "fail:voice": "Failing the Quiz automatically reposts the lesson, until the person's competence is fully confirmed.",
+        "auditOpen:voice": "Micro-trainings can be automatically assigned to teams, in reaction to business audits.",
+        "audits:voice": "When failures are detected in audits, everyone responsible can be automatically assigned a related\ntraining.",
+        "testOpen:voice": "Micro-Trainings can also be assigned in reaction to Test results.",
+        "tests:voice": "When a person answers a test question wrong, a micro-training can be automatically assigned to fill\ntheir knowledge gap. No training is assigned, when they answer correctly.",
+        "reportsPage:voice": "Reports can be created and saved on every business or training aspect.",
+        "records:voice": "An unparallelled level of detail can be retrieved for any time period.",
+        "levels:voice": "You can see training execution by Location, [pause] or within any location by team, [pause] or\nwithin any team by person, [pause] and for any person, you can see each and every completed lesson",
+        "useful:voice": "Detailed training data and statistics can be useful to improve curriculums, to prove compliance\nduring regulatory audits, and to negotiate lower insurance rates."
+      },
+      "at": "2026-12-02T01:18:29.887Z"
+    }
+  },
+  "rev": 234
+}

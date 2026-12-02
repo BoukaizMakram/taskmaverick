@@ -27,15 +27,17 @@ import {copyFrames} from '../lib/storyboardClipboard.mjs';
 import {splitKey} from '../lib/storyboardLinks.mjs';
 import {PAINT_PRESETS, normalizePaint} from '../lib/storyboardPaint.mjs';
 import {elementAt, findRoot, parseHtml, textOf, textsOf, wrapperScale} from '../lib/storyboardHtml.mjs';
+import {scriptAlong} from '../lib/storyboardScript.mjs';
 import {CAPS, DASHES, LINE_CAPS, LINE_JOINS, frameFromStage} from '../lib/storyboardPaths.mjs';
 import {ANIMATED, BLEND_MODES, EFFECTS, EFFECT_TYPES, FX_PROP, LABELS, LAYER_KINDS, addEffect, addKeyAt, addVideoLayer, isAnimated, isAnimatedProp, keyTimes, layersOf as videoLayersOf, propsInKey, removeEffect, removeKeyAt, removeVideoLayer, setAnimated, setLayerAt, setSpan, stackVideoLayer, updateVideoLayer} from '../lib/storyboardLayers.mjs';
 import {addVideoComment, commentNumber, commentsOf as videoCommentsOf, removeVideoComment, updateVideoComment} from '../lib/storyboardComments.mjs';
 import {LOOKS, ORIGINAL, activeVariation, addVariation, removeVariation, renameVariation, setActiveVariation, variationsOf} from '../lib/storyboardVariations.mjs';
 import {cutLayoutOf, cutOf} from '../lib/remotion/cuts.mjs';
 import {cutWordsOf, setCutText} from '../lib/remotion/cutWords.mjs';
+import {FILM_BOARDS} from '../lib/storyboardWebsiteVideos.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const VIDEOS = [{id: 'improved-quality-v2', name: 'Improved Quality'}, {id: 'increased-efficiency-v2', name: 'Increased Efficiency'}, ...SECTION_BOARDS, {id: 'all-storyboards', name: 'All storyboards'}]; // (All storyboards: the cuts scene by scene, scripts/capture-cuts.mjs)
+const VIDEOS = [{id: 'improved-quality-v2', name: 'Improved Quality'}, {id: 'increased-efficiency-v2', name: 'Increased Efficiency'}, ...SECTION_BOARDS, ...FILM_BOARDS, {id: 'all-storyboards', name: 'All storyboards'}]; // (All storyboards: the cuts scene by scene, scripts/capture-cuts.mjs; FILM_BOARDS: the boards of Website videos, films only, lib/storyboardWebsiteVideos.mjs)
 const BOARDS = [...VIDEOS.map(v => v.id), TRASH];
 const store = storyboardStore(path.join(ROOT, 'content', 'storyboard'));
 
@@ -53,6 +55,8 @@ Look
 
 Change (one thing; the rest of the board is left exactly as it is)
   note <frame> <words>           the note under a frame ("" takes it off)
+  script <frame> <words>         All storyboards: the narrator's script under a slide ("" : the film's line again), for every slide of its row that had the same script; the slides' own
+                                 words follow (--scene: every slide of that scene; --alone: that slide only)
   name <frame> <words>           the name a frame shows in its header instead of its label ("" takes it off)
   text <frame> <key> <words>     retype a text, in that frame alone (nothing is linked; --only
                                  is no longer needed). \\n starts a new line in a bubble
@@ -154,7 +158,7 @@ Files
 const argv = process.argv.slice(2), flags = {}, args = [];
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i];
-  if (a === '--only' || a === '--to' || a === '--lock' || a === '--keep') flags[a.slice(2)] = true;
+  if (a === '--only' || a === '--to' || a === '--lock' || a === '--keep' || a === '--scene' || a === '--alone') flags[a.slice(2)] = true;
   else if (a === '--z') flags.z = Number(argv[++i]);
   else if (a === '--first') flags.first = true;
   else if (a.startsWith('--')) flags[a.slice(2)] = argv[++i];
@@ -174,7 +178,11 @@ async function loadBoard(id = videoId) {
   if (id === TRASH) video = trashVideo({version: 1, video: TRASH, name: 'Trash', stage: {}, chapters: [], frames: [], assets: {}}, edits);
   else {
     try { video = JSON.parse(await fs.readFile(path.join(ROOT, 'public', 'storyboard', `${id}.json`), 'utf8')); }
-    catch { fail(`No frames for ${id}: run npm run gen:storyboard with the site running.`); }
+    catch {
+      const film = FILM_BOARDS.find(b => b.id === id); // (a board of Website videos is a film only: it has no frames, only what is kept of it, its variations, comments and words)
+      if (!film) fail(`No frames for ${id}: run npm run gen:storyboard with the site running.`);
+      video = {version: 1, video: id, name: film.name, stage: {}, chapters: [], frames: [], assets: {}};
+    }
   }
   const lines = linesOf(video.chapters, edits), frames = orderedFrames(video.frames, edits, lines.map(l => l.id));
   const numbered = frames.map(f => ({...f, n: frames.filter(g => g.chapter === f.chapter).indexOf(f) + 1}));
@@ -261,7 +269,10 @@ const num = (v, name) => { const n = Number(v); if (!Number.isFinite(n)) fail(`$
 function videoTitleOf(b, ref) {
   if (!ref) fail('Which video? Its id or title (runs), or a video of a line of videos by its name.');
   const runs = allRunsOf(b.id), cells = Object.values(b.edits.lines?.added ?? {}).flatMap(l => l.videos ?? []).map(v => v.name).filter(Boolean);
-  const titles = [...new Set([...runs.map(x => x.title), ...cells, ...Object.keys(b.edits.layers ?? {})])];
+  // (a video that HAS COMMENTS but is no run, cell or layered video: a board's Remotion cut, "<name> · Remotion cut", and the film-only boards of Website videos, which have no
+  // run at all; a variation's comments are kept under "<title> [v3]", lib/storyboardVariations.mjs `commentKeyOf`: the title is what is named here)
+  const commented = Object.keys(b.edits.comments ?? {}).map(t => t.replace(/ \[v\d+\]$/, ''));
+  const titles = [...new Set([...runs.map(x => x.title), ...cells, ...Object.keys(b.edits.layers ?? {}), ...commented])];
   const byId = runs.find(x => x.id === ref);
   if (byId) return byId.title;
   const exact = titles.find(t => t === ref) ?? titles.find(t => norm(t) === norm(ref));
@@ -390,6 +401,12 @@ const commands = {
   async note(ref, ...words) {
     const b = await loadBoard(), f = frameOf(b, ref);
     await save(b, setNote(b.edits, f.id, words.join(' ')), `Note of ${where(b, f)} set`);
+  },
+  // (the narrator's script under a slide of All storyboards, as its box on the board keeps it: lib/storyboardScript.mjs)
+  async script(ref, ...words) {
+    const b = await loadBoard(), f = frameOf(b, ref), scope = flags.same ? 'same' : flags.scene ? 'scene' : 'alone'; // (that slide alone unless --same / --scene: the user, 2026-11-18, "each slide should speak for itself")
+    const next = scriptAlong(b.edits, b.video, b.video.frames, f, words.join(' '), scope), n = b.video.frames.filter(x => next.frames[x.id] !== b.edits.frames[x.id]).length;
+    await save(b, next, `Script of ${where(b, f)} set (${n} slide${n === 1 ? '' : 's'}${scope === 'same' ? ' with that script' : scope === 'scene' ? ' of its scene' : ''})`);
   },
 
   async name(ref, ...words) {

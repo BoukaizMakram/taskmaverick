@@ -10,7 +10,9 @@ export const SUPPORT_BASE = {view: 'board', board: 'base', drawer: null, pick: n
 const PROBLEM = 'Room 12 needs to be cleaned before the next guests arrive.';
 
 // ---- the tablet: the requester's board, then the team that answers ----
-function missionsOf(board) {
+// (exported for the Remotion cut, components/remotion/SupportCut.jsx, whose tablet shows the Front Desk's board when the request is made: `opts.bottom`: the new request comes at the
+// BOTTOM of Open, as a mission that is posted does; the slides keep it on top)
+export function missionsOf(board, opts = {}) {
   const front = [
     mission('check-in', 'Greet Guests', 'Task', 'open', {ageSeconds: 840, openOrder: 3}),
     mission('keys', 'Count Room Keys', 'Checklist', 'open', {ageSeconds: 640, openOrder: 4}),
@@ -23,7 +25,7 @@ function missionsOf(board) {
     mission('linens', 'Fold Linens', 'Task', 'closed', {performer: 'Ben R', performerAvatar: AVATAR.ben, executionSeconds: 260, stopped: 30, ageSeconds: 1800}),
   ];
   const clean = (status, rest = {}) => mission('clean', 'Clean Room', 'Task', status, {ageSeconds: 8, openOrder: 0, ...rest});
-  if (board === 'requested') return {title: 'Front Desk', list: [mission('req', 'Clean Room', 'Task', 'open', {ageSeconds: 4, openOrder: 0}), ...front]};
+  if (board === 'requested') return {title: 'Front Desk', list: [mission('req', 'Clean Room', 'Task', 'open', {ageSeconds: 4, openOrder: opts.bottom ? 99 : 0}), ...front]};
   if (board === 'posted') return {title: 'Housekeeping', list: [clean('open'), ...house]};
   if (board === 'claimed') return {title: 'Housekeeping', list: [clean('claimed', {performer: 'Carla M', performerAvatar: AVATAR.carla, executionSeconds: 118, started: 100, ageSeconds: 410}), ...house]};
   if (board === 'closed') return {title: 'Housekeeping', list: [clean('closed', {performer: 'Carla M', performerAvatar: AVATAR.carla, showPerformerName: true, executionSeconds: 1015, stopped: 110, ageSeconds: 1070}), ...house]};
@@ -31,8 +33,9 @@ function missionsOf(board) {
 }
 
 // ---- the request by itself ----
-// (exported for the Remotion cut, components/remotion/SupportCut.jsx, which draws these pieces by its clock: `s.place` {left, top, scale} is where the panel stands, `s.typed` may be the text
-// typed so far, `s.timer` its running timer; with none of them it is the slide's)
+// (exported for the Remotion cut, components/remotion/SupportCut.jsx, which draws these pieces by its clock: `s.place` {left, top, scale, height} is where the panel stands (inside
+// the product's phone since 2026-11-23: lib/remotion/sectionCore.mjs `IN_PHONE`, as wide and as tall as the phone's screen), `s.typed` may be the text typed so far, `s.timer` its
+// running timer; with none of them it is the slide's)
 export function RequestPanel({s}) {
   const proof = s.doc === 'ask' ? {kind: 'video', state: 'ask'} : s.doc === 'done' ? {kind: 'video', state: 'done', src: CLIP, poster: ROOM, file: 'Video 9/23/2026 at 2:11:48 PM.mp4'} : null;
   return <MissionPanel kind="Task" points={null} title="Clean Room" location="Front Desk / Requests" who="Anna F" date="09-23-26 02:10 PM" timer={s.timer ?? '00:00:04'} expand={s.expand}
@@ -78,7 +81,10 @@ export function Placed({place = null}) {
 
 // ---- the phone that scans it, and the form it opens ----
 // (`s.place` {left, top, width}: where a Remotion cut stands it; `s.scan` between 0 and 1: the form coming in over the camera, by the cut's clock; 0 or 1 and no place: the slide's)
-export function Phone({s}) {
+// What is on that phone's screen (the camera, the form, or the form coming in over the camera), by itself: the Remotion cut puts it in THE PRODUCT'S PHONE of the films
+// (components/remotion/SectionParts.jsx `Device` round a PhoneShell: the user, 2026-11-23, the Training films' phone in the Operations films), as a PhoneShell's `overlay`.
+// It adds no element of its own: `Phone` below draws exactly what it drew.
+export function ScanScreens({s}) {
   const camera = <div className="sec-cam"><div className="sec-cam-view"><div className="sec-cam-code" data-iq-target="camera"><Qr size={210} seed={SEED}/></div>
     {['tl', 'tr', 'bl', 'br'].map(c => <i key={c} className={`sec-cam-corner sec-cam-corner--${c}`}/>)}</div><p>Point the camera at the QR code</p></div>;
   const coming = s.scan > 0 && s.scan < 1;
@@ -87,8 +93,11 @@ export function Phone({s}) {
     <section><p>Was the room clean?</p><div className="iq2-m-options"><span className="is-selected"><span className="iq-checkbox is-checked">✓</span>Yes</span><span><span className="iq-checkbox"/>No</span></div></section>
     <section><p>Anything we should know?</p><div className="sec-field">Everything was great.</div></section>
     <span className="iq2-m-submit is-ready">Submit</span></div>;
+  return coming ? <>{camera}{form}</> : s.scan >= 1 ? form : camera;
+}
+export function Phone({s}) {
   return <div className="ph-fit sec-phone" data-sec-part="Board" style={{position: 'absolute', left: 331, top: 40, width: 380, ...(s.place ?? {})}}>
-    <PhoneShell title="Scan" tabs={[]} overlay={coming ? <>{camera}{form}</> : s.scan >= 1 ? form : camera}/>
+    <PhoneShell title="Scan" tabs={[]} overlay={<ScanScreens s={s}/>}/>
   </div>;
 }
 

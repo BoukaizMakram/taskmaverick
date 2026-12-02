@@ -35,17 +35,24 @@ import {ExportAllButton, ExportMenuItem} from './StoryboardExport';
 import {addVideoComment, commentsOf, newCommentId, removeVideoComment, updateVideoComment} from '@/lib/storyboardComments.mjs';
 import {LOOKS, activeVariation, addVariation, looksFor, removeVariation, setActiveVariation, variationsOf} from '@/lib/storyboardVariations.mjs';
 import StoryboardRemotionCut from './StoryboardRemotionCut';
+import {FullscreenButton, useVideoFullscreen} from './StoryboardFullscreen';
 import StoryboardTitlesPanel from './StoryboardTitlesPanel';
-import {CUT_PART, cutPartOf, playingCutOf, renderCommandOf} from '@/lib/remotion/cuts.mjs';
+import {CUT_PART, cutFor, cutPartOf, playingCutOf, renderCommandOf} from '@/lib/remotion/cuts.mjs';
+import {illustrationPart, illustrationsOf, isIllustrationPart} from '@/lib/storyboardIllustrations.mjs';
+import {voiceFor} from '@/lib/remotion/efficiencyVoice.mjs'; // (the voice that says a film: the Voices list) // (the films' illustrations, each a clip of its own at the right of the videos: the user, 2026-12-01)
 import {titlesCut} from '@/lib/remotion/cutTitles.mjs';
-import {setCutText} from '@/lib/remotion/cutWords.mjs';
+import {cutWordsOf, setCutText} from '@/lib/remotion/cutWords.mjs';
 import {setCaption, setOwnLook, setText, setVideoText} from '@/lib/storyboardEdits.mjs';
 import {STAGE_H, STAGE_W} from '@/lib/storyboardLayers.mjs';
 import {clock} from '@/lib/storyboardPlayer.mjs';
+import {leaveFloor, takeFloor} from '@/lib/storyboardOnePlays.mjs';
 import {clampZoom, fitRect, glideZoom, intersects, keepView, panBy, parseView, restoreView, stepZoom, toWorld, union, viewBetween, viewKey, visibleWorld, wheelAction, zoomAt} from '@/lib/storyboardView.mjs';
 import {ALL_LAYOUT, ALL_VIDEOS, ALL_VIDEOS_NAME, cellHeight, crossOf, editorKeyOf, layoutAll, partsOf, placeKeyOf, SELECTED_KEY, stitchedComments, stitchedGroups} from '@/lib/storyboardAllVideos.mjs';
 import './StoryboardAllVideos.css';
 
+// The pages of videos this draws (`page`): All videos, its own groups (the boards' lines "Videos" stitched, or their Remotion cuts); another page gives its own (Website videos)
+const ALL_PAGE = {id: ALL_VIDEOS, name: ALL_VIDEOS_NAME, groups: stitchedGroups};
+const FILM_VIDEO = Object.freeze({chapters: [], frames: [], assets: {}}); // (what a board that is a film only has for frames: none)
 const LIVE_ZOOM = 0.28;  // a video is made ready only from this zoom on (26 of them at once would be too much), and only while it is on screen
 const SIDE_KEY = 'storyboard:all-videos:inspector'; // what the inspector of a selected video shows, Comments or Variations (this browser's)
 const LIVE_MARGIN = 500; // world px round the window: a video that is about to come in is ready
@@ -109,7 +116,7 @@ function Stitched({entry, parts, video, edits, onTotal, io}) {
   useEffect(() => { if (ready) onTiming(board, Object.fromEntries(parts.map((p, i) => [p.id, starts[i]]))); }, [ready, starts, parts]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (ready) for (let i = 1; i < n; i++) apis[i].current?.carryTimers(apis[i - 1].current?.timersEnd() ?? null); }, [ready, totals, n, apis]); // (a part that goes on from the one before, `joins`: its timers from where they ended there)
   // The pins: only the ones of the scene the part is on (the picked one always)
-  const showHere = useCallback(() => { const {comments: list, picked: id} = live.current, i = curRef.current, api = apis[i]?.current; showPins(pinsEl.current, list, id, api ? api.time() : 0, scripts.current[i]); }, [apis]);
+  const showHere = useCallback(() => { const {comments: list, picked: id} = live.current, i = curRef.current, api = apis[i]?.current; showPins(pinsEl.current, list, id, api ? api.time() : 0, scripts.current[i], playingRef.current && !scrub.current); }, [apis]); // (none while it plays by itself: StoryboardPins `showPins`)
   useLayoutEffect(() => { showHere(); }, [comments, picked, playing, cur, showHere]);
 
   // What follows the time: the bar, the knob, the clock.
@@ -125,6 +132,8 @@ function Stitched({entry, parts, video, edits, onTotal, io}) {
 
   // Part `j` on, put at `local` seconds of itself (and playing, if `resume`): the part that was on stops; with `fade` it stays under the new one while that comes in.
   const stopPart = useCallback(() => { cancelAnimationFrame(raf.current); if (!playingRef.current) return; playingRef.current = false; setPlaying(false); apis[curRef.current]?.current?.stop(); }, [apis]);
+  const stopNow = useRef(stopPart); stopNow.current = stopPart;
+  const halt = useMemo(() => () => stopNow.current(), []); // (this video's stop, the same function for its whole life: how the page knows which video has the floor)
   const cross = crossOf(board), crossing = cross.seconds;
   const go = useCallback((j, local, resume, fade = false) => {
     const from = curRef.current, to = apis[j]?.current;
@@ -159,10 +168,13 @@ function Stitched({entry, parts, video, edits, onTotal, io}) {
     playingRef.current = true; setPlaying(true);
     apis[i].current.play();
     if (!apis[i].current.playing()) { playingRef.current = false; setPlaying(false); return; }
+    takeFloor(halt); // (one video plays at a time on the page: the one that was playing stops, lib/storyboardOnePlays.mjs)
     cancelAnimationFrame(raf.current);
     raf.current = requestAnimationFrame(loop);
-  }, [apis, go, loop]);
+  }, [apis, go, loop, halt]);
+  useEffect(() => () => leaveFloor(halt), [halt]);
   const toggle = () => (playingRef.current ? stopPart() : play());
+  const fs = useVideoFullscreen({play: toggle}); // (fullscreen: the picture and its bar, components/StoryboardFullscreen.jsx; the user, 2026-11-23)
   // anywhere on the video's whole length: the part it falls in, put at that second of itself
   const seekTo = useCallback(g => {
     const {starts: from, total: all, n: count} = live.current, t = Math.max(0, Math.min(all, g));
@@ -243,8 +255,8 @@ function Stitched({entry, parts, video, edits, onTotal, io}) {
   const pickPin = c => { stopPart(); if (now) onPin(now, c.id, false); };
   useEffect(() => () => { cancelAnimationFrame(raf.current); clearTimeout(fadeTimer.current); }, []);
 
-  const hint = !ready ? 'Getting ready…' : commentTool ? 'Click to put a comment here' : `${playing ? 'Pause' : 'Play'} · double-click a text to retype it · right-click: open it in the video editor, a comment, export`;
-  return <>
+  const hint = !ready ? 'Getting ready…' : commentTool ? 'Click to put a comment here' : undefined; /* (no hint over a video: the user, 2026-12-01) */
+  return <div ref={fs.box} className="sb-av-fs">{/* (what goes fullscreen: the picture and its bar; a plain block on the page) */}
     <div ref={screenEl} className="sb-av-screen" data-sb-ui="">
       <div className="sb-art sb-art--cell sb-av-stack" data-art="" style={{'--sb-av-cross': `${cross.seconds}s`, '--sb-av-curve': cross.curve}}>
         {parts.map((part, i) => <div key={part.id} className={`sb-av-part${i === on ? ' is-on' : ''}${i === was ? ' is-was' : ''}${i === on && was >= 0 ? ' is-fading' : ''}`}>
@@ -257,14 +269,15 @@ function Stitched({entry, parts, video, edits, onTotal, io}) {
       <span className={`sb-av-big${started ? ' is-gone' : ''}`} aria-hidden="true">{Icon.big}</span>
       {!ready && <span className="sb-av-wait">Getting ready…</span>}
     </div>
-    <div className="sb-pl-bar sb-av-controls" data-sb-ui="" style={{marginTop: ALL_LAYOUT.barGap, height: ALL_LAYOUT.bar}}>
+    <div className="sb-pl-bar sb-av-controls has-full" data-sb-ui="" style={{marginTop: ALL_LAYOUT.barGap, height: ALL_LAYOUT.bar}}>
       <button type="button" className="sb-pl-play" onMouseDown={e => e.preventDefault()} onClick={toggle} disabled={!ready} aria-label={playing ? 'Pause the video' : 'Play the video'}>{playing ? Icon.pause : Icon.big}</button>
       <div className="sb-pl-seek" onPointerDown={pressBar} onPointerMove={dragBar} onPointerUp={releaseBar} onPointerCancel={releaseBar} role="slider" aria-label="Video position" aria-valuemin={0} aria-valuemax={Math.round(total)}>
         <div ref={trackEl} className="sb-pl-track"><i ref={fillEl} className="sb-pl-fill"/><i ref={knobEl} className="sb-pl-knob"/></div>
       </div>
       <span ref={clockEl} className="sb-pl-clock"/>
+      <FullscreenButton fs={fs} disabled={!ready}/>
     </div>
-  </>;
+  </div>;
 }
 
 // One board's video, as a video of a board is (its bar with the name and the length, the picture, the controls). Its frames and edits are fetched when it first comes to the screen big enough
@@ -276,14 +289,14 @@ const Cell = memo(function Cell({cell, live, load, stamp, data, selected, shared
   const {entry} = cell, board = entry.board, {setBoardData, apply, dirty, ops, onEditing, editing, commentTool, pinSel, onPin, onMenu, onPinMenu, onSelect, videos, onTiming} = shared;
   const [error, setError] = useState(''), [length, setLength] = useState(0), asked = useRef(false);
   useEffect(() => {
-    if (!live || asked.current) return undefined;
+    if (!live || asked.current || (entry.clip && data)) return undefined; // (an illustration: its film's data, when the page has it already)
     asked.current = true;
     let alive = true;
-    Promise.all([capturedOf(board), load(board)])
+    Promise.all([entry.film ? Promise.resolve(FILM_VIDEO) : capturedOf(board), load(board)]) // (a film only, a board of Website videos: no frames to fetch)
       .then(([video, saved]) => setBoardData(board, {video, edits: saved.edits, rev: saved.file ? saved.rev : null})) // (the page keeps it, whether or not this video is still on the screen)
       .catch(e => { asked.current = false; if (alive) setError(e?.message || 'It could not be loaded.'); });
     return () => { alive = false; };
-  }, [live, board, load, setBoardData]);
+  }, [live, board, load, setBoardData, entry.clip, !!data]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { // the page is shown again: the file's edits, if its revision changed (not while a change of ours is waiting to be kept)
     if (!data || !stamp || dirty(board)) return undefined;
     let alive = true;
@@ -291,7 +304,7 @@ const Cell = memo(function Cell({cell, live, load, stamp, data, selected, shared
     return () => { alive = false; };
   }, [stamp]); // eslint-disable-line react-hooks/exhaustive-deps
   const edits = data?.edits;
-  const parts = useMemo(() => (data ? partsOf(board, data.video, data.edits) : []), [data?.video, edits?.lines, edits?.copies, edits?.rows, edits?.deleted, board]); // eslint-disable-line react-hooks/exhaustive-deps
+  const parts = useMemo(() => (data && !entry.film ? partsOf(board, data.video, data.edits) : []), [entry.film, data?.video, edits?.lines, edits?.copies, edits?.rows, edits?.deleted, board]); // eslint-disable-line react-hooks/exhaustive-deps
   // A text retyped in the picture, and its look or box changed in the text editor: the change is the board's (kept in its file)
   const onText = useCallback(({frame, key, text, also = []}) => apply(board, e => [{frame, key}, ...also].reduce((cur, part) => setText(cur, part.frame, part.key, text), e)), [apply, board]);
   const onVideoText = useCallback(change => apply(board, e => restyleIn(e, change)), [apply, board]);
@@ -300,21 +313,24 @@ const Cell = memo(function Cell({cell, live, load, stamp, data, selected, shared
   const pick = useCallback((part, id, fresh) => onPin(part, id, fresh, board, entry.name), [onPin, board, entry.name]);
   const pinMenu = useCallback((event, part, c) => onPinMenu(event, {board, name: entry.name, part, c}), [onPinMenu, board, entry.name]);
   const io = useMemo(() => ({onText, onVideoText, onCaption, onCutText, onEditing, editing, commentTool, pinSel, ops, onPin: pick, onMenu, onPinMenu: pinMenu, videos, onTiming}), [onText, onVideoText, onCaption, onCutText, onEditing, editing, commentTool, pinSel, ops, pick, onMenu, pinMenu, videos, onTiming]);
-  const cut = playingCutOf(board, edits); // (the variation that plays is the board's Remotion cut, either layout: lib/remotion/cuts.mjs)
-  return <div className={`sb-pl sb-av-cell${selected ? ' is-selected' : ''}`} data-sb-ui="" data-board={entry.board} data-status={entry.status.id} style={{left: cell.x, top: cell.y, width: cell.w}} onPointerDown={event => { if (!event.target.closest?.('.sb-pl-pin')) onSelect(board); }}>
-    <div className="sb-pl-head" style={{height: ALL_LAYOUT.head, marginBottom: ALL_LAYOUT.headGap}}>
+  const clip = entry.clip ?? null; // (AN ILLUSTRATION of the film, lib/storyboardIllustrations.mjs: the film's composition in the telling it is drawn in, played over its own seconds)
+  const cut = clip ? cutFor(board, clip.layout) : playingCutOf(board, edits); // (the variation that plays is the board's Remotion cut, either layout: lib/remotion/cuts.mjs)
+  return <div className={`sb-pl sb-av-cell${selected && !clip ? ' is-selected' : ''}${clip ? ' is-clip' : ''}`} data-sb-ui="" data-board={entry.board} data-clip={clip?.id} data-status={entry.status.id} style={{left: cell.x, top: cell.y, width: cell.w}} onPointerDown={event => { if (!event.target.closest?.('.sb-pl-pin')) onSelect(board); }}>
+    <div className="sb-pl-head" style={{height: ALL_LAYOUT.head, marginBottom: clip ? ALL_LAYOUT.barGap : ALL_LAYOUT.headGap}}>
+      {/* the name at the left; at the right the status, the Export button and the length (the user, 2026-11-18, with a picture of the status and the button at the left of the name: "remove that
+          in progress/export and put them to the right") */}
       {/* (the Export button: the user, 2026-11-11, "add a way to export videos from the storyboard videos": the board's Remotion cut when it plays one, else every part of its video; dev only) */}
-      <span className="sb-av-left"><span className={`sb-av-status is-${entry.status.id}`}>{entry.status.label}</span>
-        {process.env.NODE_ENV !== 'production' && live && data && (cut || parts.length > 0) && <ExportAllButton board={board} titles={cut ? [cut.title] : parts.map(p => p.title)} options={cut ? {cut: true} : undefined}/>}</span>
       <span className="sb-fvtitle">{entry.name}</span>
-      <i className="sb-ftime">{length ? clock(length) : ''}</i>
+      <span className="sb-av-right">{clip ? <span className="sb-av-status is-clip" title={`An illustration of ${entry.of}: comment on it here; its comments stay with it whatever variation plays`}>Illustration · {entry.of}</span> : <span className={`sb-av-status is-${entry.status.id}`}>{entry.status.label}</span>}
+        {process.env.NODE_ENV !== 'production' && live && data && !clip && (cut || parts.length > 0) && <ExportAllButton board={board} titles={cut ? [cut.title] : parts.map(p => p.title)} options={cut ? {cut: true} : undefined}/>}
+        {length ? <i className="sb-ftime">{clock(length)}</i> : null}</span>
     </div>
-    {live && data && cut ? <StoryboardRemotionCut entry={entry} cut={cut} edits={data.edits} onTotal={setLength} io={io}/>
+    {live && data && cut ? <StoryboardRemotionCut entry={entry} cut={cut} edits={data.edits} onTotal={setLength} io={io} clip={clip}/>
       : live && data && parts.length ? <Stitched entry={entry} parts={parts} video={data.video} edits={data.edits} onTotal={setLength} io={io}/>
       : <>
         <div className="sb-av-screen" title={error || (data && !parts.length ? 'This board has no videos in its line “Videos” yet.' : '')}>
           <span className="sb-av-big" aria-hidden="true">{Icon.big}</span>
-          {(error || (data && !parts.length) || (live && !data)) && <span className="sb-av-wait">{error || (data && !parts.length ? 'No videos in its line “Videos” yet' : 'Getting ready…')}</span>}
+          {(error || (data && !parts.length) || (live && !data)) && <span className="sb-av-wait">{error || (data && entry.film ? 'Pick one of its Remotion variations (Variations, in the inspector)' : data && !parts.length ? 'No videos in its line “Videos” yet' : 'Getting ready…')}</span>}
         </div>
         <div className="sb-pl-bar sb-av-controls" style={{marginTop: ALL_LAYOUT.barGap, height: ALL_LAYOUT.bar}}>
           <button type="button" className="sb-pl-play" disabled aria-label="Play the video">{Icon.big}</button>
@@ -327,8 +343,9 @@ const Cell = memo(function Cell({cell, live, load, stamp, data, selected, shared
 
 // `menu`: the board menu (Storyboard.jsx `menuOf`), `load`: what the board reads a board's saved edits with (`loadSaved`: the file, else this browser's copy), `change(board, fn)`: what it changes
 // a board's saved edits with (`changeBoard`: reads the file, applies `fn`, saves it; -> {rev, edits}).
-export default function StoryboardAllVideos({menu, load, change}) {
-  const groups = useMemo(() => stitchedGroups(), []), layout = useMemo(() => layoutAll(groups), [groups]);
+export default function StoryboardAllVideos({menu, load, change, page = ALL_PAGE}) {
+  const pageId = page.id, selectedKey = pageId === ALL_VIDEOS ? SELECTED_KEY : `storyboard:${pageId}:selected`; // (`page`: this page or another page of videos, Website videos: lib/storyboardWebsiteVideos.mjs)
+  const groups = useMemo(() => page.groups(), [page]), layout = useMemo(() => layoutAll(groups), [groups]);
   const all = useMemo(() => groups.flatMap(g => g.entries), [groups]), finals = all.filter(e => e.status.id === 'final').length;
   const [stamp, setStamp] = useState(0);
   useEffect(() => {
@@ -382,14 +399,15 @@ export default function StoryboardAllVideos({menu, load, change}) {
   const select = useCallback(board => {
     setSelected(board);
     setPinSel(null);
-    try { if (board) localStorage.setItem(SELECTED_KEY, board); else localStorage.removeItem(SELECTED_KEY); } catch {}
-  }, []);
-  useEffect(() => { try { const kept = localStorage.getItem(SELECTED_KEY); if (all.some(e => e.board === kept)) setSelected(kept); } catch {} }, [all]);
+    try { if (board) localStorage.setItem(selectedKey, board); else localStorage.removeItem(selectedKey); } catch {}
+  }, [selectedKey]);
+  useEffect(() => { try { const kept = localStorage.getItem(selectedKey); if (all.some(e => e.board === kept)) setSelected(kept); } catch {} }, [all, selectedKey]);
   // The video selected and all its comments, for the sidebar
   const chosen = all.find(e => e.board === selected) ?? null, chosenData = selected ? store[selected] ?? null : null, chosenEdits = chosenData?.edits;
   const chosenIsCut = !!playingCutOf(selected, chosenEdits); // (its Remotion cut plays: one part, the cut, with its own comments)
-  const chosenParts = useMemo(() => (chosenIsCut ? [cutPartOf(selected)] : chosenData ? partsOf(selected, chosenData.video, chosenEdits) : []), [chosenIsCut, selected, chosenData?.video, chosenEdits?.lines, chosenEdits?.copies, chosenEdits?.rows, chosenEdits?.deleted]); // eslint-disable-line react-hooks/exhaustive-deps
-  const rows = useMemo(() => stitchedComments(chosenParts, chosenEdits), [chosenParts, chosenEdits?.comments, chosenEdits?.variations]); // (the comments of the variation that plays) // eslint-disable-line react-hooks/exhaustive-deps
+  const chosenParts = useMemo(() => (chosenIsCut ? [cutPartOf(selected), ...illustrationsOf(selected).map(c => illustrationPart(chosen?.name ?? selected, c))] : chosenData && !chosen?.film ? partsOf(selected, chosenData.video, chosenEdits) : []), [chosenIsCut, chosen?.film, selected, chosenData?.video, chosenEdits?.lines, chosenEdits?.copies, chosenEdits?.rows, chosenEdits?.deleted]); // eslint-disable-line react-hooks/exhaustive-deps
+  // (an illustration's comments are numbered by themselves, as its own pins are: 1, 2 ... on each illustration; the film's run through the film)
+  const rows = useMemo(() => { const seen = {}; return stitchedComments(chosenParts, chosenEdits).map(r => (isIllustrationPart(r.part.id) ? {...r, number: (seen[r.part.id] = (seen[r.part.id] ?? 0) + 1)} : r)); }, [chosenParts, chosenEdits?.comments, chosenEdits?.variations]); // (the comments of the variation that plays) // eslint-disable-line react-hooks/exhaustive-deps
   const [timing, setTiming] = useState({}), videos = useRef(new Map());                               // board -> {a part's id: the second of the whole video it begins at}; board -> what stops it on a comment
   const onTiming = useCallback((board, starts) => setTiming(t => ({...t, [board]: starts})), []);
   useEffect(() => { document.querySelector('.sb-av-cm.is-on')?.scrollIntoView({block: 'nearest'}); }, [pinSel?.part, pinSel?.id]); // (a comment picked on the picture: it is seen in the list)
@@ -421,12 +439,12 @@ export default function StoryboardAllVideos({menu, load, change}) {
     return () => watch.disconnect();
   }, []);
   const windowNow = useCallback(() => { const r = viewport.current?.getBoundingClientRect(); return r && r.width > 0 && r.height > 0 ? {w: r.width, h: r.height} : sizeRef.current; }, []);
-  const keepNow = useCallback(() => { if (!opened.current) return; try { localStorage.setItem(viewKey(ALL_VIDEOS), JSON.stringify(keepView(viewRef.current, windowNow()))); } catch {} }, [windowNow]);
+  const keepNow = useCallback(() => { if (!opened.current) return; try { localStorage.setItem(viewKey(pageId), JSON.stringify(keepView(viewRef.current, windowNow()))); } catch {} }, [windowNow, pageId]);
   useEffect(() => { // open where it was looked at (a reload keeps its place), else on the first row: its label and its first two videos
     if (opened.current || size.w < 300) return;
     opened.current = true;
     let kept = null, raw = null;
-    try { raw = localStorage.getItem(viewKey(ALL_VIDEOS)); kept = restoreView(parseView(raw), windowNow(), layout.bounds); } catch {}
+    try { raw = localStorage.getItem(viewKey(pageId)); kept = restoreView(parseView(raw), windowNow(), layout.bounds); } catch {}
     if (kept) { setViewNow(kept); return; }
     lateView.current = raw;
     const first = layout.rows[0], box = union([{x: first.x, y: first.y, w: first.w, h: cellHeight()}, ...layout.cells.filter(c => c.group === first.name).slice(0, 2).map(c => ({x: c.x, y: c.y, w: c.w, h: c.h}))]); // (the first line of videos: its label and its first two)
@@ -469,7 +487,7 @@ export default function StoryboardAllVideos({menu, load, change}) {
     animation.current = requestAnimationFrame(step);
   }, [showView, stopGlide]);
   const middle = () => ({x: sizeRef.current.w / 2, y: sizeRef.current.h / 2});
-  const fitAll = useCallback(() => goTo(fitRect(union([layout.bounds, ...refBoxes(storeRef.current[ALL_VIDEOS]?.edits)]), sizeRef.current, {padding: 50})), [layout, goTo]); // (the references are part of the board)
+  const fitAll = useCallback(() => goTo(fitRect(union([layout.bounds, ...refBoxes(storeRef.current[pageId]?.edits)]), sizeRef.current, {padding: 50})), [layout, goTo, pageId]); // (the references are part of the board)
   const zoomTo = useCallback(zoom => glideTo(() => zoom, middle()), [glideTo]);
   const zoomStep = useCallback(dir => glideTo(z => stepZoom(z, dir), middle()), [glideTo]);
   const focusCell = useCallback(cell => goTo(fitRect({x: cell.x, y: cell.y, w: cell.w, h: cell.h}, sizeRef.current, {padding: 70, maxZoom: 0.9})), [goTo]);
@@ -490,11 +508,11 @@ export default function StoryboardAllVideos({menu, load, change}) {
   // ---- References: a file put on this canvas stays where it was put, a blank space too, any kind of file (lib/storyboardRefs.mjs). This page's own are kept like a board's, in content/storyboard/all-videos.json. ----
   const [refSel, setRefSel] = useState(null), refSelRef = useRef(null), pointerAt = useRef(null), freeRef = useRef(true);
   refSelRef.current = refSel; freeRef.current = tool === 'move' && !space;
-  const refsIn = !!store[ALL_VIDEOS];
-  useEffect(() => { load(ALL_VIDEOS).then(saved => setBoardData(ALL_VIDEOS, {edits: saved.edits, rev: saved.file ? saved.rev : null})).catch(() => setNote('The references of this page could not be read.')); }, [load, setBoardData]);
+  const refsIn = !!store[pageId];
+  useEffect(() => { load(pageId).then(saved => setBoardData(pageId, {edits: saved.edits, rev: saved.file ? saved.rev : null})).catch(() => setNote('The references of this page could not be read.')); }, [load, setBoardData, pageId]);
   useEffect(() => { // (a view kept by a reference far from the videos: the references are known only once they are read)
     if (!refsIn || !opened.current) return;
-    const raw = lateView.current, boxes = refBoxes(storeRef.current[ALL_VIDEOS]?.edits);
+    const raw = lateView.current, boxes = refBoxes(storeRef.current[pageId]?.edits);
     lateView.current = null;
     const kept = raw && boxes.length ? restoreView(parseView(raw), windowNow(), union(boxes)) : null;
     if (kept) setViewNow(kept);
@@ -504,11 +522,11 @@ export default function StoryboardAllVideos({menu, load, change}) {
   const addReferences = useCallback(async (files, at) => {
     setNote(`Adding ${files.length > 1 ? `${files.length} files` : files[0].name || 'the file'}…`);
     const {made, failed} = await makeRefs(files, at, viewRef.current.zoom);
-    if (made.length) { apply(ALL_VIDEOS, e => addRefs(e, made)); pickRef(made.at(-1).id); }
+    if (made.length) { apply(pageId, e => addRefs(e, made)); pickRef(made.at(-1).id); }
     setNote(failed.length ? `Not added: ${failed[0]}` : '');
-  }, [apply, pickRef]);
-  const moveRef = useCallback((id, box) => apply(ALL_VIDEOS, e => changeRef(e, id, box)), [apply]);
-  const deleteRef = useCallback(id => { apply(ALL_VIDEOS, e => removeRef(e, id)); setRefSel(null); }, [apply]);
+  }, [apply, pickRef, pageId]);
+  const moveRef = useCallback((id, box) => apply(pageId, e => changeRef(e, id, box)), [apply, pageId]);
+  const deleteRef = useCallback(id => { apply(pageId, e => removeRef(e, id)); setRefSel(null); }, [apply, pageId]);
   const refZoom = useCallback(() => viewRef.current.zoom, []), refFree = useCallback(() => freeRef.current, []);
   const refMenu = useCallback((event, item) => setCtx({x: event.clientX, y: event.clientY, ref: item}), []);
   const onDragOver = event => { if ([...event.dataTransfer.types].includes('Files')) { event.preventDefault(); event.dataTransfer.dropEffect = 'copy'; } };
@@ -516,12 +534,12 @@ export default function StoryboardAllVideos({menu, load, change}) {
     if (![...event.dataTransfer.types].includes('Files')) return;
     event.preventDefault();
     const files = [...event.dataTransfer.files];
-    if (files.length && storeRef.current[ALL_VIDEOS]) addReferences(files, worldAt(event.clientX, event.clientY));
+    if (files.length && storeRef.current[pageId]) addReferences(files, worldAt(event.clientX, event.clientY));
   };
   useEffect(() => { // (a file pasted: where the pointer is, else in the middle of the window)
     const paste = event => {
       const files = [...(event.clipboardData?.files ?? [])], spot = pointerAt.current;
-      if (!files.length || event.target?.closest?.('input, textarea, [contenteditable]') || !storeRef.current[ALL_VIDEOS]) return;
+      if (!files.length || event.target?.closest?.('input, textarea, [contenteditable]') || !storeRef.current[pageId]) return;
       event.preventDefault();
       addReferences(files, spot ? worldAt(spot.x, spot.y) : toWorld(viewRef.current, {x: sizeRef.current.w / 2, y: sizeRef.current.h / 2}));
     };
@@ -597,25 +615,28 @@ export default function StoryboardAllVideos({menu, load, change}) {
   const liveBoards = useMemo(() => {
     if (view.zoom < LIVE_ZOOM) return new Set();
     const seen = visibleWorld(view, size, LIVE_MARGIN);
-    return new Set(layout.cells.filter(c => intersects({x: c.x, y: c.y, w: c.w, h: c.h}, seen)).map(c => c.entry.board));
+    return new Set(layout.cells.filter(c => intersects({x: c.x, y: c.y, w: c.w, h: c.h}, seen)).map(c => c.id)); // (by cell: a film's is its board; an illustration's its own)
   }, [view, size, layout]);
   const zoomPct = `${Math.round(view.zoom * 100)}%`, cursor = panning ? 'grabbing' : tool === 'hand' || space ? 'grab' : 'default';
 
   // A comment clicked in the list: the video stops on it, on screen, and it is picked
   const goToComment = ({part, comment}) => {
-    videos.current.get(selected)?.(part.id, comment.at);
+    (videos.current.get(`${selected}#${part.id}`) ?? videos.current.get(selected))?.(part.id, comment.at); // (an illustration's comment: its own clip stops on it)
     setPinSel({board: selected, title: part.title, part: part.id, name: chosen.name, id: comment.id});
-    const cell = layout.cells.find(c => c.entry.board === selected);
+    const cell = layout.cells.find(c => c.entry.board === selected && (isIllustrationPart(part.id) ? `ill-${c.entry.clip?.id}` === part.id : !c.entry.clip));
     if (cell && !intersects({x: cell.x, y: cell.y, w: cell.w, h: cell.h}, visibleWorld(viewRef.current, sizeRef.current))) focusCell(cell);
   };
   // The inspector of a selected video shows its comments or its variations (the user, 2026-11-03: "variations should show up on the right side inspector with dropdown between comments/the variations")
   const [side, setSide] = useState('comments');
-  useEffect(() => { try { const kept = localStorage.getItem(SIDE_KEY); if (kept === 'variations' || kept === 'titles') setSide(kept); } catch {} }, []);
+  // (the Voices list: the samples' index, the sample playing, the voice being put to use, what each film was given here)
+  const [voices, setVoices] = useState(null), [playingVoice, setPlayingVoice] = useState(null), [voiceBusy, setVoiceBusy] = useState(null), [voiceNote, setVoiceNote] = useState(''), [voiceUsed, setVoiceUsed] = useState({}), sampleEl = useRef(null);
+  useEffect(() => { if (side !== 'voices' || voices) return; fetch('/voice-samples/index.json').then(r => (r.ok ? r.json() : {voices: []})).then(d => setVoices(d.voices ?? [])).catch(() => setVoices([])); }, [side, voices]);
+  useEffect(() => { try { const kept = localStorage.getItem(SIDE_KEY); if (kept === 'variations' || kept === 'titles' || kept === 'voices') setSide(kept); } catch {} }, []);
   const pickSide = value => { setSide(value); if (value !== 'comments') setPinSel(null); try { localStorage.setItem(SIDE_KEY, value); } catch {} };
   // The titles of the cut that plays (the user, 2026-11-14): Increased Efficiency's cuts that are drawn with a voice (lib/remotion/cutTitles.mjs `titlesCut`)
   const cutNow = chosenIsCut ? playingCutOf(selected, chosenEdits) : null, titlesCutNow = !!cutNow && titlesCut(selected, cutNow.layout);
   const sideHead = (small, shown) => <div className="sb-side-head">
-    <div className="sb-av-side-row"><b>{chosen.name}</b><select className="sb-av-side-pick" value={shown} onChange={e => pickSide(e.target.value)} aria-label="What the inspector shows"><option value="comments">Comments</option><option value="variations">Variations</option>{titlesCutNow && <option value="titles">Titles</option>}</select></div>
+    <div className="sb-av-side-row"><b>{chosen.name}</b><select className="sb-av-side-pick" value={shown} onChange={e => pickSide(e.target.value)} aria-label="What the inspector shows"><option value="comments">Comments</option><option value="variations">Variations</option>{titlesCutNow && <option value="titles">Titles</option>}{titlesCutNow && <option value="voices">Voices</option>}</select></div>
     <small>{small}</small>
   </div>;
   // The variations of the video selected (lib/storyboardVariations.mjs): the one that plays is picked (it plays everywhere: here, on its board, in the video editor, in an export), one is added with a look, or deleted.
@@ -647,14 +668,50 @@ export default function StoryboardAllVideos({menu, load, change}) {
         {rows.map(r => { const {part, comment: c, number} = r, on = pinSel?.part === part.id && pinSel?.id === c.id, begins = starts?.[part.id]; return <button key={`${part.id}:${c.id}`} type="button" className={`sb-av-cm${on ? ' is-on' : ''}${c.done ? ' is-done' : ''}`} onClick={() => goToComment(r)} title="Go to this comment on the video" aria-pressed={on}>
           <i className="sb-av-cm-pin">{number}</i>
           <span className="sb-av-cm-text">{c.text.trim() || 'No words yet'}</span>
-          <time>{begins == null ? '' : clock(begins + c.at)}</time>
+          <time>{begins == null ? (isIllustrationPart(part.id) ? part.title.split(' · Illustration · ')[1] ?? '' : '') : clock(begins + c.at)}</time>{/* (an illustration's comment: which illustration, in place of the film's second) */}
         </button>; })}
       </div>}
       {chosenData && !rows.length && <p className="sb-side-note sb-av-empty">Press C, then click on the video to put a comment there.</p>}
       {pinSel && <CommentPanel comment={row?.comment ?? null} number={row?.number ?? 0} total={rows.length} offset={starts?.[pinSel.part] ?? 0} byScene ops={edit}
-        {...(pinSel.part === CUT_PART ? {onSeek: t => videos.current.get(pinSel.board)?.(pinSel.part, t), seekLabel: 'Go to its second', seekTitle: 'The Remotion cut stops on the second of this comment'} // (a Remotion cut has no video editor)
+        {...(pinSel.part === CUT_PART || isIllustrationPart(pinSel.part) ? {onSeek: t => (videos.current.get(`${pinSel.board}#${pinSel.part}`) ?? videos.current.get(pinSel.board))?.(pinSel.part, t), seekLabel: 'Go to its second', seekTitle: 'The Remotion cut stops on the second of this comment'} // (a Remotion cut has no video editor)
           : {onSeek: t => openInBoard(pinSel.board, pinSel.part, t), seekLabel: 'Open in the video editor', seekTitle: "Open its board's video editor at the second of this comment (a new tab)"})}
         onDelete={() => { ops.removeIn(pinSel.board, pinSel.title, pinSel.id); setPinSel(null); }}/>}
+    </>;
+  };
+  // THE VOICES (the user, 2026-12-02: "give me different voices with samples to the right side", "make it possible to choose and use it for next generations"; written, NOT
+  // tested): the candidate narrators (public/voice-samples/index.json, made by `node scripts/voice-samples.mjs`: each says the film's first lines), each with a play button and
+  // USE: the voice becomes the selected film's narrator (app/api/storyboard/voice-use: lib/remotion/filmVoices.mjs is rewritten, so everything generated from then on is in
+  // it, and the film's lines are made in it right away, about a minute). The one the film has now is marked
+  const playSample = v => {
+    const a = sampleEl.current ?? (sampleEl.current = new Audio());
+    if (playingVoice === v.id) { a.pause(); setPlayingVoice(null); return; }
+    a.src = v.file; a.onended = () => setPlayingVoice(null); a.play().then(() => setPlayingVoice(v.id)).catch(() => setPlayingVoice(null));
+  };
+  const useVoice = async v => {
+    if (voiceBusy) return;
+    setVoiceBusy(v.id); setVoiceNote(`Making ${chosen.name}'s voice with ${v.name}: about a minute…`);
+    try {
+      const res = await fetch('/api/storyboard/voice-use', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({board: selected, voice: {id: v.voice, name: v.name}})});
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(out.error || `It could not be used (${res.status}).`);
+      setVoiceUsed(u => ({...u, [selected]: v.voice}));
+      setVoiceNote(`${v.name} is ${chosen.name}'s narrator: ${out.made} lines made. Reload the page to hear the film in it.`);
+    } catch (error) { setVoiceNote(error.message || 'It could not be used.'); }
+    setVoiceBusy(null);
+  };
+  const voicesPanel = () => {
+    const now = voiceUsed[selected] ?? (cutNow ? voiceFor(cutNow.make(cutWordsOf(chosenEdits, cutNow.id), {layout: cutNow.layout}).voiceKey).id : null);
+    return <>
+      {sideHead(!voices ? 'Getting the samples…' : `${voices.length} voices · press play to listen`, 'voices')}
+      {voices && <div className="sb-av-voices">
+        {voices.map(v => <div key={v.id} className={`sb-av-voice${v.voice === now ? ' is-on' : ''}`}>
+          <button type="button" className="sb-av-voice-play" onClick={() => playSample(v)} aria-label={playingVoice === v.id ? `Stop ${v.name}` : `Play ${v.name}'s sample`} title="Play its sample: the film's first lines">{playingVoice === v.id ? '❚❚' : '▶'}</button>
+          <span><b>{v.name}{v.voice === now ? ' · in use' : ''}</b><small>{v.about}</small></span>
+          {process.env.NODE_ENV !== 'production' && v.voice !== now && <button type="button" className="sb-av-voice-use" disabled={!!voiceBusy} onClick={() => useVoice(v)} title={`Make ${v.name} the narrator of ${chosen.name}: its lines are made in this voice now (about a minute), and everything generated later is in it`}>{voiceBusy === v.id ? 'Making…' : 'Use'}</button>}
+        </div>)}
+      </div>}
+      {voiceNote && <p className="sb-side-note">{voiceNote}</p>}
+      <p className="sb-side-note sb-av-vars-note">Each sample says this film's first lines. Use makes that voice the film's narrator: its lines are made again now, and every line generated later is in it. More voices: scripts/voice-samples.mjs.</p>
     </>;
   };
   // The Titles: every title of the cut in the order it plays, one more added at the end, the voice made for them
@@ -668,7 +725,7 @@ export default function StoryboardAllVideos({menu, load, change}) {
     <div className="sb-float sb-float--left">
       <Link href="/" className="sb-back" aria-label="Home">←</Link>
       <span className="sb-name">Storyboard</span>
-      <select className="sb-video" value={ALL_VIDEOS} onChange={e => { window.location.search = `?video=${e.target.value}`; }} aria-label="Board">{[...menu.groups.map(g => <optgroup key={g.name} label={g.name}>{g.boards.map(v => <option key={v.id} value={v.id}>{v.name}</option>)}</optgroup>), ...menu.rest.map(v => <option key={v.id} value={v.id}>{v.name}</option>)]}</select>
+      <select className="sb-video" value={pageId} onChange={e => { window.location.search = `?video=${e.target.value}`; }} aria-label="Board">{[...menu.groups.map(g => <optgroup key={g.name} label={g.name}>{g.boards.map(v => <option key={v.id} value={v.id}>{v.name}</option>)}</optgroup>), ...menu.rest.map(v => <option key={v.id} value={v.id}>{v.name}</option>)]}</select>
     </div>
     <div className="sb-float sb-float--right">
       <span className="sb-status" role="status">{note}</span>
@@ -677,16 +734,16 @@ export default function StoryboardAllVideos({menu, load, change}) {
     <div ref={viewport} className="sb-viewport" style={{cursor}} onPointerDownCapture={onPointerDownCapture} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp} onPointerLeave={() => { pointerAt.current = null; }} onDragOver={onDragOver} onDrop={onDrop}>
       <div ref={worldRef} className={`sb-world${view.zoom < 0.12 ? ' is-far' : ''}`} style={{transform: `translate(${viewRef.current.x}px,${viewRef.current.y}px) scale(${viewRef.current.zoom})`, '--sb-inv': 1 / view.zoom}}>
         {layout.rows.map(row => <div key={row.name} className="sb-section" style={{left: row.x, top: row.y, width: row.w, height: row.h}}><span>{row.name}</span></div>)}
-        {layout.cells.map(cell => <Cell key={cell.entry.board} cell={cell} live={liveBoards.has(cell.entry.board) || selected === cell.entry.board} load={load} stamp={stamp} data={store[cell.entry.board] ?? null} selected={selected === cell.entry.board} shared={shared}/>)}
-        <StoryboardRefs items={refsOf(store[ALL_VIDEOS]?.edits)} picked={refSel} zoom={view.zoom} zoomNow={refZoom} free={refFree} onPick={pickRef} onChange={moveRef} onMenu={refMenu}/>
+        {layout.cells.map(cell => <Cell key={cell.id} cell={cell} live={liveBoards.has(cell.id) || (!cell.entry.clip && selected === cell.entry.board)} load={load} stamp={stamp} data={store[cell.entry.board] ?? null} selected={selected === cell.entry.board} shared={shared}/>)}
+        <StoryboardRefs items={refsOf(store[pageId]?.edits)} picked={refSel} zoom={view.zoom} zoomNow={refZoom} free={refFree} onPick={pickRef} onChange={moveRef} onMenu={refMenu}/>
       </div>
     </div>
     <aside className="sb-side" data-sb-ui="" aria-label="Videos">
       {textEd && !pinSel ? <>
         <div className="sb-side-head"><b>{textEd.title}</b><small>Retyping a text in this video · Esc leaves</small></div>
         <TextFields key={textEd.title} edit={textEd}/>
-      </> : chosen ? (side === 'titles' && titlesCutNow && !pinSel ? titlesPanel() : side === 'variations' && !pinSel ? variationsPanel() : commentsPanel()) : <>
-        <div className="sb-side-head"><b>{ALL_VIDEOS_NAME}</b><small>{all.length} videos · {finals} Final · {all.length - finals} In progress</small></div>
+      </> : chosen ? (side === 'voices' && titlesCutNow && !pinSel ? voicesPanel() : side === 'titles' && titlesCutNow && !pinSel ? titlesPanel() : side === 'variations' && !pinSel ? variationsPanel() : commentsPanel()) : <>
+        <div className="sb-side-head"><b>{page.name}</b><small>{all.length} videos · {finals} Final · {all.length - finals} In progress</small></div>
         {groups.map(g => <div key={g.name} className="sb-av-list">
           <h4>{g.name}</h4>
           {g.entries.map(e => { const cell = layout.cells.find(c => c.entry.board === e.board); return <button key={e.board} type="button" className="sb-av-item" onClick={() => cell && focusCell(cell)} title={`${e.name}: ${e.status.label}. Click to go to it.`}><i className={`sb-av-dot is-${e.status.id}`}/><span>{e.name}</span></button>; })}
@@ -707,10 +764,12 @@ export default function StoryboardAllVideos({menu, load, change}) {
         <button type="button" role="menuitem" onClick={() => { deleteRef(r.id); setCtx(null); }}>Delete <kbd>Del</kbd></button>
       </>)(ctx.ref) : ctx.video?.cut ? (m => <>
         <button type="button" role="menuitem" disabled={!m.point} onClick={() => { addCommentHere(m); setCtx(null); }} title={m.point ? 'A pin on the picture where you right-clicked, at the second the video is on' : 'Right-click on the picture to put a comment there'}>Add a comment here <kbd>at {clock(m.at)}</kbd></button>
+        {!m.clip && <>
         <hr/>
         {process.env.NODE_ENV !== 'production' && <ExportMenuItem board={m.board} title={m.part.title} options={{cut: true}} text="Export as MP4" onStart={() => { setNote('Rendering the film with Remotion: it is downloaded when it is done (a few minutes)'); setCtx(null); }}/>}
         <button type="button" role="menuitem" onClick={() => { try { navigator.clipboard.writeText(renderCommandOf(m.board, store[m.board]?.edits)).catch(() => {}); } catch {} setNote('The render command of the Remotion cut is copied: run it in a terminal'); setCtx(null); }} title={renderCommandOf(m.board, store[m.board]?.edits) ?? ''}>Copy the render command <kbd>MP4</kbd></button>
-        <button type="button" role="menuitem" onClick={() => { window.open(`/storyboard?video=${encodeURIComponent(m.board)}`, '_blank', 'noopener'); setCtx(null); }} title="Opens the board this video is made from (a new tab)">Open its board <kbd>new tab</kbd></button>
+        {!all.find(e => e.board === m.board)?.film && <button type="button" role="menuitem" onClick={() => { window.open(`/storyboard?video=${encodeURIComponent(m.board)}`, '_blank', 'noopener'); setCtx(null); }} title="Opens the board this video is made from (a new tab)">Open its board <kbd>new tab</kbd></button>}{/* (a film only, a video of Website videos: it has no board of slides) */}
+        </>}
       </>)(ctx.video) : ctx.video ? (m => <>
         <button type="button" role="menuitem" onClick={() => { openInBoard(m.board, m.part.id, m.at); setCtx(null); }} title="Opens this part in its board's video editor, at this second (a new tab)">Open in video editor <kbd>at {clock(m.at)}</kbd></button>
         <button type="button" role="menuitem" disabled={!m.point} onClick={() => { addCommentHere(m); setCtx(null); }} title={m.point ? 'A pin on the picture where you right-clicked, at the second the video is on' : 'Right-click on the picture to put a comment there'}>Add a comment here <kbd>at {clock(m.at)}</kbd></button>
@@ -718,7 +777,7 @@ export default function StoryboardAllVideos({menu, load, change}) {
         {process.env.NODE_ENV !== 'production' && <ExportMenuItem board={m.board} title={m.part.title} text="Export this part as MP4" onStart={() => setCtx(null)}/>}
         <button type="button" role="menuitem" onClick={() => { window.open(`/storyboard?video=${encodeURIComponent(m.board)}`, '_blank', 'noopener'); setCtx(null); }} title="Opens the board this video is made on (a new tab): its videos are duplicated, deleted and edited there">Open its board <kbd>new tab</kbd></button>
       </>)(ctx.video) : (p => <>
-        <button type="button" role="menuitem" disabled={!found || p.part.id === CUT_PART} onClick={() => { openInBoard(p.board, p.part.id, found.at); setCtx(null); }}>Open in video editor <kbd>at its second</kbd></button>
+        <button type="button" role="menuitem" disabled={!found || p.part.id === CUT_PART || isIllustrationPart(p.part.id)} onClick={() => { openInBoard(p.board, p.part.id, found.at); setCtx(null); }}>Open in video editor <kbd>at its second</kbd></button>
         <button type="button" role="menuitem" disabled={!found} onClick={() => { ops.changeIn(p.board, p.part.title, p.c.id, {done: !found.done}); setCtx(null); }}>{found?.done ? 'Mark as not done' : 'Mark as done'}</button>
         <hr/>
         <button type="button" role="menuitem" onClick={() => { ops.removeIn(p.board, p.part.title, p.c.id); setPinSel(null); setCtx(null); }}>Delete the comment <kbd>Del</kbd></button>

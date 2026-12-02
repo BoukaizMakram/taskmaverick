@@ -9,10 +9,12 @@
 // components/remotion/PlanningCut.css).
 import {useLayoutEffect, useMemo, useRef} from 'react';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
-import {CutFrame} from './CutParts';
+import {CutFrame, MobileBox} from './CutParts';
+import {PlanningCard} from './PlanningCard';
 import PlanningStage from '../sections/PlanningStage';
 import {BOARD, makePlanningCut} from '@/lib/remotion/planningCut.mjs';
 import {OUT, POP, clamp, mix} from '@/lib/remotion/cutCore.mjs';
+import {isMobile} from '@/lib/remotion/mobileCore.mjs';
 import '../EfficiencyStoryDemo.css';       // (the films' shared pieces the sections' art leans on, as components/sections/SectionStage.jsx imports them)
 import '../ImprovedQualityDemo.css';
 import '../ImprovedQualityV2Demo.css';
@@ -62,15 +64,31 @@ function RowPop({open}) {
   return <i ref={me} hidden/>;
 }
 
+// THE MOBILE FILM (a vertical picture; the user, 2026-11-23: "a view that doesn't zoom in and zoom out whatsoever", "use the vertical space instead of just using the horizontal one",
+// "all dashboard have a smaller version where we use vertical space more ... clean and clear", "don't scroll down in mobile in dashboard since we have the vertical space", "first
+// show a desktop with the dashboard view then morph it into something smaller that has what we need"; written, NOT looked at). The film is laid out in the mobile stage (`MobileBox`:
+// the camera looks at that box and never moves). Its ONE page is its smaller self there (components/remotion/PlanningCard.jsx): the page itself whole on a monitor for the first
+// second after it comes in, then a white card as wide as the stage with the names and only the hours the film is about. It is never scrolled (the plan's scroll to the team is the
+// horizontal film's: the card shows 13 rows, all the film opens fits in them) and nothing moves it: rows fold open where they are, by the plan's own numbers. The plan is the
+// horizontal film's: the same seconds, words, outlines and cursor, which find their targets in the card.
+// THE HOURS THE CARD SHOWS: [{at: the plan's second, hours}], one window for the whole film: 09:00 AM to 04:00 PM, the hours the story's missions are scheduled at (the Opening
+// Checklist's two set times, 10 and 4; three runs of the Restroom Cleaning that recurs every three hours, 9, 12 and 3; the other team's own two, 10 and 4), in eight columns of
+// 70 px. The user's picture of a timeline card has six (07:00 AM to 12:00 PM); with six the mission at set times would show one of its two times and the one that recurs two of its
+// runs. To have the picture's six: `[{at: -Infinity, hours: [7, 8, 9, 10, 11, 12]}]`. A second entry changes the hours at that second, with a short fade of the hours only.
+const HOURS_SHOWN = [{at: -Infinity, hours: [9, 10, 11, 12, 13, 14, 15, 16]}];
+
 export default function PlanningCut({words = null, hide = null, layout = null}) { // (`layout`: the variation's; 'narrator': the same film with the narrator's voice)
-  const frame = useCurrentFrame(), {fps} = useVideoConfig(), t = frame / fps, stage = useRef(null);
-  const cut = useMemo(() => makePlanningCut(words ?? undefined, {layout}), [words, layout]);
+  const frame = useCurrentFrame(), config = useVideoConfig(), {fps} = config, stage = useRef(null), mobile = isMobile(config); // (a portrait picture: the mobile film, lib/remotion/mobileCore.mjs)
+  const cut = useMemo(() => makePlanningCut(words ?? undefined, {layout}), [words, layout]), t = cut.planAt ? cut.planAt(frame / fps) : frame / fps;
   const s = cut.stateAt(t);
+  const page = <PlanningStage state={{unit: s.unit, ops: s.ops, kitchen: s.kitchen}} bare={BOARD}/>;
   return <CutFrame cut={cut} t={t} hide={hide} stage={stage}>
+    {mobile && <MobileBox/>}
     <div className="rc-pl-page" data-rc-pl="page" data-cut-part="Page">
-      <PlanningStage state={{unit: s.unit, ops: s.ops, kitchen: s.kitchen}} bare={BOARD}/>
-      <RowPop open={s}/>
-      <ListScroll scroll={s.scroll}/>
+      {/* (the mobile film: the card, with the page itself as its desktop, by the seconds since the board came in; its rows come in and fold by the card's own styles, and it is not scrolled) */}
+      {mobile ? <PlanningCard state={s} t={t} age={cut.since ? cut.since(t, cut.B.board) : t - cut.B.board} shows={HOURS_SHOWN}>{page}</PlanningCard> : page}
+      {!mobile && <RowPop open={s}/>}
+      {!mobile && <ListScroll scroll={s.scroll}/>}
     </div>
   </CutFrame>;
 }

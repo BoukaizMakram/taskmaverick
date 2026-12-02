@@ -18,13 +18,40 @@
 .sec-ac-cert footer .is-expired small, .sec-ac-cert footer .is-expired b { color:#bd1f59; }
 .sec-ac-seal { display:none; }
 
+/* ---- the certificate as the product draws it (the user's picture, 2026-11-18; 953 x 537 there, 560 x 316 here): a white rounded card, the logo and CERTIFICATE with its state at
+   the right, the title, who it is issued to, the strip (Term, Issued, Expires, Days Left) and the issuer's pictures down the right side (the picture's own panel). The paper above
+   is no longer drawn: its rules stay for the boards captured with it ---- */
+.sec-ac-card { position:relative; width:560px; height:316px; filter:drop-shadow(0 22px 30px rgb(21 39 54 / 28%)); font-family:var(--font-montserrat),sans-serif; color:#111; }
+.sec-ac-card-face { position:absolute; inset:0; display:flex; box-sizing:border-box; border:2px solid #e0e5e8; border-radius:18px; background:#fff; overflow:hidden; }
+.sec-ac-card-main { position:relative; flex:1 1 auto; min-width:0; }
+.sec-ac-card-side { flex:0 0 166px; background:#8fc6d8 url('/storyboard-art/certificate-side.png') center / cover no-repeat; }
+.sec-ac-card header { position:absolute; left:18px; right:12px; top:30px; display:flex; align-items:center; height:24px; }
+.sec-ac-card header img { display:block; width:22px; height:22px; margin-right:8px; }
+.sec-ac-card header > b { font-size:17.5px; font-weight:600; letter-spacing:.07em; color:#111; }
+.sec-ac-card-state { display:flex; align-items:center; gap:9px; margin-left:auto; font-size:17.5px; font-weight:700; color:#00943f; }
+.sec-ac-card-state i { width:15px; height:15px; border-radius:50%; background:currentColor; }
+.sec-ac-card h2 { position:absolute; left:14px; right:14px; top:114px; margin:0; font-size:21px; font-weight:500; line-height:30px; text-align:center; white-space:nowrap; color:#111; }
+.sec-ac-card-to { position:absolute; left:24px; right:26px; top:199px; display:flex; align-items:baseline; justify-content:space-between; margin:0; }
+.sec-ac-card-to span { font-size:14px; font-weight:400; color:#111; }
+.sec-ac-card-to b { font-size:20px; font-weight:600; color:#111; }
+.sec-ac-card footer { position:absolute; left:8px; right:10px; bottom:14px; display:flex; align-items:stretch; height:64px; padding:10px 0; box-sizing:border-box; border-radius:12px; background:#f6f6f2; }
+.sec-ac-card footer > div { display:flex; flex-direction:column; justify-content:space-between; flex:1 1 0; min-width:0; padding:1px 0 1px 14px; border-left:1px solid #c6cdd2; white-space:nowrap; }
+.sec-ac-card footer > div:first-child { border-left:0; }
+.sec-ac-card footer small { font-size:14px; font-weight:400; line-height:18px; color:#333; }
+.sec-ac-card footer b { font-size:14px; font-weight:400; line-height:18px; color:#111; }
+.sec-ac-card footer .is-left { align-items:center; padding-left:0; }
+.sec-ac-card footer .is-left small, .sec-ac-card footer .is-left b { font-weight:700; color:#007a33; }
+.sec-ac-card.is-expired .sec-ac-card-state, .sec-ac-card.is-expired footer .is-expires small, .sec-ac-card.is-expired footer .is-expires b,
+.sec-ac-card.is-expired footer .is-left small, .sec-ac-card.is-expired footer .is-left b { color:#bd1f59; }
+.sec-ac-card.is-expired footer .is-expires b { font-weight:700; }
+
 /* the check (kept) and the X (expired) the diagram puts on the certificate and beside the course */
 .sec-ac-badge { position:absolute; right:-20px; top:-20px; z-index:3; display:grid; place-items:center; width:58px; height:58px; border-radius:50%; border:4px solid #fff; box-sizing:border-box; box-shadow:0 6px 16px rgb(0 0 0 / 22%); }
 .sec-ac-badge svg { width:30px; height:30px; }
 .sec-ac-badge.is-ok { background:#1f9d55; }
 .sec-ac-badge.is-x { background:#bd1f59; }
-.sec-ac-cert > .sec-ac-badge { right:-44px; top:-44px; width:122px; height:122px; border-width:8px; }
-.sec-ac-cert > .sec-ac-badge svg { width:64px; height:64px; }
+.sec-ac-cert > .sec-ac-badge, .sec-ac-card > .sec-ac-badge { right:-44px; top:-44px; width:122px; height:122px; border-width:8px; }
+.sec-ac-cert > .sec-ac-badge svg, .sec-ac-card > .sec-ac-badge svg { width:64px; height:64px; }
 
 /* ---- the diagram: one layer, its pieces placed in the group's px, the group centered on the plate ---- */
 .sec-ac-diagram { position:absolute; left:0; top:0; width:1600px; height:900px; pointer-events:none; }
@@ -122,3 +149,75 @@
 .sec-ac-cpipe { top:50%; bottom:-1px; }
 .sec-ac-crow:not(.is-certificate) .sec-ac-dot { display:none; }
 .sec-ac-dot { display:inline-block; }
+/* (a course that has expired says so in its Status, with the list's gray dot: the film's page, CertsPage `s.live`; the user's comments of 2026-11-22) */
+.sec-ac-crow:not(.is-certificate) .sec-ac-dot.is-shown { display:inline-block; }
+
+/* ---- the dashboard: the product's Certifications list, flat (the user, 2026-11-18: "not grouped"): a row per person's certificate, Name / Type / Status / Expiration Period /
+   Priority / Active Persons / Tag (1110 px in all; FLAT_COLS in CertificationStage.jsx) ---- */
+.sec-ac-crow.is-flat { grid-template-columns:330px 110px 110px 160px 120px 140px 140px; }
+.sec-ac-crow.is-flat > span.is-count { justify-content:center; }
+.sec-ac-crow.is-flat > span.is-late { color:#bd1f59; font-weight:600; }
+.sec-ac-crow.is-flat .sec-ac-dot.is-inactive { background:#c9ced2; }
+.sec-ac-tag { padding:1px 6px; border:1px solid #30363a; border-radius:3px; font-style:normal; font-size:11.5px; line-height:16px; color:#181d1f; }
+/* THE LIST LOOKS LIKE THE PERSONAL BOARD (the user, 2026-11-20: "make it look like personal board with the vertical space the gray above the name etc..."; `.is-board`, the list of
+   `PeopleCerts`; written, NOT looked at): the product's own sizes, the ones measured on its pictures for Automated Coaching's Timeline (automated-coaching.css, `.sec-co-tl`: change
+   both): the top bar 42 (it was 48), the toolbar 46 (52), the header 36 with a gray line over it and the 2 px blue line under it (46, no gray line), every row 37 (42), the blue
+   rectangle round the page's name 2 px (1.5). `.is-full`: the film's page, 1600 px wide a px for a px (FULL_COLS in CertificationStage.jsx) */
+.sec-pl.iq-ow.sec-ac-web.is-board .ow-topbar { height:42px; min-height:42px; border-bottom-color:#dadada; }
+.sec-pl.iq-ow.sec-ac-web.is-board.is-full .ow-topbar { padding:0 18px 0 20px; gap:0; }
+/* (the product's spacing of the top bar's pages needs the film's 1600 px: on the slides' 1110 px page they keep theirs) */
+.sec-pl.iq-ow.sec-ac-web.is-board.is-full .ow-logo { flex:0 0 235px; }
+.sec-pl.iq-ow.sec-ac-web.is-board .ow-logo img { width:140px; }
+.sec-pl.iq-ow.sec-ac-web.is-board.is-full .ow-topbar nav { gap:33px; }
+.sec-pl.iq-ow.sec-ac-web.is-board .ow-topbar nav span { padding:0; line-height:18px; }
+.sec-pl.iq-ow.sec-ac-web.is-board .ow-topbar nav .is-active { border-width:2px; border-radius:6px; padding:2px 6px; margin:0 -8px; }
+.sec-pl.iq-ow.sec-ac-web.is-board .ow-account { gap:11px; }
+.sec-pl.iq-ow.sec-ac-web.is-board .ow-avatar { width:26px; height:26px; }
+.sec-pl.iq-ow.sec-ac-web.is-board .ow-toolbar { min-height:46px; padding:0 10px 0 23px; gap:0 23px; }
+.sec-ac-web.is-board .sec-ac-crow { height:37px; border-bottom-color:#e8eaed; }
+.sec-ac-web.is-board .sec-ac-crow > span { border-right-color:#e8e8e8; }
+.sec-ac-web.is-board .sec-ac-crow.is-head { height:36px; border-top:1px solid #dedede; border-bottom:2px solid #1271b7; }
+.sec-ac-web.is-board .sec-ac-crow.is-head > span { padding:0 7px 0 15px; }
+.sec-ac-web.is-board .sec-ac-tag { padding:2px 4px; border-color:#b0b0b0; border-radius:2px; font-size:10.5px; font-weight:500; line-height:1; }
+.sec-ac-web.is-board.is-full .sec-ac-crow.is-flat { grid-template-columns:470px 150px 150px 230px 160px 200px 240px; }
+
+/* an expired certificate (the user, 2026-11-18: no red X, "a red line on it while graying out"): the card grays out and a red line is drawn across it from its bottom left corner
+   to its top right one, both by --gone (0 to 1; the Remotion cut gives it by the clock, where the X used to pop) */
+.sec-ac-card-face { filter:grayscale(var(--gone, 0)) brightness(calc(1 - .1 * var(--gone, 0))); opacity:calc(1 - .22 * var(--gone, 0)); }
+.sec-ac-card-strike { position:absolute; left:50%; top:50%; z-index:2; width:652px; height:8px; margin:-4px 0 0 -326px; border-radius:4px; background:#e0224e; box-shadow:0 2px 8px rgb(189 31 89 / 35%); opacity:min(1, calc(var(--gone, 0) * 4)); transform:rotate(-29.43deg) scaleX(var(--gone, 0)); transform-origin:50% 50%; pointer-events:none; } /* (turned and drawn about its own middle, the card's middle: from its left end it swung up off the card) */
+
+/* ---- the film's Certifications page (the user's picture of the product, 2026-11-18): 1440 px, a flat list with a Tag column, the first row picked (orange) and its details at the
+   right. The panel is drawn at the product's own size (440 px, 13 px text) and scaled to 300 px of the page from its top right corner ---- */
+.sec-ac-web.is-wide { position:relative; }
+.sec-ac-crow.is-wide { grid-template-columns:300px 100px 95px 150px 100px 160px 130px 105px; }
+.sec-ac-crow.is-wide > span:last-child { border-right:1px solid #ececec; }
+.sec-ac-crow.is-wide .sec-ac-dot.is-inactive { background:#c9ced2; }
+.sec-ac-crow.is-wide.is-picked, .sec-ac-crow.is-wide.is-picked.is-open { background:#fde9d7; border-bottom-color:#f3cfae; box-shadow:inset 0 1px 0 #f3cfae; }
+.sec-ac-side { position:absolute; right:0; top:49px; z-index:5; display:flex; flex-direction:column; width:440px; height:calc((100% - 49px) / .682); box-sizing:border-box; border-left:1px solid #d6d9da; background:#fff; box-shadow:-8px 0 22px rgb(21 39 54 / 14%); transform:scale(.682); transform-origin:100% 0; font-family:var(--font-poppins),sans-serif; font-size:13px; font-weight:400; color:#181d1f; }
+.sec-ac-side > header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:18px 18px 10px; }
+.sec-ac-side > header b { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:17px; font-weight:500; }
+.sec-ac-side-x { flex:none; display:grid; place-items:center; width:20px; height:20px; border:1.5px solid #1c7fd6; border-radius:5px; color:#1c7fd6; }
+.sec-ac-side-x svg { width:14px; height:14px; }
+.sec-ac-side-bar { display:flex; align-items:center; justify-content:space-between; padding:4px 18px 12px; }
+.sec-ac-side-btn { display:flex; align-items:center; gap:8px; height:30px; padding:0 10px; border-radius:6px; background:#1c7fd6; color:#fff; font-weight:500; }
+.sec-ac-side-btn svg { width:15px; height:15px; }
+.sec-ac-side-btn i, .sec-ac-side-open i { width:1px; height:16px; background:currentColor; opacity:.45; }
+.sec-ac-side-open { display:flex; align-items:center; gap:8px; color:#1c7fd6; }
+.sec-ac-side-open svg { width:15px; height:15px; }
+.sec-ac-side > nav { display:flex; gap:16px; padding:0 18px; border-bottom:1px solid #e3e7ec; }
+.sec-ac-side > nav > * { padding:6px 0 8px; font-weight:400; }
+.sec-ac-side > nav b { font-weight:500; box-shadow:inset 0 -2px 0 #1c7fd6; }
+.sec-ac-side-body { flex:1; min-height:0; overflow:hidden; display:flex; flex-direction:column; gap:12px; padding:14px 18px; background:#fafbfc; }
+.sec-ac-side section { padding:12px 12px 14px; border:1px solid #e6eaee; border-radius:6px; background:#fff; }
+.sec-ac-side h4 { display:flex; align-items:center; gap:12px; margin:0 0 10px; font-size:13px; font-weight:500; }
+.sec-ac-side-ic { display:grid; place-items:center; width:28px; height:28px; border:1px solid #e3e7ec; border-radius:6px; color:#272c2f; }
+.sec-ac-side-ic svg { width:17px; height:17px; }
+.sec-ac-side dl { display:grid; grid-template-columns:166px 1fr; gap:11px 0; margin:0; }
+.sec-ac-side dt { color:#30363a; }
+.sec-ac-side dd { margin:0; font-weight:500; }
+.sec-ac-side p { margin:0 0 8px; }
+.sec-ac-side p b { font-weight:500; }
+.sec-ac-side p:last-child { margin-bottom:0; }
+.sec-ac-side-cover { width:378px; height:214px; }
+.sec-ac-side-cover > div { width:560px; height:316px; transform:scale(.675); transform-origin:0 0; }
+.sec-ac-side-cover .sec-ac-card { filter:none; }

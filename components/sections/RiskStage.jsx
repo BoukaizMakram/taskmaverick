@@ -86,28 +86,72 @@ function Training({s}) {
     brief={{instructions: 'Complete the training, then answer each question.'}} items={items} scrollTo={s.trScroll}/>;
 }
 
+// ---- THE FILM'S PANELS (the Remotion cut: components/remotion/RiskCut.jsx, lib/remotion/riskCut.mjs; the user, 2026-11-24: "now do risk and knowledge and do their mobile
+// version"; written, NOT looked at). An added export: nothing on this stage's own slides uses it, they draw exactly as before. The three missions of the section, each as its
+// panel alone, placed and timed by the film (as Exception Management's `CausePanel` is): `s`
+//   kind     'survey' (a person's Discrimination Survey), 'alert' (the Discrimination Alert opened: its Resolution Steps), 'training' (a survey that starts with its HR training)
+//   place    {left, top, scale, height}: where the panel stands (INSIDE THE PRODUCT'S PHONE: lib/remotion/sectionCore.mjs `IN_PHONE`); `timer`: its timer, by the film's clock
+//   who      whose survey it is;  answers  {q1: 'yes' | 'no' | null ...}: what is answered so far;  trigger  the question whose Yes raises the alert: chosen, it is in the
+//            ticket's border color (components/sections/parts.jsx `item.trigger`)
+//   steps    how many of the alert's steps are answered;  done  the survey's training is done
+//   scroll   {from, to, p}: the alert's page between two places, by the film's clock (`MissionPanel`'s `scrollMix`: 'top', 'checklist' = its Resolution Steps under its
+//            card): a phone's screen does not hold the alert's brief and its four steps at once
+// Every Yes is at the right of its row (`item.flip`), so the answer that raises the alert is on the side the alert pops at ----
+export function RiskPanel({s}) {
+  const at = s.place ?? {};
+  if (s.kind === 'alert') {
+    const n = s.steps ?? 0, items = STEPS.map(([id, q], i) => ({id, type: 'yesno', q, answer: n > i ? 'yes' : null, flip: true}));
+    return <MissionPanel {...at} kind="Ticket" points={null} title="Discrimination Alert" location="Main Street / Human Resources" who="Dan K" date="09-23-26 09:14 AM" timer={s.timer ?? '00:01:20'}
+      brief={{instructions: 'Ben R reported witnessing discrimination. Follow each step to resolve it.', alert: 'Keep this report confidential.'}}
+      groupTitle={{name: 'Resolution Steps', count: `${n}/4`}} items={items} scrollTo="top" scrollMix={s.scroll ?? null} name="Alert opened"/>;
+  }
+  if (s.kind === 'training') {
+    const items = [{id: 'hr', type: 'training', q: 'Complete this training before you answer.', title: 'Respect In The Workplace', poster: SLIDE_TITLE, meta: 'Text · 1 min', done: !!s.done},
+      ...QUESTIONS.map(([q, text]) => ({id: `tr-${q}`, type: 'yesno', q: text, answer: null, flip: true}))];
+    return <MissionPanel {...at} kind="Survey" points={10} title="Discrimination Survey" location="Main Street / Front Desk" who={s.who ?? 'Anna F'} date="10-23-26 09:00 AM" timer={s.timer ?? '00:01:12'}
+      brief={{instructions: 'Complete the training, then answer each question.'}} items={items} scrollTo="top" name="Survey with training"/>;
+  }
+  const answers = s.answers ?? {};
+  const items = QUESTIONS.map(([q, text]) => ({id: q, type: 'yesno', q: text, answer: answers[q] ?? null, flip: true, ...(s.trigger === q ? {trigger: 'yes'} : {})}));
+  return <MissionPanel {...at} kind="Survey" points={10} title="Discrimination Survey" location="Main Street / Front Desk" who={s.who ?? 'Ben R'} date="09-23-26 09:00 AM" timer={s.timer ?? '00:12:40'}
+    items={items} scrollTo="top" name="Survey"/>;
+}
+
 // ---- the web report: grouped by person ----
+// FOR THE REMOTION CUT (components/remotion/RiskCut.jsx; written, NOT looked at), all of it only when asked for: the slides draw as they did.
+//   `bare` {w, h}      the page edge to edge, its whole 1600 px across a window of that size (no border, corners or shadow: .rc-lo-board), one piece on the board All storyboards
+//                      ("Board"). In it, the three VERTICAL blocks the film outlines (`PICK`: an empty box over the names of the person's surveys, `surveys-names`; over the
+//                      Response column of a survey's answers, `answers-given`; over the names of the person's trainings, `trainings-names`), a little inside their column
+//   `state.open`       [the person, the survey]: how far each level is open, 0 to 1, by a clock, instead of `level`
+//   `state.person`     the id of the person whose row opens (none: the first, Anna F, as the slides have it)
+//   `state.answered`   {q2: 'Yes'}: what that person answered in the survey that is opened, where it is not No
 const ROSTER = [['anna', 'Anna F', 12, 12], ['ben', 'Ben R', 12, 12], ['carla', 'Carla M', 12, 11], ['leo', 'Leo T', 12, 12], ['dan', 'Dan K', 9, 9], ['maya', 'Maya R', 12, 12], ['sam', 'Sam P', 6, 6], ['nina', 'Nina L', 12, 10], ['omar', 'Omar B', 12, 12], ['tess', 'Tess W', 3, 3]];
 const TAKEN = [['Discrimination Survey · 09/23', 'Survey'], ['Discrimination Survey · 08/23', 'Survey'], ['Discrimination Survey · 07/23', 'Survey'], ['Discrimination Survey · 06/23', 'Survey'], ['Respect In The Workplace', 'Media'], ['Harassment Prevention', 'Media']];
 const ANSWERS = QUESTIONS.map(([key, q], i) => ({key, q: `${i + 1}. ${q}`, response: 'No', type: 'Yes / No', at: `09/23/2026, 09:0${4 + i} AM`}));
-const Reveal = ({open, children}) => <div className="iq2-reveal" style={{gridTemplateRows: `${open ? 1 : 0}fr`, opacity: open ? 1 : 0, visibility: open ? 'visible' : 'hidden'}}><div>{children}</div></div>;
+// (for the mobile film's smaller report, components/remotion/RiskRecordsCard.jsx: the very people, surveys, trainings and questions of this page, so a name changed here is
+// changed there. An export only)
+export const RISK_PARTS = {ROSTER, TAKEN, QUESTIONS};
+const PICK = {position: 'absolute', left: 44, top: 5, bottom: 5, width: 368, pointerEvents: 'none'}; // (the names of a block's rows: from where a mission's row starts, under its person, to the Name column's edge, 420; an outline is drawn 5 px outside it)
+const Reveal = ({open, children}) => { const v = open === true ? 1 : !open ? 0 : open; return <div className="iq2-reveal" style={{gridTemplateRows: `${v}fr`, opacity: v, visibility: v > 0 ? 'visible' : 'hidden'}}><div>{children}</div></div>; }; // (`open`: yes or no, or how far, 0 to 1: the cut's)
 function Row({depth, index, label, count, posted, closed, position, type, open, target, toggle = true}) {
   return <div className={`iq-dr-row ${depth < 2 ? 'is-group' : 'is-mission'} depth-${depth}${depth === 2 && open ? ' is-expanded' : ''}`}>
     <span data-iq-target={target}>{toggle ? <Toggle open={open}/> : <i className="iq-dr-branch"/>}<em>{index}.</em><b>{label}</b><small>{count}</small></span><span/>
     <span className="is-num">{posted}</span><span className="is-num">{closed}</span><span><Pct pct={(closed / posted) * 100}/></span><span>{position && <i className="iq-dr-chip">{position}</i>}</span><span>{type}</span><span>HR</span><span/><span/>
   </div>;
 }
-function Statements() {
+function Statements({answered = null, pick = false}) { // (`answered`: the cut's, what was answered where it is not No; `pick`: the cut's box over the Response column, 380 to 520 px of the box)
   return <div className="iq-dr-statements sec-rk-st">
     <div className="iq-dr-st-head">{['Statement', 'Response', 'Question Type', 'Responded At'].map(h => <span key={h}>{h}</span>)}</div>
-    <div data-iq-target="answers-block">{ANSWERS.map(a => <div className="iq-dr-st-row" key={a.key}><span className="iq-dr-st-text">{a.q}</span><span className="is-center"><b>{a.response}</b></span><span className="is-center"><i className="iq-dr-chip">{a.type}</i></span><span className="is-center"><em>{a.at}</em></span></div>)}</div>
+    <div data-iq-target="answers-block" style={pick ? {position: 'relative'} : undefined}>{ANSWERS.map(a => <div className="iq-dr-st-row" key={a.key}><span className="iq-dr-st-text">{a.q}</span><span className="is-center"><b>{answered?.[a.key] ?? a.response}</b></span><span className="is-center"><i className="iq-dr-chip">{a.type}</i></span><span className="is-center"><em>{a.at}</em></span></div>)}
+      {pick && <i aria-hidden="true" data-iq-target="answers-given" style={{...PICK, left: 386, width: 128}}/>}</div>
   </div>;
 }
-function Report({s}) {
-  const win = useRef(null), L = s.level;
+function Report({s, bare = null}) {
+  const win = useRef(null), L = s.level, who = Math.max(0, ROSTER.findIndex(r => r[0] === s.person)); // (`who`: the row that opens: the cut's person, else the first)
+  const lv = n => (s.open ? s.open[n - 1] ?? 0 : L >= n); // how far level `n` is open: the cut's number (0 to 1), else yes or no from `level`
   useCenter(win, {focus: s.focus, pan: s.pan, scroller: '.sec-rk-scroll', scrollTo: s.scrollTo});
-  return <div ref={win} className="iq2-report" data-sec-part="Report" style={{left: 24, top: 62, width: 1110, height: 776}}>
-    <div className="iq2-report-page" style={{transform: `translateX(${-s.pan}px)`, height: 760}}><div className="iq-ol-page">
+  return <div ref={win} className={`iq2-report${bare ? ' rc-lo-board' : ''}`} data-sec-part="Report" data-cut-part={bare ? 'Board' : undefined} style={bare ? {left: 0, top: 0, width: bare.w, height: bare.h} : {left: 24, top: 62, width: 1110, height: 776}}>
+    <div className={`iq2-report-page${bare ? ' rc-lo-page' : ''}`} style={{transform: `translateX(${-s.pan}px)`, height: bare ? bare.h : 760}}><div className="iq-ol-page">
       <div className="iq-ur iq-dr" aria-label="Taskmaverick web: HR Survey Records">
         <header className="iq-ur-topbar"><img src="/logo.svg" alt="taskmaverick"/><nav>{NAV.map(n => <span key={n} className={n === 'Reports' ? 'is-active' : undefined}>{n}</span>)}</nav><div><Icon name="bell"/><Icon name="gear"/><span className="iq-ur-avatar">JM</span></div></header>
         <div className="iq-ur-page"><Sidebar/>
@@ -119,12 +163,12 @@ function Report({s}) {
               <div className="iq-dr-row is-head">{['Name', 'Reference', 'Posted', 'Closed', 'Closed %', 'Position', 'Type', 'Folder', 'Process', 'Course'].map(h => <span key={h}>{h}<Icon name="dots"/></span>)}</div>
               <div className="sec-rk-scroll sec-scroll"><div className="iq-dr-body">
                 {ROSTER.map(([id, name, posted, closed], i) => <div key={id} className="sec-block" data-iq-target={`person-block-${id}`}>
-                  <Row depth={0} index={i + 1} label={name} count={TAKEN.length} posted={posted} closed={closed} position="FD Staff" open={i === 0 && L >= 1} target={`person-${id}`}/>
-                  {i === 0 && <Reveal open={L >= 1}><div className="sec-block" data-iq-target="surveys-block">{TAKEN.slice(0, 4).map(([label, type], k) => <div key={label} className="sec-block">
-                    <Row depth={2} index={k + 1} label={label} count={1} posted={1} closed={1} type={type} open={k === 0 && L >= 2} toggle={k === 0} target={`survey-${k}`}/>
-                    {k === 0 && <Reveal open={L >= 2}><Statements/></Reveal>}
-                  </div>)}</div>
-                  <div className="sec-block" data-iq-target="trainings-block">{TAKEN.slice(4).map(([label, type], k) => <Row key={label} depth={2} index={k + 5} label={label} count={1} posted={1} closed={1} type={type} toggle={false} target={`training-${k}`}/>)}</div></Reveal>}
+                  <Row depth={0} index={i + 1} label={name} count={TAKEN.length} posted={posted} closed={closed} position="FD Staff" open={i === who && !!lv(1)} target={`person-${id}`}/>
+                  {i === who && <Reveal open={lv(1)}><div className="sec-block" data-iq-target="surveys-block">{TAKEN.slice(0, 4).map(([label, type], k) => <div key={label} className="sec-block">
+                    <Row depth={2} index={k + 1} label={label} count={1} posted={1} closed={1} type={type} open={k === 0 && !!lv(2)} toggle={k === 0} target={`survey-${k}`}/>
+                    {k === 0 && <Reveal open={lv(2)}><Statements answered={s.answered} pick={!!bare}/></Reveal>}
+                  </div>)}{bare && <i aria-hidden="true" data-iq-target="surveys-names" style={PICK}/>}</div>
+                  <div className="sec-block" data-iq-target="trainings-block">{TAKEN.slice(4).map(([label, type], k) => <Row key={label} depth={2} index={k + 5} label={label} count={1} posted={1} closed={1} type={type} toggle={false} target={`training-${k}`}/>)}{bare && <i aria-hidden="true" data-iq-target="trainings-names" style={PICK}/>}</div></Reveal>}
                 </div>)}
               </div></div>
             </div>
@@ -135,9 +179,9 @@ function Report({s}) {
   </div>;
 }
 
-export default function RiskStage({state}) {
+export default function RiskStage({state, bare = null}) { // (`bare`: the Remotion cut's, the report edge to edge: above)
   const s = {...RISK_BASE, ...state};
   if (s.view === 'training') return <Training s={s}/>;
-  if (s.view === 'report') return <Report s={s}/>;
+  if (s.view === 'report') return <Report s={s} bare={bare}/>;
   return <People s={s}/>;
 }

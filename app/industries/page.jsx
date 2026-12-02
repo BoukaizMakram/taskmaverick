@@ -1,5 +1,6 @@
 import Navbar from '@/components/Navbar';
 import IndustriesIndex from '@/components/IndustriesIndex';
+import { deckOverrides } from '@/lib/industryUploads.mjs';
 
 export const metadata = {
   title: 'Use Cases By Industry · Taskmaverick',
@@ -11,7 +12,8 @@ export default function IndustriesPage() {
   return (
     <div className="page">
       <Navbar />
-      <IndustriesIndex />
+      {/* An industry with an uploaded PowerPoint lists the deck's slides (lib/industryUploads.mjs). */}
+      <IndustriesIndex overrides={deckOverrides()} />
     </div>
   );
 }

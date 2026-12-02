@@ -23,10 +23,13 @@ const ArrowIcon = () => (
   </svg>
 );
 
-export default function IndustriesIndex() {
+// `overrides`: {[id]: deck content} for the industries whose slides are an uploaded PowerPoint
+// (lib/industryUploads.mjs deckOverrides, read by the server page): they list the deck's slides.
+export default function IndustriesIndex({ overrides = {} }) {
   const t = useT();
+  const deckOf = (id) => overrides[id] || INDUSTRY_DECKS[id];
   const groups = INDUSTRY_ORDER.map((id) => {
-    const d = INDUSTRY_DECKS[id];
+    const d = deckOf(id);
     return { id, name: d.name, sections: d.sections.map((s) => ({ id: s.id, name: s.name })) };
   });
 
@@ -41,7 +44,7 @@ export default function IndustriesIndex() {
 
         <div className="itoc-content">
           {INDUSTRY_ORDER.map((id) => {
-            const d = INDUSTRY_DECKS[id];
+            const d = deckOf(id);
             const slideCount = d.sections.reduce((n, s) => n + s.slides.length, 0);
             return (
               <section key={id} id={id} className="itoc-industry">

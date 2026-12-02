@@ -31,7 +31,7 @@ export default function StoryboardTitlesPanel({board, cut, layout, edits, apply,
   // the voice of a line is made when audio for exactly its text is known: from the file the cut has, or from what the server said it made
   const lines = useMemo(() => voiceLinesOf(plan), [plan]), had = madeVoiceOf(plan, layout);
   const readyOf = line => {
-    const hash = voiceHash(line.text);
+    const hash = voiceHash(line.text, plan.voiceKey);
     return made[line.id]?.hash === hash || had[line.id]?.hash === hash;
   };
   const voiced = lines.filter(readyOf).length;
@@ -46,7 +46,7 @@ export default function StoryboardTitlesPanel({board, cut, layout, edits, apply,
       const out = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(out.error || `The voice could not be made (${res.status}).`);
       if (run.current === mine) {
-        setMade(m => ({...m, ...Object.fromEntries((out.lines ?? []).filter(l => l.ready).map(l => [l.id, {hash: voiceHash(l.text), duration: l.duration}]))}));
+        setMade(m => ({...m, ...Object.fromEntries((out.lines ?? []).filter(l => l.ready).map(l => [l.id, {hash: voiceHash(l.text, plan.voiceKey), duration: l.duration}]))}));
         if (out.missing?.length) setError('No ElevenLabs key on this machine (ELEVENLABS_API_KEY in .env.local): the voice is not made.');
       }
     } catch (e) { if (run.current === mine) setError(e.message); }
@@ -56,7 +56,7 @@ export default function StoryboardTitlesPanel({board, cut, layout, edits, apply,
   // the titles as the film plays them (an added one is said as the cut chains its sentences: by its second)
   const narrated = !!plan.narrated; // (a narrator's variation: `says` is what the narrator says for a title)
   const rows = [{key: 'title', id: 'title', at: 0.4, label: '', text: plan.title.lines.join('\n'), isTitle: true, says: plan.voiceTitle ?? ''},
-    ...[...plan.captions].sort((a, b) => a.at - b.at).map(c => ({key: c.id, id: c.id, at: c.white ?? c.at, label: c.kickerLines?.join(' ') ?? c.kicker, text: c.lines.join('\n'), label0: c.kicker, after: anchors[c.id] ?? null, added: c.id in anchors, says: c.voice ?? ''}))];
+    ...[...plan.captions].sort((a, b) => a.at - b.at).map(c => ({key: c.id, id: c.id, at: plan.realAt ? plan.realAt(c.white ?? c.at) : c.white ?? c.at, label: c.kickerLines?.join(' ') ?? c.kicker, text: c.lines.join('\n'), label0: c.kicker, after: anchors[c.id] ?? null, added: c.id in anchors, says: c.voice ?? ''}))];
   const lineOf = id => lines.find(l => l.id === id);
 
   const change = fn => { apply(board, fn); generate(cutWordsOf(fn(edits), cut.id)); }; // kept in the board's file, then the voice

@@ -7579,135 +7579,37 @@
   },
   "comments": {
     "Schedules, points and urgency": {
-      "items": [
-        {
-          "id": "comment-1",
-          "x": 904.5,
-          "y": 567.4,
-          "at": 7.39,
-          "text": "Show only One mission before going to three.\npop the green and do it fast green,orange red in one second",
-          "done": true,
-          "created": "2026-10-30T23:08:59.311Z"
-        },
-        {
-          "id": "comment-2",
-          "x": 906.3,
-          "y": 651.5,
-          "at": 14.41,
-          "text": "Pull to the right before going up\n\norange, green, green\norage, orange, green\nred, orange, orange",
-          "done": true,
-          "created": "2026-10-30T23:12:43.434Z"
-        }
-      ],
-      "updated": "2026-11-03T00:01:49.680Z"
+      "items": [],
+      "updated": "2026-11-24T00:09:01.147Z"
     },
     "Missions assigned to individuals and teams": {
-      "items": [
-        {
-          "id": "comment-1",
-          "x": 1334.6,
-          "y": 539.4,
-          "at": 4.33,
-          "text": "finish sentence and then start the action\nthe action \"4 missions\"",
-          "done": true,
-          "created": "2026-10-30T23:04:04.734Z"
-        },
-        {
-          "id": "comment-2",
-          "x": 1314.3,
-          "y": 524.5,
-          "at": 8.06,
-          "text": "Show Text, then avatars and then missions in sequence",
-          "done": true,
-          "created": "2026-10-30T23:06:43.044Z"
-        }
-      ],
-      "updated": "2026-11-02T18:43:21.312Z"
+      "items": [],
+      "updated": "2026-11-24T00:09:01.147Z"
     },
     "One shared tablet": {
-      "items": [
-        {
-          "id": "comment-1",
-          "x": 1572.4,
-          "y": 138.8,
-          "at": 2.58,
-          "text": "show photo of three people AI generated, and then show the text after this one that says there is no need to provide each person ...",
-          "done": true,
-          "created": "2026-10-30T23:20:22.610Z"
-        }
-      ],
-      "updated": "2026-11-02T18:43:21.640Z"
+      "items": [],
+      "updated": "2026-11-24T00:09:01.147Z"
     },
     "What it shows": {
       "items": [],
       "updated": "2026-10-30T21:05:40.776Z"
     },
-    "Increased Efficiency · Remotion cut [v4]": {
-      "items": [
-        {
-          "id": "comment-1",
-          "x": 1588,
-          "y": 117,
-          "at": 40.73,
-          "text": "or to teams on team board",
-          "created": "2026-11-06T01:01:17.513Z"
-        }
-      ],
-      "updated": "2026-11-06T01:01:26.357Z"
-    },
     "Increased Efficiency · Remotion cut [v6]": {
-      "items": [
-        {
-          "id": "comment-1",
-          "x": 1079.1,
-          "y": 212.8,
-          "at": 38.1,
-          "text": "use a different color like an orange here",
-          "created": "2026-11-11T00:10:51.594Z"
-        },
-        {
-          "id": "comment-2",
-          "x": 1125.4,
-          "y": 384.6,
-          "at": 21.03,
-          "text": "another variation where title starts on the middle, and then moves right in this scene where we have missions and then fade out to next title or move vertically",
-          "created": "2026-11-11T00:11:09.435Z"
-        },
-        {
-          "id": "comment-3",
-          "x": 835.8,
-          "y": 365.3,
-          "at": 53.9,
-          "text": "here we should claim 3 missions straight, meaning the avatar should claim the mission in front of him, and only close it when it's a straight line to the right.\nso first avatar moves right claim first mission the second avatar claims second mission on the second line and so on",
-          "created": "2026-11-11T00:11:48.423Z"
-        },
-        {
-          "id": "comment-4",
-          "x": 870.5,
-          "y": 506.3,
-          "at": 94.17,
-          "text": "same here as third comment",
-          "created": "2026-11-11T00:12:55.716Z"
-        }
-      ],
-      "updated": "2026-11-11T00:13:01.045Z"
+      "items": [],
+      "updated": "2026-11-24T00:09:01.147Z"
     },
     "Increased Efficiency · Remotion cut [v7]": {
-      "items": [
-        {
-          "id": "comment-1",
-          "x": 229.3,
-          "y": 67.9,
-          "at": 6.47,
-          "text": "SLOW DOWN POSTING MISSIONS",
-          "created": "2026-11-13T23:46:22.311Z"
-        }
-      ],
-      "updated": "2026-11-13T23:46:31.678Z"
+      "items": [],
+      "updated": "2026-11-24T00:11:56.952Z"
     }
   },
   "variations": {
     "list": [
+      {
+        "id": "v2",
+        "name": "Mobile (vertical)",
+        "look": "remotion-mobile"
+      },
       {
         "id": "v6",
         "name": "Variation 6 · Redone from the storyboard",
@@ -7740,7 +7642,7 @@
       }
     ],
     "active": "v10",
-    "at": "2026-11-16T20:51:45.899Z"
+    "at": "2026-11-23T20:24:51.788Z"
   },
   "cuts": {
     "IE-Redo": {
@@ -7766,5 +7668,5 @@
       "at": "2026-10-28T23:26:13.548Z"
     }
   },
-  "rev": 332
+  "rev": 335
 }

@@ -1,2 +1,7 @@
-/* Requesting Maintenance, the Remotion cut (components/remotion/MaintenanceCut.jsx, lib/remotion/maintenanceCut.mjs). Its pieces are the section films' (components/remotion/SectionParts.jsx,
-   .rc-sp-* in SectionParts.css): it has no rule of its own any more (2026-11-16). The file stays: the board All storyboards imports every cut's stylesheet (components/Storyboard.jsx). */
+/* Requesting Maintenance, the Remotion cut (components/remotion/MaintenanceCut.jsx, lib/remotion/maintenanceCut.mjs): .rc-rm-*. Its pieces are the section films' (components/remotion/SectionParts.jsx,
+   .rc-sp-* in SectionParts.css: the tab, the cards, the arrows, the tablet, THE PHONE a mission is opened in). The board All storyboards imports every cut's stylesheet
+   (components/Storyboard.jsx). Everything is set by the clock, nothing here animates by itself. */
+
+/* whose phone it is: a face on the phone, over its island (as the Training films': .rc-co-face, .rc-ce-face); over the phone (z-index 3) */
+.rc-rm-face { position:absolute; z-index:4; pointer-events:none; }
+.rc-rm-face .adx-avatar { filter:drop-shadow(0 6px 14px rgb(0 0 0 / 45%)); }

@@ -41,7 +41,10 @@ import StoryboardPlayer from './StoryboardPlayer';
 import StoryboardVideoEditor from './StoryboardVideoEditor';
 import StoryboardAllVideos from './StoryboardAllVideos';
 import {ALL_VIDEOS, ALL_VIDEOS_GROUP, ALL_VIDEOS_NAME} from '@/lib/storyboardAllVideos.mjs';
-import {ALL_STORYBOARDS, ALL_STORYBOARDS_NAME, ONLY_BOARDS} from '@/lib/storyboardAllStoryboards.mjs';
+import {WEBSITE_PAGE, WEBSITE_VIDEOS, WEBSITE_VIDEOS_NAME} from '@/lib/storyboardWebsiteVideos.mjs'; // (the page of the website's new videos, 2026-11-25)
+import {ALL_SECTIONS, ALL_STORYBOARDS, ALL_STORYBOARDS_NAME, ONLY_BOARDS, sectionView, sectionsOf} from '@/lib/storyboardAllStoryboards.mjs';
+import {textsOf} from '@/lib/storyboardHtml.mjs';
+import {flat, sameWords, scriptAlong, wordsIn} from '@/lib/storyboardScript.mjs';
 import CommentPanel from './StoryboardCommentPanel';
 import {addVideoComment, commentNumber, commentsOf as videoCommentsOf, newCommentId, removeVideoComment, updateVideoComment} from '@/lib/storyboardComments.mjs';
 import {ExportMenuItem, ExportSection} from './StoryboardExport';
@@ -53,7 +56,7 @@ import {FRAME, LAYOUT, clampZoom, fitRect, gapAt, glideZoom, intersects, dropTar
 import {SNAP_REACH, snapBox, snapTargets} from '@/lib/storyboardSnap.mjs';
 import {setLayerLook, layerLookOf, unhideLayer, setVideoScale, videoScaleOf, setVideoMove, videoMoveOf} from '@/lib/storyboardEdits.mjs';
 import {BLEND_MODES, EFFECTS, EFFECT_TYPES, KIND_LABEL, LABELS, addEffect, addVideoLayer, fxProp, isAnimated as layerAnimated, keyTimes as layerKeyTimes, layersOf as videoLayersOf, moveEffect, newLayerId, orderVideoLayers, patchEffect, removeEffect, removeKeyAt as removeLayerKey, removeVideoLayer, setAnimated as setLayerAnimated, setKeyEase, setLayerAt, setSpan, spansOf, splitVideoLayer, stackVideoLayer, updateVideoLayer, valueAt as layerValueAt} from '@/lib/storyboardLayers.mjs';
-import {BACKGROUND, setOwnLook, setSharedLook, setSharedLooks, sharedLookOf, setVideoTextAll, videoTextKindOf, EMPTY, FONTS, ANIM_CPS, animOf, animSeconds, animCps, hasAnim, setAnim, scaledLineHeight, addBlank, addBlankIn, addCopy, addInserts, addLine, createHistory, deleteFrame, duplicateLine, hasChanges, hideLayer, hideLine, intoLine, isEdited, lockOf, makeExport, readExport, setLock, setBubble, bubbleOf, layersOf, linesOf as boardLines, mergeEdits, moveFrame, moveInList, moveLayers, moveLine, noteOf, normalizeEdits, setBackground, backgroundOf, orderedFrames, record, redo, removeInsert, renameLine, resetAsset, resetFrame, setMove, setName, setNote, setLineView, setInsertHtml, setScale, setSize as setBoxSize, setStyle, setText, setTip, setCaption, setVideoText, setVideoTextKind, styleOf, undo} from '@/lib/storyboardEdits.mjs';
+import {BACKGROUND, setOwnLook, setSharedLook, setSharedLooks, sharedLookOf, setVideoTextAll, videoTextKindOf, EMPTY, FONTS, ANIM_CPS, animOf, animSeconds, animCps, hasAnim, setAnim, scaledLineHeight, addBlank, addBlankIn, addCopy, addInserts, addLine, createHistory, deleteFrame, duplicateLine, hasChanges, hideLayer, hideLine, intoLine, isEdited, lockOf, makeExport, readExport, setLock, setBubble, bubbleOf, layersOf, linesOf as boardLines, mergeEdits, moveFrame, moveInList, moveLayers, moveLine, noteOf, normalizeEdits, setBackground, backgroundOf, orderedFrames, record, redo, removeInsert, renameLine, resetAsset, resetFrame, setMove, setName, setNote, setSaid, saidOf, setLineView, setInsertHtml, setScale, setSize as setBoxSize, setStyle, setText, setTip, setCaption, setVideoText, setVideoTextKind, styleOf, undo} from '@/lib/storyboardEdits.mjs';
 import {TRASH, addToTrash, removeFromTrash, trashEntry, trashVideo} from '@/lib/storyboardTrash.mjs';
 import {groupParts, hashString, partInsert, partList, searchParts} from '@/lib/storyboardParts.mjs';
 import {PEN, PEN_WIDTHS, inkOf, normalizeHex, restyleInk, strokeInsert} from '@/lib/storyboardDraw.mjs';
@@ -92,6 +95,29 @@ import './remotion/OversightCut.css';
 import './remotion/AuditingCut.css';
 import './remotion/PlanningCut.css';
 import './remotion/MaintenanceCut.css';
+import './remotion/SupportCut.css';       // (the Operations films' own rules since they took the Training films' phone and highlights, 2026-11-23: a face on a phone's island ...)
+import './remotion/InventoryCut.css';
+import './remotion/ExceptionsCut.css';
+import './remotion/OversightOwn.css';
+import './remotion/CoachingCut.css';      // (the Training films, 2026-11-17)
+import './remotion/ReactiveCut.css';
+import './remotion/TestingCut.css';
+import './remotion/MonitoringCut.css';
+import './remotion/CertificationCut.css';
+import './remotion/LearningCut.css';      // (the rest of Training, 2026-11-23)
+import './remotion/BroadcastCut.css';
+import './remotion/TrainingDataCut.css';
+import './remotion/RiskCut.css';          // (the Risk and Knowledge films: the user, 2026-11-24: "now do risk and knowledge and do their mobile version")
+import './remotion/BreaksCut.css';
+import './remotion/PredictionCut.css';
+import './remotion/StandardizingCut.css';
+import './remotion/FranchisingCut.css';
+import './remotion/ConsultingCut.css';
+import './remotion/AdaptationCut.css';
+import './remotion/MicroTrainingCut.css';  // (the website's new videos: Micro-Training, 2026-11-25)
+import './remotion/CertTrackingCut.css';   // (Certification Tracking, 2026-11-30)
+import './remotion/WorkflowCut.css';       // (Workflow Automation, 2026-11-30)
+import './remotion/AuditingWebCut.css';    // (Auditing Effectively, 2026-11-30)
 import './remotion/SectionParts.css';     // (the pieces of the films made of sections, cards and panels: a section's tab, a card, an arrow, the plus, the On-Demand list, the avatar)
 import './Storyboard.css';
 
@@ -104,9 +130,10 @@ const BOARDS = [...VIDEOS, {id: TRASH, name: 'Trash'}];
 const menuOf = () => {
   // For now only All videos and All storyboards (the user, 2026-11-06: "hide all the other pages of storyboards ... keep just all videos and all storyboards"; lib/storyboardAllStoryboards.mjs
   // ONLY_BOARDS; the other boards are still there, by their address)
-  if (ONLY_BOARDS) return {groups: [{name: ALL_VIDEOS_GROUP, boards: [{id: ALL_VIDEOS, name: ALL_VIDEOS_NAME}, {id: ALL_STORYBOARDS, name: ALL_STORYBOARDS_NAME}]}], rest: []};
+  // (and Website videos, the page of the website's new videos: the user, 2026-11-25, "create for me a new video page in /storyboard with new videos for the website")
+  if (ONLY_BOARDS) return {groups: [{name: ALL_VIDEOS_GROUP, boards: [{id: ALL_VIDEOS, name: ALL_VIDEOS_NAME}, {id: WEBSITE_VIDEOS, name: WEBSITE_VIDEOS_NAME}, {id: ALL_STORYBOARDS, name: ALL_STORYBOARDS_NAME}]}], rest: []};
   const named = new Map(BOARDS.map(b => [b.id, b.draft ? {...b, name: `${b.name} (in progress)`} : b])), grouped = new Set(BOARD_GROUPS.flatMap(g => g.boards));
-  return {groups: [{name: ALL_VIDEOS_GROUP, boards: [{id: ALL_VIDEOS, name: ALL_VIDEOS_NAME}]}, ...BOARD_GROUPS.map(g => ({name: g.name, boards: g.boards.map(id => named.get(id)).filter(Boolean)})).filter(g => g.boards.length)], rest: BOARDS.filter(b => !grouped.has(b.id))};
+  return {groups: [{name: ALL_VIDEOS_GROUP, boards: [{id: ALL_VIDEOS, name: ALL_VIDEOS_NAME}, {id: WEBSITE_VIDEOS, name: WEBSITE_VIDEOS_NAME}]}, ...BOARD_GROUPS.map(g => ({name: g.name, boards: g.boards.map(id => named.get(id)).filter(Boolean)})).filter(g => g.boards.length)], rest: BOARDS.filter(b => !grouped.has(b.id))};
 };
 // The Trash has no captured frames: its rows and frames come from what was deleted (trashVideo).
 const TRASH_VIDEO = {version: 1, video: TRASH, name: 'Trash', stage: {className: 'ad-stage', style: '', shell: 'es-player demo-text-scope'}, chapters: [], frames: [], assets: {}};
@@ -114,6 +141,62 @@ const MENU_COLUMNS = 4; // the grid in the Shift+A menu (see .sb-tiles)
 const LIVE_ZOOM = 0.1;   // below this, frames are pictures (cheap), above it the frames in view are live
 const TEXT_ZOOM = 0.12;  // below this, the frames' names, times and notes are hidden
 const {bar: BAR, barGap: BAR_GAP, notesGap: NOTES_GAP, notes: NOTES_H} = LAYOUT, HEAD = BAR + BAR_GAP; // a frame's number bar, and the room above the frame
+// On All storyboards the notes are ABOVE the slide, between its number bar and its picture (the user, 2026-11-19: "put notes above the slide"), and nothing is under the picture. They are ONE
+// LINE high and open when they are selected (the user, the same day: "make notes just a line vertical height that expands when I select it"): `notes` is that line (a line of the notes' 34 px
+// words, its padding and its edge), `open` how high the box is while the cursor is in it: it opens downwards, over the top of the picture, and closes when the cursor leaves it
+// (.sb-notes-wrap.is-above, Storyboard.css). A frame's geometry on a board: `head` (from the top of its number bar down to its picture), `foot` (what is under its picture), `layout` (what
+// layoutFrames and layoutGaps take, lib/storyboardView.mjs). Every other board keeps its notes under the frame, as high as they were.
+const ABOVE = {gap: 40, notes: 98, open: 320, script: 196};
+const GEO = {above: false, head: HEAD, foot: NOTES_GAP + NOTES_H, layout: undefined};
+// (the user, the same day: "where is noting section", then "no script should be down and notes up, the script should have like 3 lines height vertically and notes one line that expands":
+// the frame's NOTES are over the picture, one line that opens while it is selected; the narrator's SCRIPT is under the picture, three lines high: `script`, three lines of 34 px words, their
+// padding and edge)
+const GEO_ABOVE = {above: true, head: BAR + 2 * ABOVE.gap + ABOVE.notes, foot: ABOVE.gap + ABOVE.script, layout: {barGap: 2 * ABOVE.gap + ABOVE.notes, notesGap: ABOVE.gap, notes: ABOVE.script}};
+const geoOf = board => (board === ALL_STORYBOARDS ? GEO_ABOVE : GEO);
+const SIDE_SCALE = {width: 248, min: 0.8, max: 2, step: 0.1}, SIDE_SCALE_KEY = 'storyboard:inspector-scale'; // (`width`: the sidebar's own, --sb-side in Storyboard.css)
+// The title a slide of All storyboards had before its words became the narrator's script: {label, words} from the frame's label as the capture wrote it ('<label>: <sentence>', a
+// moment's followed by ' · 12.3 s'); null: a frame with no captured label (a blank one)
+const oldTitleOf = frame => { const text = String(frame?.label ?? '').replace(/\s·\s[\d.]+\ss$/, '').trim(), i = text.indexOf(': '); return !text || !frame?.scene ? null : i > 0 ? {label: text.slice(0, i), words: text.slice(i + 2)} : {label: '', words: text}; };
+// All storyboards: a row is ONE film, so a text several of its slides share is ONE text (the user, 2026-11-19: "make narator script for the scene when I edit it for one slide all slide that has
+// same text gets edited in slide itself and on the narator block"): what is retyped in one frame, in its notes or in its picture, is retyped in every frame of that row that shows the SAME
+// WORDS: in the notes over a slide (its note, or the narrator's line shown there) and in the slide itself (the same text of the same piece, and a text box holding those words). A text that
+// differs is left alone, and on every other board nothing is linked (the user, 2026-11-09). `wordsIn`: a text of a frame as the board shows it (retyped, else as it was captured:
+// lib/storyboardHtml.mjs textsOf, kept by asset).
+const TEXT_BOX = new Map(); // (`flat`, `sameWords`, `wordsIn`: lib/storyboardScript.mjs)
+const isTextBox = (video, layer) => { if (!TEXT_BOX.has(layer.asset)) TEXT_BOX.set(layer.asset, /data-sb-box="text"/.test(video?.assets?.[layer.asset] ?? '')); return TEXT_BOX.get(layer.asset); };
+// `e`: the edits before the change; `cur`: the edits with the change made in the frame `from`; `key`: the text retyped in its picture (null: its notes); `before` -> `after`: its words.
+// -> the edits with the same change wherever `before` is shown in that frame's row
+function retypeAlong(e, cur, video, frames, from, key, before, after) {
+  if (!flat(before) || flat(before) === flat(after)) return cur;
+  for (const f of frames) {
+    if (f.chapter !== from.chapter) continue;
+    if (!(f.id === from.id && key == null) && sameWords(saidOf(e, f.id) ?? f.narration, before)) cur = setSaid(cur, f.id, after);
+    for (const layer of f.layers ?? []) {
+      const k = key != null && key.split(/[/#]/)[0] === layer.key ? key : isTextBox(video, layer) ? layer.key : null;
+      if (k == null || (f.id === from.id && k === key)) continue;
+      if (sameWords(wordsIn(video, e, f, k), before)) cur = setText(cur, f.id, k, after);
+    }
+  }
+  return cur;
+}
+// The narrator's SCRIPT of a frame becomes `after` (the user, 2026-11-19: "exactly what's on narator block if I edit it it should edit the slide"): it is kept as the frame's `said` (none when it is
+// the film's own line again), and the slide's white words follow it. A slide shows the lines of the script the film shows at that moment (its Sentence text box: two of the script's lines of
+// at most 26 letters, lib/remotion/cutCore.mjs `linesOfWords`): it shows the SAME lines of the new script (the last ones when the new script is shorter). A slide whose words are not lines of
+// its script (retyped by hand) keeps them. `e`: the edits before the change.
+// (`scriptTo`, `scriptAlong`: lib/storyboardScript.mjs, which the command line shares)
+// The script's box under a slide. What is typed is a draft: leaving the box keeps it for EVERY slide of the row that had the same script; Ctrl+Enter keeps it for THIS slide only (the user,
+// 2026-11-19: "if I click ctrl+enter save the narator block for that slide only, so other slides doesn't get affected even if they are the same"); Escape gives the draft up.
+function ScriptBox({id, value, onSaid}) {
+  const [draft, setDraft] = useState(null), skip = useRef(false);
+  const keep = alone => { if (draft != null && draft !== value) onSaid?.(id, draft, alone); setDraft(null); };
+  return <textarea className="sb-notes is-said" data-sb-ui="" value={draft ?? value} placeholder="What the narrator says…" spellCheck="true" title="Ctrl+Enter: this slide only. Click away: every slide with this script."
+    onChange={event => setDraft(event.target.value)}
+    onKeyDown={event => {
+      if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) { event.preventDefault(); event.stopPropagation(); skip.current = true; keep(true); event.currentTarget.blur(); }
+      else if (event.key === 'Escape') { event.stopPropagation(); skip.current = true; setDraft(null); event.currentTarget.blur(); }
+    }}
+    onBlur={() => { if (skip.current) { skip.current = false; return; } keep(false); }}/>;
+}
 const clock = s => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`;
 const readLocal = key => { try { return localStorage.getItem(key); } catch { return null; } };
 const writeLocal = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
@@ -357,9 +440,21 @@ const FrameArt = memo(function FrameArt({frame, video, live, urgent, cx, cy, edi
 });
 
 // (its name, time and notes are always there: zoomed far out the board hides them, .sb-world.is-far)
-const Frame = memo(function Frame({frame, index, x, y, video, live, urgent, solid, edit, library, looks, note, selected, dragging, isNew, onNote, cell, narrow, guides}) {
-  return <div className={`sb-frame${cell ? ' is-cell' : ''}${solid ? ' is-solid' : ''}${selected ? ' is-selected' : ''}${dragging ? ' is-dragging' : ''}${isNew ? ' is-new' : ''}${isEdited(edit) ? ' is-edited' : ''}`} data-frame={frame.id} style={{left: x, top: y - HEAD, width: FRAME.w, height: HEAD + FRAME.h + NOTES_GAP + NOTES_H}}>
-    <div className="sb-fhead" data-ftitle={frame.id} style={{height: BAR, marginBottom: BAR_GAP}}>
+const Frame = memo(function Frame({frame, index, x, y, video, live, urgent, solid, edit, library, looks, note, selected, dragging, isNew, onNote, onSaid, own = null, cell, narrow, guides, above = false}) {
+  // All storyboards (the user, 2026-11-19: "no script should be down and notes up, the script should have like 3 lines height vertically and notes one line that expands"): OVER the slide, the
+  // frame's own NOTES, one line that opens while the cursor is in it (`.sb-notes-pop` is what grows); UNDER the slide, the narrator's SCRIPT, three lines high: what the narrator says during the
+  // slide (`frame.narration`, written by the capture, lib/remotion/cutNarration.mjs; retyped there it is the frame's `said`, `own`, and every slide of the scene follows: `retypeAlong`;
+  // emptied, the film's line is back). Every other board: the notes under the frame, as they always were.
+  const geo = above ? GEO_ABOVE : GEO;
+  const field = <textarea className="sb-notes" data-sb-ui="" value={note} onChange={e => onNote(frame.id, e.target.value)} placeholder="Notes for this frame…" spellCheck="true"/>;
+  const over = above && <div className="sb-notes-wrap is-above" style={{marginBottom: ABOVE.gap, height: ABOVE.notes, '--sb-notes-open': `${ABOVE.open}px`}}><div className="sb-notes-pop">{field}</div></div>;
+  const under = above
+    ? <div className="sb-notes-wrap is-narrator" style={{marginTop: ABOVE.gap, height: ABOVE.script}}>
+      <ScriptBox id={frame.id} value={own ?? frame.narration ?? ''} onSaid={onSaid}/>
+    </div>
+    : <div className="sb-notes-wrap" style={{marginTop: NOTES_GAP, height: NOTES_H}}>{field}</div>;
+  return <div className={`sb-frame${cell ? ' is-cell' : ''}${solid ? ' is-solid' : ''}${selected ? ' is-selected' : ''}${dragging ? ' is-dragging' : ''}${isNew ? ' is-new' : ''}${isEdited(edit) ? ' is-edited' : ''}`} data-frame={frame.id} style={{left: x, top: y - geo.head, width: FRAME.w, height: geo.head + FRAME.h + geo.foot}}>
+    <div className="sb-fhead" data-ftitle={frame.id} style={{height: BAR, marginBottom: above ? ABOVE.gap : BAR_GAP}}>
       {cell ? <>
         <b className="sb-fnum">{index}</b>
         <span className="sb-fvtitle">{cell.name}</span>
@@ -370,12 +465,11 @@ const Frame = memo(function Frame({frame, index, x, y, video, live, urgent, soli
         <i className="sb-ftime">{frame.time != null ? clock(frame.time) : ''}</i>
       </>}
     </div>
+    {over}
     <div style={{height: FRAME.h}}>{cell
       ? <div className="sb-art sb-art--cell" data-art=""><StoryboardPlayer cell frames={cell.frames} title={cell.name} edits={cell.edits} video={video} onFrame={cell.onFrame} onText={cell.onText} onVideoText={cell.onVideoText} onCaption={cell.onCaption} onSelect={cell.onSelect} onEditing={cell.onEditing} onMenu={cell.onMenu} pins={cell.pins} commentTool={cell.commentTool} onDrawn={cell.onDrawn}/></div>
       : <FrameArt frame={frame} video={video} live={live} urgent={urgent} cx={x + FRAME.w / 2} cy={y + FRAME.h / 2} edit={edit} library={library} looks={looks} narrow={narrow} guides={guides}/>}</div>
-    <div className="sb-notes-wrap" style={{marginTop: NOTES_GAP, height: NOTES_H}}>
-      <textarea className="sb-notes" data-sb-ui="" value={note} onChange={e => onNote(frame.id, e.target.value)} placeholder="Notes for this frame…" spellCheck="true"/>
-    </div>
+    {under}
   </div>;
 });
 
@@ -386,23 +480,40 @@ export default function Storyboard({video: videoId = 'improved-quality-v2'}) {
     let live = true;
     setVideo(null); setError('');
     if (videoId === TRASH) { setVideo(TRASH_VIDEO); return undefined; }
-    if (videoId === ALL_VIDEOS) return undefined; // (no frames of its own: it plays the other boards')
+    if (videoId === ALL_VIDEOS || videoId === WEBSITE_VIDEOS) return undefined; // (no frames of its own: it plays the other boards'; Website videos: its films)
     openLocal(videoId); // (the edits, at the same time as the frames)
     fetch(`/storyboard/${videoId}.json`).then(r => { if (!r.ok) throw new Error(); return r.json(); }).then(data => { if (live) setVideo(data); }).catch(() => { if (live) setError('The frames are not made yet. Run  npm run gen:storyboard  with the site running, then reload.'); });
     return () => { live = false; };
   }, [videoId]);
   if (videoId === ALL_VIDEOS) return <StoryboardAllVideos menu={menuOf()} load={loadSaved} change={changeBoard}/>;
+  if (videoId === WEBSITE_VIDEOS) return <StoryboardAllVideos key={WEBSITE_VIDEOS} page={WEBSITE_PAGE} menu={menuOf()} load={loadSaved} change={changeBoard}/>; // (the same page, with the website's new videos)
   if (error) return <div className="sb-root sb-message"><div><h1>Storyboard</h1><p>{error}</p><Link href="/">Home</Link></div></div>;
   if (!video) return <div className="sb-root sb-message"><div><h1>Storyboard</h1><p>Loading the frames…</p></div></div>;
-  return <Board key={videoId} video={video} videoId={videoId}/>;
+  return <Sectioned video={video} videoId={videoId}/>;
 }
 
-function Board({video: captured, videoId}) {
+// All storyboards is shown ONE SECTION at a time (the user, 2026-11-19: "the slides are quite slow, make an expand button to show a section by itself like operations/training"): the board
+// gets only that section's rows and frames, so only they are laid out and drawn (lib/storyboardAllStoryboards.mjs `sectionView`); what is edited in the others stays as it is (the edits are
+// by frame, and they are all kept). The section is remembered; "All" shows every section again. Every other board is given as it is.
+const SECTION_KEY = 'storyboard:section';
+function Sectioned({video, videoId}) {
+  const split = videoId === ALL_STORYBOARDS, sections = useMemo(() => (split ? sectionsOf(video.chapters) : null), [split, video]);
+  const [picked, setPicked] = useState(() => (split ? readLocal(SECTION_KEY) : null));
+  const section = !split ? null : picked === ALL_SECTIONS || sections.some(s => s.id === picked) ? picked : sections[0]?.id ?? ALL_SECTIONS;
+  const shown = useMemo(() => (split ? sectionView(video, section) : video), [split, video, section]);
+  const pick = useCallback(id => { writeLocal(SECTION_KEY, id); setPicked(id); }, []);
+  return <Board key={videoId} video={shown} videoId={videoId} sections={sections} section={section} onSection={pick}/>;
+}
+
+function Board({video: captured, videoId, sections = null, section = null, onSection = null}) {
   const viewport = useRef(null), worldRef = useRef(null), overlayRef = useRef(null), menuInput = useRef(null);
   const [size, setSize] = useState({w: 1200, h: 800});
   const [view, setView] = useState({x: 0, y: 0, zoom: 0.3});
   const viewRef = useRef(view), committed = useRef(view), sizeRef = useRef(size); sizeRef.current = size;
   const [tool, setTool] = useState('move'), [space, setSpace] = useState(false);
+  // The inspector's scale (the user, 2026-11-19: "make the inspector scale changeable"): the sidebar is drawn that many times bigger (CSS zoom), the board making room for it; remembered
+  const [sideScale, setSideScale] = useState(() => { const n = Number(readLocal(SIDE_SCALE_KEY)); return n >= SIDE_SCALE.min && n <= SIDE_SCALE.max ? n : 1; });
+  const scaleSide = useCallback(by => setSideScale(now => { const next = by == null ? 1 : Math.round(Math.min(SIDE_SCALE.max, Math.max(SIDE_SCALE.min, now + by)) * 100) / 100; writeLocal(SIDE_SCALE_KEY, String(next)); return next; }), []);
   const [selection, setSelection] = useState(null);       // {frame, key, depth}: a frame (key null) or an asset in it
   const [frameSel, setFrameSel] = useState([]);           // frames picked with a rectangle or Shift
   const [picked, setPicked] = useState(null);             // several assets picked with Shift or a rectangle, in any frames: {items: [{frame, key}]}
@@ -433,7 +544,11 @@ function Board({video: captured, videoId}) {
   const [history, setHistory] = useState(() => createHistory(EMPTY));
   const edits = history.present;
   const trashing = videoId === TRASH;
+  const geo = geoOf(videoId), geoRef = useRef(geo); geoRef.current = geo; // (a frame's geometry on this board: its notes over or under its picture)
+  const linkedRef = useRef(false); linkedRef.current = videoId === ALL_STORYBOARDS; // (a row is one film there: the same words in its slides are retyped together, `retypeAlong`)
   const video = useMemo(() => (trashing ? trashVideo(captured, edits) : captured), [trashing, captured, edits.trash]); // eslint-disable-line react-hooks/exhaustive-deps
+  const videoRef = useRef(video); videoRef.current = video; // (for `retypeAlong`: the captured words of a piece are in the board's assets)
+  const groupOf = useMemo(() => new Map((video.chapters ?? []).map(c => [c.id, c.group ?? null])), [video]); // (All storyboards: a row's category, Operations / Training, shown on its label)
   const [loaded, setLoaded] = useState(false), [toFile, setToFile] = useState(true), [status, setStatusNow] = useState('');
   // (a message stays at least a moment: what saving says waits until it has been read)
   const saidAt = useRef(0), saveSay = useRef(0);
@@ -473,7 +588,7 @@ function Board({video: captured, videoId}) {
   const [reorder, setReorder] = useState(null);           // frames being carried: {id (the one held), ids (all of them, in board order), chapter, index} = where they would land
   const frames = useMemo(() => (reorder ? moveInList(baseFrames, reorder.ids, reorder.chapter, reorder.index) : baseFrames), [baseFrames, reorder]);
   // the layout without the frames being carried: where they land is worked out against this, so the answer does not change as the others make room
-  const reference = useMemo(() => (reorder ? layoutFrames(baseFrames.filter(f => !reorder.ids.includes(f.id)), lines) : null), [baseFrames, reorder?.id, lines]); // eslint-disable-line react-hooks/exhaustive-deps
+  const reference = useMemo(() => (reorder ? layoutFrames(baseFrames.filter(f => !reorder.ids.includes(f.id)), lines, geo.layout) : null), [baseFrames, reorder?.id, lines]); // eslint-disable-line react-hooks/exhaustive-deps
   const byId = useMemo(() => Object.fromEntries(frames.map(f => [f.id, f])), [frames]);
   const byIdRef = useRef(byId); byIdRef.current = byId;
   const [lineMove, setLineMove] = useState(null);         // a line being carried by its label: {id, index} = where it would land among the others
@@ -483,8 +598,8 @@ function Board({video: captured, videoId}) {
     const mine = lines.find(l => l.id === lineMove.id), rest = lines.filter(l => l.id !== lineMove.id);
     return mine ? [...rest.slice(0, lineMove.index), mine, ...rest.slice(lineMove.index)] : lines;
   }, [lines, lineMove]);
-  const board = useMemo(() => layoutFrames(frames, shownLines), [frames, shownLines]);
-  const gaps = useMemo(() => layoutGaps(frames, board.frames), [frames, board]);
+  const board = useMemo(() => layoutFrames(frames, shownLines, geo.layout), [frames, shownLines]);
+  const gaps = useMemo(() => layoutGaps(frames, board.frames, geo.layout), [frames, board]);
   // The videos (the user, 2026-10-09: one video for the lines that tell one thing, from the first scene to the last, with the transitions between them): each run of
   // lines (lib/storyboardVideos.mjs) has one, at the right of the last frame of its last line (and the + after it); it plays all the lines of the run, one after the other
   const videoSpots = useMemo(() => {
@@ -515,7 +630,15 @@ function Board({video: captured, videoId}) {
 
   const commit = useCallback((next, options) => { dirty.current = true; setHistory(h => record(h, typeof next === 'function' ? next(h.present) : next, options)); }, []);
   const revRef = useRef(0);                                // the file's revision these changes are made from
-  const onNote = useCallback((id, text) => commit(e => setNote(e, id, text), {merge: `note:${id}`}), [commit]);
+  // (All storyboards: the note typed over one slide is typed over every slide of its row that showed the same words, the narrator's line of a scene above all: `retypeAlong`)
+  const onNote = useCallback((id, text) => commit(e => setNote(e, id, text), {merge: `note:${id}`}), [commit]); // (a frame's notes are its own)
+  // (the narrator's script kept under a slide: for every slide of its row that had the same script, or, `alone` (Ctrl+Enter), for that slide only; each slide's own words follow: `scriptTo`)
+  const onSaid = useCallback((id, text, alone = false) => commit(e => {
+    const from = byIdRef.current[id];
+    // (that slide ALONE, however it is kept: the user, 2026-11-18, "make each slide it's own thing without connection, each slide should speak for itself"; it went to every slide of
+    // the row with the same script unless kept with Ctrl+Enter. `alone` is no longer looked at)
+    return from ? scriptAlong(e, videoRef.current, baseFramesRef.current, from, text, 'alone') : e;
+  }), [commit]);
 
   // ---- Load and save the changes (the file first, plus this browser's copy) ----
   const LOCAL = `storyboard:${videoId}`;
@@ -661,12 +784,12 @@ function Board({video: captured, videoId}) {
     const row = board.rows[0];
     if (!row) return; // (the Trash has its rows only once what it holds is loaded)
     opened.current = true;
-    const whole = union([...board.rows.map(r => ({x: r.x, y: r.y, w: r.w, h: r.h})), ...Object.values(board.frames).map(p => ({x: p.x, y: p.y - HEAD, w: FRAME.w, h: HEAD + FRAME.h + NOTES_GAP + NOTES_H}))]); // (the lines' labels and every frame: the frames go far to the right of the labels)
+    const whole = union([...board.rows.map(r => ({x: r.x, y: r.y, w: r.w, h: r.h})), ...Object.values(board.frames).map(p => ({x: p.x, y: p.y - geo.head, w: FRAME.w, h: geo.head + FRAME.h + geo.foot}))]); // (the lines' labels and every frame: the frames go far to the right of the labels)
     const raw = readLocal(viewKey(videoId)), kept = restoreView(parseView(raw), windowNow(), whole);
     if (kept) { setViewNow(kept); return; }
     lateView.current = raw;
     const first = frames.filter(f => f.chapter === row.chapter.id).slice(0, 2).map(f => board.frames[f.id]).filter(Boolean);
-    const box = union([{x: row.x, y: row.y, w: row.w, h: row.h}, ...first.map(p => ({x: p.x, y: p.y - HEAD, w: FRAME.w, h: HEAD + FRAME.h + NOTES_GAP + NOTES_H}))]);
+    const box = union([{x: row.x, y: row.y, w: row.w, h: row.h}, ...first.map(p => ({x: p.x, y: p.y - geo.head, w: FRAME.w, h: geo.head + FRAME.h + geo.foot}))]);
     if (box) setViewNow(fit(box, {padding: 70}));
   }, [size, frames, board, fit, setViewNow, videoId, windowNow]);
   useEffect(() => { // (a view kept by a reference far from the frames: the references are known only once the edits are in)
@@ -713,9 +836,9 @@ function Board({video: captured, videoId}) {
     };
     animation.current = requestAnimationFrame(step);
   }, [showView, stopGlide]);
-  const frameBox = useCallback(id => { const p = board.frames[id]; return p && {x: p.x, y: p.y - HEAD, w: FRAME.w, h: HEAD + FRAME.h + NOTES_GAP + NOTES_H}; }, [board]);
+  const frameBox = useCallback(id => { const p = board.frames[id]; return p && {x: p.x, y: p.y - geo.head, w: FRAME.w, h: geo.head + FRAME.h + geo.foot}; }, [board]);
   const focusFrame = useCallback(id => { const box = frameBox(id); if (box) { setSelection({frame: id, key: null, depth: 0}); setFrameSel([id]); goTo(fit(box, {padding: 70, maxZoom: 0.9})); } }, [frameBox, goTo, fit]);
-  const fitAll = useCallback(() => goTo(fit(union([board.bounds, ...(!trashing && videoSpots.length && frames.length ? videoSpots.map(v => ({x: v.x, y: v.y - HEAD, w: FRAME.w, h: HEAD + FRAME.h + NOTES_GAP + NOTES_H})) : []), ...refBoxes(editsRef.current)].filter(Boolean)) ?? board.bounds, {padding: 50})), [board, videoSpots, frames, trashing, goTo, fit]); // (the videos at the right of the lines, and the references, are part of the board)
+  const fitAll = useCallback(() => goTo(fit(union([board.bounds, ...(!trashing && videoSpots.length && frames.length ? videoSpots.map(v => ({x: v.x, y: v.y - geo.head, w: FRAME.w, h: geo.head + FRAME.h + geo.foot})) : []), ...refBoxes(editsRef.current)].filter(Boolean)) ?? board.bounds, {padding: 50})), [board, videoSpots, frames, trashing, goTo, fit]); // (the videos at the right of the lines, and the references, are part of the board)
   const fitSelection = useCallback(() => {
     const row = !selection && lineSel ? board.rows.find(r => r.chapter.id === lineSel) : null;
     if (row) { goTo(fit(union([{x: row.x, y: row.y, w: row.w, h: row.h}, ...frames.filter(f => f.chapter === lineSel).map(f => frameBox(f.id)).filter(Boolean)]), {padding: 70, maxZoom: 0.9})); return; } // a line picked: the whole line
@@ -781,8 +904,12 @@ function Board({video: captured, videoId}) {
   // Retype a text (from the board, or from the video's picture): that text alone (the user, 2026-11-09: "if I change 123 to 000 in slide 4 it shouldn't
   // change it in slide 5", nothing is linked). `shown`: retyped in a VIDEO, the other slides of that video that show the very same chat box, one caption seen
   // across a scene's clicks, so its words do not jump while the video plays (`info.sameWords`); never other frames of the board.
+  // On All storyboards a row is one film: the same words in its other slides are retyped with it (the user, 2026-11-19; `retypeAlong`).
   const retype = useCallback(({frame, key, text, also: shown = []}) => {
-    commit(e => [{frame, key}, ...shown].reduce((cur, part) => setText(cur, part.frame, part.key, text), e));
+    commit(e => {
+      const cur = [{frame, key}, ...shown].reduce((c, part) => setText(c, part.frame, part.key, text), e), from = byIdRef.current[frame];
+      return linkedRef.current && from ? retypeAlong(e, cur, videoRef.current, baseFramesRef.current, from, key, wordsIn(videoRef.current, e, from, key), text) : cur;
+    });
   }, [commit]);
   // The look and the box of a text in a VIDEO, changed in the video's text editor (components/StoryboardTextEditor.jsx): kept on the frame's own record (`vtext`), apart from the slide. `targets`: every
   // slide that shows these words (a scene's click after click), so the words do not jump when the next click plays. A drag is one step of Undo.
@@ -1472,7 +1599,7 @@ function Board({video: captured, videoId}) {
     if (!d || d.type !== 'reorder' || !d.started) return;
     for (const id of d.ids) { // each one keeps its distance from the one held
       const el = frameNode(id), p = boardRef.current.frames[id], rel = d.rel[id];
-      if (el && p && rel) el.style.transform = `translate(${d.floatX + rel.x - p.x}px,${d.floatY + rel.y - (p.y - HEAD)}px) scale(1.015)`;
+      if (el && p && rel) el.style.transform = `translate(${d.floatX + rel.x - p.x}px,${d.floatY + rel.y - (p.y - geoRef.current.head)}px) scale(1.015)`;
     }
   }, []);
   useLayoutEffect(() => { placeCarried(); }, [board, placeCarried]); // their place changed: keep them under the pointer
@@ -1514,7 +1641,7 @@ function Board({video: captured, videoId}) {
     const ids = held ? baseFramesRef.current.filter(f => held.includes(f.id) && boardRef.current.frames[f.id]).map(f => f.id) : [id];
     const rel = Object.fromEntries(ids.map(other => [other, {x: boardRef.current.frames[other].x - p.x, y: boardRef.current.frames[other].y - p.y}]));
     const rect = viewport.current.getBoundingClientRect(), world = toWorld(viewRef.current, {x: event.clientX - rect.left, y: event.clientY - rect.top});
-    begin({type: 'reorder', id, ids, rel, origin: {x: event.clientX, y: event.clientY}, client: {x: event.clientX, y: event.clientY}, grab: {x: world.x - p.x, y: world.y - (p.y - HEAD)}, started: false});
+    begin({type: 'reorder', id, ids, rel, origin: {x: event.clientX, y: event.clientY}, client: {x: event.clientX, y: event.clientY}, grab: {x: world.x - p.x, y: world.y - (p.y - geoRef.current.head)}, started: false});
   };
   // ---- Dragging and clicking ----
   const begin = state => { drag.current = state; };
@@ -1529,7 +1656,7 @@ function Board({video: captured, videoId}) {
       if (dx || dy) showView(panBy(viewRef.current, dx, dy));
       const world = toWorld(viewRef.current, local);
       d.floatX = world.x - d.grab.x; d.floatY = world.y - d.grab.y;
-      const target = referenceRef.current && dropTarget(referenceRef.current, baseFramesRef.current.filter(f => !d.ids.includes(f.id)), {x: d.floatX + FRAME.w / 2, y: d.floatY + HEAD + FRAME.h / 2});
+      const target = referenceRef.current && dropTarget(referenceRef.current, baseFramesRef.current.filter(f => !d.ids.includes(f.id)), {x: d.floatX + FRAME.w / 2, y: d.floatY + geoRef.current.head + FRAME.h / 2});
       if (target) setReorder(r => (r && r.chapter === target.chapter && r.index === target.index ? r : {id: d.id, ids: d.ids, ...target}));
       placeCarried();
       d.raf = requestAnimationFrame(carry);
@@ -2499,6 +2626,13 @@ function Board({video: captured, videoId}) {
         <button type="button" onClick={removeSelected}>{trashing ? 'Delete for good' : 'Delete'}</button>
       </div>
     </Section>
+    {/* All storyboards: the OLD script of the slide picked (the user, 2026-11-19: "when I select a slide show me the old script in the inspector to the right under frame duplicate reset etc..",
+        then "like old title not narator"): the TITLE the film showed on that scene before its white words became the narrator's script: its blue label and its sentence. It is the
+        frame's own label as the capture wrote it ("<label>: <sentence>", a moment's with its second after it) */}
+    {!trashing && !info.many && geo.above && (old => old && <Section title="Old title">
+      {old.label && <p className="sb-side-note sb-side-kicker">{old.label}</p>}
+      <p className="sb-side-script">{old.words}</p>
+    </Section>)(oldTitleOf(selFrame))}
   </>;
   const linePanel = () => {
     const count = frames.filter(f => f.chapter === lineNow.id).length;
@@ -2790,11 +2924,12 @@ function Board({video: captured, videoId}) {
   const info = overlay.info, selFrame = selection ? byId[selection.frame] : null;
   const targetLabel = menu ? `frame ${board.frames[menu.target]?.index ?? ''}` : '';
 
-  return <div className={`sb-root${tool === 'comment' ? ' is-commenting' : ''}`}>
+  return <div className={`sb-root${tool === 'comment' ? ' is-commenting' : ''}`} style={sideScale !== 1 ? {'--sb-side': `${Math.round(SIDE_SCALE.width * sideScale)}px`, '--sb-side-zoom': sideScale} : undefined}>
     <div className="sb-float sb-float--left">
       <Link href="/" className="sb-back" aria-label="Home">←</Link>
       <span className="sb-name">Storyboard</span>
       <select className="sb-video" value={videoId} onChange={e => { window.location.search = `?video=${e.target.value}`; }} aria-label="Board">{(m => [...m.groups.map(g => <optgroup key={g.name} label={g.name}>{g.boards.map(v => <option key={v.id} value={v.id}>{v.name}</option>)}</optgroup>), ...m.rest.map(v => <option key={v.id} value={v.id}>{v.name}</option>)])(menuOf(videoId))}</select>
+      {sections && <span className="sb-secs" role="group" aria-label="Section">{[...sections, {id: ALL_SECTIONS, name: 'All'}].map(s => <button key={s.id} type="button" className={`sb-secpick${section === s.id ? ' is-on' : ''}`} onClick={() => onSection(s.id)} title={s.id === ALL_SECTIONS ? 'Show every section (slower)' : `Show ${s.name} by itself`}>{s.name}{s.rows ? <small>{s.rows.length}</small> : null}</button>)}</span>}
     </div>
     <div className="sb-float sb-float--right">
       <span className="sb-status" role="status">{status}</span>
@@ -2813,12 +2948,13 @@ function Board({video: captured, videoId}) {
       <div ref={worldRef} className="sb-world" style={{transform: `translate(${viewRef.current.x}px,${viewRef.current.y}px) scale(${viewRef.current.zoom})`}}>
         {board.rows.map(row => <div key={row.chapter.id} className={`sb-section${row.chapter.title.length > 22 ? ' is-long' : ''}${lineSel === row.chapter.id ? ' is-selected' : ''}`} data-sb-row={row.chapter.id} style={{left: row.x, top: row.y, width: row.w, height: row.h}}>
           {lineEdit === row.chapter.id ? <LineName title={row.chapter.title} onDone={title => { setLineEdit(null); if (title != null) renameLineTo(row.chapter.id, title); }}/> : <span>{row.chapter.title}</span>}
+          {groupOf.get(row.chapter.id) && <i className="sb-section-group">{groupOf.get(row.chapter.id)}</i>}
         </div>)}
-        {!trashing && board.rows.filter(row => !frames.some(f => f.chapter === row.chapter.id) && !shelfLines.has(row.chapter.id)).map(row => <button key={`empty-${row.chapter.id}`} type="button" className="sb-line-empty" data-sb-ui="" data-sb-empty={row.chapter.id} style={{left: LAYOUT.labelW + LAYOUT.labelGap, top: row.y + BAR + BAR_GAP, width: FRAME.w, height: FRAME.h}} onClick={() => addFrameIn(row.chapter.id)}><span>{Icon.plus}Add a frame</span></button>)}
+        {!trashing && board.rows.filter(row => !frames.some(f => f.chapter === row.chapter.id) && !shelfLines.has(row.chapter.id)).map(row => <button key={`empty-${row.chapter.id}`} type="button" className="sb-line-empty" data-sb-ui="" data-sb-empty={row.chapter.id} style={{left: LAYOUT.labelW + LAYOUT.labelGap, top: row.y + geo.head, width: FRAME.w, height: FRAME.h}} onClick={() => addFrameIn(row.chapter.id)}><span>{Icon.plus}Add a frame</span></button>)}
         {!trashing && loaded && <button type="button" className="sb-line-add" data-sb-ui="" style={{left: 0, top: board.rows.length * board.rowHeight, width: LAYOUT.labelW, height: BAR}} onClick={() => addLineAfter(lines.at(-1)?.id ?? null)}><span>{Icon.plus}Add line</span></button>}
-        {reorder && reorder.ids.filter(id => board.frames[id]).map(id => <div key={id} className="sb-slot" style={{left: board.frames[id].x, top: board.frames[id].y - HEAD, width: FRAME.w, height: HEAD + FRAME.h + NOTES_GAP + NOTES_H}}/>)}
+        {reorder && reorder.ids.filter(id => board.frames[id]).map(id => <div key={id} className="sb-slot" style={{left: board.frames[id].x, top: board.frames[id].y - geo.head, width: FRAME.w, height: geo.head + FRAME.h + geo.foot}}/>)}
         {!trashing && loaded && videoRuns.map(v => <StoryboardPlayer key={v.key} frames={v.frames} title={v.title} edits={boardEdits} video={video} x={v.x} y={v.y} focus={boardFocus} lines={lines} placed={board.frames} onFrame={setPlayingId} onText={retype} onVideoText={restyleVideo} onCaption={retypeCaption} onSelect={selectVideo} onEditing={setTextEd} onMenu={(event, m) => videoMenu(event, {kind: 'run', key: v.key, title: v.title, shelf: v.shelf ?? null, lines: v.chapters, ...m})} pins={pinsFor(v.key, v.title)} commentTool={tool === 'comment'} onDrawn={onVideoDrawn}/>)}
-        {frames.map(f => { const p = board.frames[f.id], E = !vEdit ? edits : selection?.frame === f.id ? veEdits : boardEdits; return p && <Frame key={f.id} frame={f} index={p.index} x={p.x} y={p.y} video={video} live={liveIds.has(f.id)} urgent={selection?.frame === f.id || forceDraw.has(f.id)} solid={solidIds.has(f.id)} edit={E.frames[f.id]} library={E.library} looks={E.looks} note={noteOf(edits, f.id)} selected={frameSel.includes(f.id) || (selection?.frame === f.id && !selection.key)} dragging={!!reorder?.ids.includes(f.id)} isNew={fresh.has(f.id)} onNote={onNote} cell={cellProps.get(f.id) ?? null} narrow={!untouched.has(f.chapter)} guides={showGuides}/>; })}
+        {frames.map(f => { const p = board.frames[f.id], E = !vEdit ? edits : selection?.frame === f.id ? veEdits : boardEdits; return p && <Frame key={f.id} frame={f} index={p.index} x={p.x} y={p.y} above={geo.above} own={geo.above ? saidOf(edits, f.id) : null} onSaid={onSaid} video={video} live={liveIds.has(f.id)} urgent={selection?.frame === f.id || forceDraw.has(f.id)} solid={solidIds.has(f.id)} edit={E.frames[f.id]} library={E.library} looks={E.looks} note={noteOf(edits, f.id)} selected={frameSel.includes(f.id) || (selection?.frame === f.id && !selection.key)} dragging={!!reorder?.ids.includes(f.id)} isNew={fresh.has(f.id)} onNote={onNote} cell={cellProps.get(f.id) ?? null} narrow={!untouched.has(f.chapter)} guides={showGuides}/>; })}
         <StoryboardRefs items={refsOf(edits)} picked={refSel} zoom={view.zoom} zoomNow={refZoom} free={refFree} onPick={pickRef} onChange={moveRef} onMenu={refMenu}/>
       </div>
       <div ref={overlayRef} className="sb-overlay" aria-hidden="true">
@@ -2840,6 +2976,7 @@ function Board({video: captured, videoId}) {
     </div>
     {vePlayer && <StoryboardVideoEditor key={vEdit.key} board={video.video} player={vePlayer} startAt={vEdit.at} layers={videoLayersOf(edits, vePlayer.title)} spans={spansOf(edits, vePlayer.title)} comments={videoCommentsOf(edits, vePlayer.title)} commentOps={commentOps} selection={veSel} onSelection={veSelect} onTime={editorTime} layerOps={layerOps} assetOps={assetOps} onAddImage={addVideoImage} actions={veActions} guides={showGuides} onGuides={toggleGuides} onClose={closeVideo} onReveal={id => { closeVideo(); focusFrame(id); }} onUndo={() => { setHistory(h => undo(h)); dirty.current = true; }} onRedo={() => { setHistory(h => redo(h)); dirty.current = true; }} canUndo={!!history.past.length} canRedo={!!history.future.length}/>}
     <aside className="sb-side" data-sb-ui="" aria-label="Design">
+      <div className="sb-side-scale" role="group" aria-label="Inspector size"><button type="button" onClick={() => scaleSide(-SIDE_SCALE.step)} disabled={sideScale <= SIDE_SCALE.min} title="Smaller inspector">−</button><button type="button" className="is-value" onClick={() => scaleSide(null)} title="Back to 100%">{Math.round(sideScale * 100)}%</button><button type="button" onClick={() => scaleSide(SIDE_SCALE.step)} disabled={sideScale >= SIDE_SCALE.max} title="Bigger inspector">+</button></div>
       {tool === 'pencil' ? <>
         <div className="sb-side-head"><b>Pencil</b></div>
         <Section title="Stroke">

@@ -1,0 +1,32 @@
+/* Auditing Effectively's film (components/remotion/AuditingWebCut.jsx; lib/remotion/auditingWebCut.mjs): only what is its own. Its prefix is .rc-ae-*, which no other film has
+   (grep components/ before naming a class in a film). Everything else is the films' shared pieces (SectionParts.css, CutParts.css, MotionBoard.css, MicroTrainingCut.css for Training
+   Innovation's `Swap`, `Person`, `Elbow`, WorkflowCut.css for its lines, CompactBoard.css for the mobile film's monitor). Written, NOT looked at. */
+
+.rc-ae-sub { position:absolute; inset:0; }
+/* the camera of the South Building Audit's tree: one layer moved by the clock (the component's transform) */
+.rc-ae-cam { position:absolute; inset:0; }
+
+/* a face on a phone, over its island (Workflow Automation's .rc-wa-face, Automated Coaching's .rc-co-face: the same look) */
+.rc-ae-face { position:absolute; z-index:4; pointer-events:none; }
+.rc-ae-face img { display:block; filter:drop-shadow(0 6px 14px rgb(0 0 0 / 45%)); }
+
+/* ---- 7, 8 · THE GEOFENCE (no old film has it): what is drawn is in the mission's own look, at the mission's own size (the component scales it by what it measures: drawn at the
+   panel's px, its origin its top left). The badge: a white pill with the product's thin gray border, a pin, the place in ink, its state at its right (gray while it checks, the
+   product's green once on site). A location stamp: the dark translucent strip a camera's picture has, white words ---- */
+.rc-ae-geofence { position:absolute; inset:0; pointer-events:none; }
+.rc-ae-geo { position:absolute; left:0; top:0; z-index:6; display:inline-flex; align-items:center; gap:5px; padding:3px 8px 3px 6px; border:1px solid #d6dde3; border-radius:999px;
+  background:#fff; color:#181d1f; font:600 10px/1.2 var(--font-montserrat),sans-serif; white-space:nowrap; transform-origin:0 0; box-shadow:0 2px 6px rgb(21 39 54 / 14%); }
+.rc-ae-geo svg { flex:none; width:12px; height:12px; color:#1271b7; }
+.rc-ae-geo b { font-weight:700; }
+.rc-ae-geo em { display:inline-flex; align-items:center; gap:3px; padding:1px 6px; border-radius:999px; background:#eef1f4; color:#686f76; font-style:normal; font-weight:600; }
+.rc-ae-geo.is-ok em { background:#e3f2e9; color:#007a33; }
+.rc-ae-geo em svg { width:9px; height:9px; color:currentColor; }
+.rc-ae-stamp { position:absolute; left:0; top:0; z-index:6; display:inline-flex; align-items:center; gap:4px; padding:3px 7px 3px 5px; border-radius:6px; background:rgb(13 22 31 / 72%);
+  color:#fff; font:600 9px/1.2 var(--font-montserrat),sans-serif; white-space:nowrap; transform-origin:0 0; }
+.rc-ae-stamp svg { flex:none; width:10px; height:10px; color:#ffec00; }
+
+/* ---- 27, 28 · the follow-up audit's date, moved on by the grace period: it pops (`--rc-ae-bump`, by the clock) ---- */
+.rc-ae-follow .chip-date { display:inline-block; transform:scale(var(--rc-ae-bump, 1)); transform-origin:0 60%; }
+
+/* ---- the mobile film's monitor for the web pages (CompactBoard.css's .mcb-desk, .mcb-screen, .mcb-page, .mcb-stand) ---- */
+.rc-ae-desk { z-index:2; }

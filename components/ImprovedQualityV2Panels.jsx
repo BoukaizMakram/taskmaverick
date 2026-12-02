@@ -34,24 +34,27 @@ function PlayerBar({time,length,running}){return <div className="iq2-bar"><span>
 const KNOWLEDGE_ITEMS=[['Punctuality','08-28-26','09:13 PM'],['Company Culture','05-02-26','12:44 AM'],['Onboarding','08-20-26','11:54 PM'],['Procedures','04-14-26','02:03 AM'],['Timesheet Filing','03-27-26','12:15 AM'],['Workplace Safety','07-31-26','08:47 PM'],['Customer Service','07-08-26','07:41 PM']];
 const OPENED=2;// the card that opens: Onboarding
 // `Video`: what plays a clip (DemoVideo; a Remotion cut gives its own, played by its clock: components/remotion/CutParts.jsx CutVideo)
-export function KnowledgeBase({frame,playing,speed,Video=DemoVideo}){
- const {reveal,since,viewer,video}=frame.kb,running=video>0&&video<KNOWLEDGE.clip;
+// `item` (a film's own, 2026-11-30: Workflow Automation's "a better image and better knowledge every industry will relate to"): {items (the list's cards), opened (which one opens),
+// title (what it shows), src, poster, clip (its seconds)}; none: Onboarding and its badging video, as every other film has it
+export function KnowledgeBase({frame,playing,speed,Video=DemoVideo,item=null}){
+ const list=item?.items??KNOWLEDGE_ITEMS,opened=item?.opened??OPENED,clip=item?.clip??KNOWLEDGE.clip,src=item?.src??ONBOARDING;
+ const {reveal,since,viewer,video}=frame.kb,running=video>0&&video<clip;
  // Onboarding opens in place, the way the mission expands: its card grows taller, its title and the video come in under what the
  // card already says, and the cards below it move down. (The top of the card is the card as it was: the hand's target.)
  const card=([title,date,time],i)=>{
   const pop=ease((since-.15-i*.07)/.35),style={opacity:pop,transform:`translateY(${10*(1-pop)}px)`};
-  if(i!==OPENED||viewer<=0)return <article className="iq-kb-card" key={title} data-iq-target={`kb-type-${i}`} style={style}><MediaBadge/><h3>{title}</h3><time>{date} {time}</time></article>;
+  if(i!==opened||viewer<=0)return <article className="iq-kb-card" key={title} data-iq-target={`kb-type-${i}`} style={style}><MediaBadge/><h3>{title}</h3><time>{date} {time}</time></article>;
   return <article className="iq-kb-card iq2-kb-open" key={title} style={style}>
    <div className="iq2-kb-top" data-iq-target={`kb-type-${i}`}><MediaBadge/><h3>{title}</h3><time>{date} {time}</time></div>
    <Reveal open={viewer}>
-    <p className="iq2-kb-title">Badging In On Your First Day</p>
-    <div className="iq2-kb-film" data-iq-target="kb-video"><Video src={ONBOARDING} poster={null} time={video} playing={playing&&running} speed={speed}/>{video===0&&<span className="iq2-bigplay"><BigPlay/></span>}</div>
+    <p className="iq2-kb-title">{item?.title??'Badging In On Your First Day'}</p>
+    <div className="iq2-kb-film" data-iq-target="kb-video"><Video src={src} poster={item?.poster??null} time={video} playing={playing&&running} speed={speed}/>{video===0&&<span className="iq2-bigplay"><BigPlay/></span>}</div>
    </Reveal>
   </article>;
  };
  return <div className="iq-knowledge-layer"><div className="mi-drawer-shade iq-knowledge-shade"/><aside className="iq-knowledge" aria-label="Knowledge Base" style={{transform:`translateX(${(1-reveal)*100}%)`}}>
   <PanelHead title="Knowledge Base"/>
-  <div className="iq-kb-list"><div className="iq-kb-track">{KNOWLEDGE_ITEMS.map(card)}</div></div>
+  <div className="iq-kb-list"><div className="iq-kb-track">{list.map(card)}</div></div>
  </aside></div>;
 }
 

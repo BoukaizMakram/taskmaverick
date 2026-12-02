@@ -3,7 +3,7 @@
 //   view 'types'   the organization's knowledge (an Operations Manual) turned into missions: one card per mission type pops out of it (Task, Checklist, Survey, Audit, Media)
 //   view 'mission' one of them opened: the product's own opened-mission screen of its type (components/OpenedMission.jsx: a task's guide and alert, a checklist's groups, a survey's and an
 //                  audit's questions, a media mission's audio, illustration, video and quiz rows)
-//   view 'web'     the web app's Missions › In Library (tm/04-home.png): the library table (its Type column), a mission's side panel (tm/44, tm/45: Content, Assigned)
+//   view 'web'     the web app's Missions › Main Library (tm/04-home.png): the library table (its Type column), a mission's side panel (tm/44, tm/45: Content, Assigned)
 //   view 'phone'   Anna F's phone (her Personal Board, her face over it): the mission arriving on it
 //   view 'builder' the web app's mission builder (components/web/WebMissionBuilder.jsx): its Title retyped
 //   view 'cards'   the product's mission cards on their own: the library's mission, its copy for Anna F and for the Kitchen Team, the new title on all, a schedule for each
@@ -78,8 +78,12 @@ export function WebWindow({focus = null, pan = 0, scroller = null, scrollTo = nu
     {overlay}
   </div>;
 }
-export const MISSION_TABS = ['In Library', 'In Teams', 'As Tickets', 'Within Processes', 'Within Courses', 'In Marketplace'];
-export function WebChrome({active = 'Missions', tabs = MISSION_TABS, tab = 'In Library', right = null}) {
+// THE MISSIONS PAGE'S TABS ARE THE PRODUCT'S OWN NAMES (the user, 2026-11-25, with a picture of the product's row: "call it main library not in library in dashboard",
+// "change all these to picture"): Main Library, Teams, Tickets, Processes, Courses, Marketplace. They were In Library, In Teams, As Tickets, Within Processes, Within
+// Courses, In Marketplace. The row's look was already the picture's (measured: the inactive gray #6a6a6a, the 2 px blue line under the tab that is on, the #d3d3d3 line
+// under the row). A page says which tab is on by its name (`tab`): Franchising's and Consulting's pages are on Marketplace.
+export const MISSION_TABS = ['Main Library', 'Teams', 'Tickets', 'Processes', 'Courses', 'Marketplace'];
+export function WebChrome({active = 'Missions', tabs = MISSION_TABS, tab = 'Main Library', right = null}) {
   return <>
     <header className="ow-topbar"><span className="ow-logo"><img src="/logo.svg" alt="taskmaverick"/></span>
       <nav>{NAV.map(n => <span key={n} className={n === active ? 'is-active' : undefined} data-iq-target={`nav-${n}`}>{n}</span>)}</nav>
@@ -89,7 +93,7 @@ export function WebChrome({active = 'Missions', tabs = MISSION_TABS, tab = 'In L
   </>;
 }
 
-// ---- Missions › In Library (the product's table: tm/04-home.png) ----
+// ---- Missions › Main Library (the product's table: tm/04-home.png) ----
 const lib = (id, title, type, rest = {}) => ({id, title, type, guide: true, alert: false, team: [], process: '-', course: '-', cert: '-', category: 'Operations', tag: ['General'], ...rest});
 export const LIBRARY_ROWS = [
   lib('opening', 'Opening Checklist', 'Checklist', {alert: true, team: ['Front Of House', '+2'], category: 'Operations', tag: ['Opening']}),
@@ -108,7 +112,7 @@ export const LIBRARY_ROWS = [
   lib('dress', 'Dress Code', 'Task', {team: ['All Staff'], category: 'HR', tag: ['Policy']}),
   lib('cash', 'Cash Handling', 'Media', {team: ['Cashiers'], course: 'New Hire', category: 'Training', tag: ['Register']}),
 ];
-const LIB_COLS = [['title', 'Title', 380], ['type', 'Type', 120], ['guide', 'Guide', 90], ['alert', 'Alert', 90], ['team', 'Team', 190], ['process', 'Process', 160], ['course', 'Course', 140], ['cert', 'Certificate', 130], ['category', 'Category', 140], ['tag', 'Tag', 160]];
+export const LIB_COLS = [['title', 'Title', 380], ['type', 'Type', 120], ['guide', 'Guide', 90], ['alert', 'Alert', 90], ['team', 'Team', 190], ['process', 'Process', 160], ['course', 'Course', 140], ['cert', 'Certificate', 130], ['category', 'Category', 140], ['tag', 'Tag', 160]];
 const Chips = ({list}) => <span className="sec-se-chips">{list.map(t => (t.startsWith('+') ? <em key={t}>({t})</em> : <i key={t}>{t}</i>))}</span>;
 const Cols = () => <colgroup>{LIB_COLS.map(([k, , w]) => <col key={k} style={{width: w}}/>)}</colgroup>;
 // `rows`: the table's rows; `pulled`: the id of the row whose side panel is open (the product shows it in peach); `panel`: that side panel (MissionSidePanel), over the page's right side.
@@ -125,7 +129,7 @@ export function LibraryPage({rows = LIBRARY_ROWS, pulled = null, panel = null, t
     return r[k];
   };
   return <>
-    <WebChrome tab="In Library"/>
+    <WebChrome tab="Main Library"/>
     <div className="ow-toolbar sec-se-tools">
       <span className="ow-tool"><Ico d="import" className="sec-pl-ic is-green"/>Import Mission</span>
       <span className="ow-tool"><Ico d="plusCircle" className="sec-pl-ic is-blue"/>Create Mission<Ico d="down" className="sec-pl-caret"/></span>
@@ -244,7 +248,7 @@ function KnowledgeFlow({s}) {
 // Mission Details (the same 360 x 573 box at 1.5x). `expand` 0 to 1: popped as its summary card, centered, then opened (the way parts.jsx MissionPanel opens). Its media rows are named
 // media-row-<kind> for the outlines.
 const COMMON = {location: 'Main Street / Store', postedBy: 'J. Maverick', date: '09-23-26', time: '08:00 AM', pillTime: '00:00:06', pillClass: 'chip--green'};
-const OPENED = {
+export const OPENED = { // (exported for the section's Remotion film, components/remotion/StandardizingCut.jsx: each type opened inside the product's phone)
   task: {...COMMON, id: 'task', type: 'Task', title: 'Restock Front Shelves', points: 10, description: 'Fill the front shelves from the backroom. Face every product forward.', notice: 'Use the step stool for the top shelf'},
   checklist: {...COMMON, id: 'checklist', type: 'Checklist', title: 'Opening Checklist', points: 25, description: 'Open the store the same way every day, step by step.', notice: 'Unlock the doors only at 8:00 AM', sectionTitle: 'Checklist',
     groups: [{title: 'Registers', done: 2, total: 2, items: [{n: 1, label: 'Registers open', value: 2}, {n: 2, label: 'Drawers counted', value: 2}]}, {title: 'Sales Floor', done: 0, total: 3, collapsed: true}, {title: 'Shelves', done: 1, total: 4, collapsed: true}, {title: 'Total', tone: 'yellow', items: [{n: 1, label: 'Checks', value: 4}]}]},
@@ -329,14 +333,14 @@ function Builder({mission}) {
 
 // ---- This board's mission: the library's Opening Checklist, sent to Anna F and to the Kitchen Team ----
 export const STANDARD_TITLE = 'Store Opening Checklist';
-const OPENING = {title: 'Opening Checklist', type: 'Checklist', folder: 'Operations', guide: 'Open the store the same way every day, step by step.', alert: 'Unlock the doors only at 8:00 AM.',
+export const OPENING = {title: 'Opening Checklist', type: 'Checklist', folder: 'Operations', guide: 'Open the store the same way every day, step by step.', alert: 'Unlock the doors only at 8:00 AM.',
   team: ['Front Of House', 'Kitchen Team'], category: 'Operations', tag: ['Opening'], steps: ['Lights and music are on?', 'Registers are counted?', 'Aisles are clear and clean?', 'Doors unlocked at 8:00 AM?']};
 // a mission as the builder takes it (its guide, alert and checkpoints)
 export const builderMissionOf = ({title, type, folder, guide, alert, team, category, tag, steps}) => ({title, type, folder, description: guide, notice: alert, team, category, tag, items: steps.map((label, i) => ({id: `s${i + 1}`, kind: 'yesno', label}))});
-export function BuilderWindow({mission, tab = 'In Library', focus = null, pan = 0}) {
+export function BuilderWindow({mission, tab = 'Main Library', focus = null, pan = 0}) {
   return <WebWindow focus={focus} pan={pan} label="Taskmaverick web: Edit Mission"><WebChrome tab={tab}/><Builder mission={builderMissionOf(mission)}/></WebWindow>;
 }
-const SPREAD_SOURCE = {label: 'Missions › In Library', mission: {kind: 'Checklist', points: 25, title: 'Opening Checklist', pill: '00:00:00', date: '09-23-26', time: '08:00 AM'}};
+const SPREAD_SOURCE = {label: 'Missions › Main Library', mission: {kind: 'Checklist', points: 25, title: 'Opening Checklist', pill: '00:00:00', date: '09-23-26', time: '08:00 AM'}};
 const SPREAD_TARGETS = [
   {id: 'anna', name: 'Anna F', sub: 'Personal Board', avatars: [AVATAR.anna], schedule: 'Daily · 8:00 AM', mission: {kind: 'Checklist', points: 25, title: 'Opening Checklist', pill: '00:00:00', time: '08:00 AM'}},
   {id: 'kitchen', name: 'Kitchen Team', sub: 'Team Board', avatars: [AVATAR.ben, AVATAR.carla, AVATAR.leo], schedule: 'Mon · Wed · Fri · 6:00 AM', mission: {kind: 'Checklist', points: 25, title: 'Opening Checklist', pill: '00:00:00', time: '06:00 AM'}},
@@ -346,7 +350,7 @@ export default function StandardizingStage({state}) {
   const s = {...STANDARDIZING_BASE, ...state};
   const title = s.edit === 2 ? STANDARD_TITLE : OPENING.title;
   if (s.view === 'mission') return <TypeMission s={s}/>;
-  if (s.view === 'web') return <WebWindow focus={s.focus} pan={s.pan} label="Taskmaverick web: Missions, In Library">
+  if (s.view === 'web') return <WebWindow focus={s.focus} pan={s.pan} label="Taskmaverick web: Missions, Main Library">
     <LibraryPage pulled={s.panel ? 'opening' : s.pulled} panel={<MissionSidePanel mission={{...OPENING, title}} tab={s.tab} people={s.assigned ? 1 : 0} teams={s.assigned ? 1 : 0} open={s.panel ? 1 : 0}/>}/>
   </WebWindow>;
   if (s.view === 'builder') return <BuilderWindow mission={{...OPENING, title: s.title ? STANDARD_TITLE : OPENING.title}} focus={s.focus} pan={s.pan}/>;

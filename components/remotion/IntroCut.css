@@ -1,0 +1,10 @@
+/* The introduction to Taskmaverick, the Remotion film (components/remotion/IntroCut.jsx, lib/remotion/introCut.mjs): .rc-intro-*. The stage, the words, the title, the outlines
+   and the cursor are every cut's (components/remotion/CutParts.css); the phone, the cards, the tabs and the arrows are the section films' (SectionParts.css); everything is set
+   by the clock, nothing here animates by itself. */
+
+/* the person's face on the phone, over its island (over the phone, which is z 3) */
+.rc-intro-face { position:absolute; z-index:4; pointer-events:none; }
+.rc-intro-face .adx-avatar { filter:drop-shadow(0 6px 14px rgb(0 0 0 / 45%)); }
+/* a lesson's card on the phone's board: it pops from its top; pressed by the cursor, it darkens a little */
+.rc-intro-phone .es-phone-mission { transform-origin:50% 0; }
+.rc-intro-phone .es-phone-mission.is-pressed .chip { filter:brightness(.93); }

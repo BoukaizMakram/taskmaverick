@@ -1,7 +1,7 @@
 'use client';
 // Innovating Consulting's art for the section videos (lib/sections/innovating-consulting.mjs), drawn from a state given as data. Only the product's own screens and pieces (the user,
 // 2026-10-20: "only real product UI"); what is not the product is drawn clearly outside it:
-//   view 'web'      the consultant's marketplace (Missions › In Marketplace, tm/37-marketplace.png: Summit Ops Consulting's catalogs; `added`: its new one, Lean Kitchen)
+//   view 'web'      the consultant's marketplace (Missions › Marketplace, tm/37-marketplace.png: Summit Ops Consulting's catalogs; `added`: its new one, Lean Kitchen)
 //   view 'export'   the consultant's operational and training standards (the product's mission cards) going into a catalog of its marketplace (the marketplace's own catalog card)
 //   view 'masses'   outside the product: the catalog (as the marketplace shows it) open to everyone, a crowd, then the money that comes from it
 //   view 'builder'  the web app's mission builder (components/web/WebMissionBuilder.jsx): the mission's Title retyped
@@ -94,18 +94,31 @@ function LineChart({chart}) {
       <text x={x(11) + 12} y={y(VALUE[11]) + 5} className="sec-ic-end">Value $184K</text>
       <text x={x(11) + 12} y={y(COST[11]) + 5} className="sec-ic-end">Cost $42K</text>
     </svg>
-    <span className="sec-ic-mask" data-iq-target="chart-mask" style={{left: PLOT.left + 2, top: 0, width: PLOT.w + PLOT.right, height: PLOT.top + PLOT.h - 1, transform: `translateX(${chart ? PLOT.w + PLOT.right + 4 : 0}px)`}}/>
+    {/* (`chart`: drawn or not, as the slides have it; or how far it is drawn, 0 to 1: the Remotion cut's, by its clock. 0 and 1 are the same either way) */}
+    <span className="sec-ic-mask" data-iq-target="chart-mask" style={{left: PLOT.left + 2, top: 0, width: PLOT.w + PLOT.right, height: PLOT.top + PLOT.h - 1, transform: `translateX(${typeof chart === 'number' ? chart * (PLOT.w + PLOT.right + 4) : chart ? PLOT.w + PLOT.right + 4 : 0}px)`}}/>
   </div>;
 }
 // It is on a monitor (a photograph: public/storyboard-art/bi-monitor.webp, scripts/generate-images.mjs `bi-monitor`, 1363 × 954, its screen at 18,19
 // 1327 × 714 as the script printed it), 1000 wide in the middle of the plate. The report is laid out at the screen's proportions, 640 high (its rows
 // need no more: the chart's panel takes the width), and scaled into it, a pixel past each edge (no seam).
 const MONITOR = {x: 21, y: 100, w: 1000, h: 700}, SCREEN = {x: 18 / 1363, y: 19 / 954, w: 1327 / 1363, h: 714 / 954}, BI_H = 640;
-function ValueReport({chart}) {
-  const w = MONITOR.w * SCREEN.w + 2, h = MONITOR.h * SCREEN.h + 2, k = h / BI_H;
+// For the Remotion cut (components/remotion/ConsultingCut.jsx, lib/remotion/consultingCut.mjs; 2026-11-24), all of it only when asked for, the slides draw as they did:
+//   `monitor` {x, y, w, h}  where the monitor stands and how big it is (the same proportions: the report on its screen is laid out the same)
+//   `bare` (a style)        the report by itself, with no monitor and no layer, in a box of that style: the mobile film's card (components/remotion/ConsultingMobile.jsx)
+//   `chart`                 how far the chart is drawn, 0 to 1 (LineChart)
+export function ValueReport({chart, monitor = MONITOR, bare = null}) {
+  const w = monitor.w * SCREEN.w + 2, h = monitor.h * SCREEN.h + 2, k = h / BI_H;
+  if (bare) return <ValueBody chart={chart} style={bare}/>;
   return <div className="iq2-iso-layer sec-flow" data-sec-part="Layer" style={{width: 1600, height: 900}}>
-    <div className="sec-ic-monitor" style={{left: MONITOR.x, top: MONITOR.y, width: MONITOR.w, height: MONITOR.h}}><div className="sec-ic-screen" style={{left: MONITOR.w * SCREEN.x - 1, top: MONITOR.h * SCREEN.y - 1, width: w, height: h}}>
-    <div className="sec-ic-bi" data-iq-target="bi-report" style={{width: w / k, height: BI_H, transform: `scale(${k})`}}>
+    <div className="sec-ic-monitor" style={{left: monitor.x, top: monitor.y, width: monitor.w, height: monitor.h}}><div className="sec-ic-screen" style={{left: monitor.w * SCREEN.x - 1, top: monitor.h * SCREEN.y - 1, width: w, height: h}}>
+    <ValueBody chart={chart} style={{width: w / k, height: BI_H, transform: `scale(${k})`}}/>
+    </div></div>
+  </div>;
+}
+// the report itself (what is on the monitor's screen), in a box of the style it is given
+function ValueBody({chart, style}) {
+  return (
+    <div className="sec-ic-bi" data-iq-target="bi-report" style={style}>
       <header className="sec-ic-bi-bar"><span><i/><i/><i/></span><b>Lean Kitchen Program · Value Report</b><em>BI report</em></header>
       <div className="sec-ic-bi-body">
         <div className="sec-ic-bi-head"><div><b>Program Value vs. Cost</b><small>Client: Harbor Grill · Jan – Dec 2026</small></div></div>
@@ -124,8 +137,7 @@ function ValueReport({chart}) {
         </div>
       </div>
     </div>
-    </div></div>
-  </div>;
+  );
 }
 
 // ---- one mission at three clients ----
@@ -138,18 +150,21 @@ const CLIENTS = [
 ];
 export const LEAN_TITLE = 'Lean Prep Station Setup';
 const PREP_CONTENT = {type: 'Checklist', folder: 'Summit Ops – Lean Kitchen', guide: 'Set up every prep station the same way before each shift.', alert: 'Keep raw and ready-to-eat items apart.', team: ['Client Kitchens'], category: 'Operations', tag: ['Lean Kitchen'], steps: ['Knives and boards are in place?', 'Containers are labeled and dated?', 'Waste bins are empty?']};
+// (for the Remotion cut, components/remotion/ConsultingCut.jsx: the marketplace's own catalogs and bundles, the mission's content as the builder takes it, so a name changed here is
+// changed there. An export only: nothing on this page uses it, the page draws exactly as before)
+export const CONSULTING_PARTS = {CATALOGS, LEAN, BUNDLES, PREP_CONTENT};
 
 export default function ConsultingStage({state}) {
   const s = {...CONSULTING_BASE, ...state};
   if (s.view === 'export') return <ExportFlow s={s}/>;
   if (s.view === 'masses') return <Masses s={s}/>;
   if (s.view === 'cards') return <CardsSpread source={SOURCE} targets={CLIENTS} step={s.step} edit={s.edit} newTitle={LEAN_TITLE}/>;
-  if (s.view === 'builder') return <BuilderWindow mission={{...PREP_CONTENT, title: s.title ? LEAN_TITLE : PREP.title}} tab="In Marketplace" focus={s.focus} pan={s.pan}/>;
+  if (s.view === 'builder') return <BuilderWindow mission={{...PREP_CONTENT, title: s.title ? LEAN_TITLE : PREP.title}} tab="Marketplace" focus={s.focus} pan={s.pan}/>;
   if (s.view === 'overview') return <LiveOversightStage state={{page: 'overview', view: s.overview, scroll: s.scroll, pan: 0, focus: s.focus}}/>;
   if (s.view === 'report') return <ReportingStage state={{level: s.level, scrollTo: s.reportTo, focus: s.focus, pan: 0}}/>;
   if (s.view === 'value') return <ValueReport chart={s.chart}/>;
   const catalogs = s.added ? [...CATALOGS, LEAN] : CATALOGS;
-  return <WebWindow focus={s.focus} pan={s.pan} label="Taskmaverick web: Missions, In Marketplace">
+  return <WebWindow focus={s.focus} pan={s.pan} label="Taskmaverick web: Missions, Marketplace">
     <MarketplacePage vendor={SUMMIT} catalogs={catalogs} bundles={BUNDLES} missions={['Prep Station Setup', 'Kitchen Line Check', 'Waste Log', 'Shift Huddle']}/>
   </WebWindow>;
 }

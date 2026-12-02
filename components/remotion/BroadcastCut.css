@@ -1,0 +1,27 @@
+/* Mass Broadcasting, the Remotion cut (components/remotion/BroadcastCut.jsx, lib/remotion/broadcastCut.mjs): .rc-mb-*. The stage, the words, the title, the outlines and the
+   cursor are every cut's (components/remotion/CutParts.css); the cards, the names, the arrow, the phone and the mission paged in it are the section films' (SectionParts.css);
+   the Personal Board is the section's own (components/sections/BroadcastStage.jsx). Everything is set by the clock, nothing here animates by itself. */
+
+/* a purple line from a card to what it goes to: its own svg, the picture's size, so its path is in stage px */
+.rc-mb-lines { position:absolute; left:0; top:0; width:1600px; height:900px; overflow:visible; pointer-events:none; }
+/* a mission's person, AT THE RIGHT OF ITS CARD (as Reactive Training's .rc-rt-face): the avatar's own picture with its shadow on the dark, its name under it in the sections'
+   white pill, smaller; over the cards and over the phone (the one whose copy is opened goes to the phone's island); it pops from its middle. Its box is as wide as the avatar:
+   a name wider than it overflows the same on both sides (the sections' .sec-tr-face is a centered column) */
+.rc-mb-face { z-index:12; transform-origin:50% 40%; pointer-events:none; }
+.rc-mb-face .adx-avatar { flex:none; filter:drop-shadow(0 6px 14px rgb(0 0 0 / 45%)); }
+.rc-mb-face b { flex:none; padding:2px 9px; font-size:13px; transition:none; }
+/* the page, edge to edge over the band of the words (the section's BroadcastStage in its `bare` way, which has no border, corners or shadow: .rc-lo-board) */
+.rc-mb-page { position:absolute; inset:0; }
+
+/* ---- THE MOBILE FILM (a vertical picture; components/remotion/BroadcastCut.jsx `MB`, `TreeMobile`; the user, 2026-11-23: "use the vertical space instead of just using the
+   horizontal one ... move it down", "when avatars are on the right of the mission ... put them on top to use space"; written, NOT looked at). Nothing here is used by the
+   horizontal film. ---- */
+/* a group of the tree that fades as one, where it stands (the whole tree while the phone has the stage; the two late copies and their ticket). Its cards and faces are stacked
+   inside it (`isolation`): a card is z 9 in the art and the phone z 3, so a tree that was not a group of its own would be drawn OVER the phone that takes its place */
+.rc-mb-sub { position:absolute; inset:0; isolation:isolate; pointer-events:none; }
+/* a mission's person OVER ITS CARD: the avatar and its name side by side in one line, bigger letters (the cards are bigger); it pops from its left */
+.rc-mb-face.is-over { flex-direction:row; align-items:center; gap:9px; width:max-content !important; transform-origin:0 60%; }
+.rc-mb-face.is-over b { padding:3px 12px; font-size:19px; }
+/* a name over a card (who it is from, who it is sent to), bigger than the section films' (22 px there): the films' own name in a box that is placed and scaled by the film */
+.rc-mb-up { position:absolute; width:max-content; pointer-events:none; }
+.rc-mb-up .rc-sp-name { position:static; display:block; transform:none; }

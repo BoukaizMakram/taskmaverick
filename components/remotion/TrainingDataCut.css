@@ -1,0 +1,7 @@
+/* Data & AI (Training), the Remotion cut (components/remotion/TrainingDataCut.jsx, lib/remotion/trainingDataCut.mjs): .rc-td-*. The stage, the words, the title, the outlines and
+   the cursor are every cut's (components/remotion/CutParts.css); the pages are the section's own (components/sections/training-data-ai.css, live-monitoring.css). Everything is set
+   by the clock, nothing here animates by itself. */
+
+/* a page, edge to edge over the band of the words (the section's TrainingDataStage in its `bare` way, which has no border, corners or shadow: .rc-lo-board); the pages are one
+   over the other, the one a click went to drawn after the one before */
+.rc-td-page { position:absolute; inset:0; }

@@ -1,0 +1,85 @@
+/* Automated Coaching, the Remotion cut (components/remotion/CoachingCut.jsx, lib/remotion/coachingCut.mjs): .rc-co-*. The stage, the words, the title, the outlines and the cursor are every cut's
+   (components/remotion/CutParts.css); the section's pieces are the section films' (SectionParts.css); everything is set by the clock, nothing here animates by itself. */
+
+/* a face over a phone (the first scene): the avatar's own picture, its shadow on the dark; placed by the plan */
+.rc-co-face { position:absolute; z-index:4; }
+.rc-co-face .adx-avatar { filter:drop-shadow(0 6px 14px rgb(0 0 0 / 45%)); }
+/* a lesson's card on a phone's board: it pops from its top; pressed by the cursor, it is tinted for a moment */
+.rc-sp-device .es-phone-mission { transform-origin:50% 0; }
+.rc-sp-device .es-phone-mission.is-pressed .chip { filter:brightness(.93); }
+
+/* 7 · the camera on the dashboard (CoachingCut.jsx Zoomed, the layout 'narrator-zoom'): the web page in a window of its own size, what goes past its edges is cut; the page is
+   drawn bigger from its top left corner and moved, by the clock (no will-change: the letters are drawn again at each size, so they stay sharp) */
+.rc-co-view { position:absolute; left:0; top:0; overflow:hidden; }
+.rc-co-zoom { position:absolute; inset:0; transform-origin:0 0; }
+
+/* 6 · the tags of "adds up" (CoachingCut.jsx Tags; the user, 2026-11-19): over the outlines, under the cursor and the band; a tag is centered over its target and pops from its
+   bottom edge; the product's blue, the one that counts a little bigger with its number in the outlines' yellow */
+.rc-co-tags { position:absolute; inset:0; z-index:31; pointer-events:none; }
+.rc-co-tag { position:absolute; left:0; top:0; padding:4px 9px; border-radius:7px; background:#1271b7; color:#fff; font:600 12px/1.2 var(--font-montserrat),sans-serif; white-space:nowrap; transform-origin:50% 100%; box-shadow:0 4px 10px rgb(13 46 64 / 30%); }
+.rc-co-tag.is-big { padding:6px 14px; border-radius:9px; font-size:15px; font-weight:500; }
+.rc-co-tag.is-big b { color:#ffec00; font-weight:700; font-variant-numeric:tabular-nums; }
+/* ... in the MOBILE film (CoachingCut.jsx Tags `mobile`; the user, 2026-11-23: "make sure everything looks good"; written, NOT looked at): the same tags in bigger letters, over
+   the smaller Timeline's 72 px rows (components/remotion/CoachingTimeCard.jsx): a small one is under 100 px wide (two days with one between them are 112 px apart there), the
+   one that counts under 460 (the days' part of the card is 504). The horizontal film's tags have no such class */
+.rc-co-tags.is-mobile .rc-co-tag { padding:6px 11px; border-radius:9px; font-size:16px; }
+.rc-co-tags.is-mobile .rc-co-tag.is-big { padding:8px 16px; border-radius:11px; font-size:18px; }
+
+/* 8 · micro-training, four missions side by side (CoachingCut.jsx Micro; the user, 2026-11-20: "4 mission chips with a schedule ... and animation showing the repeatition of
+   lessons"). Everything is placed by the plan (lib/remotion/coachingCut.mjs MICRO); nothing here animates by itself.
+   A mission's SCHEDULE: a pill centered on its column (left: the column's middle), the schedule's purple as the board's schedules have it; the count of the times it has come
+   back so far in a purple round at its right (it keeps its room before the first one, so the pill never changes size) */
+.rc-co-sched { position:absolute; z-index:10; display:flex; align-items:center; gap:8px; box-sizing:border-box; height:40px; padding:0 8px 0 14px; border:2px solid #8b5cf6; border-radius:999px; background:#fff; color:#5b21b6; font:600 16px/1 var(--font-montserrat),sans-serif; white-space:nowrap; box-shadow:0 4px 14px rgb(0 0 0 / 35%); transform-origin:50% 50%; }
+.rc-co-sched svg { display:block; flex:none; width:18px; height:18px; }
+.rc-co-sched b { flex:none; min-width:38px; padding:5px 0; border-radius:999px; background:#8b5cf6; color:#fff; font-size:13px; font-weight:700; line-height:1; text-align:center; font-variant-numeric:tabular-nums; }
+/* its MONTH: four weeks of seven days (40 x 22 each, 316 px wide: MICRO.cell), the days' letters over them; a day the lesson came back on is purple; the day the month is on
+   has the outlines' yellow round it */
+.rc-co-month { position:absolute; z-index:9; width:316px; }
+.rc-co-month-head { display:grid; grid-template-columns:repeat(7, 40px); column-gap:6px; height:20px; color:rgb(255 255 255 / 55%); font:600 11px/14px var(--font-montserrat),sans-serif; text-align:center; }
+.rc-co-month-days { display:grid; grid-template-columns:repeat(7, 40px); gap:5px 6px; }
+.rc-co-month-days i { display:block; height:22px; border-radius:6px; background:rgb(255 255 255 / 9%); box-shadow:inset 0 0 0 1px rgb(255 255 255 / 10%); }
+.rc-co-month-days i.is-on { background:#8b5cf6; box-shadow:0 2px 8px rgb(139 92 246 / 45%); }
+.rc-co-month-days i.is-now { outline:2px solid #ffec00; outline-offset:1px; }
+
+/* 8 · micro-training AS A LIST, with the user's own elements (CoachingCut.jsx MicroRows, the layout 'narrator-rows'; the user, 2026-11-20: "show the mission vertically on top of
+   each other with an thumbnail of what it has, I sent you some elements please use as much as possible of those style"). Sizes are their pictures', 1.2 times (a row was
+   454 x 107 there, it is 548 x 132 here). Everything is placed by the plan (lib/remotion/coachingCut.mjs ROWS); nothing here animates by itself.
+   A ROW: white, round, the logo and "Media" over the mission's name in bold Poppins at its left, a thumbnail of what it has at its right (round at its own left side) */
+.rc-co-row { position:absolute; z-index:9; display:flex; box-sizing:border-box; overflow:hidden; border-radius:14px; background:#fff; color:#111; box-shadow:0 10px 26px rgb(0 0 0 / 42%); transform-origin:50% 50%; font-family:var(--font-poppins),var(--font-montserrat),sans-serif; }
+.rc-co-row-in { display:flex; flex-direction:column; justify-content:center; gap:9px; flex:1 1 0; min-width:0; padding-left:26px; }
+.rc-co-row-in > span { display:flex; align-items:center; gap:8px; font-size:20px; font-weight:400; line-height:1; }
+.rc-co-row-in > span img { display:block; width:28px; height:28px; }
+.rc-co-row-in > b { font-size:31px; font-weight:700; line-height:1.12; letter-spacing:-.01em; white-space:nowrap; }
+.rc-co-thumb { position:relative; flex:0 0 210px; overflow:hidden; border-radius:12px 0 0 12px; background:#eef2f6; }
+.rc-co-thumb > img { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; }
+.rc-co-thumb > p { margin:0; padding:14px 14px 0 16px; color:#27313b; font:400 11.5px/1.5 var(--font-poppins),sans-serif; }
+.rc-co-thumb > ul { display:grid; gap:10px; margin:0; padding:18px 10px 0 16px; list-style:none; }
+.rc-co-thumb li { display:flex; align-items:center; gap:8px; color:#27313b; font:400 10.5px/1.2 var(--font-poppins),sans-serif; white-space:nowrap; }
+.rc-co-thumb li > i { display:grid; place-items:center; flex:0 0 15px; height:15px; border:1.5px solid #99a3ad; border-radius:4px; color:transparent; }
+.rc-co-thumb li.is-on > i { border-color:#1271b7; background:#1271b7; color:#fff; }
+.rc-co-thumb li svg { display:block; width:10px; height:10px; }
+.rc-co-thumb li > span { overflow:hidden; }
+/* the round blue play button of their opened card; small on a video's thumbnail */
+.rc-co-play { position:absolute; left:50%; top:50%; display:grid; place-items:center; width:140px; height:140px; margin:-70px 0 0 -70px; border-radius:50%; background:linear-gradient(180deg, #2c9ae0, #3bb4ea); color:#fff; box-shadow:0 8px 22px rgb(0 0 0 / 30%); }
+.rc-co-play svg { display:block; width:46%; height:46%; margin-left:6%; }
+.rc-co-play.is-small { width:48px; height:48px; margin:-24px 0 0 -24px; box-shadow:0 3px 9px rgb(0 0 0 / 30%); }
+.rc-co-play.is-pressed { transform:scale(.9); background:#1f86c4; }
+/* THE POP-UP: the list dimmed (the room over the band), and their opened card: "Media" and the name over the picture; it grows out of its row (its transform's origin is set by the picture) */
+.rc-co-dim { position:absolute; left:0; top:0; z-index:11; width:1600px; height:744px; background:rgb(10 12 15 / 66%); }
+.rc-co-popcard { position:absolute; z-index:12; display:flex; flex-direction:column; box-sizing:border-box; padding:22px 36px 30px; border-radius:22px; background:#fff; color:#111; box-shadow:0 24px 60px rgb(0 0 0 / 55%); font-family:var(--font-poppins),var(--font-montserrat),sans-serif; }
+.rc-co-popcard > header { display:flex; align-items:center; justify-content:space-between; flex:0 0 62px; }
+.rc-co-popcard > header > span { display:flex; align-items:center; gap:12px; font-size:27px; font-weight:400; line-height:1; }
+.rc-co-popcard > header img { display:block; width:36px; height:36px; }
+.rc-co-popcard > header > b { font-size:40px; font-weight:700; line-height:1; letter-spacing:-.01em; white-space:nowrap; }
+.rc-co-popcard-view { position:relative; flex:1 1 0; min-height:0; margin-top:8px; overflow:hidden; border-radius:16px; background:#0d1114; }
+.rc-co-popcard-view > img { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; }
+/* "REPEAT TRAINING": the line round the list (under the rows), the light that goes round it, its title, the days on its left side, the repeat sign and the week on its right side.
+   Their purple is for a white page; on the dark it is a lighter one (#a78bfa for the words, #8b5cf6 for the line) */
+.rc-co-loop { position:absolute; left:0; top:0; z-index:8; overflow:visible; }
+.rc-co-loop path { stroke:#8b5cf6; stroke-width:2.5; stroke-linecap:round; }
+.rc-co-loop circle { fill:#fff; filter:drop-shadow(0 0 7px #a78bfa) drop-shadow(0 0 14px #8b5cf6); }
+.rc-co-loop-title { position:absolute; z-index:10; transform:translateX(-50%); color:#a78bfa; font:500 26px/1 var(--font-poppins),var(--font-montserrat),sans-serif; white-space:nowrap; }
+.rc-co-day { position:absolute; z-index:10; font:500 21px/1 var(--font-poppins),var(--font-montserrat),sans-serif; white-space:nowrap; }
+.rc-co-sign { position:absolute; z-index:10; display:block; width:36px; height:36px; color:#a78bfa; }
+.rc-co-sign svg { display:block; width:100%; height:100%; }
+.rc-co-week { position:absolute; z-index:10; transform:translateX(-50%); padding:4px 10px; border-radius:999px; background:#8b5cf6; color:#fff; font:600 13px/1 var(--font-montserrat),sans-serif; white-space:nowrap; }

@@ -5,6 +5,10 @@
 .rc-ad-layer { position:absolute; inset:0; }
 /* the mission is a smaller 9:16 phone's panel over the band of the words: its shadow ends before the band's straight edge (y 744), the panel ends at y 701 (the layout 'under' of Improved Quality's) */
 .rc-ad-layer .iq2-mission { filter:drop-shadow(0 14px 24px rgb(0 0 0 / 45%)); }
+/* (2026-11-23: every mission that is opened is INSIDE THE PRODUCT'S PHONE now, components/remotion/SectionParts.jsx `Device`: there the panel has no shadow of its own,
+   SectionParts.css `.rc-sp-device .rc-sp-inphone .iq2-mission`, which wins over the rule above.) Whose phone it is: a face on the phone, over its island, over the phone (z-index 3) */
+.rc-ad-face { position:absolute; z-index:4; pointer-events:none; }
+.rc-ad-face .adx-avatar { filter:drop-shadow(0 6px 14px rgb(0 0 0 / 45%)); }
 /* the cards that follow an audit (FlowPart: the demo's 1600 x 900 layer, kept where it is drawn); the one that pops lies over the ones that stay */
 /* the tree the camera pans over (the user, 2026-11-16): one layer moved by the camera, the audit's panel in it, its lines drawn in the tree's own space */
 .rc-ad-cam, .rc-ad-sub { position:absolute; inset:0; }
@@ -12,3 +16,43 @@
 .rc-ad-flow { position:absolute; left:0; top:0; width:1600px; height:900px; }
 .rc-ad-flow-pop { position:absolute; inset:0; }
 .rc-ad-flow .chip { box-shadow:0 8px 20px rgb(0 0 0 / 35%); }
+
+/* THE MOBILE FILM (components/remotion/AuditingCut.jsx, "THE MOBILE FILM"; the user, 2026-11-23: "a view that doesn't zoom in and zoom out whatsoever", "use the vertical
+   space instead of just using the horizontal one"; written, NOT looked at): .rc-ad-m-*. Nothing here is drawn by the horizontal film (these classes are only in the mobile
+   film's pieces). Every size is the film's px. */
+/* the lines of the mobile tree and the arrow out of the Yes: over the audit's phone's shadow (the phone is z-index 3), under the cards */
+.rc-ad-m-lines { z-index:5; }
+/* THE GALLERY'S CARD (AuditingCut.jsx `MobileWeb`): the web report made for the vertical picture, in the way of the Overview's card (components/remotion/CompactBoard.css,
+   whose .mcb-* classes are its frame, its tree and its desktop: the user, 2026-11-23, "all dashboard have a smaller version where we use vertical space more ... clean and
+   clear"). What is the gallery's own: a line of tools with the Gallery View box, a table of three columns laid out as a grid, and each answer's picture under its row.
+   THE REPORT PAGE'S OWN FONT AND WEIGHTS (components/ImprovedQualityDemo.css .iq-ur: Poppins, medium, 13 px; here 22 px, as the Overview's card), the page's own gallery
+   blue behind a picture (#dcedf8, .iq-ur-gallery-row), the product's blue (#1271b7) for the box and the proof's count, as the card's squares are. */
+.rc-ad-m-tools { display:flex; align-items:center; justify-content:space-between; height:62px; padding:0 24px; border-top:1px solid #e4e4e4; font:500 22px/1 var(--font-poppins),sans-serif; color:#181d1f; }
+.rc-ad-m-tools > span { display:inline-flex; align-items:center; gap:12px; white-space:nowrap; }
+.rc-ad-m-tools > span > svg { display:block; flex:none; width:26px; height:26px; color:#50585d; }
+/* the Gallery View box: the page's own (.iq-ur-checkbox, 15 px there), ticked in blue */
+.rc-ad-m-check > i { display:grid; place-items:center; flex:none; box-sizing:border-box; width:28px; height:28px; border:2.5px solid #9aa3a8; border-radius:6px; color:#fff; }
+.rc-ad-m-check > i.is-on { border-color:#1271b7; background:#1271b7; }
+.rc-ad-m-check > i svg { display:block; width:20px; height:20px; }
+/* the table: the names, then Proof and Date & Time (the names have what is left: 520 px, so a checkpoint is on one line); a header is never cut */
+.rc-ad-m-head, .rc-ad-m-row { display:grid; grid-template-columns:minmax(0, 1fr) 140px 200px; }
+.rc-ad-m-head { height:64px; border-top:1px solid #e4e4e4; border-bottom:3px solid #1271b7; font:500 22px/1.1 var(--font-poppins),sans-serif; color:#000; }
+.rc-ad-m-head > span { display:flex; align-items:center; gap:4px; min-width:0; padding:0 10px 0 18px; border-right:1px solid #e4e4e4; white-space:nowrap; }
+.rc-ad-m-head > span:last-child, .rc-ad-m-row > div:last-child { border-right:0; }
+.rc-ad-m-head > span > b { flex:1; min-width:0; font-weight:500; }
+.rc-ad-m-head > span > i { flex:none; font-style:normal; font-size:24px; line-height:1; color:#272c2f; }
+.rc-ad-m-rows { overflow:hidden; }
+.rc-ad-m-row { border-bottom:1px solid #e4e4e4; font:500 22px/1.2 var(--font-poppins),sans-serif; color:#181d1f; }
+.rc-ad-m-row > div { border-right:1px solid #e4e4e4; }
+.rc-ad-m-row.is-group > div { background:#f0f9ff; }/* (a checkpoint's row: pale blue, as a group's on the Overview's card; a name too long for its room would go on a second line, never cut: the card's own rule) */
+.rc-ad-m-proof { display:inline-flex; align-items:center; gap:8px; color:#1271b7; }
+.rc-ad-m-proof svg { display:block; width:27px; height:27px; }
+.rc-ad-m-date { white-space:nowrap; font-variant-numeric:tabular-nums; }
+/* an answer's picture, under its row once Gallery View is ticked: the row opens by the clock (its height), the picture as tall as the row allows, its kind at its left */
+.rc-ad-m-media { overflow:hidden; background:#dcedf8; }
+.rc-ad-m-media > div { display:flex; align-items:flex-start; gap:16px; box-sizing:border-box; padding:11px 18px 10px 55px; border-bottom:1px solid #e4e4e4; }
+.rc-ad-m-media small { flex:none; min-width:70px; padding-top:3px; font:500 18px/1.2 var(--font-poppins),sans-serif; color:#3c4347; }
+.rc-ad-m-pic { position:relative; flex:none; display:block; overflow:hidden; border-radius:8px; background:#cfd8de; }
+.rc-ad-m-pic > img { display:block; width:100%; height:100%; object-fit:cover; }
+.rc-ad-m-pic > i { position:absolute; left:50%; top:50%; display:grid; place-items:center; width:64px; height:64px; margin:-32px 0 0 -32px; border-radius:50%; background:#1b8fd6; color:#fff; box-shadow:0 2px 10px rgb(0 0 0 / 20%); }
+.rc-ad-m-pic > i svg { display:block; width:30px; height:30px; margin-left:3px; }

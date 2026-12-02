@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 
 import { INDUSTRY_ORDER, getIndustry } from '@/lib/industryDecks';
+import { deckContent } from '@/lib/industryUploads.mjs';
 
 // Detailed case documentation for one industry — a TEMPLATE served by the dynamic
 // [industry] param, so every industry gets the same layout from its deck data.
@@ -42,8 +43,9 @@ function paragraphs(text) {
 export default async function IndustryCasesPage({ params, searchParams }) {
   const { industry } = await params;
   const sp = (await searchParams) || {};
-  const ind = getIndustry(industry);
-  if (!ind) notFound();
+  if (!getIndustry(industry)) notFound();
+  // An uploaded PowerPoint's slides replace the generated ones here too (lib/industryUploads.mjs).
+  const ind = deckContent(industry) || getIndustry(industry);
 
   // Preserve the reel page the reader came from so "Back" returns them there.
   const from = Array.isArray(sp.from) ? sp.from[0] : sp.from;

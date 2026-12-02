@@ -32201,10 +32201,15 @@
         "id": "v5",
         "name": "Variation 5 · Narrator",
         "look": "remotion-narrator"
+      },
+      {
+        "id": "v6",
+        "name": "Mobile (vertical)",
+        "look": "remotion-mobile"
       }
     ],
     "active": "v5",
-    "at": "2026-11-16T20:54:41.054Z"
+    "at": "2026-11-23T20:25:01.025Z"
   },
   "speed": {
     "The tablet and its Knowledge Base": {
@@ -32212,5 +32217,5 @@
       "at": "2026-10-28T23:25:26.448Z"
     }
   },
-  "rev": 1250
+  "rev": 1251
 }

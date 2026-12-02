@@ -1,0 +1,142 @@
+/* Live Oversight, the Remotion cut, IN THE MOBILE FILM (a vertical picture): components/remotion/OversightMobile.jsx; .lom-*, a prefix no other file has.
+   (The user, 2026-11-23: "a view that doesn't zoom in and zoom out whatsoever", "use the vertical space instead of just using the horizontal one", "all dashboard have a smaller
+   version where we use vertical space more ... clean and clear"; written, NOT looked at.) Every size is in the film's px: the mobile stage is 860 x 1100 at (370, 6), and a px of
+   it is about a px of the 900 px wide picture. Where a thing is (its left, top, width) is said by the component, in one place; here is how it looks. Nothing animates by itself.
+   THE PAGES' OWN FONT AND WEIGHTS: Poppins, medium, 22 px (the web app's 13 px, 1.7 times: app/globals.css .ow-workspace, components/ImprovedQualityDemo.css .iq-ur), as the
+   Team Board's own card has them (CompactBoard.css, whose .mcb-* classes the cards here share for the header, the tables, the rows, the tree and the timers). */
+.lom { position:absolute; left:0; top:0; width:1600px; height:0; font-family:var(--font-poppins),sans-serif; font-weight:500; color:#181d1f; }
+.lom-nav, .lom-nav *, .lom-card, .lom-card *, .lom-menu, .lom-menu * { box-sizing:border-box; }
+
+/* the layers: the Team Board's own card (its window, .iq2-report, has a z-index of its own: kept inside this layer), then the cards of the other pages, each a layer that
+   says its page's name (data-rc-lo: what the film outlines and presses is looked for under it) */
+.lom-board { position:absolute; left:0; z-index:1; isolation:isolate; }
+.lom-layer { position:absolute; left:0; top:0; z-index:2; }
+.lom-board .mcb-row.lom-picked td { background:#ffe5c8; }/* (the row of the mission whose details are opening: the product's orange, .ow-data-row.is-open) */
+
+/* THE NAVIGATION: the web app's top bar and its views, only what the film presses (Overview, Reports; History, Running), big; the one that is on is in the product's blue box */
+.lom-nav { position:absolute; z-index:6; display:flex; align-items:center; justify-content:space-between; padding:0 12px; border-radius:18px; background:#fff; box-shadow:0 12px 30px rgb(0 0 0 / 34%); font:500 20px/1 var(--font-poppins),sans-serif; color:#181d1f; }
+.lom-nav nav { display:flex; align-items:center; gap:6px; }
+.lom-wrap { display:contents; }
+.lom-tab, .lom-view { padding:7px 14px; border:2px solid transparent; border-radius:9px; white-space:nowrap; }
+.lom-view { color:#6a6a6a; }
+.lom-tab.is-active, .lom-view.is-active { border-color:#1271b7; color:#181d1f; }
+
+/* A CARD: white, round, the logo and the page's name on top (.mcb-top), then only what the film is about, in big rows */
+.lom-card { position:absolute; overflow:hidden; border-radius:30px; background:#fff; box-shadow:0 22px 50px rgb(0 0 0 / 42%); transform-origin:50% 28%; font:500 22px/1.2 var(--font-poppins),sans-serif; color:#181d1f; }
+.lom-card .mcb-top > :last-child:not(b) { margin-left:auto; }
+/* a card's toolbar: only the tools the film presses */
+.lom-tools { display:flex; align-items:center; gap:16px; height:64px; padding:0 14px; border-top:1px solid #e4e4e4; font-size:21px; }
+.lom-tool { display:inline-flex; align-items:center; gap:9px; padding:8px 12px; border-radius:9px; white-space:nowrap; }
+.lom-tool.is-open { background:#d9eefb; }
+.lom-tool svg { width:26px; height:26px; flex:none; }
+.lom-check { display:inline-flex; align-items:center; gap:10px; margin-left:auto; padding:8px 10px; white-space:nowrap; }
+.lom-check i { display:grid; place-items:center; width:26px; height:26px; border:2px solid #9aa3a8; border-radius:5px; color:#fff; }
+.lom-check i.is-on { border-color:#1976ae; background:#1976ae; }
+.lom-check i svg { width:20px; height:20px; }
+.lom-range { display:inline-flex; align-items:center; gap:10px; padding:8px 12px; border:1px solid #d3d3d3; border-radius:7px; font:500 19px/1.2 var(--font-poppins),sans-serif; white-space:nowrap; }
+.lom-tools .lom-range { margin-left:auto; }
+.lom-range svg { width:20px; height:20px; flex:none; }
+/* a table's cell (the Team Board's card's own, .mcb .mcb-cell): a row is 72 px; the names' cell holds the tree's lines */
+.lom-cell { position:relative; display:flex; align-items:center; overflow:hidden; height:72px; padding:0 10px 0 18px; }
+.lom-cell.is-center { justify-content:center; padding:0 6px; white-space:nowrap; }
+.lom-rail { position:absolute; top:0; bottom:0; border-left:1.5px solid #a2acb5; }/* (a group's line going on down past this row, to its next one) */
+.lom-rail.is-more { top:50%; }
+.lom-dots { display:grid; place-items:center; width:34px; height:40px; margin-right:-4px; border-radius:6px; }
+.lom-dots.is-open { background:#d9eef8; }
+.lom-proof { display:inline-flex; align-items:center; gap:8px; color:#1976ae; }
+.lom-proof svg { width:28px; height:28px; }
+.lom-when { font-size:20px; }
+
+/* A MENU that hangs under what opened it (a column's ⋮, Group by): over its card, never cut by it */
+.lom-menu { position:absolute; z-index:5; border:1px solid #e2e5e7; border-radius:16px; background:#fff; box-shadow:0 14px 34px rgb(17 34 51 / 28%); font:500 22px/1.2 var(--font-poppins),sans-serif; color:#181d1f; transform-origin:top left; }
+.lom-menu > header { display:flex; align-items:center; justify-content:space-between; margin:0 20px; padding:18px 2px 14px; border-bottom:1px solid #e3e6e8; }
+.lom-menu > header b { font-weight:500; font-size:23px; }
+.lom-menu > header span { display:inline-flex; align-items:center; gap:10px; font-size:18px; color:#3c4347; }
+.lom-menu > header svg { width:26px; height:26px; }
+.lom-opts { padding:6px 0 10px; }
+.lom-opt { display:flex; align-items:center; gap:14px; height:54px; padding:0 22px; white-space:nowrap; }
+.lom-opt i { display:grid; place-items:center; flex:none; width:24px; height:24px; color:#181d1f; }
+.lom-opt svg { width:22px; height:22px; }
+.lom-search { display:flex; align-items:center; gap:10px; height:60px; margin:16px 20px 8px; padding:0 14px; border:2px solid #e2e5e7; border-radius:9px; color:#8d949a; white-space:nowrap; overflow:hidden; }
+.lom-search.has-value { border-color:#1271b7; color:#181d1f; }
+.lom-search svg { width:26px; height:26px; flex:none; }
+.lom-menu > footer { display:flex; align-items:center; justify-content:flex-end; gap:14px; padding:12px 20px 20px; }
+.lom-apply { padding:11px 26px; border-radius:10px; background:#b9c9d6; color:#fff; }
+.lom-apply.is-ready { background:#1271b7; }
+.lom-shut { padding:10px 22px; border:1px solid #d3d3d3; border-radius:10px; background:#fff; }
+
+/* THE MISSION'S DETAILS (the web app's panel, .iq-od: its name, its chips, its tabs, who performed it, a card a checkpoint) */
+.lom-od-x { display:grid; place-items:center; flex:none; width:42px; height:42px; border:2px solid #6d9ec4; border-radius:10px; color:#3a7bb0; }
+.lom-od-x svg { width:24px; height:24px; }
+.lom-od-chips { display:flex; gap:9px; padding:0 24px 14px; }
+.lom-od-chips span { padding:0 8px; border:1px solid #3c4347; border-radius:3px; font-size:18px; line-height:1.5; white-space:nowrap; }
+.lom-od-tabs { display:flex; gap:30px; padding:4px 24px 0; border-bottom:1px solid #eef0f2; }
+.lom-od-tabs span { padding:0 0 10px; border-bottom:3px solid transparent; color:#3c4347; }
+.lom-od-tabs span.is-active { border-bottom-color:#1976ae; color:#161919; }
+.lom-od-body { padding:16px 20px 20px; }
+.lom-od-who { display:flex; align-items:center; gap:12px; height:30px; margin:0 0 12px; font-size:24px; }
+.lom-od-who i { display:grid; place-items:center; flex:none; width:30px; height:30px; border-radius:6px; background:#1976ae; color:#fff; }
+.lom-od-who svg { width:22px; height:22px; }
+.lom-od-card { margin:0 0 10px; padding:12px 18px; border:1px solid #e8ebed; border-radius:12px; background:#fff; }
+.lom-od-card:last-child { margin-bottom:0; }
+.lom-od-q { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:8px; border-bottom:1px solid #c9d1d6; white-space:nowrap; }
+.lom-od-q small { margin-right:8px; font-size:21px; }
+.lom-od-q em { flex:none; padding:4px 12px; border-radius:9px; background:#e4f1fa; color:#2b4a60; font-style:normal; font-size:18px; }
+.lom-od-label { display:block; margin:6px 0 0; font-size:17px; color:#80878c; }
+.lom-od-value { display:flex; align-items:center; justify-content:space-between; font-size:24px; line-height:1.4; }
+.lom-od-value b { font-weight:400; }
+.lom-od-proof { display:flex; align-items:center; gap:8px; color:#1976ae; }
+.lom-od-proof svg { width:30px; height:30px; }
+
+/* THE PHOTO AND VIDEO VIEWER (the web app's, .iq-mv: dark, the file's name, Close, the picture between two arrows, the other pictures under it; the clip with its bar) */
+.lom-mv { background:#12161b; color:#fff; }
+.lom-mv > header { display:flex; align-items:center; justify-content:space-between; gap:16px; height:76px; padding:0 24px; }
+.lom-mv > header b { min-width:0; overflow:hidden; font-weight:500; font-size:21px; text-decoration:underline; text-underline-offset:6px; text-overflow:ellipsis; white-space:nowrap; }
+.lom-mv-close { flex:none; padding:8px 20px; border:2px solid #fff; border-radius:10px; font-size:21px; }
+.lom-mv-media { position:absolute; left:0; right:0; display:flex; flex-direction:column; align-items:center; transform-origin:50% 30%; }
+.lom-mv-photo { display:block; width:500px; height:780px; border-radius:6px; background:#222 center / cover no-repeat; }
+.lom-mv-arrow { position:absolute; display:grid; place-items:center; width:72px; height:104px; }
+.lom-mv-arrow svg { width:60px; height:60px; }
+.lom-mv-thumbs { position:absolute; left:0; right:0; display:flex; justify-content:center; gap:20px; }
+.lom-mv-thumbs span { width:64px; height:90px; background:#333 center / cover no-repeat; opacity:.5; }
+.lom-mv-thumbs span.is-active { opacity:1; outline:3px solid #fff; outline-offset:3px; }
+.lom-mv-clip { position:relative; flex:none; width:812px; height:457px; overflow:hidden; background:#000; }/* (CutVideo fills its parent) */
+.lom-mv-player { display:flex; align-items:center; gap:16px; width:812px; height:56px; padding:0 18px; background:#0b0e11; font-size:19px; }
+.lom-mv-player i { flex:1; height:6px; overflow:hidden; border-radius:3px; background:#ffffff40; }
+.lom-mv-player em { display:block; height:100%; background:#1b8fd6; }
+
+/* THE DATA BOARD: its tree down to the mission that is open (Posted, Closed, Closed %: the report's own number over its bar, DataReport's `Pct`, bigger), then that mission's
+   answers (the report's own table, .iq-dr-statements: an answer a line, the ones out of range red with the ticket they raised) */
+.lom-card .lom-pct { padding:0 16px; }
+.lom-card .iq-dr-pct { gap:6px; }
+.lom-card .iq-dr-pct b { font-size:22px; }
+.lom-card .iq-dr-pct i { height:5px; border-radius:3px; }
+.lom-st-wrap { position:relative; border-bottom:1px solid #e4e4e4; }
+.lom-st { overflow:hidden; margin:10px 20px 12px 0; border:1px solid #9aa3a8; border-radius:10px; font-size:21px; }
+.lom-st-head, .lom-st-row { display:grid; grid-template-columns:190px 120px 170px 1fr; }
+.lom-st-head { height:46px; border-bottom:1px solid #d4d9dc; }
+.lom-st-head > span { display:flex; align-items:center; overflow:hidden; padding:0 12px; border-right:1px solid #e3e6e8; font-size:16px; text-transform:uppercase; color:#3c4347; white-space:nowrap; }
+.lom-st-row { border-bottom:1px solid #e3e6e8; }
+.lom-st-row:last-child { border-bottom:0; }
+.lom-st-row > span { display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden; padding:12px 8px; border-right:1px solid #e3e6e8; white-space:nowrap; }
+.lom-st-row > span:first-child { align-items:flex-start; padding-left:14px; }
+.lom-st-head > span:last-child, .lom-st-row > span:last-child { border-right:0; }
+.lom-st-row > span > * { display:block; height:38px; line-height:38px; }
+.lom-st-row b { font-weight:500; }
+.lom-st-row b.is-anomaly { padding:0 10px; color:#c0304f; font-weight:600; }
+.lom-st-row em { font-style:normal; font-size:20px; color:#3c4347; }
+.lom-st-row em.is-ticket { color:#c0304f; }
+.lom-st-text { font-style:normal; }
+
+/* THE USAGE REPORT: its tree; with Gallery View, the proofs of the first checkpoint as pictures, a day a picture (never scrolled: the week is seen at once) */
+.lom-body { position:relative; overflow:hidden; }
+.lom-fill { position:absolute; left:0; top:0; right:0; bottom:0; background:#fff; }
+.lom-tiles { display:grid; grid-template-columns:repeat(3, 264px); gap:12px 14px; padding:14px 20px 0; }
+.lom-tile-photo { display:block; width:264px; height:190px; border-radius:8px; background:#cfd8de center / cover no-repeat; }
+.lom-tile.is-on .lom-tile-photo { box-shadow:0 0 0 4px #1271b7; }
+.lom-tile-cap { display:flex; align-items:baseline; justify-content:space-between; height:34px; padding:7px 2px 0; white-space:nowrap; }
+.lom-tile-cap b { font-weight:500; font-size:20px; }
+.lom-tile-cap span { font-size:18px; color:#6a6a6a; }
+
+/* the desktop a page is first seen on (the Team Board's card's own monitor, .mcb-desk): over the cards while it is there */
+.lom-desk { z-index:3; }

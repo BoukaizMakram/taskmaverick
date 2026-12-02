@@ -26,6 +26,9 @@ const STATEMENTS = [
   {key: 'hazards', q: 'Are there any safety hazards?', response: 'No', type: 'Yes / No', at: '09/24/2026, 08:44 AM'},
 ];
 const pct = (closed, posted) => (closed / posted) * 100;
+// (for the mobile film's smaller board, components/remotion/ReportingCard.jsx: the very rows, statements and evidence of this page, so a name or a number changed here is changed
+// there. An export only: nothing on this page uses it, the page draws exactly as before)
+export const REPORTING_PARTS = {UNITS, TEAMS, PEOPLE, MISSIONS, STATEMENTS, PHOTO, POSTER, CLIP, pct};
 
 const Reveal = ({open, children}) => { const v = open === true ? 1 : !open ? 0 : open; return <div className="iq2-reveal" style={{gridTemplateRows: `${v}fr`, opacity: v, visibility: v > 0 ? 'visible' : 'hidden'}}><div>{children}</div></div>; }; // (`open`: yes or no, or how far, 0 to 1: the cut's)
 const CLIP_BOX = {position: 'relative', width: '100%', height: 360, borderRadius: 8, overflow: 'hidden', background: '#10151a'}; // (the box of a clip played by a cut's `Video`, which fills its parent: the size the viewer's own video has)

@@ -55,7 +55,10 @@ function Lesson({s}) {
 }
 
 // ---- Overview › Course › History: how long each lesson took, and the side window of one ----
-const LESSON_ROWS = [
+// (`LESSON_ROWS` and `HISTORY_HEADS` are exported for the MOBILE film's smaller card of this page, components/remotion/LearningBoard.jsx: the same rows and the same columns' names,
+// so a name changed here is changed there. Nothing else changed: the page is drawn from them as it always was)
+export const HISTORY_HEADS = ['Name', 'Closed By', 'Claimed', 'Duration', 'Closed At', 'Type', 'Position - Closed by'];
+export const LESSON_ROWS = [
   ['Ben R', 'Food Safety Basics', [['stocking', 'Stocking Shelves Safely', 'Media', '09/21/2026 08:00 AM', '00:01:46', '00:02:10', '09/21/2026 08:02 AM'], ['temps', 'Safe Food Temperatures', 'Media', '09/21/2026 08:03 AM', '00:02:31', '00:02:52', '09/21/2026 08:06 AM'], ['hands', 'Handwashing Basics', 'Media', '09/21/2026 08:06 AM', '00:01:58', '00:02:14', '09/21/2026 08:08 AM'], ['quiz', 'Food Safety Test', 'Test', '09/21/2026 08:09 AM', '00:01:12', '00:01:33', '09/21/2026 08:10 AM']]],
   ['Carla M', 'Food Safety Basics', [['c1', 'Stocking Shelves Safely', 'Media', '09/22/2026 07:30 AM', '00:02:05', '00:02:21', '09/22/2026 07:32 AM'], ['c2', 'Safe Food Temperatures', 'Media', '09/22/2026 07:33 AM', '00:01:51', '00:02:09', '09/22/2026 07:35 AM'], ['c3', 'Handwashing Basics', 'Media', '09/22/2026 07:36 AM', '00:01:37', '00:01:58', '09/22/2026 07:38 AM'], ['c4', 'Food Safety Test', 'Test', '09/22/2026 07:39 AM', '00:01:24', '00:01:41', '09/22/2026 07:41 AM']]],
   ['Leo T', 'Forklift Safety', [['l1', 'Pre-Use Inspection', 'Media', '09/22/2026 09:00 AM', '00:02:44', '00:03:02', '09/22/2026 09:03 AM'], ['l2', 'Safe Loading', 'Media', '09/22/2026 09:04 AM', '00:02:12', '00:02:30', '09/22/2026 09:06 AM'], ['l3', 'Forklift Test', 'Test', '09/22/2026 09:07 AM', '00:01:49', '00:02:05', '09/22/2026 09:09 AM']]],
@@ -63,14 +66,33 @@ const LESSON_ROWS = [
 const Toggle = () => <span className="sec-le-toggle" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m4.2 6.2 3.8 3.8 3.8-3.8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg></span>;
 const Ic = ({d, className = 'sec-pl-ic'}) => <svg className={className} viewBox="0 0 24 24" aria-hidden="true"><path d={d} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg>;
 const FUNNEL = 'M4 5h16l-6.3 7.2v5.3l-3.4 2v-7.3z', EYE = 'M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', CLOSE = 'M6 6l12 12M18 6 6 18', CHECK = 'm5 12.5 4.5 4.5L19 7.5';
-function History({s}) {
-  return <div className="iq2-report" data-sec-part="Report" style={{left: 24, top: 62, width: 1110, height: 776}}>
-    <div className="iq2-report-page" style={{transform: 'translateX(0px)', height: 776, width: 1110}}><div className="iq-ol-page">
-      <div className="ow-workspace iq-ow sec-pl sec-le-web" aria-label="Taskmaverick web: Overview, Course, History">
+// `bare` {w, h} (the Remotion cut, components/remotion/LearningCut.jsx; 2026-11-23, written, NOT looked at): the page edge to edge over the band of the words, a px for a px, 1600
+// wide (`.is-full`, learning-efficiency.css: the same seven columns, wider: `FULL_COLS`; the product's own heights, as Automated Coaching's Timeline has them), with no border,
+// corners or shadow (.rc-lo-board), one piece on the board All storyboards ("Board"). `s.drawer` can then be a number by the clock (how far the side window is in).
+const COLS = [300, 140, 125, 125, 180, 100, 140], FULL_COLS = [430, 200, 180, 180, 260, 150, 200];
+// `only` 'drawer' (the MOBILE film, components/remotion/LearningBoard.jsx; 2026-11-23, written, NOT looked at): the lesson's side window BY ITSELF, in the page's own workspace
+// (its font, its colors), for the film's smaller card, which shows it under the lesson's row: the same window, the same words. Not given: the page as it always was (the side
+// window is the same element, only held in a const).
+function History({s, bare = null, only = null}) {
+  const cols = bare ? FULL_COLS : COLS, colAt = i => cols.slice(0, i).reduce((n, w) => n + w, 0);
+  const drawer = <aside className="iq-od sec-le-drawer" aria-label="Lesson details" style={{transform: `translateX(${(1 - s.drawer) * 104}%)`}}>
+          <header><h2>Stocking Shelves Safely</h2><span className="iq-od-close"><Ic d={CLOSE} className=""/></span></header>
+          <div className="iq-od-chips"><span>Media</span><span>Food Safety Basics</span></div>
+          <nav className="iq-od-tabs"><span className="is-active">Response</span><span>Info</span><span>Content</span></nav>
+          <div className="iq-od-body">
+            <div className="iq-od-performer"><i><Ic d={CHECK} className=""/></i>Ben R</div>
+            <section className="iq-od-card is-data" data-iq-target="drawer-video"><div className="iq-od-q"><span><small>1.</small>Stocking Shelves Safely</span><em>Video</em></div><small className="iq-od-label">Response</small><div className="iq-od-value"><b>Skipped to the quiz at 0:02</b></div></section>
+            <section className="iq-od-card is-data" data-iq-target="drawer-quiz"><div className="iq-od-q"><span><small>2.</small>Please select ALL of the correct statements.</span><em>Quiz</em></div><small className="iq-od-label">Response</small><div className="iq-od-value"><b>Passed · 2 of 2 correct</b></div></section>
+          </div>
+        </aside>;
+  if (only === 'drawer') return <div className="ow-workspace iq-ow sec-pl sec-le-web">{drawer}</div>;
+  return <div className={`iq2-report${bare ? ' rc-lo-board' : ''}`} data-sec-part="Report" data-cut-part={bare ? 'Board' : undefined} style={bare ? {left: 0, top: 0, width: bare.w, height: bare.h} : {left: 24, top: 62, width: 1110, height: 776}}>
+    <div className={`iq2-report-page${bare ? ' rc-lo-page' : ''}`} style={{transform: 'translateX(0px)', height: bare ? bare.h : 776, width: bare ? bare.w : 1110}}><div className="iq-ol-page">
+      <div className={`ow-workspace iq-ow sec-pl sec-le-web${bare ? ' is-full' : ''}`} aria-label="Taskmaverick web: Overview, Course, History">
         <WebChrome active="Overview" tabs={BOARDS} tab="Course" right={<nav className="ow-view-nav">{['History', 'Running', 'Scheduled'].map(n => <span key={n} className={n === 'History' ? 'is-active' : undefined}>{n}</span>)}</nav>}
           tools={<><span className="ow-tool"><Ic d={FUNNEL} className="sec-pl-ic is-orange"/>Filter: New Filter</span><span className="ow-tool"><Ic d={TOOL_ICON.list}/>Group by: Person</span><span className="ow-tool"><Ic d={TOOL_ICON.tree}/>Expand/Collapse</span><span className="ow-tool"><Ic d={EYE}/>Hide/Show Column</span><span className="ow-tool"><Ic d={TOOL_ICON.cloud}/>Export</span><span className="sec-le-range">09/01/2026 – 09/30/2026</span></>}/>
         <div className="sec-le-table">
-          <div className="sec-le-row is-head">{['Name', 'Closed By', 'Claimed', 'Duration', 'Closed At', 'Type', 'Position - Closed by'].map(h => <span key={h}><b>{h}</b>{h !== 'Closed At' && <i>⋮</i>}</span>)}</div>
+          <div className="sec-le-row is-head">{HISTORY_HEADS.map(h => <span key={h}><b>{h}</b>{h !== 'Closed At' && <i>⋮</i>}</span>)}</div>
           <div className="sec-scroll"><div className="sec-le-body">
             {LESSON_ROWS.map(([who, course, lessons], p) => <div key={who} className="sec-block">
               <div className="sec-le-row is-person"><span className="sec-le-name"><Toggle/><em>{p + 1}.</em><b>{who}</b><small>1</small></span>{[0, 1, 2, 3, 4, 5].map(i => <span key={i} className="is-dash">-</span>)}</div>
@@ -81,19 +103,10 @@ function History({s}) {
               </div>)}
             </div>)}
           </div></div>
-          <i className="sec-le-col" data-iq-target="col-claimed" style={{left: 440, width: 125}}/>
-          <i className="sec-le-col" data-iq-target="col-duration" style={{left: 565, width: 125}}/>
+          <i className="sec-le-col" data-iq-target="col-claimed" style={{left: colAt(2), width: cols[2], bottom: bare ? 14 : undefined}}/>{/* (`bare`: its outline ends over the band of the words) */}
+          <i className="sec-le-col" data-iq-target="col-duration" style={{left: colAt(3), width: cols[3], bottom: bare ? 14 : undefined}}/>
         </div>
-        <aside className="iq-od sec-le-drawer" aria-label="Lesson details" style={{transform: `translateX(${(1 - s.drawer) * 104}%)`}}>
-          <header><h2>Stocking Shelves Safely</h2><span className="iq-od-close"><Ic d={CLOSE} className=""/></span></header>
-          <div className="iq-od-chips"><span>Media</span><span>Food Safety Basics</span></div>
-          <nav className="iq-od-tabs"><span className="is-active">Response</span><span>Info</span><span>Content</span></nav>
-          <div className="iq-od-body">
-            <div className="iq-od-performer"><i><Ic d={CHECK} className=""/></i>Ben R</div>
-            <section className="iq-od-card is-data" data-iq-target="drawer-video"><div className="iq-od-q"><span><small>1.</small>Stocking Shelves Safely</span><em>Video</em></div><small className="iq-od-label">Response</small><div className="iq-od-value"><b>Skipped to the quiz at 0:02</b></div></section>
-            <section className="iq-od-card is-data" data-iq-target="drawer-quiz"><div className="iq-od-q"><span><small>2.</small>Please select ALL of the correct statements.</span><em>Quiz</em></div><small className="iq-od-label">Response</small><div className="iq-od-value"><b>Passed · 2 of 2 correct</b></div></section>
-          </div>
-        </aside>
+        {drawer}
       </div>
     </div></div>
   </div>;
@@ -106,8 +119,33 @@ const Pause = () => <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="tr
 const STEPS = ['Are all surfaces sanitized?', 'Is the walk-in cooler door sealed?', 'Are the floors mopped?'];
 // the shelving lesson's own quiz (lib/storyboardLesson.mjs: the Improved Quality lesson screen)
 const SHELVING = ['Heavy items are stored on the lower shelves, and lighter items on the upper shelves.', 'Every container is labeled, with its label facing out, and older stock is used first.', 'It is OK to leave boxes on the floor in front of the shelves, when the shelves are full.'];
+// (`s.place` {left, top, scale, height}: the mission INSIDE THE PRODUCT'S PHONE, as wide as its screen (lib/remotion/sectionCore.mjs `IN_PHONE`; in a `.rc-sp-inphone` box, a
+// PhoneShell's `overlay`: the Remotion cut, components/remotion/LearningCut.jsx), as the Training films' panels take it. It is then a `.sec-tr-panel` too, so that the film can
+// scroll its page by the clock, its own card going up with it (SectionParts `PanelScroll`), and the lesson beside it is not drawn: the film opens it in the same phone)
+// (`s.copy` {title, location, brief, steps, step4, tile, thumb, step5}: a film's own words and picture for it, the ids unchanged: Training Innovation's closing checklist, its
+// step 4's training Safe Lifting with its photograph)
+// (`s.lang` 'es' with `copy.es`: the checklist in Spanish; `copy.lesson` + `s.video` {open, clip, playing, share, left, sub} + `s.videoNode` (what plays: the film's own video):
+// THE TRAINING OPENS IN PLACE under step 4's tile, a player that expands with a subtitle line under it, then `s.quiz` {open, answers, ready, pressed, choosing, note, passed,
+// noteOpen}: a True / False quiz under it, Improved Quality's look (ImprovedQualityV2Demo.css `.iq2-m-player`, `.iq2-bar`, `.iq2-m-quiz`, `.iq2-m-translate`); `s.translating`: the
+// header's language button seen pressed. Training Innovation's film, the user, 2026-11-30: "make it like improved quality with a video expanding then the quiz under it, with
+// translation on top without going to a different screen")
+const Reveal = ({open = 0, children}) => <div className="iq2-reveal" style={{gridTemplateRows: `${open}fr`, opacity: Math.min(1, open * 1.4), visibility: open > 0 ? 'visible' : 'hidden'}}><div>{children}</div></div>;
 function Work({s}) {
-  const root = useRef(null), side = s.side, k = side ? 1.2 : 1.5, left = side ? 110 : 341; // (with the lesson beside it: the two phones, 1.2 times as big, side by side round x 521)
+  const base = s.copy ?? {}, C = s.lang === 'es' && base.es ? {...base, ...base.es, lesson: {...base.lesson, subs: base.es.subs ?? base.lesson?.subs}} : base, steps = C.steps ?? STEPS, thumb = C.thumb ?? FIRST;
+  const lesson = C.lesson, v = s.video ?? {}, q = s.quiz ?? {}, press = on => (on ? {filter: 'brightness(.92)'} : undefined);
+  const root = useRef(null), side = s.side, inside = s.place ?? null, k = inside ? inside.scale : side ? 1.2 : 1.5, left = inside ? inside.left : side ? 110 : 341; // (with the lesson beside it: the two phones, 1.2 times as big, side by side round x 521)
+  const flipBox = useRef(null);
+  const doneBox = useRef(null);
+  useLayoutEffect(() => { // (the steps done, folding away: as tall as what is left of them, `data-fold`; they go up under what is over them. A measured height: a grid row of a fraction is that fraction of a box already made that fraction, a gap is left)
+    const el = doneBox.current;
+    if (el?.firstElementChild) el.style.height = `${(el.firstElementChild.offsetHeight * (1 - (Number(el.dataset.fold) || 0))).toFixed(2)}px`;
+  });
+  useLayoutEffect(() => { // (the turning card's height: from its front's to its back's as it turns, so that what is under it moves with it; BEFORE the scroll below measures the page)
+    const el = flipBox.current;
+    if (!el) return;
+    const card = el.firstElementChild, [front, back] = card.children, f = Number(el.dataset.flip) || 0, e = f * f * (3 - 2 * f);
+    card.style.height = `${(front.offsetHeight + (back.offsetHeight - front.offsetHeight) * e).toFixed(2)}px`;
+  });
   useLayoutEffect(() => { // (MissionPanel's own: the content scrolled under the pinned chip, the card popped then expanded)
     const box = root.current.querySelector('.iq2-mission'), content = box.querySelector('.iq2-m-content'), win = box.querySelector('.iq2-m-window'), chip = box.querySelector('.iq2-m-summary');
     const at = key => { if (key === 'top') return 0; const el = content.querySelector(`[data-iq-target="${key}"]`); return el ? el.getBoundingClientRect().top - content.getBoundingClientRect().top : 0; };
@@ -120,30 +158,60 @@ function Work({s}) {
     box.firstElementChild.style.clipPath = `inset(${top * (1 - e)}px 0px ${(H - bottom) * (1 - e)}px 0px round ${14 + 4 * e}px)`; // (always an inset: the video moves from the card to the opened mission)
   });
   return <div ref={root} className="sec-le-work" data-sec-part="Mission">
-    <div className="iq2-mission" style={{left, top: 163, width: 360, height: 573, transform: `scale(${k})`}}>
+    <div className={`iq2-mission${inside ? ' sec-tr-panel' : ''}`} style={{left, top: inside ? inside.top : 163, width: 360, height: inside ? inside.height : 573, transform: `scale(${k})`}}>
       <div className="iq2-m">
-        <header className="iq2-m-head"><span className="iq2-m-back"><IconBack/></span><b>Mission Details</b></header>
+        <header className="iq2-m-head"><span className="iq2-m-back"><IconBack/></span><b>{C.details ?? 'Mission Details'}</b>
+          {lesson ? <span className="iq2-m-translate" data-iq-target="translate" style={press(s.translating)}>{s.lang === 'es' ? 'EN' : 'ES'}</span> : null}</header>
         <div className="iq2-m-window" data-sec-window><div className="iq2-m-content">
           <section className="iq2-m-summary" data-iq-target="mission-chip">
-            <div className="iq2-m-kind"><img src="/mission-logo.png" alt=""/><span>Checklist</span><b>25</b><em className="sec-timer sec-timer--green" data-iq-target="mission-timer">00:06:12</em></div>
-            <h3>Closing Checklist</h3><small>Kitchen / Closing</small>
+            <div className="iq2-m-kind"><img src="/mission-logo.png" alt=""/><span>{C.kind ?? 'Checklist'}</span><b>25</b><em className="sec-timer sec-timer--green" data-iq-target="mission-timer">{s.timer ?? '00:06:12'}</em></div>{/* (`s.timer`: its Timer by the clock, the film's) */}
+            <h3>{C.title ?? 'Closing Checklist'}</h3><small>{C.location ?? 'Kitchen / Closing'}</small>
             <div className="iq2-m-meta"><span>Ben R</span><time>09-23-26 09:40 PM</time></div>
           </section>
-          <section className="iq2-m-brief"><p data-iq-target="instructions">Close the kitchen step by step. Every step is checked before the next.</p></section>
-          {STEPS.map((q, i) => <section className="iq2-m-cp" key={q} data-iq-target={`cp-${i + 1}`}><b>{i + 1}. {q}</b>
-            <div className="iq2-m-options"><span className="is-selected"><Box checked/>Yes</span><span><Box/>No</span></div></section>)}
-          <section className="iq2-m-cp" data-iq-target="cp-4"><b>4. Restock the dry storage shelves.</b>
-            <div className="iq2-m-tile" data-iq-target="training-4">
-              <span className="iq2-m-thumb" data-iq-target="play-4" style={{backgroundImage: `url('${FIRST}')`}}><i><Play/></i></span>
-              <span className="iq2-m-tile-text"><b>{TOPIC.title}</b><small>Training · Video · 0:06</small></span>
+          <section className="iq2-m-brief"><p data-iq-target="instructions">{C.brief ?? 'Close the kitchen step by step. Every step is checked before the next.'}</p></section>
+          {/* (`s.answered`: how many of the three steps are answered so far, by the film's clock; Training Innovation's checklist, answered one by one, the user, 2026-11-28:
+              "even for checklist ... step by step". None given: all three, as they always were. `s.answering`: the step whose Yes is seen pressed) */}
+          {/* (`s.fold` 0 to 1: THE STEPS ALREADY DONE FOLD AWAY as the training opens under step 4 (Training Innovation's film; the user, 2026-12-01, of the whole checklist
+              kept on one page by making it smaller, with a picture of the audit beside it: "this is how mission should be not what you did in checklist"): the page
+              keeps the audit's size of type, and what is done makes room for the training. None given: the steps as they always were, the same markup) */}
+          {s.fold == null ? steps.map((q, i) => { const yes = s.answered == null || i < s.answered; return <section className="iq2-m-cp" key={q} data-iq-target={`cp-${i + 1}`}><b>{i + 1}. {q}</b>
+            <div className="iq2-m-options"><span className={yes ? 'is-selected' : undefined} data-iq-target={`yes-${i + 1}`} style={s.answering === i ? {filter: 'brightness(.92)'} : undefined}><Box checked={yes}/>{C.yes ?? 'Yes'}</span><span><Box/>{C.no ?? 'No'}</span></div></section>; })
+            : <div className="sec-le-done" ref={doneBox} data-fold={Math.min(1, Math.max(0, s.fold)).toFixed(4)} style={{display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', overflow: 'hidden', visibility: s.fold >= 1 ? 'hidden' : undefined}}><div style={{flex: 'none'}}>{steps.map((q, i) => { const yes = s.answered == null || i < s.answered; return <section className="iq2-m-cp" key={q} data-iq-target={`cp-${i + 1}`}><b>{i + 1}. {q}</b>
+            <div className="iq2-m-options"><span className={yes ? 'is-selected' : undefined} data-iq-target={`yes-${i + 1}`} style={s.answering === i ? {filter: 'brightness(.92)'} : undefined}><Box checked={yes}/>{C.yes ?? 'Yes'}</span><span><Box/>{C.no ?? 'No'}</span></div></section>; })}</div></div>}
+          <section className="iq2-m-cp" data-iq-target="cp-4"><b>4. {C.step4 ?? 'Restock the dry storage shelves.'}</b>
+            <div className={`iq2-m-tile${s.pressed ? ' is-pressed' : ''}`} data-iq-target="training-4">{/* (`s.pressed`: the tile seen pressed by the film's cursor) */}
+              <span className="iq2-m-thumb" data-iq-target="play-4" style={{backgroundImage: `url('${thumb}')`}}><i><Play/></i></span>
+              <span className="iq2-m-tile-text"><b>{C.tile ?? TOPIC.title}</b><small>{(s.lang === 'es' && C.tileMeta) || s.tileMeta || 'Training · Video · 0:06'}</small></span>{/* (`s.tileMeta`: the film's lesson is the real clip, 0:45) */}
             </div>
+            {lesson ? (() => {
+              const player = <div className="iq2-m-player" data-iq-target="work-player">
+                <div className="iq2-m-frame">{s.videoNode ?? <span className="sec-le-picture" style={{backgroundImage: `url('${thumb}')`}}/>}</div>
+                <div className="iq2-bar"><span>{v.playing ? <Pause/> : <Play/>}</span><span className="iq2-bar-track"><i style={{width: `${Math.min(1, v.share ?? 0) * 100}%`}}/></span><time>{v.left ?? '0:06'}</time></div>
+                <p className="sec-le-subs" data-iq-target="work-subs">{lesson.subs?.[v.sub ?? 0]}</p>
+              </div>;
+              const quiz = <div className="iq2-m-quiz" data-iq-target="work-quiz"><header><small>2/2</small><b>{lesson.quizTitle}</b></header>
+                {lesson.quiz.map((text, i) => <section key={i}><p><span>{i + 1}.</span>{text}</p><div>{[lesson.true, lesson.false].map((label, o) => <span key={o} role="checkbox" aria-checked={q.answers?.[i] === o} data-iq-target={`work-quiz-${i}-${o}`} style={press(q.choosing === i && q.answers?.[i] === o)}><Box checked={q.answers?.[i] === o}/>{label}</span>)}</div></section>)}
+                <Reveal open={q.noteOpen}><p className={`sec-le-qnote${q.passed ? ' is-pass' : ''}`} data-iq-target="work-quiz-note">{q.note}</p></Reveal>
+                <span className={`iq2-m-submit${q.ready ? ' is-ready' : ''}`} data-iq-target="work-quiz-submit" style={press(q.pressed)}>{lesson.submit}</span>
+              </div>;
+              // (`s.flip` 0 to 1: THE LESSON'S CARD TURNS OVER INTO ITS QUIZ, its back, and back again (Training Innovation's film, the CEO's review of 2026-11-30: "flip into the
+              // quiz and flip back into the lesson, so it's easier to understand"); its height goes from the one side's to the other's as it turns: `flipBox`. None: the quiz
+              // expands under the video, as before)
+              if (s.flip == null) return <><Reveal open={v.open}>{player}</Reveal><Reveal open={q.open}>{quiz}</Reveal></>;
+              const f = Math.min(1, Math.max(0, s.flip));
+              return <Reveal open={v.open}><div className="sec-le-flip" ref={flipBox} data-flip={f.toFixed(4)}>
+                <div className="sec-le-flip-card" style={{transform: `rotateY(${(180 * f).toFixed(2)}deg)`}}>
+                  <div className="sec-le-flip-face">{player}</div><div className="sec-le-flip-face is-back">{quiz}</div>
+                </div>
+              </div></Reveal>;
+            })() : null}
           </section>
-          <section className="iq2-m-cp" data-iq-target="cp-5"><b>5. Is the back door locked?</b>
+          <section className="iq2-m-cp" data-iq-target="cp-5"><b>5. {C.step5 ?? 'Is the back door locked?'}</b>
             <div className="iq2-m-options"><span><Box/>Yes</span><span><Box/>No</span></div></section>
         </div></div>
       </div>
     </div>
-    <div className="iq2-mission sec-le-side" data-iq-target="side-video" style={{left: 572, top: 163, width: 360, height: 573, opacity: side ? 1 : 0, visibility: side ? 'visible' : 'hidden', transform: `translateX(${side ? 0 : -90}px) scale(${side ? 1.2 : 1.02})`}}>
+    {!inside && <div className="iq2-mission sec-le-side" data-iq-target="side-video" style={{left: 572, top: 163, width: 360, height: 573, opacity: side ? 1 : 0, visibility: side ? 'visible' : 'hidden', transform: `translateX(${side ? 0 : -90}px) scale(${side ? 1.2 : 1.02})`}}>
       <div className="iq2-m sec-le-lq" lang="en" style={{clipPath: 'inset(0px round 18px)'}}>
         <div className="sec-le-lq-video"><span className="sec-le-picture" style={{backgroundImage: `url('${FIRST}')`}}/><div className="sec-le-lq-track"><span className="sec-le-lq-rail"><i style={{width: `${Math.min(1, s.t / LENGTH) * 100}%`}}/></span><time>0:0{Math.max(0, Math.ceil(LENGTH - s.t))}</time></div></div>
         <Bar label="Quiz"/>
@@ -152,7 +220,7 @@ function Work({s}) {
         </div>
         <div className="sec-le-lq-submit">Submit &amp; Close</div>
       </div>
-    </div>
+    </div>}
   </div>;
 }
 
@@ -171,10 +239,12 @@ function TestFlow({s}) {
 // ---- the team's tablet and its Knowledge Base ----
 const BOARD = [['open-1', 'Opening Checklist', 'Checklist', 25, 1500], ['open-2', 'Restock Dry Storage', 'Task', 10, 1210], ['open-3', 'Clean The Slicer', 'Task', 10, 980], ['open-4', 'Closing Checklist', 'Checklist', 25, 640]];
 const missionsOf = () => BOARD.map(([id, title, type, points, age], i) => mission(id, title, type, 'open', {points, ageSeconds: age, openOrder: i, date: '09-23-26', time: '08:00 AM'}));
+export const LEARNING_MISSIONS = missionsOf; // (the team board's missions, for the Remotion cut's own tablet: components/remotion/LearningCut.jsx)
 
-export default function LearningStage({state}) {
+// `bare` {w, h} (the Remotion cut): the History page edge to edge (`History`); `only` 'drawer' (the mobile film's card): the History page's side window by itself
+export default function LearningStage({state, bare = null, only = null}) {
   const s = {...LEARNING_BASE, ...state};
-  if (s.view === 'web') return <History s={s}/>;
+  if (s.view === 'web') return <History s={s} bare={bare} only={only}/>;
   if (s.view === 'work') return <Work s={s}/>;
   if (s.view === 'audit') return <AuditingStage state={{view: 'flow', flow: 'training', flowStep: s.flowStep}}/>;
   if (s.view === 'test') return <TestFlow s={s}/>;

@@ -2,85 +2,32 @@
 
 // ---------------------------------------------------------------------------
 // DesktopReel — the desktop hero as a snap-scroll chapter reel (same idea as
-// MobileReel, but keeping the desktop layout: centered video + title +
-// horizontal badges + "Use Cases by Industry"). Scrolling snaps chapter to
-// chapter; past the last chapter it flows into the Use Cases section (no snap).
-// The navbar Chapters dropdown drives it (selecting scrolls the reel), and the
-// reel keeps the dropdown in sync as you scroll. Shown only > 900px.
+// MobileReel, but keeping the desktop layout: a heading, the centered video
+// (as big as the page allows: no badges under it since 2026-11-25) and "Use
+// Cases by Industry"). The first page is the HOME page, the industries (the
+// user, 2026-11-27: "put in home industries instead of the introduction video"),
+// then one page per film, section after section
+// (lib/chapters.js; `films`: what the server read for each, lib/landingFilmData.mjs).
+// A film that ends goes on to the next one (`nextOf`, components/LandingFilm.jsx).
+// Scrolling snaps chapter to chapter; past the last chapter it flows into the
+// Use Cases section (no snap). The outline sidebar drives it (selecting scrolls
+// the reel), and the reel keeps it in sync as you scroll. Shown only > 900px.
 // ---------------------------------------------------------------------------
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 
 import { smoothScrollTo } from '@/lib/smoothScroll';
-import CoverPlayer from '@/components/CoverPlayer';
 import CornerPlay from '@/components/CornerPlay';
-import CtaPoster from '@/components/CtaPoster';
-import PostedMissionsScene from '@/components/scenes/PostedMissionsScene';
-import AutoManagerScene from '@/components/scenes/AutoManagerScene';
-import AutomationDemoScene from '@/components/scenes/AutomationDemoScene';
-import { BADGES, BadgeIcon } from '@/components/HeroVideo';
-import { PHILOSOPHY } from '@/lib/chapters';
+import ReelMedia, { HomeIndustries, ReelHead, groupPlaces, nextOf } from '@/components/ReelMedia';
+import IndustryGrid from '@/components/IndustryGrid';
 import { useT } from '@/lib/i18n/LanguageProvider';
-import { useEdit, EditText, EditIcon, EditVideoButton } from '@/components/InlineEdit';
+import { EditVideoButton } from '@/components/InlineEdit';
 
-const SCENES = {
-  'posted-missions': PostedMissionsScene,
-  'automation-demo': AutomationDemoScene,
-};
-
-function ChapterMedia({ chapter, src, poster, editPath, bgPath }) {
-  const edit = useEdit();
-  // In the admin editor, always show the editable headline poster — never a
-  // playing video or coded scene — so the chapter's text can be edited in place.
-  if (edit && editPath) {
-    return (
-      <CtaPoster
-        title={chapter.heroTitle || chapter.title}
-        editPath={editPath}
-        bg={chapter.bg}
-        bgPath={bgPath}
-      />
-    );
-  }
-
-  // A coded scene wins; the cover image is its poster (shown until you hit play).
-  const Scene = chapter.scene ? SCENES[chapter.scene] : null;
-  if (Scene) return <Scene poster={chapter.cover} title={chapter.heroTitle || chapter.title} />;
-
-  const video = chapter.src || src;
-  if (video) {
-    return (
-      <CoverPlayer
-        cover={chapter.cover}
-        video={video}
-        poster={poster}
-        alt={chapter.heroTitle || chapter.title}
-      />
-    );
-  }
-
-  // No coded scene and no video → a poster with the chapter's CTA inside the
-  // frame (selectable background style).
-  return (
-    <CtaPoster
-      title={chapter.heroTitle || chapter.title}
-      editPath={editPath}
-      bg={chapter.bg}
-      bgPath={bgPath}
-    />
-  );
-}
-
-export default function DesktopReel({ chapters = [], philosophy, activeId, onSelect, onIndustries, src, poster }) {
+// `useCases`: the Use Cases section's words ({kicker, sub}), the home page's heading.
+export default function DesktopReel({ chapters = [], useCases, films, activeId, onSelect, onIndustries, src, poster }) {
   const t = useT();
-  const edit = useEdit();
-  // Field-level fallback: a partially-saved philosophy (e.g. only heroTitle)
-  // must still fall back to the seed badges/title, never hide them.
-  const phil = {
-    ...PHILOSOPHY,
-    ...(philosophy || {}),
-    badges: philosophy?.badges?.length ? philosophy.badges : PHILOSOPHY.badges,
-  };
+  const places = useMemo(() => groupPlaces(chapters), [chapters]);
+  const nexts = useMemo(() => nextOf(chapters), [chapters]); // (the video after each one: a film that ends goes on to it)
   const wrapRef = useRef(null);
   const pages = useRef({});
   const visibleId = useRef(activeId);
@@ -102,7 +49,7 @@ export default function DesktopReel({ chapters = [], philosophy, activeId, onSel
             visibleId.current = id;
             onSelect?.(id);
           }
-          // Mark the most-visible page so its badges (and any reveal) animate in;
+          // Mark the most-visible page so any reveal animates in;
           // clearing it on the others lets them re-animate when scrolled back to.
           Object.values(pages.current).forEach((el) => {
             if (el) el.classList.toggle('is-in-view', el === best.target);
@@ -160,9 +107,9 @@ export default function DesktopReel({ chapters = [], philosophy, activeId, onSel
   return (
     <div className="dreel-wrap" ref={wrapRef}>
       <div className="dreel">
-        {/* Intro page — Taskmaverick's philosophy — before Operations. */}
+        {/* Home page: the industries (the cases by industry), before the sections. */}
         <section
-          className="dreel-page"
+          className="dreel-page dreel-page--home"
           id="dchapter-philosophy"
           data-id="philosophy"
           ref={(el) => {
@@ -170,41 +117,12 @@ export default function DesktopReel({ chapters = [], philosophy, activeId, onSel
           }}
         >
           <div className="stage-inner">
-            <div className="video-frame-wrap">
-              <div className="video-frame">
-                <CtaPoster title={phil.heroTitle} editPath={['philosophy', 'heroTitle']} bg={phil.bg} bgPath={['philosophy', 'bg']} />
-              </div>
-              <CornerPlay />
-            </div>
-            <ul className="stage-badges">
-              {(phil.badges || []).map((b, bi) => (
-                <li className="stage-badge" key={bi} style={{ '--bi': bi }}>
-                  <span className="stage-badge-icon">
-                    <EditIcon name={b.icon} path={['philosophy', 'badges', bi, 'icon']} />
-                  </span>
-                  <span className="stage-badge-text">
-                    <EditText as="b" path={['philosophy', 'badges', bi, 'title']} value={edit ? b.title : t(b.title)} />
-                    <EditText as="small" path={['philosophy', 'badges', bi, 'sub']} value={edit ? b.sub : t(b.sub)} />
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <a
-              className="stage-uc"
-              href="#use-cases"
-              onClick={(e) => {
-                e.preventDefault();
-                onIndustries?.();
-              }}
-            >
-              <span>{t('Cases')} <span className="uc-by">{t('by')}</span> {t('Industry')}</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M12 5v14M5 12l7 7 7-7" />
-              </svg>
-            </a>
+            <HomeIndustries kicker={t(useCases?.kicker || 'Use Cases By Industry')} sub={t(useCases?.sub || '')}>
+              <IndustryGrid />
+            </HomeIndustries>
           </div>
         </section>
-        {chapters.map((c, i) => (
+        {chapters.map((c) => (
           <section
             className="dreel-page"
             key={c.id}
@@ -215,10 +133,13 @@ export default function DesktopReel({ chapters = [], philosophy, activeId, onSel
             }}
           >
             <div className="stage-inner">
+              <ReelHead chapter={c} {...places[c.id]} />
               <div className="video-frame-wrap">
                 <div className="video-frame">
-                  <ChapterMedia
+                  <ReelMedia
                     chapter={c}
+                    film={films?.[c.film]}
+                    next={nexts[c.id]}
                     src={src}
                     poster={poster}
                     editPath={['chapters', c.baseIndex, 'heroTitle']}
@@ -228,21 +149,6 @@ export default function DesktopReel({ chapters = [], philosophy, activeId, onSel
                 <CornerPlay />
                 <EditVideoButton path={['chapters', c.baseIndex, 'src']} />
               </div>
-
-              <ul className="stage-badges">
-                {(c.badges?.length ? c.badges : BADGES).slice(0, 2).map((b, bi) => (
-                  <li className="stage-badge" key={bi} style={{ '--bi': bi }}>
-                    <span className="stage-badge-icon">
-                      <EditIcon name={b.icon} path={['chapters', c.baseIndex, 'badges', bi, 'icon']} />
-                    </span>
-                    <span className="stage-badge-text">
-                      <EditText as="b" path={['chapters', c.baseIndex, 'badges', bi, 'title']} value={edit ? b.title : t(b.title)} />
-                      <EditText as="small" path={['chapters', c.baseIndex, 'badges', bi, 'sub']} value={edit ? b.sub : t(b.sub)} />
-                    </span>
-                  </li>
-                ))}
-              </ul>
-
 
               <a
                 className="stage-uc"

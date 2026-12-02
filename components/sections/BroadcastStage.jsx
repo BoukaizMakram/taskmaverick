@@ -140,19 +140,24 @@ export const BROADCAST_ROWS = [
   ...person('leo', 3, 'Leo Tran', [ann('leo-allergen', 0, 'New Allergen Policy', 'Closed', closed('00:06:20', '00:04:05', '00:10:25'), '09:10 AM'), ann('leo-shelving', 1, 'New Shelving Standards', 'Claimed', claimed('00:19:30', '00:03:23', '00:22:53')), ann('leo-holiday', 2, 'Holiday Hours Update', 'Open', open('00:22:53'))]),
   ...person('dan', 4, 'Dan Kowalski', [ann('dan-allergen', 0, 'New Allergen Policy', 'Open', open('00:22:53')), ann('dan-shelving', 1, 'New Shelving Standards', 'Open', open('00:22:53')), ann('dan-holiday', 2, 'Holiday Hours Update', 'Claimed', claimed('00:20:11', '00:02:42', '00:22:53'))]),
 ];
-function Dashboard({s}) {
+// `bare` {w, h, x, op} (the Remotion cut, components/remotion/BroadcastCut.jsx; the user, 2026-11-23: the rest of Training's films; as MonitoringStage's): the page edge to edge, its
+// 1600 px across a window of that size (no border, corners or shadow: .rc-lo-board; no pan), one piece on the board All storyboards ("Board"); `x`, `op`: a move away from it, put on
+// the window itself. Where the list is scrolled is the cut's own, by its clock. `rows`: the board's rows as they are then (MonitoringStage `runRows`: their timers going on).
+// The slides give neither: the page as it was.
+function Dashboard({s, bare = null, rows = BROADCAST_ROWS}) {
   const win = useRef(null);
   useCenter(win, {focus: s.focus, pan: s.pan, scroller: '.iq-ow-rows', scrollTo: s.rows});
-  return <div ref={win} className="iq2-report" data-sec-part="Report" style={{left: 24, top: 62, width: 1110, height: 776}}>
-    <div className="iq2-report-page" style={{transform: `translateX(${-s.pan}px)`, height: 760, width: 1620}}>
-      <div className="iq-ol-page"><OverviewBoard board="Personal Board" view="Running" groupBy="Person" tools="running" columns={COLUMNS} rows={BROADCAST_ROWS}/></div>
+  const box = bare ? {left: 0, top: 0, width: bare.w, height: bare.h, transform: bare.x ? `translateX(${bare.x.toFixed(2)}px)` : undefined, opacity: bare.op != null && bare.op < 1 ? bare.op : undefined} : {left: 24, top: 62, width: 1110, height: 776};
+  return <div ref={win} className={`iq2-report${bare ? ' rc-lo-board' : ''}`} data-sec-part="Report" data-cut-part={bare ? 'Board' : undefined} style={box}>
+    <div className={`iq2-report-page${bare ? ' rc-lo-page' : ''}`} style={{transform: `translateX(${-s.pan}px)`, height: bare ? bare.h : 760, width: 1620}}>
+      <div className="iq-ol-page"><OverviewBoard board="Personal Board" view="Running" groupBy="Person" tools="running" columns={COLUMNS} rows={rows}/></div>
     </div>
   </div>;
 }
 
-export default function BroadcastStage({state}) {
+export default function BroadcastStage({state, bare = null, rows = BROADCAST_ROWS}) {
   const s = {...BROADCAST_BASE, ...state};
-  if (s.view === 'web') return <Dashboard s={s}/>;
+  if (s.view === 'web') return <Dashboard s={s} bare={bare} rows={rows}/>;
   if (s.view === 'mission') return <Opened s={s}/>;
   return <Flow s={s}/>;
 }

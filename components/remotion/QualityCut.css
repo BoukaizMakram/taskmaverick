@@ -19,6 +19,13 @@
 .rc-iq-mission.is-under { filter:drop-shadow(0 14px 24px rgb(0 0 0 / 45%)); }
 .rc-iq-clip { position:relative; width:100%; height:100%; }
 .rc-iq-layer { position:absolute; inset:0; }
+/* THE MISSION INSIDE THE PRODUCT'S PHONE (the layouts that play, 'ie' and the narrator's: the user, 2026-11-23, "how the new phone is looking ... apply it to operations"; written, NOT
+   looked at): the same panel is the overlay of the Training films' phone (SectionParts.jsx `Device`, SectionParts.css `.rc-sp-device`: everything of the phone's look is said there), in
+   its screen under the status bar; the phone has the shadow, the panel none */
+.rc-iq-mission.is-inphone { z-index:0; filter:none; }
+/* whose phone it is: her face on the phone's island (as the Training films': .rc-co-face, .rc-ce-face), over the phone (z-index 3); the avatar's own picture, its shadow on the dark */
+.rc-iq-face { position:absolute; z-index:12; pointer-events:none; }
+.rc-iq-face img { display:block; width:100%; height:100%; filter:drop-shadow(0 6px 14px rgb(0 0 0 / 45%)); }
 
 /* the closed mission out of its board (.iq2-iso-layer: the demo's), its shadow on the dark */
 .rc-iq-iso .iq2-iso-stack .chip { box-shadow:0 18px 40px rgb(0 0 0 / 40%); }
@@ -27,6 +34,10 @@
 /* the phone beside the tablet, Business Proofs over its board */
 .rc-iq-phone { position:absolute; z-index:13; transform-origin:50% 50%; filter:drop-shadow(0 24px 40px rgb(0 0 0 / 45%)); }
 .rc-iq-phone .ph-fit { width:100%; max-width:none; }
+/* ... in the layouts that play it is the product's own phone too (`Device`, in this same box, which still places it, pops it and fades it): the phone keeps its own 401 px (the rule
+   above would give it the box's width: the same weight as the phone's own rule, so the order of the stylesheets would decide) and its own shadow (the box has none then) */
+.rc-iq-phone.is-device { filter:none; }
+.rc-iq-phone.is-device .rc-sp-device.ph-fit { width:401px; }
 
 /* the web report on the dark */
 .rc-iq-report { border-color:#2a2f36; box-shadow:0 30px 60px rgb(0 0 0 / 45%); }
@@ -43,3 +54,37 @@
 .rc-iq-iso .iq2-line { display:none; }
 .rc-iq-lines { position:absolute; left:0; top:0; width:1600px; height:900px; z-index:8; overflow:visible; pointer-events:none; }
 .rc-iq-lines path { fill:none; stroke:#7b3cf0; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1 1; }
+
+/* ---- THE MOBILE FILM (a vertical picture; components/remotion/QualityCut.jsx `MOB`, `mobile`; the user, 2026-11-23: "use the vertical space instead of just using the horizontal one,
+   so that if a mission ... is on the right in the desktop version ... move it down"; written, NOT looked at). Everything below is under a class only the mobile film gives
+   (`.is-stack`, `.rc-iqm*`): the horizontal film has none of it. ---- */
+/* 6 · the ratings, ONE UNDER THE OTHER (`.is-stack`, on the ratings' layer): the demo puts Anna's rating under the card's left and the peers' two at the card's right, one over the
+   other (components/ImprovedQualityV2Demo.css: .iq2-rating--self .iq2-rate-card left 22, .iq2-rating--peers left 100% + 7, top 100% - 36, .iq2-peer-cards left 58, top 14, a column).
+   Here, in the board's own units (the card 334 wide; a rating 226 x 164, 78 under what it hangs from: QualityCut.jsx `RATE`, change both): Anna's rating in the middle under the card
+   ((334 - 226) / 2 = 54), the peers' two UNDER hers, side by side, 32 apart, the pair in the middle ((334 - (2 x 226 + 32)) / 2 = -75; 78 + 164 + 78 = 320 under the card's bottom) */
+.rc-iq-iso.is-stack .iq2-rating--self .iq2-rate-card { left:54px; }
+.rc-iq-iso.is-stack .iq2-rating--peers { left:0; top:100%; }
+.rc-iq-iso.is-stack .iq2-rating--peers .iq2-peer-cards { left:-75px; top:320px; flex-direction:row; gap:32px; }
+
+/* 8 · the web report's CARD (QualityCut.jsx `ReportCard`; the user, 2026-11-23: "all dashboard have a smaller version where we use vertical space more ... clean and clear"): its look
+   is the approved card's (components/remotion/CompactBoard.css .mcb-*: the card, its top, its header, its rows, the blue squares, the L lines, the monitor it is first seen on), which
+   that file sets; here only what the Usage Report has that the Overview has not: Gallery View and its box in the card's top, who performed, the proofs' count, the date, the photos'
+   row. THE PAGE'S OWN FONT (Poppins medium, as .iq-ur; 22 px as the card's rows). Blue #1271b7, the card's; the photos' row pale blue as the page's (.iq-ur-gallery-row, #dcedf8) */
+.rc-iqm { z-index:4; }/* (as the page's own window, .iq2-report) */
+.rc-iqm-gallery { display:inline-flex; align-items:center; gap:12px; margin-left:auto; font:500 22px/1 var(--font-poppins),sans-serif; color:#181d1f; white-space:nowrap; }
+.rc-iqm-check { display:grid; place-items:center; flex:none; width:26px; height:26px; box-sizing:border-box; border:2px solid #9aa3a8; border-radius:6px; color:#fff; font-style:normal; }
+.rc-iqm-check.is-checked { border-color:#1271b7; background:#1271b7; }
+.rc-iqm-check svg { display:block; width:19px; height:19px; }
+/* the rows' window: never scrolled (it carries the page's .iq-ur-window only to be found by the film; what that class says is set again here) */
+.rc-iqm .rc-iqm-window { display:block; flex:none; overflow:hidden; min-height:0; }
+.rc-iqm-who { display:inline-flex; align-items:center; white-space:nowrap; }
+.rc-iqm-who b { font-weight:500; }
+.rc-iqm-proof { display:inline-flex; align-items:center; gap:8px; color:#1271b7; white-space:nowrap; }
+.rc-iqm-proof svg { display:block; width:24px; height:24px; }
+.rc-iqm-when { white-space:nowrap; font-variant-numeric:tabular-nums; }
+/* a mission's photos, under who performed it: a row that opens by the clock (its height is written each picture); the photos 104 x 72, 8 apart, from under the performer's name */
+.rc-iqm-photos td { padding:0; border:0 solid #e4e4e4; background:#dcedf8; line-height:0; }
+.rc-iqm-strip { overflow:hidden; }
+.rc-iqm-shots { display:flex; gap:8px; box-sizing:border-box; padding:7px 0 7px 55px; }
+.rc-iqm-shots span { position:relative; flex:none; width:104px; height:72px; border-radius:6px; background:#cfd8de center / cover no-repeat; }
+.rc-iqm-shots em { position:absolute; inset:0; display:grid; place-items:center; border-radius:6px; background:#0007; color:#fff; font:500 24px/1 var(--font-poppins),sans-serif; }

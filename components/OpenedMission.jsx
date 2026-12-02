@@ -14,7 +14,7 @@
 // timers freeze). The green pill counts UP in real time throughout Open/Claimed.
 // ---------------------------------------------------------------------------
 
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 
@@ -227,8 +227,12 @@ function ChecklistBody({ mission }) {
 function MediaBody({ mission }) {
   return (
     <div className="om-media">
+      {/* (`c.body`: what a row opens to under itself, when the caller gives one: a film's lesson played inside the mission, components/sections/trainingParts.jsx MediaMission) */}
       {mission.contents.map((c, i) => (
-        <MediaRow key={i} n={c.n} label={c.label} kind={c.kind} meta={c.meta} />
+        <Fragment key={i}>
+          <MediaRow n={c.n} label={c.label} kind={c.kind} meta={c.meta} />
+          {c.body ?? null}
+        </Fragment>
       ))}
       <div className="om-media-est">
         <span>Estimated Time ~</span>

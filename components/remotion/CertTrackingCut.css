@@ -1,0 +1,49 @@
+/* Certification Tracking's film (components/remotion/CertTrackingCut.jsx; lib/remotion/certTrackingCut.mjs): only what is its own. Its prefix is .rc-ct-*, which no other film has
+   (grep components/ before naming a class in a film). Everything else is the films' shared pieces (CutParts.css, SectionParts.css, MicroTrainingCut.css: the phone, a mission
+   opened outside it) and the section's (automated-certification.css: the page, the certificate). Everything is placed and moved by the clock. Written, NOT looked at. */
+.rc-ct-sub { position:absolute; inset:0; }
+.rc-ct-cam { position:absolute; inset:0; }
+/* A LAYER OVER THE PAGE: the page is a `.iq2-report`, z-index 4 in the art, and a phone is z-index 3 (`.rc-sp-device`): a z-index here makes the layer one stack of its own, above
+   the page (Automated Certification's `.rc-ce-over`, the same reason) */
+.rc-ct-over { z-index:6; }
+.rc-ct-over .rc-sp-device { filter:drop-shadow(0 18px 30px rgb(0 0 0 / 38%)); }
+/* the page a little darker under the phone at its right (from the table's last columns on: what is outlined stays as it is) */
+.rc-ct-shade { position:absolute; left:1150px; top:0; width:450px; height:744px; background:linear-gradient(90deg, rgb(13 22 32 / 0%), rgb(13 22 32 / 40%) 28%); pointer-events:none; }
+/* a mission card on his board: it pops from its top; its timer's pill pops by the clock as it changes color (--rc-pop); seen pressed */
+.rc-ct-post { transform-origin:50% 0; }
+.rc-ct-post .chip-pill { transform:scale(var(--rc-pop, 1)); transform-origin:50% 50%; }
+.rc-ct-post.is-pressed .chip { transform:scale(.97); }
+
+/* ---- 2 · THE DRAWN CLIPBOARD (CertTrackingCut.jsx `SheetArt`): not the product, a manager's list by hand. A board with a metal clip, a sheet on it, its rows; the ticks, the
+   red ring, the pen and the strike are drawn by the clock ---- */
+.rc-ct-sheet { position:absolute; z-index:1; transform-origin:50% 50%; font-family:var(--font-montserrat),sans-serif; }
+.rc-ct-board { position:absolute; inset:0; border-radius:22px; background:linear-gradient(160deg, #a07a52, #7d5a3a); box-shadow:0 24px 50px rgb(0 0 0 / 45%), inset 0 0 0 2px rgb(255 255 255 / 8%); }
+.rc-ct-clip { position:absolute; left:50%; top:-16px; z-index:2; width:180px; height:46px; margin-left:-90px; border-radius:10px 10px 14px 14px; background:linear-gradient(180deg, #e1e4e7, #9aa1a8); box-shadow:0 4px 10px rgb(0 0 0 / 35%); }
+.rc-ct-paper { position:absolute; left:24px; top:34px; right:24px; bottom:20px; box-sizing:border-box; padding:16px 20px; border-radius:6px; background:#fbfaf6; box-shadow:0 2px 8px rgb(0 0 0 / 18%); color:#2b4c9b; text-align:left; }
+.rc-ct-paper h4 { display:flex; align-items:center; height:46px; margin:0; font-size:24px; font-style:italic; font-weight:700; color:#1f2a44; }
+.rc-ct-shead, .rc-ct-srow { display:grid; grid-template-columns:140px 210px 130px 72px; align-items:center; }
+.rc-ct-shead { height:34px; border-bottom:2px solid #1f2a44; font-size:14px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#1f2a44; }
+.rc-ct-srow { height:52px; border-bottom:1px solid #d8d4c8; font-size:19px; font-style:italic; font-weight:500; white-space:nowrap; }
+.rc-ct-date { position:relative; }
+.rc-ct-ring { position:absolute; left:-16px; top:50%; width:120px; height:44px; margin-top:-22px; overflow:visible; fill:none; stroke:#bd1f59; stroke-width:3.5; stroke-linecap:round; }
+.rc-ct-tick { display:grid; place-items:center; }
+.rc-ct-tick svg { box-sizing:border-box; width:30px; height:30px; padding:2px; border:2px solid #8f96a0; border-radius:6px; overflow:visible; fill:none; stroke:#2b4c9b; stroke-width:3.4; stroke-linecap:round; stroke-linejoin:round; }
+/* the pen: its tip (8, 112 of its box) on the box it ticks, leaning */
+.rc-ct-pen { position:absolute; z-index:3; width:40px; height:120px; overflow:visible; transform:rotate(18deg); transform-origin:8px 112px; filter:drop-shadow(0 6px 8px rgb(0 0 0 / 35%)); }
+/* "no need": a red line across the whole clipboard, drawn from its middle (the product's red) */
+.rc-ct-strike { position:absolute; left:50%; top:50%; z-index:4; width:700px; height:9px; margin:-4.5px 0 0 -350px; border-radius:5px; background:#e0224e; box-shadow:0 2px 10px rgb(189 31 89 / 40%); transform-origin:50% 50%; pointer-events:none; }
+
+/* ---- 15 to 18 · what the renewal raises ---- */
+/* the arrows out of the renewed card to the certificates (one svg the picture's size each, as tall as the mobile stage's bottom) */
+.rc-ct-lines { position:absolute; left:0; top:0; width:1600px; height:1200px; overflow:visible; pointer-events:none; }
+/* the manager at the ticket's right (Reactive Training's people at the right of their cards, the same values); `small`: what he is */
+.rc-ct-person { z-index:12; transform-origin:50% 40%; pointer-events:none; }
+.rc-ct-person .adx-avatar { flex:none; filter:drop-shadow(0 6px 14px rgb(0 0 0 / 45%)); }
+.rc-ct-person b { flex:none; padding:2px 9px; font-size:13px; }
+.rc-ct-person small { font-size:12px; }
+/* a certificate (the product's card, 560 x 316), scaled from its top left corner; its Expires and Days Left pop once as they change (--rc-bump) */
+.rc-ct-cert { position:absolute; z-index:2; transform-origin:0 0; }
+.rc-ct-cert .is-expires b, .rc-ct-cert .is-left b { display:inline-block; transform:scale(var(--rc-bump, 1)); transform-origin:0 50%; }
+/* what is outlined that is not drawn: the three certificates as one, the mobile card's three lessons as one */
+.rc-ct-box { position:absolute; display:block; pointer-events:none; }
+.rc-ct-mblock { position:absolute; left:8px; right:8px; display:block; pointer-events:none; }

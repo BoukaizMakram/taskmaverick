@@ -1,0 +1,6 @@
+/* Prediction & AI, the Remotion cut (components/remotion/PredictionCut.jsx, lib/remotion/predictionCut.mjs): .rc-pa-*. The stage, the words, the title, the outlines and the
+   cursor are every cut's (components/remotion/CutParts.css); the page is the section's own (components/sections/PredictionStage.jsx, the Data Board's styles); the mobile film's
+   smaller card has its own file (components/remotion/PredictionCard.css, the same prefix). Everything is set by the clock, nothing here animates by itself. */
+
+/* the page, edge to edge over the band of the words (the section's PredictionStage in its `bare` way, which has no border, corners or shadow: .rc-lo-board) */
+.rc-pa-page { position:absolute; inset:0; }

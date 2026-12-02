@@ -138,7 +138,8 @@ function Quiz({id, quiz}) {
     <span className={`iq2-m-submit${done === quiz.questions.length ? ' is-ready' : ''}`} data-iq-target={`quiz-submit-${id}`}>Submit</span>
   </div>;
 }
-export function MissionPanel({kind = 'Checklist', points = 25, title, location, who = 'Anna F', date = '09-23-26 04:03 PM', timer = '00:07:42', tone = 'green', status = 'claimed', brief = null, items = [], groupTitle = null, scrollTo = 'top', translate = false, name = 'Mission', scale = 1.5, closed = false, expand = 1, left = 341, top = 163, scrollMix = null}) { // (`scrollMix` {from, to, p}: the window between two scroll places, by a clock: a Remotion cut, components/remotion/AuditingCut.jsx; `scrollTo` is where it stands otherwise)
+export function MissionPanel({kind = 'Checklist', points = 25, title, location, who = 'Anna F', date = '09-23-26 04:03 PM', timer = '00:07:42', tone = 'green', status = 'claimed', brief = null, items = [], groupTitle = null, scrollTo = 'top', translate = false, name = 'Mission', scale = 1.5, closed = false, expand = 1, left = 341, top = 163, scrollMix = null, height = 573}) { // (`height`: the panel's own height: taller INSIDE THE PRODUCT'S PHONE, lib/remotion/sectionCore.mjs `IN_PHONE`, with `left`, `top` and `scale`: the Operations films, 2026-11-23)
+  // (`scrollMix` {from, to, p}: the window between two scroll places, by a clock: a Remotion cut, components/remotion/AuditingCut.jsx; `scrollTo` is where it stands otherwise)
   const panel = useRef(null);
   useLayoutEffect(() => {
     const box = panel.current, content = box.querySelector('.iq2-m-content'), win = box.querySelector('.iq2-m-window'), chip = box.querySelector('.iq2-m-summary');
@@ -153,7 +154,7 @@ export function MissionPanel({kind = 'Checklist', points = 25, title, location, 
     box.style.transform = `translateY(${shift * scale}px) scale(${scale})`;
     box.firstElementChild.style.clipPath = expand >= 1 ? 'none' : `inset(${top * (1 - expand)}px 0 ${(H - bottom) * (1 - expand)}px 0 round ${14 + 4 * expand}px)`;
   });
-  return <div ref={panel} className="iq2-mission" data-sec-part={name} style={{left, top, width: 360, height: 573, transform: `scale(${scale})`}}>
+  return <div ref={panel} className="iq2-mission" data-sec-part={name} style={{left, top, width: 360, height, transform: `scale(${scale})`}}>
     <div className="iq2-m">
       <header className="iq2-m-head"><span className="iq2-m-back"><IconBack/></span><b>Mission Details</b>{translate && <span className="iq2-m-translate" data-iq-target="translate">ES</span>}</header>
       <div className="iq2-m-window" data-sec-window><div className="iq2-m-content">

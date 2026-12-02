@@ -1,12 +1,13 @@
 // Local content "database" for the editable landing page.
-//   GET  → the saved content (content/landing.local.json), or the defaults.
+//   GET  → the saved content (content/landing.local.json), or the defaults (also
+//          when the saved content was made for another version of the page).
 //   POST → overwrite the saved content with the request body (full object).
 // Node runtime so we can touch the filesystem; local-only by design.
 
 import { promises as fs } from 'fs';
 import path from 'path';
 
-import { DEFAULT_LANDING } from '@/lib/landingDefaults';
+import { DEFAULT_LANDING, LANDING_VERSION } from '@/lib/landingDefaults';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -22,8 +23,9 @@ const notInProd = () => new Response(null, { status: 404 });
 export async function GET() {
   if (PROD) return notInProd();
   try {
-    const raw = await fs.readFile(FILE, 'utf8');
-    return Response.json(JSON.parse(raw));
+    const saved = JSON.parse(await fs.readFile(FILE, 'utf8'));
+    // Content saved for another version of the page: the defaults (the file is kept).
+    return Response.json(saved?.version === LANDING_VERSION ? saved : DEFAULT_LANDING);
   } catch {
     // No saved file yet → serve the defaults.
     return Response.json(DEFAULT_LANDING);

@@ -94,8 +94,10 @@ function SlideMedia({ media, playing }) {
   return <img key={media.src} className="isl-media isl-image" src={media.src} alt="" />;
 }
 
-// Industry deck rendered as a full-screen scroll-snap reel — one page per group
-// of ideas, the section cover on top and the ideas listed left-justified below.
+// Industry deck rendered as a full-screen scroll-snap reel — one page per idea,
+// its cover filling the page (the idea box under it was removed on 2026-11-25;
+// the ideas' titles still make the table of contents). An industry with an
+// uploaded PowerPoint is shown by IndustryDeck instead (lib/industryUploads.mjs).
 // The nav dropdown (navbar on desktop, pinned selector on mobile) lists every
 // page, labelled "Section-<first idea>".
 export default function IndustrySlides({ industry }) {
@@ -381,28 +383,9 @@ export default function IndustrySlides({ industry }) {
                 <CornerPlay />
               </div>
 
-              {page.ideas.length > 0 && (
-                <div className="ireel-ideas">
-                  {page.ideas.map((idea, k) => {
-                    const paragraphs = cleanParagraphs(t(idea.text));
-                    return (
-                      <div className="ireel-idea" key={k}>
-                        {idea.title && <h2 className="ireel-idea-title">{t(idea.title)}</h2>}
-                        {paragraphs.map((p, j) =>
-                          p.trim() ? (
-                            <p key={j} className="ireel-idea-text">
-                              {p}
-                            </p>
-                          ) : null
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-
-              {/* Mobile-only up / down slide nav under the idea box (the desktop
-                  side-rail arrows are hidden on phones). */}
+              {/* Mobile-only up / down slide nav under the cover (the desktop
+                  side-rail arrows are hidden on phones). The idea box (title +
+                  text) that stood here was removed (the user, 2026-11-25). */}
               <div className="ireel-mnav">
                 <button
                   type="button"

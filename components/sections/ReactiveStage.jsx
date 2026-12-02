@@ -6,14 +6,14 @@
 //   training  the lesson by itself: the product's opened Media mission, its text in the summary (so it is also a written notice), its quiz (the Improved Quality lesson screen in the
 //             videos: the spec's `lessonTopics`)
 import {useLayoutEffect, useRef, useState} from 'react';
-import {FlowPart, card, AVATAR, FLOW} from './parts';
+import {FlowPart, card, AVATAR, FLOW, clock} from './parts';
 import {Panel, Question, Photo, MediaMission} from './trainingParts';
 import {NOTICE} from '@/lib/sections/reactive-training.mjs';
 import './reactive-training.css';
 
 export const REACTIVE_BASE = {view: 'audit', closed: false, picked: [], failed: [], triggered: [], flow: 'survey', step: 0, expand: 1, pressed: null, done: [], scrollTo: 'top'};
 const HINGE = '/demo-quality/damaged-hinge.png';
-const lesson = (title, who, avatar) => ({kind: 'Media', points: 10, title, who, avatar, exec: null, pill: '00:00:00', tone: 'green'});
+export const lesson = (title, who, avatar) => ({kind: 'Media', points: 10, title, who, avatar, exec: null, pill: '00:00:00', tone: 'green'});
 
 // ---- the audit: each Fail gives a lesson (the user, 2026-10-21: "if he fails on something, just show a purple line going to a mission, and then you scroll down, and then a purple line going to
 // another mission"; the CEO, 2026-10-20: "when you say no it triggers that ... we don't need to be so loyal to the way the software works"): no Close, no closed audit. The audit is in the middle of the
@@ -21,13 +21,16 @@ const lesson = (title, who, avatar) => ({kind: 'Media', points: 10, title, who, 
 // its purple line out of that checkpoint's Fail (as far as the audit's window shows it: a checkpoint scrolled away under the summary keeps its lesson, the line from the window's top) ----
 const AUDIT = {scale: 1.3, left: 341, aside: 106, gap: 70}; // (`aside`: where the audit is once a lesson shows: the audit, the lines and the lessons are centered on the plate together)
 const LESSONS = {hinges: lesson('Workplace Safety', 'Ben R', AVATAR.ben), extinguishers: lesson('Fire Safety', 'Leo T', AVATAR.leo)};
-function AuditPanel({s}) {
-  const failed = id => (s.failed.includes(id) ? 1 : null);
-  return <Panel kind="Audit" points={25} title="Kitchen Safety Audit" location="Kitchen / Safety" who="Anna F" date="09-23-26 09:00 AM" exec="00:04:48" timer="00:05:02" tone="green"
-    footer={{label: 'Close', target: 'close', tone: 'primary'}} expand={s.expand} scrollTo={s.scrollTo} scale={AUDIT.scale} left={s.triggered.length ? AUDIT.aside : AUDIT.left}>
-    <Question id="walkways" n={1} q="Walkways are clear of obstacles." options={['Pass', 'Fail']} answer={0}/>
-    <Question id="hinges" n={2} q="Door hinges are in safe condition." options={['Pass', 'Fail']} answer={failed('hinges')}><Photo id="hinges" src={HINGE} file="Photo 9/23/2026 at 9:03:12 AM.jpg"/></Question>
-    <Question id="extinguishers" n={3} q="Fire extinguishers are in place." options={['Pass', 'Fail']} answer={failed('extinguishers')}/>
+// (the three panels are exported for the Remotion cut, components/remotion/ReactiveCut.jsx, which adds two optional things to a state: `place` {left, top, scale}, where the panel stands, and `run`, the
+// seconds its timers have run; with neither, they are drawn exactly as the slides draw them. `place.height`: the panel's own height, when it stands inside a phone's screen: 573 without)
+export function AuditPanel({s}) {
+  // (`s.copy` {title, location, q1, q2, q3, photo}: a film's own words and picture for it, the ids unchanged: Training Innovation's Workplace Safety Audit, its Fail a blocked exit)
+  const failed = id => (s.failed.includes(id) ? 1 : null), run = s.run ?? 0, C = s.copy ?? {};
+  return <Panel heading={s.heading} kind="Audit" points={25} title={C.title ?? 'Kitchen Safety Audit'} location={C.location ?? 'Kitchen / Safety'} who={s.who ?? 'Anna F'} date="09-23-26 09:00 AM" exec={clock(288 + run)} timer={clock(302 + run)} tone="green"
+    footer={{label: 'Close', target: 'close', tone: 'primary'}} expand={s.expand} scrollTo={s.scrollTo} scale={s.place?.scale ?? AUDIT.scale} left={s.place?.left ?? (s.triggered.length ? AUDIT.aside : AUDIT.left)} top={s.place?.top} height={s.place?.height}>
+    <Question id="walkways" n={1} q={C.q1 ?? 'Walkways are clear of obstacles.'} options={['Pass', 'Fail']} answer={0}/>
+    <Question id="hinges" n={2} q={C.q2 ?? 'Door hinges are in safe condition.'} options={['Pass', 'Fail']} answer={failed('hinges')}><Photo id="hinges" src={C.photo ?? HINGE} file="Photo 9/23/2026 at 9:03:12 AM.jpg"/></Question>
+    <Question id="extinguishers" n={3} q={C.q3 ?? 'Fire extinguishers are in place.'} options={['Pass', 'Fail']} answer={failed('extinguishers')}/>
   </Panel>;
 }
 function AuditView({s}) {
@@ -54,14 +57,17 @@ function AuditView({s}) {
 }
 // ---- the survey and the lesson by themselves ----
 const MOODS = ['Comfortable', 'Boring', 'Confusing', 'Stressful'];
-function SurveyPanel({s}) {
-  return <Panel kind="Survey" points={10} title="Weekly Check-In" location="Kitchen / People" who="Dan K" date="09-23-26 04:30 PM" exec="00:00:41" timer="00:02:16" tone={s.closed ? 'gray' : 'green'}
-    footer={{label: s.closed ? 'Closed' : 'Close', target: 'close', tone: s.closed ? 'closed' : 'primary'}} expand={s.expand}>
+export function SurveyPanel({s}) {
+  const run = s.run ?? 0;
+  return <Panel kind="Survey" points={10} title="Weekly Check-In" location="Kitchen / People" who="Dan K" date="09-23-26 04:30 PM" exec={clock(41 + run)} timer={clock(136 + run)} tone={s.closed ? 'gray' : 'green'}
+    footer={{label: s.closed ? 'Closed' : 'Close', target: 'close', tone: s.closed ? 'closed' : 'primary'}} expand={s.expand}
+    {...(s.place ? {scale: s.place.scale, left: s.place.left, top: s.place.top, height: s.place.height} : {})}>
     <Question id="mood" n={1} q="How has your work been?" hint="*select multiple options" kind="multi" options={MOODS} answer={s.picked.map(m => MOODS.indexOf(m))}/>
   </Panel>;
 }
-function TrainingPanel({s}) { // (the lesson is a Media mission: the product's opened Media mission, its text in the summary: a written notice; its quiz plays as the lesson screen)
-  return <MediaMission title="How To Inform Management" location="Kitchen / People" who="Dan K" date="09-23-26" time="04:31 PM" points={10} pill="00:00:12" exec="00:00:06" description={NOTICE.join(' ')}
+export function TrainingPanel({s}) {
+  const run = s.run ?? 0; // (the lesson is a Media mission: the product's opened Media mission, its text in the summary: a written notice; its quiz plays as the lesson screen)
+  return <MediaMission title="How To Inform Management" location="Kitchen / People" who="Dan K" date="09-23-26" time="04:31 PM" points={10} pill={clock(12 + run)} exec={clock(6 + run)} description={NOTICE.join(' ')}
     estimated="00:40" rows={[['lesson', 'audio', 'How To Inform Management', '00:40'], ['quiz', 'quiz', 'Quiz', 'N/A']]} pressed={s.pressed} done={s.done} expand={s.expand}/>;
 }
 

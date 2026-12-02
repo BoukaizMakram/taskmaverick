@@ -2,6 +2,7 @@
 //
 //   node scripts/generate-voice.mjs                    # every board whose playing variation is a Remotion cut with a voice: the missing or changed lines only
 //   node scripts/generate-voice.mjs --video <board>    # one board (requesting-maintenance-v2, improved-quality-v2, ...): the cut it plays
+//   node scripts/generate-voice.mjs --layout plain     # the film as it is told without the narrator (the title and the sentences read), whatever variation plays
 //   node scripts/generate-voice.mjs --layout narrator  # the narrator's variation of every board that has one (any voiced layout: not the one that plays)
 //   node scripts/generate-voice.mjs --force            # all the lines again
 //   node scripts/generate-voice.mjs --dry              # list what is said, when, and what is made already; call nothing, write nothing
@@ -35,7 +36,7 @@ for (const board of only ? [only] : Object.keys(CUTS)) {
   let saved = {};
   try { saved = JSON.parse(await fs.readFile(path.join(ROOT, 'content', 'storyboard', `${board}.json`), 'utf8')); } catch { /* a board with nothing saved: the cut's own words */ }
   if (!only && !asked && !playingCutOf(board, saved)) { console.log(`\n${board}: plays its slides, not a Remotion cut: skipped`); continue; }
-  const layout = asked ?? cutLayoutOf(saved);
+  const layout = asked === 'plain' ? null : asked ?? cutLayoutOf(saved); // ('plain': the film told without the narrator, now that the narrator's variation is the one that plays)
   if (!titlesCut(board, layout)) { console.log(`\n${board}${layout ? ` (layout ${layout})` : ''}: this cut has no voice: skipped`); continue; }
   const cut = cutFor(board, layout), plan = cut.make(cutWordsOf(saved, cut.id), {layout}), lines = voiceLinesOf(plan);
   films++;
@@ -43,7 +44,7 @@ for (const board of only ? [only] : Object.keys(CUTS)) {
   if (DRY) {
     const had = madeVoiceOf(plan, layout);
     lines.forEach((line, i) => {
-      const m = had[line.id], ok = m?.hash === voiceHash(line.text), room = (lines[i + 1]?.at ?? plan.seconds) - line.at;
+      const m = had[line.id], ok = m?.hash === voiceHash(line.text, plan.voiceKey), room = (lines[i + 1]?.at ?? plan.seconds) - line.at;
       console.log(`${line.at.toFixed(2).padStart(7)} s  ${String(line.id).padEnd(13)} ${ok ? `${m.duration.toFixed(2)} s of ${room.toFixed(2)} s${m.duration > room - 0.05 ? '  <-- runs into the next' : ''}` : 'no audio yet     '}  ${line.text}`);
     });
     continue;

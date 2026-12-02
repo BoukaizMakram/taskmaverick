@@ -160,7 +160,9 @@ const NAV_LINKS = [
   { label: 'Sign in', href: '/signin', icon: 'signin', disabled: true },
 ];
 
-const FOOTER_LINKS = [
+// The legal rows. They come right after the rows above, in the same list (they
+// used to sit by themselves at the bottom of the panel).
+const LEGAL_LINKS = [
   { label: 'Terms of Service', href: '/terms', icon: 'terms' },
   { label: 'Privacy Policy', href: '#privacy', icon: 'privacy', disabled: true },
 ];
@@ -418,6 +420,18 @@ export default function Navbar({
               {t('Home')}
             </a>
           )}
+          {/* A page with a back link (an industry: "← Restaurant"): Home too, between the back link
+              and Sign in (the user, 2026-11-27: "add home between restaurant and sign in"). It goes
+              to the landing's home page, the industries. */}
+          {backTo && !returnHome && (
+            <a href="/" className="nav-industries nav-philosophy">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M3 10.5 12 4l9 6.5" />
+                <path d="M5 9.6V20h14V9.6" />
+              </svg>
+              {t('Home')}
+            </a>
+          )}
 
           <a
             href="/signin"
@@ -491,13 +505,7 @@ export default function Navbar({
         </div>
 
         <div className="burger-nav-menu">
-          {NAV_LINKS.map((link) => (
-            <BurgerLink key={link.label} link={link} onNavigate={close} />
-          ))}
-        </div>
-
-        <div className="burger-nav-footer">
-          {FOOTER_LINKS.map((link) => (
+          {[...NAV_LINKS, ...LEGAL_LINKS].map((link) => (
             <BurgerLink key={link.label} link={link} onNavigate={close} />
           ))}
         </div>

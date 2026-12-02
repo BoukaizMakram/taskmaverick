@@ -18,6 +18,13 @@
 .sb-name { padding:0 6px 0 2px; font:600 13px var(--font-inter),sans-serif; }
 .sb-video { padding:4px 6px; border:0; border-radius:8px; background:#3a3a3a; color:#eee; font:500 12px var(--font-inter),sans-serif; cursor:pointer; }
 .sb-video:hover { background:#454545; }
+/* All storyboards: the sections (Operations, Training, ...), one shown by itself; and a row's category on its label */
+.sb-secs { display:inline-flex; gap:4px; margin-left:8px; }
+.sb-secpick { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border:0; border-radius:8px; background:#3a3a3a; color:#ddd; font:600 12px var(--font-inter),sans-serif; cursor:pointer; }
+.sb-secpick:hover { background:#454545; }
+.sb-secpick.is-on { background:var(--sb-blue); color:#fff; }
+.sb-secpick small { font-size:10px; font-weight:600; opacity:.7; }
+.sb-section-group { position:absolute; left:0; right:0; bottom:100%; margin-bottom:14px; font:700 34px/1 var(--font-inter),sans-serif; font-style:normal; letter-spacing:.12em; text-transform:uppercase; text-align:left; color:#9aa7b4; pointer-events:none; }
 .sb-status { padding:0 6px; color:#8d8d8d; font-size:12px; }
 .sb-icon { display:grid; place-items:center; width:30px; height:30px; border:0; border-radius:8px; background:transparent; cursor:pointer; }
 .sb-icon svg { width:17px; height:17px; }
@@ -99,9 +106,30 @@ a.sb-icon { color:inherit; text-decoration:none; }
 .sb-stage [data-sb-spacing], .sb-stage [data-sb-spacing] * { letter-spacing:var(--sb-spacing) !important; }
 
 .sb-notes-wrap { width:1600px; }
+/* All storyboards: the notes are over the slide; with no note of its own a frame shows what the narrator says during it (.is-said: a quieter blue edge tells it is the film's line, not a
+   note); with a note, the narrator's line stays on one line over it (.sb-notes-said) */
+.sb-notes-wrap.has-said { display:flex; flex-direction:column; gap:10px; }
+.sb-notes-wrap.has-said .sb-notes { flex:1; min-height:0; height:auto; }
+.sb-notes-said { flex:0 0 auto; padding:0 28px; overflow:hidden; color:#8fb4e6; font:500 30px/1.35 var(--font-inter),sans-serif; white-space:nowrap; text-overflow:ellipsis; }
+.sb-notes.is-said { border-color:#2c4767; color:#dbe7f7; }
+.sb-world.is-far .sb-notes-said { visibility:hidden; }
 .sb-notes { width:100%; height:100%; box-sizing:border-box; resize:none; padding:22px 28px; border:2px solid #3b3b3b; border-radius:14px; background:#262626; color:#ececec; font:400 34px/1.45 var(--font-inter),sans-serif; user-select:text; -webkit-user-select:text; }
 .sb-notes::placeholder { color:#6f6f6f; }
 .sb-notes:focus { outline:none; border-color:var(--sb-blue); background:#2a2a2a; }
+/* All storyboards (.is-above): the notes are ONE LINE over the slide and open while the cursor is in them (the user, 2026-11-19: "make notes just a line vertical height that expands when
+   I select it"). `.sb-notes-pop` is as high as that line; selected, it grows downwards to --sb-notes-open, over the top of the picture, and shows the whole note (with the narrator's line
+   over a note of the frame's own); it closes when the cursor leaves it */
+.sb-notes-wrap.is-above { position:relative; display:block; }
+.sb-notes-wrap.is-above .sb-notes-pop { position:absolute; left:0; top:0; display:flex; flex-direction:column; width:100%; height:100%; }
+.sb-notes-wrap.is-above .sb-notes { flex:1; min-height:0; height:auto; overflow:hidden; white-space:nowrap; }
+.sb-notes-wrap.is-above .sb-notes-said { display:none; }
+.sb-notes-wrap.is-above:focus-within { z-index:40; }
+.sb-notes-wrap.is-above:focus-within .sb-notes-pop { height:var(--sb-notes-open, 320px); border-radius:14px; box-shadow:0 26px 60px rgb(0 0 0 / 60%); }
+.sb-notes-wrap.is-above:focus-within .sb-notes { overflow:auto; white-space:pre-wrap; }
+.sb-notes-wrap.is-above.has-said:focus-within .sb-notes-pop { gap:10px; padding-top:14px; background:#1f1f1f; }
+.sb-notes-wrap.is-above.has-said:focus-within .sb-notes-said { display:block; }
+/* the notes under the slide open downwards too; the narrator's line over the slide has its quiet blue edge */
+.sb-notes-wrap.is-narrator .sb-notes::placeholder { color:#5f7896; }
 
 /* drawn over the board, in screen px */
 .sb-overlay { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
@@ -221,7 +249,13 @@ a.sb-icon { color:inherit; text-decoration:none; }
 .sb-viewport { right:var(--sb-side); }
 .sb-float--right, .sb-zoom { right:calc(var(--sb-side) + 14px); }
 .sb-bottom, .sb-toast, .sb-empty { left:calc((100% - var(--sb-side)) / 2); }
-.sb-side { position:absolute; top:0; right:0; bottom:0; z-index:6; width:var(--sb-side); box-sizing:border-box; overflow-y:auto; overscroll-behavior:contain; border-left:1px solid var(--sb-line); background:var(--sb-chrome); font-size:11px; scrollbar-width:thin; scrollbar-color:#4a4a4a transparent; }
+.sb-side { position:absolute; top:0; right:0; bottom:0; z-index:6; width:calc(var(--sb-side) / var(--sb-side-zoom, 1)); zoom:var(--sb-side-zoom, 1); box-sizing:border-box; overflow-y:auto; overscroll-behavior:contain; border-left:1px solid var(--sb-line); background:var(--sb-chrome); font-size:11px; scrollbar-width:thin; scrollbar-color:#4a4a4a transparent; }
+/* the inspector's scale: − 100% + at its top (the sidebar is zoomed, --sb-side-zoom, and --sb-side is its width on screen, so the board makes room) */
+.sb-side-scale { display:flex; justify-content:flex-end; gap:4px; padding:8px 12px 0; }
+.sb-side-scale button { min-width:24px; height:22px; padding:0 6px; border:0; border-radius:6px; background:#3a3a3a; color:#ddd; font:600 11px var(--font-inter),sans-serif; cursor:pointer; }
+.sb-side-scale button:hover:not(:disabled) { background:#454545; }
+.sb-side-scale button:disabled { opacity:.4; cursor:default; }
+.sb-side-scale .is-value { min-width:46px; }
 .sb-side-head { display:flex; flex-direction:column; gap:2px; padding:14px 16px 12px; border-bottom:1px solid var(--sb-line); }
 .sb-side-head b { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font:600 12px var(--font-inter),sans-serif; color:#f0f0f0; }
 .sb-side-head small { color:#8d8d8d; font-size:11px; }
@@ -345,6 +379,65 @@ a.sb-icon { color:inherit; text-decoration:none; }
 .sb-pl-mark { position:absolute; top:-9px; width:6px; height:48px; margin-left:-3px; border-radius:3px; background:#bdbdbd; opacity:.7; }/* where a line starts */
 .sb-pl-knob { position:absolute; top:50%; left:0; width:62px; height:62px; margin:-31px 0 0 -31px; border-radius:50%; background:#fff; box-shadow:0 4px 16px rgb(0 0 0 / 55%); }
 .sb-pl-clock { justify-self:end; font:600 58px/1 var(--font-inter),sans-serif; font-variant-numeric:tabular-nums; color:#fff; }
+/* A video's FULLSCREEN button, at the end of its bar (a bar that has one says so: a fourth column), and the video in fullscreen (components/StoryboardFullscreen.jsx; the user,
+   2026-11-23: "add fullscreen button to videos in storyboard", "even for mobile"; written, NOT tested). What goes fullscreen is `.sb-av-fs`, the box round the picture and its bar;
+   on the page it is a plain block. In fullscreen (`is-full`, set with the browser's own change): black; the picture keeps its 1600 x 900 world px and is put in the middle, scaled
+   to fit the screen (`--sb-fs-k`; a vertical film: the film alone is what fits), so every measure taken on it still holds; the narrator's script box, which stands over the picture
+   on the page, is not there; the pins are their usual size on the screen (`--sb-inv`); the bar is laid over the picture's bottom, 0.3 times its size (its own world px are far
+   too big for a screen: its width is the screen's, less 24 px a side, before that scale), and is there only while the pointer moves (`is-awake`), as the cursor is. */
+.sb-pl-bar.has-full { grid-template-columns:150px 1fr auto auto; }
+/* (EACH THING IN ITS OWN COLUMN, BY NAME. The Play button and the fullscreen button both say their rows (they are two rows tall), and a grid places everything that says its row
+   BEFORE what says nothing: so the fullscreen button took the second column, the wide one, the seek bar was put in the third, which is as wide as its content, none, and the bar
+   was a knob beside the clock: the user's picture of 2026-11-24, "timeline is not right". Play 1, the seek bar 2, the clock 3, fullscreen 4. Written, NOT looked at.) */
+.sb-pl-bar.has-full > .sb-pl-play { grid-column:1; }
+.sb-pl-bar.has-full > .sb-pl-seek { grid-column:2; grid-row:1; }
+.sb-pl-bar.has-full > .sb-pl-clock { grid-column:3; grid-row:1; }
+.sb-pl-bar.has-full > .sb-pl-full { grid-column:4; }
+.sb-pl-full { grid-row:1 / span 2; display:grid; place-items:center; width:118px; height:118px; padding:0; border:0; border-radius:28px; background:#3a3a3a; color:#fff; cursor:pointer; }
+.sb-pl-full svg { width:64px; height:64px; }
+.sb-pl-full:hover:not(:disabled) { background:#4c4c4c; }
+.sb-pl-full:disabled { opacity:.4; cursor:default; }
+/* THE CAPTIONS' BUTTON (the user, 2026-11-27: "just a caption control"; components/StoryboardRemotionCut.jsx; written, NOT looked at): on the bar of a film that has captions,
+   between the clock and Fullscreen, the same size; white when the captions are on */
+.sb-pl-bar.has-full.has-cc { grid-template-columns:150px 1fr auto auto auto; }
+.sb-pl-bar.has-full.has-cc > .sb-pl-cc { grid-column:4; }
+.sb-pl-bar.has-full.has-cc > .sb-pl-full { grid-column:5; }
+.sb-pl-cc { grid-row:1 / span 2; display:grid; place-items:center; width:118px; height:118px; padding:0; border:0; border-radius:28px; background:#3a3a3a; color:#fff; font:700 44px/1 var(--font-inter),sans-serif; letter-spacing:.02em; cursor:pointer; }
+.sb-pl-cc:hover { background:#4c4c4c; }
+.sb-pl-cc.is-on { background:#fff; color:#1b1b1b; }
+.sb-pl-cc.is-on:hover { background:#e9e9e9; }
+/* THE SOUND'S VOLUME (components/StoryboardVolume.jsx; the user, 2026-12-01: "add sound volume to change it"; written, NOT looked at): a speaker button the CC button's size,
+   after the clock; over it, while the pointer is on it or the keyboard is in it (`is-open`), a vertical slider in a panel that stands over the picture's bottom, as a video
+   player's does. Its own column, by name, as every other thing of the bar (see above): volume 4, captions 5, fullscreen 5 or 6. `.sb-pl-bar` in front of its selectors: the
+   page's `.sb-root button { color:inherit }` would win over one class */
+.sb-pl-bar.has-full.has-vol { grid-template-columns:150px 1fr auto auto auto; }
+.sb-pl-bar.has-full.has-vol > .sb-pl-vol { grid-column:4; }
+.sb-pl-bar.has-full.has-vol > .sb-pl-full { grid-column:5; }
+.sb-pl-bar.has-full.has-vol.has-cc { grid-template-columns:150px 1fr auto auto auto auto; }
+.sb-pl-bar.has-full.has-vol.has-cc > .sb-pl-cc { grid-column:5; }
+.sb-pl-bar.has-full.has-vol.has-cc > .sb-pl-full { grid-column:6; }
+.sb-pl-bar .sb-pl-vol { grid-row:1 / span 2; position:relative; z-index:12; width:118px; height:118px; }
+.sb-pl-bar .sb-pl-vol-btn { display:grid; place-items:center; width:118px; height:118px; padding:0; border:0; border-radius:28px; background:#3a3a3a; color:#fff; cursor:pointer; }
+.sb-pl-bar .sb-pl-vol-btn svg { width:66px; height:66px; }
+.sb-pl-bar .sb-pl-vol-btn:hover, .sb-pl-bar .sb-pl-vol.is-open .sb-pl-vol-btn { background:#4c4c4c; }
+/* (the panel's box reaches down to the button, so the pointer goes from the one to the other without leaving it) */
+.sb-pl-bar .sb-pl-vol-pop { position:absolute; left:50%; bottom:100%; width:150px; margin-left:-75px; padding-bottom:18px; visibility:hidden; opacity:0; transition:opacity .15s, visibility .15s; }
+.sb-pl-bar .sb-pl-vol.is-open .sb-pl-vol-pop, .sb-pl-bar .sb-pl-vol:hover .sb-pl-vol-pop, .sb-pl-bar .sb-pl-vol:focus-within .sb-pl-vol-pop { visibility:visible; opacity:1; }
+.sb-pl-bar .sb-pl-vol-panel { display:flex; flex-direction:column; align-items:center; gap:18px; padding:26px 0 30px; border-radius:28px; background:#2f2f2f; box-shadow:0 14px 40px rgb(0 0 0 / 55%); }
+.sb-pl-bar .sb-pl-vol-pct { color:#fff; font:600 34px/1 var(--font-inter),sans-serif; font-variant-numeric:tabular-nums; }
+.sb-pl-bar .sb-pl-vol-seek { padding:0 50px; cursor:pointer; touch-action:none; outline:none; }
+.sb-pl-bar .sb-pl-vol-track { position:relative; width:18px; height:300px; border-radius:9px; background:#555; }
+.sb-pl-bar .sb-pl-vol-fill { position:absolute; inset:0; border-radius:9px; background:#8f73f0; transform-origin:50% 100%; }
+.sb-pl-bar .sb-pl-vol-knob { position:absolute; left:50%; width:46px; height:46px; margin:0 0 -23px -23px; border-radius:50%; background:#fff; box-shadow:0 3px 12px rgb(0 0 0 / 55%); }
+.sb-pl-bar .sb-pl-vol-seek:focus-visible .sb-pl-vol-track { box-shadow:0 0 0 6px rgb(13 153 255 / 55%); }
+.sb-av-fs.is-full { --sb-inv:calc(1 / var(--sb-fs-k, 1)); overflow:hidden; background:#000; }
+.sb-av-fs.is-full:not(.is-awake), .sb-av-fs.is-full:not(.is-awake) * { cursor:none !important; }
+.sb-av-fs.is-full > .sb-av-screen { position:absolute; left:50%; top:50%; margin:-450px 0 0 -800px; transform:scale(var(--sb-fs-k, 1)); transform-origin:50% 50%; }
+.sb-av-fs.is-full .sb-av-script { display:none; }
+.sb-av-fs.is-full > .sb-pl-bar { position:absolute; left:50%; bottom:18px; z-index:20; width:calc((100vw - 48px) / .3); margin:0 0 0 calc((100vw - 48px) / -.6) !important; transform:scale(.3); transform-origin:50% 100%;
+  background:rgb(37 37 37 / 90%); opacity:0; pointer-events:none; transition:opacity .25s; }
+.sb-av-fs.is-full.is-awake > .sb-pl-bar { opacity:1; pointer-events:auto; }
+@media (max-width:700px) { .sb-av-fs.is-full > .sb-pl-bar .sb-pl-clock { display:none; } }/* (a phone held upright: the room goes to the seek bar) */
 /* a video of a line of videos (the user, 2026-10-12: "make them videos not slides"): it takes the place of a slide's picture, in the slide's own frame (its header is purple, a
    video's, and says VIDEO; its notes are the video's); the controls are over the screen: a big play button until it is played, a bar at the bottom */
 .sb-art--cell { background:#1b1c20; }
@@ -677,6 +770,9 @@ a.sb-icon { color:inherit; text-decoration:none; }
 .sb-guides { position:absolute; left:0; top:0; z-index:3; width:1600px; height:900px; overflow:visible; pointer-events:none; }
 .sb-guides line { stroke:#0d99ff; stroke-width:1; vector-effect:non-scaling-stroke; shape-rendering:crispEdges; }
 .sb-side .sb-side-note { margin:0; color:#9a9a9a; font-size:11px; line-height:1.4; }
+/* the old title of the slide picked (All storyboards): its blue label, then its sentence, to read */
+.sb-side .sb-side-kicker { margin:0 0 4px; color:#6fb1ee; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+.sb-side .sb-side-script { margin:0; padding:8px 10px; border-radius:8px; background:#262626; color:#eee; font:500 12px/1.5 var(--font-inter),sans-serif; white-space:pre-wrap; user-select:text; -webkit-user-select:text; }
 /* the motion path of what is picked in the video editor (After Effects'): its line, a square at each keyframe (an element of the slides: each slide it is on), the one now filled */
 .sb-ve-path { position:absolute; left:0; top:0; z-index:4; width:1600px; height:900px; overflow:visible; pointer-events:none; }
 .sb-ve-path path { fill:none; stroke:#4fc3ff; stroke-width:1.5; stroke-linejoin:round; stroke-linecap:round; vector-effect:non-scaling-stroke; }

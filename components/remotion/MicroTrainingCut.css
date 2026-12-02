@@ -1,0 +1,173 @@
+/* Micro-Training's film (components/remotion/MicroTrainingCut.jsx; lib/remotion/microTrainingCut.mjs): only what is its own. Its prefix is .rc-wm-*, which no other film has
+   (grep components/ before naming a class in a film). Everything else is the films' shared pieces (SectionParts.css, CoachingCut.css, CutParts.css). Written, NOT looked at. */
+.rc-wm-sub { position:absolute; inset:0; }
+/* a card on Anna F's board that folds away (the course, the micro-lesson once claimed): its row shrinks to nothing, the board's 12 px gap with it (the component's negative margin) */
+.rc-wm-fold { display:grid; }
+.rc-wm-fold > div { min-height:0; }
+.rc-wm-card { position:relative; }
+/* the course's timer turning orange as it is postponed (the films' orange: the product's #ed7f04; `.chip--orange` is only drawn inside .sec-chip elsewhere) */
+.rc-wm-card .chip--orange .chip-pill { background:#ed7f04; }
+/* the course ignored: a red line through it, drawn from its left (the product's red, #bd1f59) */
+.rc-wm-strike { position:absolute; left:5%; right:5%; top:50%; z-index:2; height:5px; margin-top:-2.5px; border-radius:3px; background:#bd1f59; box-shadow:0 1px 6px rgb(189 31 89 / 45%); transform-origin:0 50%; pointer-events:none; }
+/* ---- 1 and 2 · THE DRAWN WEEK (MicroTrainingCut.jsx `WeekArt`; the user, 2026-11-26: "make some sort of art instead of images"; it was two photographs; written, NOT looked
+   at). Everything is placed and moved by the clock; here only how each piece looks, in the film's own colors on its dark ---- */
+.rc-wm-week { position:absolute; inset:0; font-family:var(--font-montserrat),sans-serif; }
+/* (SINCE THE CEO'S REVIEW OF 2026-11-30: a clean CALENDAR, "white with words so it looks like a calendar and the training is yellow, only the training is yellow", "this could be
+   a blue with ... stronger white, and then this is white"; it was slate blocks with gray bars on the dark: "it's too dark", "is it my eyes not working or is there something
+   here that I should read". The site's blue, --blue #1271b7; ink #111) */
+/* a day: a white column, its name in strong white on the blue header at its top */
+.rc-wm-day { position:absolute; overflow:hidden; border-radius:16px; background:#fff; box-shadow:0 14px 34px rgb(0 0 0 / 32%); }
+.rc-wm-day b { display:flex; align-items:center; justify-content:center; background:#1271b7; color:#fff; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+/* a piece of the week's work: a white box with a soft gray line round it, its name and its hour written in it */
+.rc-wm-task { position:absolute; z-index:1; display:flex; flex-direction:column; justify-content:center; gap:4px; padding:0 14px; border-radius:10px; overflow:hidden; background:#fff; box-shadow:inset 0 0 0 1.5px #dde3ea, 0 2px 5px rgb(17 34 51 / 8%); color:#1d2733; }
+.rc-wm-task b { font-weight:700; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.rc-wm-task small { font-weight:500; line-height:1.1; color:#6b7785; }
+/* Training: the one yellow block (the caption's yellow), its book, its name and how long it is ("1 hour") in ink; gray once it is ignored (the component's filter), the red line
+   through it (.rc-wm-strike) */
+.rc-wm-training { position:absolute; z-index:3; display:flex; flex-wrap:wrap; align-items:center; align-content:center; justify-content:center; column-gap:9px; row-gap:6px; border-radius:10px; background:#ffec00; color:#111; font-weight:700; line-height:1; box-shadow:0 12px 30px rgb(255 236 0 / 22%), 0 4px 10px rgb(0 0 0 / 30%); transform-origin:50% 50%; }
+.rc-wm-training svg { flex:none; width:1.2em; height:1.2em; }
+.rc-wm-training b { font-weight:700; }
+.rc-wm-training small { flex-basis:100%; text-align:center; font-size:.68em; font-weight:600; color:rgb(17 17 17 / 72%); }
+/* a small lesson: a yellow pill (a play mark, "Micro training", "2 min"), a check in ink at its right once it is done */
+.rc-wm-lesson { position:absolute; z-index:2; box-sizing:border-box; display:grid; grid-template-columns:1fr auto; grid-template-rows:auto auto; align-content:center; column-gap:6px; row-gap:3px; padding:0 10px 0 12px; border-radius:10px; background:#ffec00; color:#111; transform-origin:50% 50%; white-space:nowrap; } /* (a small yellow task, half a task's height, since 2026-12-01: its name over its length, its check at its right; it was a thin pill) */
+.rc-wm-lesson > svg { flex:none; width:14px; height:14px; }
+.rc-wm-lesson > b { grid-column:1; grid-row:1; font-weight:700; line-height:1.1; overflow:hidden; text-overflow:ellipsis; }
+.rc-wm-lesson > small { grid-column:1; grid-row:2; font-weight:600; line-height:1.1; color:rgb(17 17 17 / 65%); }
+.rc-wm-lesson > u { grid-column:2; grid-row:1 / span 2; align-self:center; display:grid; place-items:center; width:20px; height:20px; border-radius:50%; background:#111; color:#ffec00; text-decoration:none; }
+.rc-wm-lesson > u svg { width:11px; height:11px; }
+
+/* ---- the rest of "Training Innovation" (2026-11-26; written, NOT looked at) ---- */
+/* 8, 9 · the test's two wrong answers in the color of Reactive Training's Fail (Dynamic Testing's film: its TestingCut.css, the same three values), the arrows out of them purple,
+   placed each frame by the picture */
+.rc-wm-test [data-iq-target="cp-q1"] .sec-tr-opt.is-selected, .rc-wm-test [data-iq-target="cp-q2"] .sec-tr-opt.is-selected { background:#fbeaf0; border-color:#e3a2b9; }
+.rc-wm-test [data-iq-target="cp-q1"] .sec-tr-opt.is-selected .sec-tr-mark--square, .rc-wm-test [data-iq-target="cp-q2"] .sec-tr-opt.is-selected .sec-tr-mark--square { background:#bd1f59; border-color:#bd1f59; }
+.rc-wm-test [data-iq-target="cp-q1"] .sec-tr-opt.is-selected .sec-tr-mark--round, .rc-wm-test [data-iq-target="cp-q2"] .sec-tr-opt.is-selected .sec-tr-mark--round { border-color:#bd1f59; }
+.rc-wm-link { position:absolute; overflow:visible; }
+/* 10 · the audit's arrows (one svg the picture's size each), the people at the right of their cards (Reactive Training's .rc-rt-face, the same values; `.is-over`: the mobile film's,
+   the avatar and the name in one line over the card), the box the two cards are outlined by */
+.rc-wm-lines { position:absolute; left:0; top:0; width:1600px; height:900px; overflow:visible; }
+.rc-wm-person { z-index:12; transform-origin:50% 40%; pointer-events:none; }
+.rc-wm-person .adx-avatar { flex:none; filter:drop-shadow(0 6px 14px rgb(0 0 0 / 45%)); }
+.rc-wm-person b { flex:none; padding:2px 9px; font-size:13px; transition:none; }
+.rc-wm-person.is-over { flex-direction:row; align-items:center; gap:7px; width:max-content !important; transform-origin:0 60%; }
+.rc-wm-person.is-over b { font-size:14px; }
+.rc-wm-box { position:absolute; display:block; pointer-events:none; }
+
+/* ---- THE REPORT (components/remotion/MicroTrainingReport.jsx; the user, 2026-11-28: "show multiple levels, with different search types and group by"; written, NOT looked at) ---- */
+/* each time a lesson was taken: the Data Board's inner table with this film's five columns (Record, Performed At, Duration, Result, Language); the two boxes the film outlines */
+.rc-wm-records { position:relative; }
+.rc-wm-records .iq-dr-st-head, .rc-wm-records .iq-dr-st-row { grid-template-columns:300px 210px 150px 140px 150px; }
+.rc-wm-records .iq-dr-st-row b { font-variant-numeric:tabular-nums; }
+.rc-wm-col { position:absolute; top:0; bottom:0; pointer-events:none; }
+/* the Name column's menu (the product's column menu: components/OverviewScene.jsx `ColumnMenu`, .iq-ow-cm in LiveOversightDemo.css, set again here since it is over the page, in
+   the film's own layer): a white card under the column's dots, View Options, the filter with its sort and its keyword, Apply and Close */
+.rc-wm-cm { position:absolute; left:0; top:0; z-index:8; box-sizing:border-box; transform-origin:100% 0; border:1px solid #e2e5e7; border-radius:4px; background:#fff; box-shadow:0 8px 22px rgb(17 34 51 / 16%);
+  font:500 14px/1.3 var(--font-poppins),sans-serif; color:#181d1f; text-align:left; }
+.rc-wm-cm-view { display:flex; align-items:center; justify-content:space-between; margin:0 16px; padding:16px 2px 14px; border-bottom:1px solid #d3d3d3; font-size:15px; }
+.rc-wm-cm-view svg { display:block; width:14px; height:14px; }
+.rc-wm-cm-filter { display:flex; align-items:center; justify-content:space-between; padding:16px 18px 0; }
+.rc-wm-cm-filter b { font-size:16px; font-weight:500; }
+.rc-wm-cm-filter span { display:inline-flex; align-items:center; gap:8px; font-size:12px; }
+.rc-wm-cm-filter i { font-style:normal; padding:1px 5px; border:1px solid #d3d3d3; border-radius:3px; font-size:11px; }
+.rc-wm-cm-search { display:flex; align-items:center; gap:7px; margin:14px 16px 6px; padding:7px 10px; border:1px solid #e2e5e7; border-radius:4px; color:#8d949a; font-size:14px; }
+.rc-wm-cm-search.has-value { color:#181d1f; border-color:#1271b7; }
+.rc-wm-cm-search svg { display:block; flex:none; width:16px; height:16px; }
+.rc-wm-cm-search u { flex:none; width:1.5px; height:17px; margin-left:-5px; background:#1271b7; text-decoration:none; }
+.rc-wm-cm > footer { display:flex; align-items:center; justify-content:flex-end; gap:12px; padding:14px 16px 16px; }
+.rc-wm-cm-apply { padding:6px 16px; border-radius:4px; background:#e4e4e4; color:#6a6a6a; }
+.rc-wm-cm-apply.is-ready { background:#1271b7; color:#fff; }
+.rc-wm-cm-apply.is-pressed { background:#0d5a94; }
+.rc-wm-cm-close { padding:6px 12px; border:1px solid #d3d3d3; border-radius:4px; color:#181d1f; }
+/* the mobile film's report card (TrainingReportCard): a line over the table with the dates and Group by (its menu, the page's own, 1.7 times bigger), the searched name; the
+   lesson's records as rows of their own under it */
+.rc-wm-cardbar { display:flex; align-items:center; gap:22px; height:64px; padding:0 20px; border-bottom:1px solid #e5e7e8; font:500 21px/1.2 var(--font-poppins),sans-serif; color:#181d1f; }
+.rc-wm-cardbar > span:first-child { padding:5px 12px; border:1.5px solid #9aa3a8; border-radius:6px; }
+.rc-wm-cardgroup { position:relative; padding:6px 12px; border-radius:8px; }
+.rc-wm-cardgroup.is-open { background:#d9eefb; }
+.rc-wm-cardmenu { position:absolute; left:0; top:100%; zoom:1.7; }
+.rc-wm-cardbar > em { margin-left:auto; padding:3px 10px; border:1.5px solid #9aa3a8; border-radius:5px; font-style:normal; }
+.rc-wm-cardrecords { position:relative; }
+.tdc-row.is-sub { height:72px; border-top:0; border-bottom:1px solid #e5e7e8; background:#f7f8f9; color:#3c4347; font-size:19px; }
+.tdc-row.is-record { background:#fff; font-size:20px; }
+.tdc-row.is-record > span, .tdc-row.is-sub > span { padding-left:26px; }
+
+/* 4 · how long each lesson took him (the user, 2026-11-30): a card at the phone's right, laid out at the phone's own UI px (`width` 320) and scaled by the film (`transform`) */
+.rc-wm-times { position:absolute; z-index:5; overflow:hidden; transform-origin:0 0; border:1px solid #e0e3e5; border-radius:10px; background:#fff; color:#111; box-shadow:0 18px 40px rgb(0 0 0 / 38%);
+  font:500 11px/1.25 var(--font-montserrat),sans-serif; text-align:left; }
+.rc-wm-times-head { display:flex; align-items:center; gap:6px; padding:12px 14px 0; font-size:11px; font-weight:600; }
+.rc-wm-times-head img { width:16px; height:16px; }
+.rc-wm-times-head em { margin-left:auto; padding:2px 7px; border-radius:5px; background:#e6f2ea; color:#007a33; font-size:9.5px; font-style:normal; font-weight:700; }
+.rc-wm-times h4 { margin:7px 14px 0; font-size:15px; font-weight:700; line-height:1.2; }
+.rc-wm-times > small { display:block; margin:2px 14px 10px; color:#63768a; font-size:10px; }
+.rc-wm-times-row { display:flex; align-items:center; gap:8px; height:36px; padding:0 14px; border-top:1px solid #eceef0; }
+.rc-wm-times-row > small { flex:0 0 20px; color:#63768a; font-size:9.5px; }
+.rc-wm-times-row > b { flex:1; min-width:0; font-size:11.5px; font-weight:700; white-space:nowrap; }
+.rc-wm-times-kind { flex:0 0 20px; height:20px; display:grid; place-items:center; border-radius:4px; background:currentColor; color:#1271b7; }
+.rc-wm-times-kind.is-text { color:#475569; }
+.rc-wm-times-kind.is-audio { color:#6f42c1; }
+.rc-wm-times-kind svg { width:12px; height:12px; color:#fff; }
+.rc-wm-times-row > time { flex:0 0 62px; text-align:right; font-size:11.5px; font-weight:600; font-variant-numeric:tabular-nums; }
+.rc-wm-times-check { flex:0 0 16px; height:16px; display:grid; place-items:center; border-radius:50%; background:#007a33; color:#fff; }
+.rc-wm-times-check svg { width:10px; height:10px; }
+.rc-wm-times-total { display:flex; align-items:center; justify-content:space-between; height:44px; padding:0 14px; border-top:1px solid #e0e3e5; background:#f8f8f5; font-size:11.5px; font-weight:700; }
+.rc-wm-times-total > time { padding:3px 8px; border-radius:6px; background:#686f76; color:#fff; font-size:11px; font-weight:700; font-variant-numeric:tabular-nums; }
+
+/* a mission opened from his phone (2026-11-30): a box as big as the phone, over it, its panel filling it, clipped to the clicked card's box and opening to its own; over it, the
+   phone drawn again with only that card seen (its frame, status bar, header, tabs hidden: `visibility`, which its card puts back), fading out as the box grows */
+.rc-wm-full { position:absolute; left:0; top:0; z-index:2; transform-origin:0 0; }
+.rc-wm-full > .rc-sp-inphone { position:absolute; inset:0; }
+.rc-wm-cardonly { position:absolute; left:0; top:0; z-index:3; pointer-events:none; }
+.rc-wm-cardonly .rc-sp-device, .rc-wm-cardonly .rc-sp-device * { visibility:hidden; }
+.rc-wm-cardonly .rc-wm-card, .rc-wm-cardonly .rc-wm-card * { visibility:visible; }
+/* ---- 6 · THE LESSONS OF A DAY AS THEIR CARDS (MicroTrainingCut.jsx `DayStack`; the CEO's review of 2026-11-30: "use the chips, use the times, day one, day two"; written, NOT
+   looked at): a dark panel at the right of the Timeline the camera has gone in on, its title, the product's mission cards in it (SectionParts `Card`, each placed by the
+   plan), a day's name at a card's left, the total time under them in the caption's yellow ---- */
+.rc-wm-stack-layer { position:absolute; inset:0; pointer-events:none; }
+.rc-wm-stack { position:absolute; box-sizing:border-box; padding:18px; border-radius:20px; background:#0d1620; /* (solid: at 94% the page's own "Export" and "Idle" were read through its title, seen 2026-12-01) */ box-shadow:0 18px 40px rgb(0 0 0 / 42%), inset 0 0 0 1px rgb(255 255 255 / 9%); font-family:var(--font-montserrat),sans-serif; }
+.rc-wm-stack-title { display:flex; align-items:flex-start; color:#fff; font-size:21px; font-weight:700; line-height:1; letter-spacing:.01em; }
+.rc-wm-stack-total { position:absolute; left:18px; right:18px; bottom:14px; display:flex; align-items:center; justify-content:space-between; height:40px; padding:0 14px; border-radius:10px; background:rgb(255 255 255 / 8%); color:rgb(255 255 255 / 82%); font-size:15px; font-weight:600; }
+.rc-wm-stack-total time { color:#ffec00; font-size:19px; font-weight:700; font-variant-numeric:tabular-nums; }
+.rc-wm-stack-day { position:absolute; z-index:2; width:66px; padding:7px 0; border-radius:8px; background:#1271b7; color:#fff; font:700 14px/1 var(--font-montserrat),sans-serif; text-align:center; transform:translateY(-50%); }
+/* a card's timer pops as he says how long it takes (the plan's `pill`, the card's --rc-pop) */
+.rc-wm-stack-row .chip-pill { transform:scale(var(--rc-pop, 1)); transform-origin:50% 50%; }
+/* the time each lesson took him, at the phone's right (MicroTrainingCut.jsx `LessonTimes`, since 2026-12-01: "just show 25 seconds, etc.."): a tag a lesson, one under the other */
+.rc-wm-secs { position:absolute; z-index:5; display:flex; flex-direction:column; align-items:flex-start; gap:16px; font-family:var(--font-montserrat),sans-serif; }
+.rc-wm-secs.is-mobile { align-items:center; transform:translateX(-50%); }
+.rc-wm-sec { padding:11px 20px; border-radius:12px; background:#1271b7; color:#fff; font-size:26px; font-weight:600; line-height:1; white-space:nowrap; box-shadow:0 8px 20px rgb(13 46 64 / 35%); }
+.rc-wm-sec b { margin-left:8px; color:#ffec00; font-weight:700; font-variant-numeric:tabular-nums; }
+/* ---- 6, 7 · the lessons as cards in the middle, the dashboard gone (MicroTrainingCut.jsx `Lineup`; the user, 2026-12-01; written, NOT looked at): a day's or a week's name over a
+   card in the site's blue, "x2" on it in the caption's yellow, the line under them white with its number in yellow. Every place is the component's ---- */
+.rc-wm-line { position:absolute; inset:0; pointer-events:none; }
+.rc-wm-line-label { position:absolute; z-index:2; padding:7px 14px; border-radius:9px; background:#1271b7; color:#fff; font-family:var(--font-montserrat),sans-serif; font-weight:700; line-height:1; white-space:nowrap; transform:translate(-50%, -100%); box-shadow:0 6px 14px rgb(13 46 64 / 30%); }
+.rc-wm-line-badge { position:absolute; z-index:12; display:grid; place-items:center; min-width:2.2em; height:2.2em; padding:0 .35em; border-radius:999px; background:#ffec00; color:#111; font-family:var(--font-montserrat),sans-serif; font-weight:800; line-height:1; box-shadow:0 6px 14px rgb(0 0 0 / 35%); transform-origin:50% 50%; }
+.rc-wm-line-note { position:absolute; z-index:2; display:flex; align-items:baseline; gap:.5em; color:#fff; font-family:var(--font-montserrat),sans-serif; font-weight:600; line-height:1.1; white-space:nowrap; transform:translateX(-50%); }
+.rc-wm-line-note b { color:#ffec00; font-weight:700; font-variant-numeric:tabular-nums; }
+/* (a card's timer pops as he says how long it takes, the plan's `pill`) */
+.rc-wm-line-item .chip-pill { transform:scale(var(--rc-pop, 1)); transform-origin:50% 50%; }
+/* ---- 6 · "over time": the wall of lessons, up to years (MicroTrainingCut.jsx `Wall`; the user, 2026-12-01: "show moooore missions like years, more and more"; written, NOT looked
+   at). The grid is drawn bigger or smaller by the component (one transform); a card of it is a light copy of the product's mission card, at the card's own size (334 x 129) ---- */
+.rc-wm-wall { position:absolute; inset:0; pointer-events:none; }
+.rc-wm-wall-grid { position:absolute; left:0; top:0; transform-origin:0 0; }
+.rc-wm-mini { position:absolute; box-sizing:border-box; display:flex; flex-direction:column; width:334px; height:129px; padding:14px 18px 12px; border-radius:16px; background:#fff; color:#111; box-shadow:0 6px 16px rgb(0 0 0 / 30%); font-family:var(--font-montserrat),sans-serif; transform-origin:50% 50%; }
+.rc-wm-mini-top { display:flex; align-items:center; gap:8px; font-size:15px; font-weight:600; }
+.rc-wm-mini-top i { width:18px; height:18px; border-radius:50%; background:conic-gradient(#ffb020, #ff4d6d, #7b3cf0, #1271b7, #22b07d, #ffb020); }
+.rc-wm-mini-top u { display:grid; place-items:center; min-width:18px; height:18px; padding:0 3px; border-radius:4px; background:#ffd400; color:#111; font-size:11px; font-weight:700; text-decoration:none; }
+.rc-wm-mini-top em { margin-left:auto; padding:5px 10px; border-radius:999px; background:#007a33; color:#fff; font-size:15px; font-style:normal; font-weight:700; font-variant-numeric:tabular-nums; }
+.rc-wm-mini b { margin-top:10px; font-size:22px; font-weight:700; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.rc-wm-mini small { margin-top:auto; align-self:flex-end; font-size:13px; font-weight:500; color:#333; }
+/* the time each of his board's missions took (MicroTrainingCut.jsx `LessonTimes`, since 2026-12-01: "make a line between mission and the time it took, and show the time on all three
+   with a white background rectange", "no need for name"): a white line out of the mission to a white box with the seconds in ink; placed by the component */
+.rc-wm-took { position:absolute; inset:0; z-index:5; pointer-events:none; font-family:var(--font-montserrat),sans-serif; }
+.rc-wm-took-line { position:absolute; height:3px; margin-top:-1.5px; border-radius:2px; background:#fff; box-shadow:0 0 6px rgb(0 0 0 / 35%); }
+.rc-wm-took-line::before { content:''; position:absolute; left:-5px; top:50%; width:10px; height:10px; margin-top:-5px; border-radius:50%; background:#fff; }
+.rc-wm-took-box { position:absolute; padding:12px 20px; border-radius:12px; background:#fff; color:#111; font-size:26px; font-weight:700; line-height:1; white-space:nowrap; font-variant-numeric:tabular-nums; transform-origin:0 50%; box-shadow:0 10px 24px rgb(0 0 0 / 35%); }
+.rc-wm-took.is-mobile .rc-wm-took-box { padding:10px 14px; font-size:24px; }
+/* the quiz swiped up (the layout 'narrator-swipe', 2026-12-01): the lesson's own screen over the mission, moved and cut by the component */
+.rc-wm-sheet { position:absolute; inset:0; z-index:12; overflow:hidden; border-radius:20px; } /* (over the checklist's own panel, .iq2-mission, z 9 in the same box; cut to the mission's box) */
+.rc-wm-lsn { position:absolute; left:0; width:383px; transform-origin:0 0; } /* (the product's Media mission, at its phone screen's width, drawn bigger by the component) */
+.rc-wm-sheet .iq2-mission { filter:none; }
+/* an opened mission with no card of its own at its top (`Swap`'s `plain`, 2026-12-01): its header says its type; its page starts at its first content */
+.rc-wm-full.is-plain .iq2-m-summary { display:none; }
+/* the wall's grid (`Wall`, 2026-12-01): thick blue lines between the cards, the site's blue, round at their ends; in the grid's own px (a line, NOT a board under the cards) */
+.rc-wm-wall-lines { position:absolute; left:0; top:0; }
+.rc-wm-wall-line { position:absolute; display:block; border-radius:999px; background:#1271b7; }

@@ -1,0 +1,18 @@
+/* Dynamic Testing, the Remotion cut (components/remotion/TestingCut.jsx, lib/remotion/testingCut.mjs): .rc-dt-*. The stage, the words, the title, the outlines and the cursor are every cut's
+   (components/remotion/CutParts.css), the cards, arrows and names the section films' (components/remotion/SectionParts.css); everything is set by the clock, nothing here animates by itself. */
+
+/* a purple arrow out of an answer: sized and placed each frame by the picture (it is measured on the panel), its line and its head drawn in its own box */
+.rc-dt-link { position:absolute; overflow:visible; }
+/* the answers that raise a lesson (questions 1 and 2) are in the color of Reactive Training's Fail (the user, 2026-11-20: "change purple to same color in reactive training"; they wore
+   the arrows' purple, with a glow): the product's negative answer, components/sections/automated-coaching.css `.sec-tr-opt.is-selected.is-negative` (the same three values; a round
+   mark, which that rule does not have, takes the square's red). The one that raises nothing (question 3) keeps the product's blue; the arrows stay purple, as Reactive Training's */
+.rc-dt-test [data-iq-target="cp-q1"] .sec-tr-opt.is-selected, .rc-dt-test [data-iq-target="cp-q2"] .sec-tr-opt.is-selected { background:#fbeaf0; border-color:#e3a2b9; }
+.rc-dt-test [data-iq-target="cp-q1"] .sec-tr-opt.is-selected .sec-tr-mark--square, .rc-dt-test [data-iq-target="cp-q2"] .sec-tr-opt.is-selected .sec-tr-mark--square { background:#bd1f59; border-color:#bd1f59; }
+.rc-dt-test [data-iq-target="cp-q1"] .sec-tr-opt.is-selected .sec-tr-mark--round, .rc-dt-test [data-iq-target="cp-q2"] .sec-tr-opt.is-selected .sec-tr-mark--round { border-color:#bd1f59; }
+
+/* THE MOBILE FILM (TestingCut.jsx `MobileArt`, `FaceOver`; the user, 2026-11-23: "when avatars are on the right of the mission ... put them on top to use space"; written, NOT
+   looked at): a person OVER their lessons: the avatar, the name and the score side by side in one line, as wide as they are (the box's inline width is the avatar's), in
+   bigger letters (the cards under it are 1.6 times the board's). The sections' .sec-tr-face is a centered column: this takes it over by being both */
+.sec-tr-face.rc-dt-who { flex-direction:row; align-items:center; gap:10px; width:max-content !important; }
+.sec-tr-face.rc-dt-who b { padding:4px 14px; font-size:20px; }
+.sec-tr-face.rc-dt-who small { padding:3px 12px; font-size:17px; }

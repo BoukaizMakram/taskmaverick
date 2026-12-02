@@ -945,5 +945,57 @@
       "at": "2026-10-17T00:03:28.284Z"
     }
   },
-  "rev": 16
+  "comments": {
+    "Reactive Training · Remotion cut [v3]": {
+      "items": [],
+      "updated": "2026-11-24T00:09:01.153Z"
+    },
+    "Reactive Training · Remotion cut [v4]": {
+      "items": [],
+      "updated": "2026-11-24T00:09:01.153Z"
+    }
+  },
+  "variations": {
+    "list": [
+      {
+        "id": "v2",
+        "name": "Variation 2 · Remotion cut",
+        "look": "remotion"
+      },
+      {
+        "id": "v3",
+        "name": "Variation 3 · Narrator",
+        "look": "remotion-narrator"
+      },
+      {
+        "id": "v4",
+        "name": "Variation 4 · Narrator, the next answer alone",
+        "look": "remotion-narrator-alone"
+      },
+      {
+        "id": "v5",
+        "name": "Mobile (vertical)",
+        "look": "remotion-mobile"
+      }
+    ],
+    "active": "v4",
+    "at": "2026-11-24T00:35:59.816Z"
+  },
+  "cuts": {
+    "RT-Cut": {
+      "words": {
+        "title:voice": "Micro-Trainings can be automated, in reaction to Audits, or Surveys.",
+        "title": "Micro-Trainings Can Be Automated,\nIn Reaction To Audits, Or Surveys.",
+        "audit:voice": "Failing a safety audit can trigger a lesson on safety",
+        "again:voice": "Each failure assigns the appropriate training to the team",
+        "survey:voice": "A training lesson can also be assigned to teams based on answers provided in surveys",
+        "notice:voice": "If the lesson is in text format, it dually serves as written notice to the recipient on this issue",
+        "quiz:voice": "A recipient can be required to pass a quiz after a lesson, in order to confirm their understanding",
+        "conclusion": "Performance Improves When Training\nIs Automated To Provide Corrective Feedback",
+        "conclusion:voice": "Performance improves when Training is automated to provide corrective feedback"
+      },
+      "at": "2026-11-21T00:37:53.696Z"
+    }
+  },
+  "rev": 104
 }

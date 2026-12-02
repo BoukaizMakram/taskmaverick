@@ -1,0 +1,66 @@
+// A lesson's own audio, as the product reads a text lesson aloud: a FEMALE voice, not the films' narrator (the user, 2026-11-19, comments on Automated Coaching's film: "press button
+// and play audio ... say "Store heavy..." with a female voice", then "click on play audio ... in spanish for like 1 second same female voice as before").
+//
+//   node scripts/generate-lesson-audio.mjs           # the clips that are missing or whose text changed
+//   node scripts/generate-lesson-audio.mjs --force   # all of them again
+//
+// The clips are listed here (`CLIPS`: id, text). ElevenLabs makes each one (`LESSON_VOICE_ID`, a multilingual model: the same voice says the Spanish), the mp3 is written under
+// public/tts/lessons/ (and copied to the Remotion project's public/, where the MP4 render finds it) and lib/remotion/lessonAudio.mjs is written again: {id: {file, duration, text}}.
+// A film plays a clip by the clock (components/remotion/SectionParts.jsx `LessonAudio`). Reads ELEVENLABS_API_KEY from the environment or .env.local; the key is never printed.
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {mp3Duration} from './mp3-duration.mjs';
+import {loadVoiceKey} from '../lib/remotion/cutVoiceMake.mjs';
+import {NOTICE} from '../lib/sections/automated-coaching.mjs';
+import {AUDIO_LESSON} from '../lib/remotion/microTrainingCut.mjs';
+
+const ROOT = process.cwd(), FORCE = process.argv.includes('--force');
+const VIDEOS_PUBLIC = 'D:\\Documents\\Saas\\videos\\public';
+export const LESSON_VOICE_ID = 'EXAVITQu4vr4xnSDxMaL'; // ElevenLabs' "Sarah" (a woman's voice every account has)
+// HOW IT READS (the user, 2026-11-19, of the first clips, made at ElevenLabs' middle settings, stability 0.5: "change the ai female voice to being more serious less creative ...
+// when reading both languages"): the same voice, read STEADILY. `stability` high (ElevenLabs' own scale runs from "creative" to "robust": the higher, the less it varies and plays
+// with the line), no `style` exaggeration, close to the voice (`similarity_boost`). A clip is made again when these change (`settings` in the manifest).
+const MODEL = 'eleven_multilingual_v2', SETTINGS = {stability: 0.85, similarity_boost: 0.8, style: 0, use_speaker_boost: true};
+const SETTINGS_KEY = JSON.stringify([MODEL, SETTINGS]);
+// Automated Coaching's written lesson, Storage Rules, and its Spanish (lib/remotion/coachingCut.mjs TEXT)
+const CLIPS = [
+  {id: 'storage-rules-en', text: NOTICE.join(' ')},
+  // what is HEARD in the film: the lesson read to a full stop the user named, not cut off in a word (2026-11-19, comments on Variation 4: "stop the ai voice in label facing
+  // out.", "also stop in inferiories not before"): the first two sentences in English, the first one in Spanish. The whole texts, above and below, give the lessons' lengths
+  {id: 'storage-rules-en-2', text: NOTICE.slice(0, 2).join(' ')},
+  {id: 'storage-rules-es-1', text: 'Guarde los artículos pesados en los estantes inferiores.'},
+  {id: 'storage-rules-es', text: 'Guarde los artículos pesados en los estantes inferiores. Mantenga todas las etiquetas hacia afuera. Use primero el inventario más antiguo. Nunca deje cajas en el piso.'},
+  // Training Innovation's audio lesson (the user, 2026-11-27: "play audio and play video"): what is heard, its first sentence, to its full stop (since 2026-11-30 Fire Safety's
+  // "How To Use It": "Pull the pin, then aim at the base of the fire."; it was Shelving Standards)
+  // (lib/remotion/microTrainingCut.mjs `AUDIO_LESSON`, `HEAR`)
+  {id: AUDIO_LESSON.id, text: AUDIO_LESSON.text},
+];
+const MANIFEST = path.join(ROOT, 'lib', 'remotion', 'lessonAudio.mjs'), fileOf = id => `tts/lessons/${id}.mp3`;
+
+let was = {};
+try { const m = (await fs.readFile(MANIFEST, 'utf8')).match(/export const LESSON_AUDIO = (\{[\s\S]*\});?\s*$/); if (m) was = JSON.parse(m[1]); } catch { /* none yet */ }
+const key = await loadVoiceKey(ROOT);
+if (!key) { console.error('Missing ELEVENLABS_API_KEY (set it in the environment or .env.local).'); process.exit(1); }
+
+const out = {};
+for (const clip of CLIPS) {
+  const rel = fileOf(clip.id), file = path.join(ROOT, 'public', rel), had = was[clip.id];
+  let ok = false;
+  if (!FORCE && had?.text === clip.text && had?.voice === LESSON_VOICE_ID && had?.settings === SETTINGS_KEY) { try { await fs.access(file); ok = true; } catch { /* make it again */ } }
+  if (ok) { out[clip.id] = had; console.log(`kept  ${rel} (${had.duration} s)`); }
+  else {
+    const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${LESSON_VOICE_ID}`, {
+      method: 'POST', headers: {'xi-api-key': key, 'content-type': 'application/json', accept: 'audio/mpeg'},
+      body: JSON.stringify({text: clip.text, model_id: MODEL, voice_settings: SETTINGS}),
+    });
+    if (!res.ok) { console.error(`ElevenLabs answered ${res.status} for ${clip.id}`); process.exit(1); }
+    const buf = Buffer.from(await res.arrayBuffer());
+    await fs.mkdir(path.dirname(file), {recursive: true});
+    await fs.writeFile(file, buf);
+    out[clip.id] = {file: rel, duration: Math.round(mp3Duration(buf) * 1000) / 1000, text: clip.text, voice: LESSON_VOICE_ID, settings: SETTINGS_KEY};
+    console.log(`wrote ${rel} (${out[clip.id].duration} s)`);
+  }
+  try { const copy = path.join(VIDEOS_PUBLIC, rel); await fs.mkdir(path.dirname(copy), {recursive: true}); await fs.copyFile(file, copy); } catch { /* no render project on this machine */ }
+}
+await fs.writeFile(MANIFEST, `// Generated by scripts/generate-lesson-audio.mjs: a lesson's own audio (a woman's voice reading a text lesson aloud, as the product does), {id: {file under public/, seconds, the text said, the voice}}. Do not edit by hand.\nexport const LESSON_AUDIO = ${JSON.stringify(out, null, 2)};\n`);
+console.log(`wrote lib/remotion/lessonAudio.mjs (${Object.keys(out).length} clips)`);

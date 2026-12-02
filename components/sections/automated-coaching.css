@@ -39,11 +39,63 @@
 .sec-co-om .om-head-actions .om-hbtn { width:34px; height:34px; }
 .sec-co-om .om-translate { border:0; border-radius:10px; background:#1271b7; color:#fff; font-size:14px; font-weight:600; } /* (the Improved Quality mission's translate button) */
 .sec-co-om .om-mrow.is-pressed { margin:0 -6px; padding-left:6px; padding-right:6px; border-radius:6px; background:#e6f0f8; }
+/* a lesson opened INSIDE the mission, under its row (the user, 2026-11-19, a comment on the film: "expand and collapse video, same for audio"; components/sections/trainingParts.jsx
+   MediaMission `open`, `bodies`): it unfolds by the clock (grid 0fr to 1fr, set inline), the rows under it making room; folded it takes no room. Its player is the film's
+   (components/remotion/SectionParts.jsx MediaInline); a line under it, as under every row */
+.sec-co-open { display:grid; overflow:hidden; }
+.sec-co-open > div { min-height:0; overflow:hidden; }
+.sec-co-open-in { padding:8px 0 10px; border-bottom:1px solid #e0e5e8; }
 
 /* ---- the Timeline: 31 days, by person (Precision Planning's look: .sec-pl-* in sections.css) ---- */
-.sec-co-tl .sec-pl-row { grid-template-columns:250px 110px 1178px; }
-.sec-co-tl .sec-pl-hours.sec-co-days { grid-template-columns:repeat(31, 38px); }
-.sec-co-tl .sec-pl-row.is-head .sec-pl-hours > i { font-size:11px; line-height:1.25; }
-.sec-co-tl .sec-pl-row.is-head .sec-pl-hours small { font-size:10px; color:#8a9196; }
+/* THE PRODUCT'S OWN TIMELINE, MEASURED ON ITS PICTURES (the user, 2026-11-20, with two pictures of admin.taskmaverick.com's Personal Board, Timeline, 31D and 7D: "have just a number
+   for each day, also fix the UI to be exactly same, like that gray line above name position etc.. the vertical height of everything should match what I sent, also fix the weight of
+   the blue highlight rectangle to match what I sent"; written, NOT looked at). Every number here is read off the 31D picture, a px for a px (its fonts are 13 px, as ours):
+     heights   the top bar 42, the boards' tabs 38, the toolbar 46, the table's header 36 (a gray line over it, the 2 px blue line under it), every row 37
+               (they were 48, 44, 52, 46 and 38)
+     the blue rectangle round Overview, Timeline and 31D: 2 px (it was 1.5), 26 to 27 px tall, corners of 6
+     a day     its number alone, underlined, in the header (it was the date over the day's name); a day with nothing is a small ring, not a 0
+     widths    Name 352, Positions 132, a day 36: the table goes from edge to edge of the 1600 px page as the product's does (the product's own proportions: 441, 175 and 44.6 of 2000)
+   Only this page: Precision Planning's and the other sections' pages keep theirs (.sec-pl-* in sections.css). The same numbers are in CoachingStage.jsx (`NAME`, `POS`, `COL`,
+   `HEAD`, `ROW`): change both. */
+/* the top bar: the logo, the pages (33 px apart, the first at x 255), the account */
+.sec-pl.iq-ow.sec-co-tl .ow-topbar { height:42px; min-height:42px; padding:0 18px 0 20px; gap:0; border-bottom-color:#dadada; }
+.sec-pl.iq-ow.sec-co-tl .ow-logo { flex:0 0 235px; }
+.sec-pl.iq-ow.sec-co-tl .ow-logo img { width:140px; }
+.sec-pl.iq-ow.sec-co-tl .ow-topbar nav { gap:33px; }
+.sec-pl.iq-ow.sec-co-tl .ow-topbar nav span { padding:0; line-height:18px; }
+.sec-pl.iq-ow.sec-co-tl .ow-topbar nav .is-active { border-width:2px; border-radius:6px; padding:2px 6px; margin:0 -8px; }
+.sec-pl.iq-ow.sec-co-tl .ow-account { gap:11px; }
+.sec-pl.iq-ow.sec-co-tl .ow-avatar { width:26px; height:26px; }
+/* the boards' tabs and the views (History, Running, Scheduled, Timeline in its blue rectangle) */
+.sec-pl.iq-ow.sec-co-tl .ow-subnav { height:38px; min-height:38px; padding:0 22px 0 19px; border-bottom-color:#e0e0e0; }
+.sec-pl.iq-ow.sec-co-tl .ow-subnav nav { gap:15px; }
+.sec-pl.iq-ow.sec-co-tl .ow-view-nav { gap:14px; }
+.sec-pl.iq-ow.sec-co-tl .ow-view-nav span { height:27px !important; padding:0 4px; margin:0 -6px; border-width:2px !important; border-radius:6px; }
+/* the toolbar: its tools 23 px apart (Group by further), the hours, 1D 7D 31D, the dates */
+.sec-pl.iq-ow.sec-co-tl .ow-toolbar { min-height:46px; padding:0 10px 0 23px; gap:0 23px; }
+.sec-pl.iq-ow.sec-co-tl .ow-toolbar > .ow-tool:nth-child(3) { margin-left:46px; }
+.sec-co-tl .sec-pl-time { gap:7px; }
+.sec-co-tl .sec-pl-btn { height:28px; border-color:#d3d3d3; border-radius:5px; }
+.sec-co-tl .sec-pl-btn.is-hours, .sec-co-tl .sec-pl-btn.is-date { border-color:#9a9c9f; border-radius:4px; }
+.sec-co-tl .sec-pl-span { min-width:32px; height:27px; padding:0 3px; border-width:2px; }
+.sec-co-tl .sec-pl-span.is-active { margin:0 7px 0 2px; }
+/* the table: the gray line over its header, the header, the rows */
+.sec-co-tl .sec-pl-row { grid-template-columns:352px 132px 1116px; height:37px; border-bottom-color:#e8eaed; }
+.sec-co-tl .sec-pl-hours.sec-co-days { grid-template-columns:repeat(31, 36px); }
+/* NO POSITIONS COLUMN (CoachingStage `state.positions` false; Training Innovation's film: the user, 2026-11-28, "remove positions"): its cells are not there and the names take
+   its room (352 + 132), so the days are where they were and every box drawn over them holds. Not looked at */
+.sec-co-tl.is-nopos .sec-pl-row { grid-template-columns:484px 1116px; }
+.sec-co-tl.is-nopos .sec-pl-pos { display:none; }
+/* the lines between the days run the whole height of a row, as the product's do (seen on the user's picture of the film, 2026-11-20: they were short ticks, a cell being only as
+   tall as its number). Drawn on the days' strip, which is as tall as its row, so a cell keeps its own box (what the film's tags and cursor are placed by) */
+.sec-co-tl .sec-pl-hours.sec-co-days { background:repeating-linear-gradient(to right, transparent 0 35px, #e8e8e8 35px 36px); }
+.sec-co-tl .sec-pl-hours.sec-co-days > i { border-right-color:transparent; }
+.sec-co-tl .sec-pl-row.is-head { height:36px; border-top:1px solid #dedede; border-bottom:2px solid #1271b7; }
+.sec-co-tl .sec-pl-row.is-head .sec-pl-name { padding-left:16px; padding-right:7px; }
+.sec-co-tl .sec-pl-row.is-head .sec-pl-pos { padding:0 7px 0 15px; }
+.sec-co-tl .sec-pl-row.is-head .sec-pl-hours > i { font-size:13px; font-weight:500; line-height:1; color:#2b3033; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:2px; }
+.sec-co-tl .sec-pl-tag { padding:2px 4px; border-color:#b0b0b0; font-size:10.5px; }
+/* a day with nothing: a small ring (orange on a group's row, gray on a lesson's: the colors of the 0 it replaces) */
+.sec-co-tl .sec-co-days small { box-sizing:border-box; width:4px; height:4px; border:1px solid currentColor; border-radius:50%; font-size:0; line-height:0; }
 .sec-co-table { position:relative; }
 .sec-co-pick { position:absolute; pointer-events:none; }

@@ -609,5 +609,26 @@
       "at": "2026-10-17T00:03:28.284Z"
     }
   },
-  "rev": 12
+  "variations": {
+    "list": [
+      {
+        "id": "v2",
+        "name": "Variation 2 · Remotion cut",
+        "look": "remotion"
+      },
+      {
+        "id": "v3",
+        "name": "Variation 3 · Narrator",
+        "look": "remotion-narrator"
+      },
+      {
+        "id": "v4",
+        "name": "Mobile (vertical)",
+        "look": "remotion-mobile"
+      }
+    ],
+    "active": "v3",
+    "at": "2026-11-24T00:41:30.727Z"
+  },
+  "rev": 19
 }

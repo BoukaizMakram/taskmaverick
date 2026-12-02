@@ -99,7 +99,7 @@ export default function StoryboardPlayer({frames: slides, title, edits, video, x
   const select = useCallback((extra = {}) => live.current.onSelect?.(picked, extra), [picked]);
 
   // The comments' pins over the picture (the board's, `pins`): only the ones of the scene it is on (the picked one always)
-  const showHere = useCallback(() => { const p = live.current.pins; if (p) showPins(pinsEl.current, p.list, p.picked, time.current, live.current.script); }, []);
+  const showHere = useCallback(() => { const p = live.current.pins; if (p) showPins(pinsEl.current, p.list, p.picked, time.current, live.current.script, playingRef.current && !scrubbing.current); }, []); // (none while it plays by itself: StoryboardPins `showPins`)
   useLayoutEffect(() => { showHere(); }, [pins, playing, showHere]); // (a comment placed, picked or moved; the video started or stopped)
   // What follows the time: the bar, the clock, which frame it is on (said to the board while it plays).
   const paint = useCallback(at => {
@@ -467,9 +467,9 @@ export default function StoryboardPlayer({frames: slides, title, edits, video, x
     <div ref={layersEl} className="sb-pl-layers" aria-hidden="true"/>
     {editorUi}
   </div>;
-  const hint = `double-click a text to retype it, a color to edit it in the sidebar${onMenu ? ' · right-click: open it in the video editor, duplicate, export, delete' : ''}`;
+  // (no hint when the pointer is over a video: the user, 2026-12-01, "when I hover over video don't show that play. double click ..."; the picture has no `title`)
   if (cell) return <div ref={host} className={`sb-pl sb-pl-cell${playing ? ' is-playing' : ''}${started ? ' is-started' : ''}`} data-sb-ui="" data-sb-line={title} onPointerEnter={warm} onPointerLeave={unwarm} onPointerDown={() => select()} onContextMenu={openMenu}>
-    <div ref={screen} className="sb-pl-screen" onClick={clickScreen} onDoubleClick={commentTool ? undefined : retype} title={`${playing ? 'Pause' : 'Play'} · ${hint}`}/>
+    <div ref={screen} className="sb-pl-screen" onClick={clickScreen} onDoubleClick={commentTool ? undefined : retype}/>
     <div ref={layersEl} className="sb-pl-layers" aria-hidden="true"/>
     {editorUi}
     {pinsUi}
@@ -483,7 +483,7 @@ export default function StoryboardPlayer({frames: slides, title, edits, video, x
       <i className="sb-ftime">{clock(timeline.total)}</i>
     </div>
     <div className="sb-pl-stage">
-      <div ref={screen} className="sb-pl-screen" onClick={clickScreen} onDoubleClick={commentTool ? undefined : retype} title={`${playing ? 'Pause' : 'Play'} · ${hint}`}/>
+      <div ref={screen} className="sb-pl-screen" onClick={clickScreen} onDoubleClick={commentTool ? undefined : retype}/>
       <div ref={layersEl} className="sb-pl-layers" aria-hidden="true"/>
       {editorUi}
       {pinsUi}

@@ -2837,6 +2837,12 @@
       "at": "2026-10-17T00:03:28.284Z"
     }
   },
+  "comments": {
+    "Dynamic Auditing · Remotion cut [v3]": {
+      "items": [],
+      "updated": "2026-11-18T21:24:55.556Z"
+    }
+  },
   "variations": {
     "list": [
       {
@@ -2848,10 +2854,15 @@
         "id": "v3",
         "name": "Variation 3 · Narrator",
         "look": "remotion-narrator"
+      },
+      {
+        "id": "v4",
+        "name": "Mobile (vertical)",
+        "look": "remotion-mobile"
       }
     ],
     "active": "v3",
-    "at": "2026-11-16T23:36:38.937Z"
+    "at": "2026-11-23T20:25:01.365Z"
   },
-  "rev": 37
+  "rev": 44
 }

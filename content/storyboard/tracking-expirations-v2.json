@@ -1677,6 +1677,21 @@
       "at": "2026-10-17T00:03:28.284Z"
     }
   },
+  "comments": {
+    "Tracking Expirations · Remotion cut [v3]": {
+      "items": [
+        {
+          "id": "comment-1",
+          "x": 1407.5,
+          "y": 114.6,
+          "at": 13.17,
+          "text": "call them product a,b c etc..",
+          "created": "2026-11-24T00:57:27.980Z"
+        }
+      ],
+      "updated": "2026-11-24T00:57:40.104Z"
+    }
+  },
   "variations": {
     "list": [
       {
@@ -1688,10 +1703,15 @@
         "id": "v3",
         "name": "Variation 3 · Narrator",
         "look": "remotion-narrator"
+      },
+      {
+        "id": "v4",
+        "name": "Mobile (vertical)",
+        "look": "remotion-mobile"
       }
     ],
-    "active": "v2",
-    "at": "2026-11-16T20:23:16.489Z"
+    "active": "v3",
+    "at": "2026-11-23T20:25:01.936Z"
   },
-  "rev": 35
+  "rev": 45
 }

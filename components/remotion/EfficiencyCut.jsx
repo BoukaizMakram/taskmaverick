@@ -170,8 +170,8 @@ function UiTexts({stage, hide}) {
 }
 
 export default function EfficiencyCut({words = null, hide = null}) {
-  const frame = useCurrentFrame(), {fps} = useVideoConfig(), t = frame / fps, stage = useRef(null);
-  const cut = useMemo(() => makeCut(words ?? undefined), [words]), ctx = cut.frameCtx(t);
+  const frame = useCurrentFrame(), {fps} = useVideoConfig(), stage = useRef(null);
+  const cut = useMemo(() => makeCut(words ?? undefined), [words]), t = cut.planAt ? cut.planAt(frame / fps) : frame / fps, ctx = cut.frameCtx(t);
   return <CutFrame cut={cut} t={t} hide={hide} stage={stage} over={<UiTexts stage={stage} hide={hide}/>}>
     <StartPhones cut={cut} t={t}/>
     <Photo cut={cut} t={t}/>

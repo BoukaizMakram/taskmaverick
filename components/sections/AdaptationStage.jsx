@@ -5,7 +5,7 @@
 //                  in each one's time zone (the Increased Efficiency videos' schedule pill)
 //   view 'mission' the mission opened in one of them (parts.jsx MissionPanel): its guide written line by line as that state's law has it, its alert, its checkpoints
 //   view 'web'     the web app's Units page (tm/47-units.png): the locations with their City, County and State, the columns the content is adapted by
-import {Fragment, useRef} from 'react';
+import {Fragment, useLayoutEffect, useMemo, useRef} from 'react';
 import {MissionPanel} from './parts';
 import {WebWindow, Ico, Card, useNames} from './StandardizingStage';
 import {NAV} from '../DataReport';
@@ -35,7 +35,7 @@ function StatesMap({s}) {
   useNames(root);
   const srcY = 56, top = 290, cardY = 640, busY = 252;
   return <div ref={root} className="iq2-iso-layer sec-flow sec-ca-map" data-sec-part="Layer" style={{width: 1600, height: 900}}>
-    <span className="iq2-rating-label sec-label sec-ca-label" style={{left: 521, top: srcY - 24}}>Missions › In Library</span>
+    <span className="iq2-rating-label sec-label sec-ca-label" style={{left: 521, top: srcY - 24}}>Missions › Main Library</span>
     <Card c={{id: 'source', x: 521 - 167, y: srcY, scale: 1.05, mission: {...BREAKS, time: '09:00 AM'}}}/>
     <svg className="sec-flow-lines" width="1" height="1" style={{overflow: 'visible'}} aria-hidden="true">
       <defs><marker id="sec-ca-arrow" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="9" markerHeight="9" orient="auto"><path d="M1.5 1.5 10 6l-8.5 4.5" fill="none" stroke={PURPLE} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></marker></defs>
@@ -67,11 +67,15 @@ const CONTENT = {
   ca: {where: 'Los Angeles, CA / Store 4', alert: 'California law requires meal and rest breaks.', lines: ['Take a 30-minute meal break before the end of your 5th hour of work.', 'Take a paid 10-minute rest break for every 4 hours you work.', 'A missed break earns one extra hour of pay.'],
     items: [{id: 'meal', type: 'yesno', q: 'Did your meal break start before your 5th hour?', answer: null}, {id: 'rest', type: 'yesno', q: 'Did you take your 10-minute rest breaks?', answer: null}]},
 };
+// (the Remotion cut's, components/remotion/AdaptationCut.jsx; 2026-11-24, written, NOT looked at; none of them given, the mission is as it always was: `s.place` {left, top, scale,
+// height}: the mission INSIDE THE PRODUCT'S PHONE, as wide as its screen (lib/remotion/sectionCore.mjs `IN_PHONE`; in a `.rc-sp-inphone` box, a PhoneShell's `overlay`), as the
+// other films' panels take it; `s.fade`: `s.write` is then a number by the clock and the rule being written fades in (3: all three; 1.4: the first, and the second 40% in);
+// `s.timer`: its Timer, going on from its card's)
 function StateMission({s}) {
-  const c = CONTENT[s.juris];
-  return <MissionPanel kind="Checklist" points={10} title={MISSION} location={c.where} who="Posted by J. Maverick" date="09-23-26 09:00 AM" timer="00:00:05" expand={s.expand}
-    brief={{instructions: <>{c.lines.map((line, i) => <span key={i} className="sec-ca-line" data-iq-target={`line-${i}`} style={{opacity: s.write > i ? 1 : 0}}>{line} </span>)}</>, alert: c.alert}}
-    items={c.items} scrollTo="top"/>;
+  const c = CONTENT[s.juris], shown = i => (s.fade ? Math.min(1, Math.max(0, s.write - i)) : s.write > i ? 1 : 0);
+  return <MissionPanel kind="Checklist" points={10} title={MISSION} location={c.where} who="Posted by J. Maverick" date="09-23-26 09:00 AM" timer={s.timer ?? '00:00:05'} expand={s.expand}
+    brief={{instructions: <>{c.lines.map((line, i) => <span key={i} className="sec-ca-line" data-iq-target={`line-${i}`} style={{opacity: shown(i)}}>{line} </span>)}</>, alert: c.alert}}
+    items={c.items} scrollTo="top" {...(s.place ?? {})}/>;
 }
 
 // ---- the web app's Units page (tm/47-units.png): the locations, their City, County and State ----
@@ -91,9 +95,24 @@ const UNITS = [
   u('San Antonio Store', 'T017', 8, 'San Antonio', 'Store Team', 'San Antonio', 'Bexar', 'Texas', '300 Alamo Plaza'),
   u('Plano Store', 'T020', 7, 'Dallas', 'Store Team', 'Plano', 'Collin', 'Texas', '7200 Bishop Rd'),
 ];
-const UCols = () => <colgroup>{UNIT_COLS.map(([k, , w]) => <col key={k} style={{width: w}}/>)}</colgroup>;
+const UCols = ({cols = UNIT_COLS}) => <colgroup>{cols.map(([k, , w]) => <col key={k} style={{width: w}}/>)}</colgroup>;
 const Kebab = () => <svg className="sec-pl-kebab" viewBox="0 0 6 20" aria-hidden="true"><circle cx="3" cy="4" r="1.6"/><circle cx="3" cy="10" r="1.6"/><circle cx="3" cy="16" r="1.6"/></svg>;
-function UnitsPage() {
+// a location's cell in a column, by the column's key (the same cells as ever, one after the other in the columns' order: `UnitsPage`'s `cols`)
+const UNIT_CELL = {
+  name: (r, i) => <td key="name" className="ow-name-cell"><div className="sec-ca-uname"><em>{i + 1}.</em><b>{r.name}</b><Kebab/></div></td>,
+  loc: r => <td key="loc">{r.loc}</td>,
+  status: () => <td key="status"><span className="sec-ca-status"><i/>Active</span></td>,
+  people: r => <td key="people" className="is-center">{r.people}</td>,
+  tag: r => <td key="tag"><span className="sec-se-chips"><i>{r.tag}</i></span></td>,
+  team: r => <td key="team"><span className="sec-se-chips"><i>{r.team}</i></span></td>,
+  city: r => <td key="city">{r.city}</td>,
+  county: r => <td key="county">{r.county}</td>,
+  state: r => <td key="state">{r.state}</td>,
+  address: r => <td key="address">{r.address}</td>,
+};
+// (`cols`, `boxes`: the Remotion cut's, `UnitsBoard` below; neither given, the page is as it always was. `cols`: the same columns in another order; `boxes`: column keys: an
+// empty box over each of those columns, named col-<key>, which the cut outlines: `UnitsBoard` places them)
+function UnitsPage({cols = UNIT_COLS, boxes = null}) {
   return <>
     <header className="ow-topbar"><span className="ow-logo"><img src="/logo.svg" alt="taskmaverick"/></span>
       <nav>{NAV.map(n => <span key={n} className={n === 'Units' ? 'is-active' : undefined}>{n}</span>)}</nav>
@@ -106,17 +125,13 @@ function UnitsPage() {
       <span className="ow-tool"><Ico d="export" className="sec-pl-ic"/>Export</span>
     </div>
     <div className="ow-table-scroll sec-ca-table">
-      <table className="ow-table iq-ow-head" style={{width: 1600}}><UCols/>
-        <thead><tr>{UNIT_COLS.map(([k, label]) => <th key={k} className={k === 'name' ? 'ow-name-cell' : ''} data-iq-col={k}><div><span>{label}</span>{k !== 'address' && <Kebab/>}</div></th>)}</tr></thead>
+      <table className="ow-table iq-ow-head" style={{width: 1600}}><UCols cols={cols}/>
+        <thead><tr>{cols.map(([k, label]) => <th key={k} className={k === 'name' ? 'ow-name-cell' : ''} data-iq-col={k}><div><span>{label}</span>{k !== 'address' && <Kebab/>}</div></th>)}</tr></thead>
       </table>
-      <div className="iq-ow-rows"><table className="ow-table sec-ca-rows" style={{width: 1600}}><UCols/>
-        <tbody>{UNITS.map((r, i) => <tr key={r.loc} className="ow-data-row" data-iq-target={`unit-${r.loc}`}>
-          <td className="ow-name-cell"><div className="sec-ca-uname"><em>{i + 1}.</em><b>{r.name}</b><Kebab/></div></td>
-          <td>{r.loc}</td><td><span className="sec-ca-status"><i/>Active</span></td><td className="is-center">{r.people}</td>
-          <td><span className="sec-se-chips"><i>{r.tag}</i></span></td><td><span className="sec-se-chips"><i>{r.team}</i></span></td>
-          <td>{r.city}</td><td>{r.county}</td><td>{r.state}</td><td>{r.address}</td>
-        </tr>)}</tbody>
+      <div className="iq-ow-rows"><table className="ow-table sec-ca-rows" style={{width: 1600}}><UCols cols={cols}/>
+        <tbody>{UNITS.map((r, i) => <tr key={r.loc} className="ow-data-row" data-iq-target={`unit-${r.loc}`}>{cols.map(([k]) => UNIT_CELL[k](r, i))}</tr>)}</tbody>
       </table></div>
+      {boxes ? boxes.map(k => <i key={k} aria-hidden="true" data-col={k} data-iq-target={`col-${k}`} style={{position: 'absolute', top: 0, pointerEvents: 'none'}}/>) : null}
     </div>
     <footer className="sec-ca-pager"><span>Items Per Page:</span><span className="sec-ca-per">25<Ico d="down" className="sec-pl-caret"/></span><span>1 - {UNITS.length} of {UNITS.length}</span><span className="sec-ca-pages"><Ico d="left" className="sec-pl-caret"/><b>1</b><Ico d="right" className="sec-pl-caret"/></span></footer>
   </>;
@@ -127,4 +142,65 @@ export default function AdaptationStage({state}) {
   if (s.view === 'mission') return <StateMission s={s}/>;
   if (s.view === 'web') return <WebWindow focus={s.focus} pan={s.pan} label="Taskmaverick web: Units"><UnitsPage/></WebWindow>;
   return <StatesMap s={s}/>;
+}
+
+// ---- FOR THE REMOTION CUT (components/remotion/AdaptationCut.jsx, lib/remotion/adaptationCut.mjs; 2026-11-24, written, NOT looked at or played). ADDED EXPORTS ONLY: the
+// section's art above draws exactly what it drew. The film places every piece by its own clock, so it takes the pieces one by one: a state by itself, a schedule by itself, the
+// Units page edge to edge; the mission in a state is the default export with `view: 'mission'` (its `place`, `fade`, `timer`: `StateMission`) ----
+export {STATES as ADAPTATION_STATES, BREAKS as ADAPTATION_MISSION, UNITS as ADAPTATION_UNITS, UNIT_COLS as ADAPTATION_UNIT_COLS, LAND as ADAPTATION_LAND};
+// how big a state is drawn in a room `H` px tall: as the map draws it, never bigger than its own outline -> {w, h}
+export const stateBox = (id, H = 320) => { const shape = SHAPES[id], k = Math.min(1, H / shape.h); return {w: shape.w * k, h: shape.h * k}; };
+// ONE state by itself, as the map draws it (the same markup and classes): its outline filled with the land, its color over it `tint` of the way (0: white, as before the mission
+// is there; 1: its own color; its name turns white half way), its code and its name in it. `h`: its height in px (its width follows: `stateBox`); `uid`: a name for its land
+// pattern when the same state is on a page twice; `named`: false: its code alone (a small one). It is laid out where it is put (the map's own are placed by the map)
+export function StateShape({id, tint = 1, h = 320, uid = '', named = true}) {
+  const st = STATES.find(x => x.id === id), shape = SHAPES[id], k = h / shape.h, p = Math.min(1, Math.max(0, tint)), pattern = `sec-ca-land-${id}${uid}`;
+  return <div className={`sec-ca-state${p > 0.5 ? ' is-on' : ''}`} data-iq-target={`state-${id}`} style={{position: 'relative', width: shape.w * k, height: shape.h * k}}>
+    <svg viewBox={`-4 -4 ${shape.w + 8} ${shape.h + 8}`} aria-hidden="true">
+      <defs><pattern id={pattern} patternUnits="userSpaceOnUse" width={shape.w} height={shape.h}><image href={LAND} width={shape.w} height={shape.h} preserveAspectRatio="xMidYMid slice"/></pattern></defs>
+      <path className="sec-ca-land" d={shape.d} fill={`url(#${pattern})`}/>
+      <path className="sec-ca-tint" d={shape.d} style={{fill: '#ffffff', fillOpacity: 0.62 * (1 - p)}}/>
+      <path className="sec-ca-tint" d={shape.d} style={{fill: st.color, fillOpacity: 0.42 * p}}/>
+    </svg>
+    <span className="sec-ca-name"><b>{st.code}</b>{named ? st.name : null}</span>
+  </div>;
+}
+// a state's schedule by itself, in its own time zone (the map's pill, the same markup and classes; named sched-<id>): `style`: where it is and how much it is seen, by the
+// film's clock; `part`: its name on the board All storyboards
+export function SchedulePill({id, style = null, part = undefined}) {
+  const st = STATES.find(x => x.id === id);
+  return <span className="ev2-schedule sec-se-sched sec-ca-sched" data-iq-target={`sched-${id}`} data-cut-part={part} style={style}><Ico d="calendar" className="sec-se-ic"/>{st.schedule}</span>;
+}
+// THE UNITS PAGE EDGE TO EDGE over the band of the words (`bare` {w, h}: a px for a px, 1600 wide as the page is made, with no border, corners or shadow: .rc-lo-board,
+// components/remotion/OversightCut.css), one piece on the board All storyboards ("Board").
+//   order   column keys: those columns take each other's places in that order, each keeping its own width (the film has State, County, City from left to right, the order its
+//           words name them in: a dashboard's columns are highlighted from left to right; the section's own page keeps the product's City, County, State)
+//   boxes   column keys: the columns the film outlines with their titles. An empty box over each (col-<key>), from its title down to the last location's row, `inset` px inside
+//           the column's own lines so that two columns outlined side by side do not touch; placed on the table as it is laid out (measured here, each time this is drawn)
+export function UnitsBoard({bare, order = null, boxes = null, inset = 10}) {
+  const root = useRef(null);
+  const cols = useMemo(() => {
+    if (!order) return UNIT_COLS;
+    const places = UNIT_COLS.map(([k], i) => (order.includes(k) ? i : -1)).filter(i => i >= 0), out = [...UNIT_COLS];
+    order.forEach((k, n) => { const col = UNIT_COLS.find(c => c[0] === k); if (col && places[n] != null) out[places[n]] = col; });
+    return out;
+  }, [order]);
+  useLayoutEffect(() => {
+    const area = root.current?.querySelector('.ow-table-scroll'), last = area?.querySelector('.iq-ow-rows tr:last-child');
+    if (!area || !last) return;
+    const A = area.getBoundingClientRect(), k = A.width / (area.offsetWidth || 1) || 1, bottom = (last.getBoundingClientRect().bottom - A.top) / k;
+    for (const box of area.querySelectorAll(':scope > i[data-col]')) {
+      const th = area.querySelector(`th[data-iq-col="${box.dataset.col}"]`);
+      if (!th) continue;
+      const r = th.getBoundingClientRect();
+      box.style.left = `${((r.left - A.left) / k + inset).toFixed(2)}px`;
+      box.style.width = `${Math.max(0, r.width / k - 2 * inset).toFixed(2)}px`;
+      box.style.height = `${bottom.toFixed(2)}px`;
+    }
+  });
+  return <div ref={root} className="iq2-report rc-lo-board" data-sec-part="Report" data-cut-part="Board" style={{left: 0, top: 0, width: bare.w, height: bare.h}}>
+    <div className="iq2-report-page rc-lo-page" style={{transform: 'translateX(0px)', height: bare.h, width: bare.w}}><div className="iq-ol-page">
+      <div className="ow-workspace iq-ow sec-pl sec-se-web" aria-label="Taskmaverick web: Units"><UnitsPage cols={cols} boxes={boxes}/></div>
+    </div></div>
+  </div>;
 }

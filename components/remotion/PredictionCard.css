@@ -1,0 +1,69 @@
+/* Prediction & AI's report in the mobile film (components/remotion/PredictionCard.jsx; the user, 2026-11-23, of every dashboard in a vertical film: "a smaller version where we
+   use vertical space more ... clean and clear"; of the Overview's card: "it looks crammed", "real dashboard has blue with L shapes", "the font used is not like desktop version
+   ... do not change font"; written, NOT looked at): .rc-pa-*, the film's own prefix. The card's shell (white, round corners, the logo and the page's name) and the monitor of the
+   desktop are the Overview card's (.mcb, .mcb-card, .mcb-top, .mcb-desk ...: CompactBoard.css, not changed). Every size is in the film's px: the card is 860 wide, the mobile
+   picture's width less its margins.
+   THE PAGE'S OWN FONT AND WEIGHT (components/ImprovedQualityDemo.css .iq-ur: Poppins medium, 13 px), 1.7 times bigger: 22 px. The tree and the groups are the real dashboard's:
+   a blue square #1271b7 with a white arrow, thin gray lines #a2acb5 with an L into each row, a group's row pale blue #f0f9ff; the share closed is the Data Board's own number and
+   bar; a flagged answer and its ticket are the page's red #c0304f.
+   The classes it shares with the page (.sec-scroll, .iq-dr-row, .iq-dr-pct) are there for the film to find things; what the page's stylesheets say of them
+   (components/LiveOversightDemo.css, components/sections/sections.css) is set again here, by heavier selectors, and ONLY IN THE CARD (.rc-pa-card): the page itself is drawn
+   beside it for a moment, on the monitor, and must stay as it is. */
+
+/* the header: Name, Posted, Closed, Closed % (the page's own names), a column's name never cut; the board's blue line under it. 67 px with its lines */
+.rc-pa-head { display:flex; height:67px; box-sizing:border-box; border-top:1px solid #e4e4e4; border-bottom:3px solid #1271b7; }
+.rc-pa-head > span { flex:none; display:flex; align-items:center; gap:4px; box-sizing:border-box; min-width:0; padding:0 10px 0 18px; border-right:1px solid #e4e4e4; white-space:nowrap; color:#000; }
+.rc-pa-head > span:last-child { border-right:0; }
+.rc-pa-head > span > b { flex:1; min-width:0; font:500 22px/1.1 var(--font-poppins),sans-serif; }
+.rc-pa-head > span > i { flex:none; font-style:normal; font-size:24px; line-height:1; color:#272c2f; }
+
+/* the list: never scrolled; what does not fit under the card's last row is not seen (the page's window shows as many rows) */
+.rc-pa-card .rc-pa-rows { display:block; flex:none; overflow:hidden; min-height:0; }
+.rc-pa-block { position:relative; }
+/* the answers of the mission that opens: folded to nothing, then open, by the film's clock (the page's .iq2-reveal) */
+.rc-pa-fold { display:grid; overflow:hidden; }
+.rc-pa-fold > div { min-height:0; }
+
+/* a row: 72 px and its line; a group (a location, a team, a person) and the mission that was opened are pale blue. (It is also the page's `.iq-dr-row`, a grid of ten columns
+   whose cells are cut with dots: all of that is set again) */
+.rc-pa-card .rc-pa-row { position:relative; display:flex; height:73px; min-height:0; box-sizing:border-box; border-bottom:1px solid #e4e4e4; background:#fff; font:500 22px/1.2 var(--font-poppins),sans-serif; color:#181d1f; }
+.rc-pa-card .rc-pa-row.is-grp, .rc-pa-card .rc-pa-row.is-on { background:#f0f9ff; }
+.rc-pa-card .rc-pa-row > span { position:relative; flex:none; display:flex; align-items:center; justify-content:flex-start; box-sizing:border-box; min-width:0; padding:0; border-right:1px solid #e4e4e4; white-space:nowrap; overflow:visible; }
+.rc-pa-card .rc-pa-row > span:last-child { border-right:0; }
+.rc-pa-card .rc-pa-row > .rc-pa-name { padding-right:8px; }
+.rc-pa-card .rc-pa-row .rc-pa-name > b { flex:0 1 auto; min-width:0; font-weight:500; overflow:visible; text-overflow:clip; }
+.rc-pa-card .rc-pa-row .rc-pa-name > small { flex:none; margin-left:auto; padding-left:8px; font-size:22px; font-weight:500; color:#6a6a6a; }/* (how many a group holds: gray, at the right of its cell, as on the page) */
+.rc-pa-card .rc-pa-row > .rc-pa-num { justify-content:center; font-variant-numeric:tabular-nums; }
+.rc-pa-card .rc-pa-row > .rc-pa-pct { flex:1; padding:0 24px; }
+/* the share closed: the Data Board's own number over its bar (green, orange or red by the share), bigger */
+.rc-pa-card .iq-dr-pct { gap:7px; }
+.rc-pa-card .iq-dr-pct b { font-size:22px; line-height:1; font-weight:500; overflow:visible; }
+.rc-pa-card .iq-dr-pct i { height:6px; border-radius:3px; }
+
+/* a group's square: blue with a white arrow when open; white with a blue edge, its arrow to the right, when shut (the real board's) */
+.rc-pa-card .rc-pa-toggle { position:absolute; top:50%; z-index:1; flex:none; display:grid; place-items:center; width:26px; height:26px; margin:-13px 0 0; border:0; border-radius:6px; background:#1271b7; color:#fff; }
+.rc-pa-card .rc-pa-toggle svg { display:block; width:19px; height:19px; }
+.rc-pa-card .rc-pa-toggle.is-shut { background:#fff; box-shadow:inset 0 0 0 2px #1271b7; color:#1271b7; }
+.rc-pa-card .rc-pa-toggle.is-shut svg { transform:rotate(-90deg); }
+/* the tree's lines: one that goes on down past a row; an L from the row's top to its middle, then to the right, its corner round; the line down from an open group's square */
+.rc-pa-pipe, .rc-pa-l, .rc-pa-stem { position:absolute; box-sizing:border-box; pointer-events:none; }
+.rc-pa-pipe { top:-1px; bottom:-1px; width:0; border-left:1.5px solid #a2acb5; }
+.rc-pa-l { top:-1px; height:calc(50% + 1px); border-left:1.5px solid #a2acb5; border-bottom:1.5px solid #a2acb5; border-radius:0 0 0 9px; }
+.rc-pa-stem { top:calc(50% + 13px); bottom:-1px; width:0; border-left:1.5px solid #a2acb5; }
+
+/* an opened mission's answers: a box under its row, further in (the page's), the tree's lines going on at its left. 438 px with its room and its line: six rows' height, so
+   the card's last row is still whole (8 + 1 + 54 + 5 x 73 + 1 + 8 + 1) */
+.rc-pa-stwrap { position:relative; padding:8px 12px 8px 90px; border-bottom:1px solid #e4e4e4; background:#fff; }
+.rc-pa-st { overflow:hidden; border:1px solid #9aa3a8; border-radius:8px; font:500 21px/1.2 var(--font-poppins),sans-serif; color:#181d1f; }
+.rc-pa-st-head, .rc-pa-st-row { display:grid; grid-template-columns:minmax(0, 1fr) 130px 200px; box-sizing:border-box; }
+.rc-pa-st-head { height:54px; border-bottom:1px solid #d4d9dc; }
+.rc-pa-st-head > span { display:flex; align-items:center; min-width:0; padding:0 16px; border-right:1px solid #e3e6e8; font-size:17px; letter-spacing:.02em; text-transform:uppercase; white-space:nowrap; color:#3c4347; }
+.rc-pa-st-row { height:73px; border-bottom:1px solid #e3e6e8; background:#fff; }
+.rc-pa-st-row:last-child { border-bottom:0; }
+.rc-pa-st-row > span { display:flex; align-items:center; min-width:0; padding:0 16px; border-right:1px solid #e3e6e8; white-space:nowrap; }
+.rc-pa-st-head > span:last-child, .rc-pa-st-row > span:last-child { border-right:0; }
+.rc-pa-st-row > .rc-pa-st-mid { justify-content:center; padding:0; }
+.rc-pa-st-row > .rc-pa-st-mid > b { font-size:22px; font-weight:500; }
+.rc-pa-st-row > .rc-pa-st-mid > em { font-style:normal; color:#3c4347; }
+/* an answer that raised a ticket: the answer and the ticket's title in the page's red (.iq-dr-st-row b.is-anomaly, em.is-ticket) */
+.rc-pa-st-row > .rc-pa-st-mid > .is-flag { color:#c0304f; font-weight:600; }

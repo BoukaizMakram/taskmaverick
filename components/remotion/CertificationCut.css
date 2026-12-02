@@ -1,0 +1,54 @@
+/* Automated Certification, the Remotion cut (components/remotion/CertificationCut.jsx, lib/remotion/certificationCut.mjs): .rc-ce-*. The stage, the words, the title, the outlines and the
+   cursor are every cut's (components/remotion/CutParts.css); the cards, the names, the arrows and the phone are the section films' (SectionParts.css); the certificate, the dates
+   and the two web pages are the section's own (components/sections/automated-certification.css). Everything is set by the clock, nothing here animates by itself. */
+
+/* the certificate's card: a box of its own size (560 x 316), placed and scaled from its top left corner by the clock */
+.rc-ce-cert { position:absolute; z-index:2; transform-origin:0 0; }
+/* what is written on the dark by itself (the date beside an arrow): the section's label, placed by the clock */
+.rc-ce-label { position:absolute; z-index:3; }
+/* ... BESIDE the arrow that goes down from the certificate (the user, 2026-11-22: "arrow down to a mission"): its left edge at its place, its middle level with the arrow's */
+.rc-ce-label.is-side { align-items:flex-start; width:auto; text-align:left; transform:translateY(-50%); }
+/* whose phone it is: a face on the phone, over its island (as Automated Coaching's: .rc-co-face) */
+.rc-ce-face { position:absolute; z-index:4; pointer-events:none; }
+.rc-ce-face .adx-avatar { filter:drop-shadow(0 6px 14px rgb(0 0 0 / 45%)); }
+/* THE PHONE ON TOP OF CERTIFICATIONS (the user, 2026-11-22: "open phone on top of dashboard"): it stands at the page's right, over the details panel; the page is a little darker
+   under it (from the table's last column on: the columns that are outlined stay as they are) and the phone has its shadow on the page */
+/* THE LAYER IS OVER THE PAGE: the page is a `.iq2-report`, z-index 4 in the art, and the phone is z-index 3 (`.rc-sp-device`), so without this the phone, the shade and the arrow
+   were drawn UNDER the page and only the face (z-index 4, later in the page) was seen (the user, 2026-11-23, with a picture of the dashboard and a face on nothing: "where is the
+   phone"). A z-index here makes the layer one stack of its own, above the page */
+.rc-ce-over { z-index:6; }
+.rc-ce-shade { position:absolute; left:1150px; top:0; width:450px; height:744px; background:linear-gradient(90deg, rgb(13 22 32 / 0%), rgb(13 22 32 / 40%) 28%); pointer-events:none; }
+.rc-ce-over .rc-sp-device { filter:drop-shadow(0 18px 30px rgb(0 0 0 / 38%)); }
+/* a lesson on that phone's board: it pops from its top; its timer's pill pops by the clock as it changes color (--rc-pop) */
+.rc-ce-post { transform-origin:50% 0; }
+.rc-ce-post .chip-pill { transform:scale(var(--rc-pop, 1)); transform-origin:50% 50%; }
+
+/* ---- THE MOBILE FILM (a vertical picture; the user, 2026-11-23: "use the vertical space instead of just using the horizontal one", "all dashboard have a smaller version where we
+   use vertical space more ... clean and clear"; written, NOT looked at). Nothing below is used by the horizontal film: these classes are only put on by the mobile layout
+   (CertificationCut.jsx `mobile`, CertificationCompact.jsx). ---- */
+/* what is written on the dark is bigger there (a px of the film is about a px of a 900 px wide picture): the date beside the arrow down, whose board the mission is on */
+.rc-ce-label.is-big b { font-size:34px; }
+.rc-ce-label.is-big small { margin-top:6px; font-size:22px; }
+.rc-sp-name.rc-ce-name-big { font-size:30px; }
+/* THE TWO DASHBOARDS' CARDS (CertificationCompact.jsx): .rc-cem-*, a prefix no other file has. Their look is the approved card's (CompactBoard.css .mcb-*: the white rounded card,
+   the logo's bar, the bold header with the blue line, rows of 72 px, Poppins medium 22 px: the page's own font and weight); here only what the Certifications pages have that the
+   Overview's board has not, in the pages' own colors (components/sections/automated-certification.css), 1.7 times bigger as the letters are */
+.rc-cem .mcb-scroll, .rc-cem .mcb-rows { position:relative; }/* (what a film outlines that is not a cell is placed in them: a column from its name down, the list's first row) */
+.rc-cem-row.is-open td { background:#eef7fd; }/* (an open group's row: the page's .sec-ac-crow.is-open) */
+/* a row's icon (the product's certificate icon, a course's, a lesson's kind: the page's .sec-ac-cicon, 18 px there); where a row with no toggle keeps the toggle's place, so the icons line up as on the page */
+.rc-cem-icon { flex:none; display:grid; place-items:center; width:30px; height:30px; font-style:normal; }
+.rc-cem-icon svg { display:block; width:30px; height:30px; }
+.rc-cem-gap { flex:none; width:26px; height:26px; }
+/* the tree's lines the approved card has not: the line of a group going on down past a row to the next one under it (from the row's middle, or right through a deeper row); the
+   card's own gray (.mcb-l, .mcb-stem) */
+.rc-cem-pipe { position:absolute; top:50%; bottom:0; border-left:1.5px solid #a2acb5; }
+.rc-cem-thru { position:absolute; top:0; bottom:0; border-left:1.5px solid #a2acb5; }
+/* a cell's value: a box of its own, a little bigger than its letters, for the outline that goes round it */
+.rc-cem-val { display:inline-block; padding:2px 8px; white-space:nowrap; }
+/* a state: the page's dot (.sec-ac-dot: green, Active; gray, Inactive) and its word; its scale is bumped by the clock as it changes */
+.rc-cem-state { display:inline-flex; align-items:center; gap:8px; padding:2px 6px; white-space:nowrap; transform-origin:50% 50%; }
+.rc-cem-state > i { display:block; flex:none; width:11px; height:11px; border-radius:50%; background:#1f9d55; }
+.rc-cem-state.is-inactive > i { background:#c9ced2; }
+/* what the film outlines on the list: a column from its name down to the card's last row, the first row (Anna F's certificate); nothing is drawn, an outline is measured on them */
+.rc-cem-col { position:absolute; top:5px; bottom:9px; pointer-events:none; }
+.rc-cem-first { position:absolute; left:8px; right:8px; top:4px; height:64px; pointer-events:none; }

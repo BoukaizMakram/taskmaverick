@@ -1,0 +1,27 @@
+/* Reactive Training, the Remotion cut (components/remotion/ReactiveCut.jsx, lib/remotion/reactiveCut.mjs): .rc-rt-*. The stage, the words, the title, the outlines and the cursor are every cut's
+   (CutParts.css), the layer and the cards the section films' (SectionParts.css); everything is set by the clock, nothing here animates by itself. */
+
+/* a part of the art (the audit's panel, the survey's panel, a purple arrow): the whole picture's size, so what it holds is placed in stage px */
+.rc-rt-sub { position:absolute; inset:0; }
+.rc-rt-lines { position:absolute; left:0; top:0; width:1600px; height:900px; overflow:visible; }
+/* the lesson's panel: moved and scaled by a wrapper from where the product's opened Media mission stands (x 341, y 163, 1.5 times) to the middle of the picture, over the band's straight edge */
+.rc-rt-lesson { position:absolute; left:0; top:0; width:1px; height:1px; transform-origin:0 0; }
+
+/* a mission's person, AT THE RIGHT OF ITS CARD (ReactiveCut.jsx Face; the user, 2026-11-20: "put avatar on the right of the missions"): the avatar's own picture with its shadow
+   on the dark, its name under it in the sections' white pill, smaller; over the cards and over the phone (the second Fail's goes to the phone's island); it pops from its middle.
+   Its box is as wide as the avatar: a name wider than it overflows the same on both sides (the sections' .sec-tr-face is a centered column) */
+.rc-rt-face { z-index:12; transform-origin:50% 40%; pointer-events:none; }
+.rc-rt-face .adx-avatar { flex:none; filter:drop-shadow(0 6px 14px rgb(0 0 0 / 45%)); }
+.rc-rt-face b { flex:none; padding:2px 9px; font-size:13px; transition:none; }
+/* the mobile film (ReactiveCut.jsx `OVER`; the user, 2026-11-23: "put them on top to use space"): a face OVER its card: the avatar and its name side by side in one line, as
+   wide as they are (the box's inline width is the avatar's); it pops from its left */
+.rc-rt-face.is-over { flex-direction:row; align-items:center; gap:7px; width:max-content !important; transform-origin:0 60%; }
+.rc-rt-face.is-over b { font-size:14px; }
+/* ... over one of the three small cards of the mobile film (ReactiveCut.jsx `MobileTree`: three cards side by side, 264 px wide each; written, NOT looked at): a smaller
+   avatar (its size is the Face's) and smaller letters, so the line ends before the card's middle, where its arrow comes in
+   (no longer drawn since 2026-11-23: a Fail raises two cards, at the row's own size, each with the line above: "show two missions per answer") */
+.rc-rt-face.is-over.is-small { gap:6px; }
+.rc-rt-face.is-over.is-small b { padding:2px 8px; font-size:13px; }
+/* the box round a Fail's cards while they are outlined as one (the first Fail's two, `lessons-hinges`; the second Fail's two, `lessons-extinguishers`, since 2026-11-23,
+   "show two missions here too"; written, NOT looked at): nothing is drawn, it is what the yellow outline goes round */
+.rc-rt-box { position:absolute; display:block; pointer-events:none; }

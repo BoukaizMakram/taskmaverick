@@ -817,10 +817,15 @@
         "id": "v3",
         "name": "Variation 3 · Narrator",
         "look": "remotion-narrator"
+      },
+      {
+        "id": "v4",
+        "name": "Mobile (vertical)",
+        "look": "remotion-mobile"
       }
     ],
-    "active": "v2",
-    "at": "2026-11-16T20:23:16.905Z"
+    "active": "v3",
+    "at": "2026-11-24T00:54:12.811Z"
   },
-  "rev": 29
+  "rev": 33
 }

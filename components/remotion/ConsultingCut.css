@@ -1,0 +1,71 @@
+/* Innovating Consulting, the Remotion cut (components/remotion/ConsultingCut.jsx, components/remotion/ConsultingMobile.jsx, lib/remotion/consultingCut.mjs): .rc-ic-*, a prefix no
+   other file has. The stage, the words, the title, the outlines and the cursor are every cut's (components/remotion/CutParts.css); the cards and the layers are the section
+   films' (SectionParts.css); a web page edge to edge is OversightCut.css's (.rc-lo-board, .rc-lo-page); the marketplace, the builder, the Team Board, the Data Board, the crowd
+   and the BI report are the sections' own. Everything is set by the clock, nothing here animates by itself. Written, NOT looked at. */
+
+/* the pictures the art draws as backgrounds, held as images for the whole film so that a render has them (ConsultingCut.jsx `Held`): never seen, no room taken */
+.rc-ic-held { position:absolute; left:0; top:0; width:0; height:0; overflow:hidden; opacity:0; pointer-events:none; }
+.rc-ic-held img { position:absolute; width:1px; height:1px; }
+
+/* the purple lines (out of the standards into the catalog; out of the marketplace's mission to each client's): an svg the picture's size */
+.rc-ic-lines { position:absolute; left:0; top:0; width:1600px; height:900px; overflow:visible; }
+
+/* a catalog by itself, as the marketplace shows it (components/sections/FranchisingStage.jsx CatalogCard), placed by its middle and scaled about it; its height is the film's
+   (lib/remotion/consultingCut.mjs `CATALOG`), so what stands round it is placed by numbers. Its shadow is short: it stands over the band's straight edge */
+.rc-ic-catalog { position:absolute; z-index:10; width:286px; transform-origin:50% 50%; border-radius:8px; box-shadow:0 12px 26px rgb(0 0 0 / 40%); font-family:var(--font-poppins),sans-serif; color:#161919; }
+.rc-ic-catalog .sec-pf-catalog, .rc-ic-m-zoom .sec-pf-catalog { height:280px; }
+/* whose it is, over it (white on the dark, as the section films' names: SectionParts.css .rc-sp-name), scaled with it */
+.rc-ic-catalog-label { position:absolute; left:0; bottom:calc(100% + 9px); white-space:nowrap; color:#fff; font:600 15px/1 var(--font-montserrat),sans-serif; letter-spacing:.01em; text-shadow:0 1px 6px rgb(0 0 0 / 55%); }
+
+/* outside the product: the catalog open to everyone (the section's own pieces: .sec-ic-crowd-photo, .sec-ic-coin, .sec-ic-revenue, placed by the film) and the light out of it */
+.rc-ic-masses { position:absolute; inset:0; }
+.rc-ic-masses .sec-ic-revenue { z-index:11; }
+.rc-ic-masses .sec-ic-coin { z-index:11; }
+.rc-ic-beam { position:absolute; pointer-events:none; }
+
+/* a client: the section's own head (a store's sign in a white circle, the client's name: standardizing-enterprise.css .sec-se-head), at the right of its card, its middle at
+   its place; over its card in the mobile film (scaled from its left) */
+.rc-ic-client { position:absolute; z-index:11; transform-origin:0 50%; font-family:var(--font-montserrat),sans-serif; white-space:nowrap; }
+
+/* the mission builder (components/web/WebMissionBuilder.jsx): nothing scrolls in a film (no scroll bar); its preview's date is the day the film is drawn on, so it is not shown
+   (a picture must be the same whenever it is made); its Title, clicked: the product's own focus ring, which a film cannot have by itself */
+.rc-ic-builder .wa-builder-form, .rc-ic-builder .wa-preview { overflow:hidden; }
+.rc-ic-builder .om-sum-date { visibility:hidden; }
+.rc-ic-builder.is-typing [data-iq-target="field-title"] { outline:2px solid #b5dff2; border-color:#1976ae; }
+
+/* the BI report's monitor: its shadow is TIGHT (the section's goes 64 px down: the band's straight edge would cut it along a line right across under the screen; the stand
+   itself goes under the band) */
+.rc-ic-value .sec-ic-monitor { filter:drop-shadow(0 8px 12px rgb(0 0 0 / 45%)); }
+
+/* ---- THE MOBILE FILM (a vertical picture; components/remotion/ConsultingMobile.jsx): every web page is a card of its own in the mobile stage, the approved card's shell
+   (CompactBoard.css .mcb, .mcb-card, .mcb-top, .mcb-desk: not changed), with the real product's own parts inside it, bigger. Written, NOT looked at ---- */
+/* the marketplace: its Vendor filter (the page's .sec-pf-select, 1.7 times: Poppins medium, the page's own font), its catalogs as two columns of the page's own cards */
+.rc-ic-m-filter { padding:4px 24px 0; }
+.rc-ic-m-select { display:flex; align-items:center; gap:10px; height:58px; box-sizing:border-box; padding:0 18px; border:1.5px solid #1271b7; border-radius:6px; background:#fff; font:500 22px/1 var(--font-poppins),sans-serif; color:#161919; white-space:nowrap; }
+.rc-ic-m-select i { font-style:normal; color:#5d656a; }
+.rc-ic-m-select b { font-weight:500; }
+.rc-ic-m-select svg { flex:none; width:24px; height:24px; margin-left:auto; color:#5d656a; }
+.rc-ic-m-h { display:flex; align-items:center; gap:10px; height:60px; margin:0; padding:0 24px; font:500 24px/1 var(--font-poppins),sans-serif; color:#161919; }
+.rc-ic-m-h svg { flex:none; width:26px; height:26px; color:#1271b7; }
+.rc-ic-m-grid { display:grid; grid-template-columns:repeat(2, 400px); gap:18px 20px; padding:0 20px 24px; }
+.rc-ic-m-tile { position:relative; }
+.rc-ic-m-zoom { position:absolute; left:0; top:0; width:286px; transform-origin:0 0; font-family:var(--font-poppins),sans-serif; color:#161919; }
+/* the mission builder: the product's own builder, laid out narrow (its form alone: no preview, no buttons at its top) and seen bigger, in the card under its name */
+.rc-ic-m-builder { position:relative; overflow:hidden; }
+.rc-ic-m-builder > .iq-ow.ow-workspace { inset:0 auto auto 0; transform-origin:0 0; }
+.rc-ic-m-builder .wa-builder-grid { grid-template-columns:minmax(0, 1fr); }
+.rc-ic-m-builder .wa-preview, .rc-ic-m-builder .wa-builder-actions, .rc-ic-m-builder .wa-version, .rc-ic-m-builder .wa-lang { display:none; }
+/* the BI report (outside the product: no Taskmaverick logo on its card): its own report, laid out narrow: its four numbers two a row, its chart under them, bigger letters */
+.rc-ic-m-value .sec-ic-bi-body { padding-bottom:18px; }
+.rc-ic-m-value .sec-ic-bi-head b { font-size:24px; }
+.rc-ic-m-value .sec-ic-bi-head small { font-size:15px; }
+.rc-ic-m-value .sec-ic-kpis { grid-template-columns:repeat(2, 1fr); }
+.rc-ic-m-value .sec-ic-kpi small { font-size:15px; }
+.rc-ic-m-value .sec-ic-kpi b { font-size:31px; }
+.rc-ic-m-value .sec-ic-kpi em { font-size:13.5px; }
+.rc-ic-m-value .sec-ic-panels { display:block; flex:none; }
+.rc-ic-m-value .sec-ic-panel { padding-bottom:10px; }
+.rc-ic-m-value .sec-ic-panel.is-side { display:none; }
+/* its monitor, first: the section's photograph as wide as the stage; it grows a little and goes as the card comes */
+.rc-ic-m-monitor { position:absolute; left:0; top:0; width:1600px; height:900px; }
+.rc-ic-m-monitor .sec-ic-monitor { filter:drop-shadow(0 8px 12px rgb(0 0 0 / 45%)); }

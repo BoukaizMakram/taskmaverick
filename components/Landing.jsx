@@ -15,6 +15,7 @@ import IndustryGrid from '@/components/IndustryGrid';
 import { useLandingContent } from '@/lib/useLandingContent';
 import { buildLandingChapters } from '@/lib/landingDefaults';
 import { useEdit, EditText } from '@/components/InlineEdit';
+import { setNavigator } from '@/lib/landingPlayback';
 
 /* ---- tiny inline icon set (Feather-style, stroked) -------------------- */
 const ICONS = {
@@ -60,7 +61,9 @@ function Icon({ name, size = 22 }) {
   );
 }
 
-export default function Landing({ content: contentProp }) {
+// `films`: the landing's Remotion films as the server read them (app/page.jsx,
+// lib/landingFilmData.mjs); none (the admin preview): each film plays its own words.
+export default function Landing({ content: contentProp, films }) {
   const t = useT();
   const container = useRef(null);
   // Editable content: an explicit prop (admin preview) wins; otherwise load the
@@ -234,8 +237,8 @@ export default function Landing({ content: contentProp }) {
     holdLockUntilSettled();
   }, [holdLockUntilSettled]);
 
-  // Philosophy → the intro reel page (before Operations). Mark it active (so the
-  // Philosophy nav button highlights and the sidebar shows nothing selected) and
+  // Home → the introduction's reel page (before Training). Mark it active (so the
+  // Home nav button highlights and the sidebar shows nothing selected) and
   // lock the observer so scrolling up past chapter 1 doesn't reselect it.
   const goToPhilosophy = useCallback(() => {
     atUseCasesRef.current = false;
@@ -289,6 +292,10 @@ export default function Landing({ content: contentProp }) {
     [holdLockUntilSettled]
   );
 
+  // The page's playback (lib/landingPlayback.js) goes to a chapter this way: the outline's play
+  // buttons, and a film that has ended going on to the next one, jump the reel there first.
+  useEffect(() => setNavigator(goToChapter), [goToChapter]);
+
   useGSAP(
     () => {
       gsap.registerPlugin(ScrollTrigger);
@@ -320,6 +327,7 @@ export default function Landing({ content: contentProp }) {
         chapters={chapters}
         activeId={activeId}
         onNavigate={goToChapter}
+        onIndustries={enterUseCases}
       />
 
       {/* ScrollSmoother wrapper — everything that scrolls lives inside
@@ -329,7 +337,8 @@ export default function Landing({ content: contentProp }) {
       {/* ---------------- Demo hero (desktop: snap-scroll chapter reel) --- */}
       <DesktopReel
         chapters={chapters}
-        philosophy={content.philosophy}
+        useCases={content.useCases}
+        films={films}
         activeId={activeId}
         onSelect={handleSelect}
         onIndustries={enterUseCases}
@@ -340,7 +349,8 @@ export default function Landing({ content: contentProp }) {
       {/* ---------------- Demo hero (mobile: TikTok-style chapter reel) --- */}
       <MobileReel
         chapters={chapters}
-        philosophy={content.philosophy}
+        useCases={content.useCases}
+        films={films}
         activeId={activeId}
         onSelect={handleSelect}
         atUseCases={atUseCases}

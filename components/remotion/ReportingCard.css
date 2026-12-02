@@ -1,0 +1,75 @@
+/* Reporting & AI's dashboard in the mobile film (components/remotion/ReportingCard.jsx; the user, 2026-11-23: "all dashboard have a smaller version where we use vertical space
+   more ... clean and clear"; of the Overview's card: "it looks crammed", "real dashboard has blue with L shapes", "the font used is not like desktop version ... do not change font";
+   written, NOT looked at): .mrep-*, a prefix no other file has. The card's shell (white, round corners, the logo and the page's name) and the monitor of the desktop are the
+   Overview card's (.mcb, .mcb-card, .mcb-top, .mcb-desk ...: CompactBoard.css). Every size is in the film's px: the card is 860 wide, the mobile picture's width less its margins.
+   THE PAGE'S OWN FONT AND WEIGHT (components/ImprovedQualityDemo.css .iq-ur: Poppins medium, 13 px), 1.7 times bigger: 22 px. The tree and the groups are the real dashboard's: a
+   blue square #1271b7 with a white arrow, thin gray lines #a2acb5 with an L into each row, a group's row pale blue #f0f9ff; the share closed is the Data Board's own number and bar.
+   The classes it shares with the page (.sec-scroll, .iq-dr-row, .iq-ur-toggle, .iq-dr-pct) are there for the film to find things; what the page's stylesheets say of them
+   (components/LiveOversightDemo.css, components/ImprovedQualityDemo.css) is set again here, by heavier selectors. */
+
+/* the header: Name, Posted, Closed, Closed % (the page's own names), a column's name never cut; the board's blue line under it. 67 px with its lines */
+.mrep-head { display:flex; height:67px; box-sizing:border-box; border-top:1px solid #e4e4e4; border-bottom:3px solid #1271b7; }
+.mrep-head > span { flex:none; display:flex; align-items:center; gap:4px; box-sizing:border-box; min-width:0; padding:0 10px 0 18px; border-right:1px solid #e4e4e4; white-space:nowrap; color:#000; }
+.mrep-head > span:last-child { border-right:0; }
+.mrep-head > span > b { flex:1; min-width:0; font:500 22px/1.1 var(--font-poppins),sans-serif; }
+.mrep-head > span > i { flex:none; font-style:normal; font-size:24px; line-height:1; color:#272c2f; }
+
+/* the list: never scrolled; what does not fit under the card's last row is not seen (the page's window scrolls instead) */
+.mrep .mrep-rows { display:block; flex:none; overflow:hidden; min-height:0; }
+.mrep-block { position:relative; }
+/* what is closed is folded to nothing, by the film's clock (the page's .iq2-reveal) */
+.mrep-fold { display:grid; overflow:hidden; }
+.mrep-fold > div { min-height:0; }
+
+/* a row: 72 px and its line; a group (a unit, a team, a person) and the mission that was opened are pale blue. (It is also the page's `.iq-dr-row`, a grid of ten columns
+   whose cells are cut with dots: all of that is set again) */
+.mrep .mrep-row { position:relative; display:flex; height:73px; min-height:0; box-sizing:border-box; border-bottom:1px solid #e4e4e4; background:#fff; font:500 22px/1.2 var(--font-poppins),sans-serif; color:#181d1f; }
+.mrep .mrep-row.is-grp, .mrep .mrep-row.is-on { background:#f0f9ff; }
+.mrep .mrep-row > span { position:relative; flex:none; display:flex; align-items:center; justify-content:flex-start; box-sizing:border-box; min-width:0; padding:0; border-right:1px solid #e4e4e4; white-space:nowrap; overflow:visible; }
+.mrep .mrep-row > span:last-child { border-right:0; }
+.mrep .mrep-row > .mrep-name { padding-right:8px; }
+.mrep .mrep-row .mrep-name > b { flex:0 1 auto; min-width:0; font-weight:500; overflow:visible; text-overflow:clip; }
+.mrep .mrep-row .mrep-name > small { flex:none; margin-left:auto; padding-left:8px; font-size:22px; font-weight:500; color:#6a6a6a; }/* (how many a group holds: gray, at the right of its cell, as on the page) */
+.mrep .mrep-row > .mrep-num { justify-content:center; font-variant-numeric:tabular-nums; }
+.mrep .mrep-row > .mrep-pct { flex:1; padding:0 24px; }
+/* the share closed: the Data Board's own number over its bar (green, orange or red by the share), bigger */
+.mrep .iq-dr-pct { gap:7px; }
+.mrep .iq-dr-pct b { font-size:22px; line-height:1; font-weight:500; overflow:visible; }
+.mrep .iq-dr-pct i { height:6px; border-radius:3px; }
+
+/* a group's square: blue with a white arrow when open; white with a blue edge, its arrow to the right, when shut (the real board's). It is also the page's `.iq-ur-toggle`
+   (18 px, in the text's line): set again */
+.mrep .mrep-toggle { position:absolute; top:50%; z-index:1; flex:none; display:grid; place-items:center; width:26px; height:26px; margin:-13px 0 0; border:0; border-radius:6px; background:#1271b7; color:#fff; }
+.mrep .mrep-toggle svg { display:block; width:19px; height:19px; }
+.mrep .mrep-toggle.is-shut { background:#fff; box-shadow:inset 0 0 0 2px #1271b7; color:#1271b7; }
+.mrep .mrep-toggle.is-shut svg { transform:rotate(-90deg); }
+/* the tree's lines: one that goes on down past a row; an L from the row's top to its middle, then to the right, its corner round; the line down from an open group's square */
+.mrep-pipe, .mrep-l, .mrep-stem { position:absolute; box-sizing:border-box; pointer-events:none; }
+.mrep-pipe { top:-1px; bottom:-1px; width:0; border-left:1.5px solid #a2acb5; }
+.mrep-l { top:-1px; height:calc(50% + 1px); border-left:1.5px solid #a2acb5; border-bottom:1.5px solid #a2acb5; border-radius:0 0 0 9px; }
+.mrep-stem { top:calc(50% + 13px); bottom:-1px; width:0; border-left:1.5px solid #a2acb5; }
+
+/* an opened mission's statements: a box under its row, further in (the page's), the tree's lines going on at its left. 365 px with its room and its line: five rows' height, so
+   the card's last row is still whole (8 + 1 + 54 + 4 x 73 + 1 + 8 + 1) */
+.mrep-stwrap { position:relative; padding:8px 12px 8px 90px; border-bottom:1px solid #e4e4e4; background:#fff; }
+.mrep-st { overflow:hidden; border:1px solid #9aa3a8; border-radius:8px; font:500 21px/1.2 var(--font-poppins),sans-serif; color:#181d1f; }
+.mrep-st-head, .mrep-st-row { display:grid; grid-template-columns:minmax(0, 1fr) 140px 220px; box-sizing:border-box; }
+.mrep-st-head { height:54px; border-bottom:1px solid #d4d9dc; }
+.mrep-st-head > span { display:flex; align-items:center; min-width:0; padding:0 16px; border-right:1px solid #e3e6e8; font-size:17px; letter-spacing:.02em; text-transform:uppercase; white-space:nowrap; color:#3c4347; }
+.mrep-st-row { height:73px; border-bottom:1px solid #e3e6e8; }
+.mrep-st-row:last-child { border-bottom:0; }
+.mrep-st-row > span { display:flex; align-items:center; min-width:0; padding:0 16px; border-right:1px solid #e3e6e8; white-space:nowrap; }
+.mrep-st-head > span:last-child, .mrep-st-row > span:last-child { border-right:0; }
+.mrep-st-row > .mrep-st-mid { justify-content:center; padding:0; }
+.mrep-st-row > .mrep-st-mid > b { padding:4px 14px; font-size:22px; font-weight:500; }/* (the data entered: the room round it is what the film's outline goes round) */
+.mrep-st-row > .mrep-st-ev { gap:12px; padding:0 14px; }
+/* the evidence: a photo and a video, each a small picture with its sign (the page's .sec-thumb, bigger) */
+.mrep-thumb { position:relative; flex:none; display:block; overflow:hidden; width:88px; height:60px; border-radius:8px; background:#223; box-shadow:0 1px 4px #0003; }
+.mrep-thumb img { position:absolute; left:0; top:0; display:block; width:100%; height:100%; object-fit:cover; }
+.mrep-thumb svg { position:absolute; left:50%; top:50%; width:26px; height:26px; margin:-13px 0 0 -13px; color:#fff; filter:drop-shadow(0 1px 2px #0008); }
+
+/* the viewer of a photo or a video, over the card (the page's .sec-lightbox): a dark veil over all of it, the picture big in the middle, its close button at its corner */
+.mrep-light { position:absolute; inset:0; z-index:6; background:rgb(10 14 20 / 62%); }
+.mrep-viewer { position:absolute; box-sizing:border-box; padding:16px; border-radius:18px; background:#fff; box-shadow:0 24px 60px #0006; }
+.mrep-media { position:relative; display:block; overflow:hidden; width:100%; height:520px; border-radius:10px; object-fit:cover; background:#10151a; }
+.mrep-x { position:absolute; right:-16px; top:-16px; display:grid; place-items:center; width:44px; height:44px; border-radius:50%; background:#fff; color:#111; font:400 30px/1 var(--font-poppins),sans-serif; box-shadow:0 2px 8px #0004; }

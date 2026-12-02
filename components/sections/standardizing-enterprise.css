@@ -3,7 +3,7 @@
 .sec-se-ic { width:18px; height:18px; flex:none; }
 .sec-se-ic.is-small { width:14px; height:14px; }
 
-/* ---- the web window: the library page (Missions › In Library, tm/04-home.png) ---- */
+/* ---- the web window: the library page (Missions › Main Library, tm/04-home.png) ---- */
 .sec-se-web.iq-ow { font-family:var(--font-poppins),sans-serif; }
 .sec-pl-ic.is-green { color:#1f9d55; }
 .sec-pl-ic.is-blue { color:#1271b7; }

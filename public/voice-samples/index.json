@@ -1,0 +1,145 @@
+{
+ "text": "Constant training is essential to business success. But due to time constraints, training is either postponed, or totally ignored. Taskmaverick innovation allows for brief and effective training.",
+ "voices": [
+  {
+   "id": "jessica",
+   "name": "Jessica",
+   "about": "Playful, bright, warm · young (the film's narrator now)",
+   "voice": "cgSgspJ2msm6clMCkdW9",
+   "file": "/voice-samples/jessica.mp3"
+  },
+  {
+   "id": "christina",
+   "name": "Christina",
+   "about": "Energetic commercial voice, confident, clear",
+   "voice": "BuaKXS4Sv1Mccaw3flfU",
+   "file": "/voice-samples/christina.mp3"
+  },
+  {
+   "id": "mia",
+   "name": "Mia",
+   "about": "Lively, crisp, expressive · upbeat",
+   "voice": "052jzHJceQiZr7ltnY0C",
+   "file": "/voice-samples/mia.mp3"
+  },
+  {
+   "id": "maya",
+   "name": "Maya",
+   "about": "The upbeat creator: bright, naturally confident",
+   "voice": "Y2pP8eXRDH19yyV1Tslt",
+   "file": "/voice-samples/maya.mp3"
+  },
+  {
+   "id": "beth",
+   "name": "Beth",
+   "about": "Commercial, upbeat, engaging, high energy",
+   "voice": "FLj50PrMa40MhGHappOt",
+   "file": "/voice-samples/beth.mp3"
+  },
+  {
+   "id": "caroline",
+   "name": "Caroline",
+   "about": "Warm, bright and genuine, optimistic",
+   "voice": "yK2Ny0mq8WplixhD1td3",
+   "file": "/voice-samples/caroline.mp3"
+  },
+  {
+   "id": "sia",
+   "name": "Sia",
+   "about": "Energetic, confident, commercial",
+   "voice": "qTRV75fy2dUja4REMifv",
+   "file": "/voice-samples/sia.mp3"
+  },
+  {
+   "id": "marie",
+   "name": "Marie",
+   "about": "Young and optimistic: warm, bright, trustworthy",
+   "voice": "ijbjxuucMt4vnA0kA9IO",
+   "file": "/voice-samples/marie.mp3"
+  },
+  {
+   "id": "lyan",
+   "name": "Lyan",
+   "about": "Friendly girl-next-door, upbeat, sweet",
+   "voice": "OHbs18UsFunlwffsTLNn",
+   "file": "/voice-samples/lyan.mp3"
+  },
+  {
+   "id": "lara",
+   "name": "Lara",
+   "about": "Natural, relatable, engaging · casual",
+   "voice": "vChnJZ1Cu89g2XXumPfT",
+   "file": "/voice-samples/lara.mp3"
+  },
+  {
+   "id": "brielle",
+   "name": "Brielle",
+   "about": "Podcast girl, extremely natural · chill",
+   "voice": "6u6JbqKdaQy89ENzLSju",
+   "file": "/voice-samples/brielle.mp3"
+  },
+  {
+   "id": "sarah-c",
+   "name": "Sarah (charming)",
+   "about": "Alluring, intimate, charming · rich",
+   "voice": "dOH0XAoGHoc4a487cs6i",
+   "file": "/voice-samples/sarah-c.mp3"
+  },
+  {
+   "id": "samantha",
+   "name": "Samantha",
+   "about": "Warm and professional, friendly",
+   "voice": "LJwPgeJYv0dNJzEtXVO6",
+   "file": "/voice-samples/samantha.mp3"
+  },
+  {
+   "id": "victoria",
+   "name": "Victoria",
+   "about": "Warm, trustworthy narrator",
+   "voice": "qSeXEcewz7tA0Q0qk9fH",
+   "file": "/voice-samples/victoria.mp3"
+  },
+  {
+   "id": "cassidy",
+   "name": "Cassidy",
+   "about": "Confident, conversational",
+   "voice": "56AoDkrOh6qfVPDXZ7Pt",
+   "file": "/voice-samples/cassidy.mp3"
+  },
+  {
+   "id": "jessa",
+   "name": "Jessa",
+   "about": "Easygoing and effortless · young",
+   "voice": "yj30vwTGJxSHezdAGsv9",
+   "file": "/voice-samples/jessa.mp3"
+  },
+  {
+   "id": "laura",
+   "name": "Laura",
+   "about": "Enthusiastic, quirky · young",
+   "voice": "FGY2WhTYpPnrIDTdsKH5",
+   "file": "/voice-samples/laura.mp3"
+  },
+  {
+   "id": "bella",
+   "name": "Bella",
+   "about": "Professional, bright, warm",
+   "voice": "hpp4J3VqNfWAUOO0d1Us",
+   "file": "/voice-samples/bella.mp3"
+  },
+  {
+   "id": "matilda",
+   "name": "Matilda",
+   "about": "Knowledgeable, upbeat",
+   "voice": "XrExE9yKIg1WjnnlVkGX",
+   "file": "/voice-samples/matilda.mp3"
+  },
+  {
+   "id": "sarah",
+   "name": "Sarah",
+   "about": "Reassuring, confident · young",
+   "voice": "EXAVITQu4vr4xnSDxMaL",
+   "file": "/voice-samples/sarah.mp3"
+  }
+ ]
+}

@@ -59,6 +59,7 @@
 /* the timers: pills as wide as their time */
 .iq-ow .ow-timer { min-width:0; padding:1px 7px; border-radius:11px; font-size:13px; font-weight:600; line-height:18px; }
 .iq-ow .ow-timer.is-red { background:#bd1f59; }
+.iq-ow .ow-timer.is-orange { background:#ed7f04; } /* (a timer that has aged, on a dashboard: the films' boards have some under the three green ones that are highlighted: the user, 2026-11-23) */
 .iq-ow .ow-timer.is-green { background:#007a33; }
 .iq-ow .ow-timer.is-gray { background:#6a6a6a; }
 .iq-ow .ow-timer.is-outline { padding:0 6px; border:1px solid #6a6a6a; background:#fff; color:#6a6a6a; font-weight:500; }

@@ -2213,7 +2213,7 @@
   "comments": {
     "Requesting Maintenance · Remotion cut [v2]": {
       "items": [],
-      "updated": "2026-11-16T07:25:58.341Z"
+      "updated": "2026-11-24T00:09:01.155Z"
     }
   },
   "variations": {
@@ -2227,10 +2227,15 @@
         "id": "v3",
         "name": "Variation 3 · Narrator",
         "look": "remotion-narrator"
+      },
+      {
+        "id": "v4",
+        "name": "Mobile (vertical)",
+        "look": "remotion-mobile"
       }
     ],
-    "active": "v2",
-    "at": "2026-11-16T20:23:16.236Z"
+    "active": "v3",
+    "at": "2026-11-23T20:25:01.648Z"
   },
-  "rev": 45
+  "rev": 51
 }

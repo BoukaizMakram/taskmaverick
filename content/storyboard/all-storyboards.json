@@ -2247,33 +2247,109 @@
       "note": "Execution Duration Is Measured Per Mission",
       "updatedAt": "2026-11-13T23:43:54.380Z"
     },
-    "rm-v2/alert@24.4": {
-      "note": "show what caused the ticket to show up without closing mission keep it open as it was",
-      "updatedAt": "2026-11-16T05:49:37.379Z"
-    },
     "rm-v2/delays": {
       "note": "here because mission is still open on the left it's like we gonna pan to the right to show the escalation alert to the right, and fade the mission on left while it's going left (it's like we are moving a camera)",
       "updatedAt": "2026-11-16T05:51:16.178Z"
-    },
-    "rm-v2/list@7.0": {
-      "note": "here show only the open section without the tablet",
-      "updatedAt": "2026-11-16T06:06:33.984Z"
-    },
-    "rm-v2/list@7.8": {
-      "note": "here show only the open section with the on demand + icon and menu opening up from it without the tablet",
-      "updatedAt": "2026-11-16T06:06:34.138Z"
     },
     "rm-v2/list": {
       "note": "show mission adding to open without tablet",
       "updatedAt": "2026-11-16T06:06:34.271Z"
     },
-    "rm-v2/delays@28.9": {
-      "note": "here keep mission open until 16",
-      "updatedAt": "2026-11-16T06:06:34.421Z"
+    "rm-v2/alert@24.6": {
+      "note": "show what caused the ticket to show up without closing mission keep it open as it was",
+      "updatedAt": "2026-11-18T21:37:55.234Z"
     },
-    "rm-v2/evidence@39.0": {
+    "rm-v2/list@8.2": {
+      "note": "here show only the open section with the on demand + icon and menu opening up from it without the tablet",
+      "updatedAt": "2026-11-18T21:37:55.586Z"
+    },
+    "rm-v2/delays@29.1": {
+      "note": "here keep mission open until 16",
+      "updatedAt": "2026-11-18T21:37:55.763Z"
+    },
+    "rm-v2/evidence@39.4": {
       "note": "here show only maintenance alert, nothing else, keep for the whole story just one ticket and claim it then goes to next.",
-      "updatedAt": "2026-11-16T06:06:34.573Z"
+      "updatedAt": "2026-11-18T21:37:55.926Z"
+    },
+    "ac-v2/distributed@48.0": {
+      "texts": {
+        "sentence": "And watch this. The lessons are spread across"
+      },
+      "updatedAt": "2026-11-18T23:06:45.495Z"
+    },
+    "ac-v2/distributed": {
+      "texts": {
+        "sentence": "the month, so nobody's day is overloaded."
+      },
+      "updatedAt": "2026-11-18T23:06:40.536Z"
+    },
+    "rm-v2/list@5.4": {
+      "note": "here show only the open section without the tablet",
+      "updatedAt": "2026-11-18T23:08:45.510Z"
+    },
+    "ac-v2/seconds": {
+      "moves": {
+        "p1-units-phone": [
+          472.02,
+          -30.2
+        ]
+      },
+      "updatedAt": "2026-11-18T23:14:43.114Z"
+    },
+    "ac-v2/title": {
+      "said": "People Can Be Trained Without Disrupting Work",
+      "texts": {
+        "title": "People Can Be Trained Without Disrupting Work"
+      },
+      "updatedAt": "2026-11-18T23:32:21.331Z"
+    },
+    "ac-v2/assigned": {
+      "said": "Each person's lessons can be customized based on their needs ",
+      "moves": {
+        "sentence": [
+          0,
+          3.9
+        ],
+        "label": [
+          -103.1,
+          3.9
+        ]
+      },
+      "texts": {
+        "sentence": "can be customized based on their needs",
+        "label": "automated assignments"
+      },
+      "sizes": {
+        "sentence": [
+          474.31,
+          88
+        ],
+        "label": [
+          254.6,
+          52
+        ]
+      },
+      "updatedAt": "2026-11-18T23:48:37.420Z"
+    },
+    "ac-v2/assigned@5.0": {
+      "said": "Micro-lessons can be automatically assigned to each person",
+      "moves": {
+        "label": [
+          -67.73,
+          0
+        ]
+      },
+      "texts": {
+        "sentence": "Micro-lessons can be automatically",
+        "label": "automated assignments"
+      },
+      "sizes": {
+        "label": [
+          219.23,
+          52
+        ]
+      },
+      "updatedAt": "2026-11-18T23:36:50.087Z"
     }
   },
   "copies": {
@@ -2315,21 +2391,124 @@
     }
   },
   "rows": {
-    "ie-v4": [
-      "ie-v4/title",
-      "ie-v4/individuals",
-      "ie-v4/individuals#2",
-      "ie-v4/individuals#3",
-      "ie-v4/points",
-      "ie-v4/code#2",
-      "ie-v4/code#3",
-      "ie-v4/shared",
-      "ie-v4/code",
-      "ie-v4/performers",
-      "ie-v4/duration",
-      "ie-v4/shared#3",
-      "ie-v4/shared#2",
-      "ie-v4/initiative"
+    "ac-v2": [
+      "ac-v2/title",
+      "ac-v2/assigned@5.4",
+      "ac-v2/assigned",
+      "ac-v2/seconds@12.4",
+      "ac-v2/video@17.7",
+      "ac-v2/video@20.6",
+      "ac-v2/video",
+      "ac-v2/text@24.2",
+      "ac-v2/text",
+      "ac-v2/audio@28.6",
+      "ac-v2/audio",
+      "ac-v2/podcasts",
+      "ac-v2/translated@37.2",
+      "ac-v2/translated",
+      "ac-v2/quiz@42.2",
+      "ac-v2/quiz@43.5",
+      "ac-v2/quiz@44.4",
+      "ac-v2/quiz@44.6",
+      "ac-v2/quiz@45.6",
+      "ac-v2/quiz@45.6-2",
+      "ac-v2/quiz",
+      "ac-v2/distributed@48.0",
+      "ac-v2/distributed",
+      "ac-v2/adds",
+      "ac-v2/repeated@61.1",
+      "ac-v2/repeated",
+      "ac-v2/conclusion",
+      "ac-v2/seconds"
+    ],
+    "rt-v2": [
+      "rt-v2/title",
+      "rt-v2/audit@6.2",
+      "rt-v2/audit@7.9",
+      "rt-v2/audit@9.0",
+      "rt-v2/audit",
+      "rt-v2/again@14.8",
+      "rt-v2/again@15.3",
+      "rt-v2/again@15.5",
+      "rt-v2/again",
+      "rt-v2/survey@18.8",
+      "rt-v2/survey@20.5",
+      "rt-v2/survey@20.9",
+      "rt-v2/survey@22.1",
+      "rt-v2/survey@23.4",
+      "rt-v2/survey",
+      "rt-v2/notice@28.5",
+      "rt-v2/notice@30.5",
+      "rt-v2/notice@33.4",
+      "rt-v2/notice",
+      "rt-v2/quiz@35.7",
+      "rt-v2/quiz@37.1",
+      "rt-v2/quiz@38.7",
+      "rt-v2/quiz@38.8",
+      "rt-v2/quiz@39.5",
+      "rt-v2/quiz@41.1",
+      "rt-v2/quiz@41.1-2",
+      "rt-v2/quiz",
+      "rt-v2/conclusion"
+    ],
+    "dt-v2": [
+      "dt-v2/title",
+      "dt-v2/wrong@5.2",
+      "dt-v2/wrong@7.0",
+      "dt-v2/wrong@8.1",
+      "dt-v2/wrong",
+      "dt-v2/again@13.1",
+      "dt-v2/again@13.8",
+      "dt-v2/again",
+      "dt-v2/right@18.7",
+      "dt-v2/right@19.4",
+      "dt-v2/right",
+      "dt-v2/levels@26.0",
+      "dt-v2/levels@26.6",
+      "dt-v2/levels",
+      "dt-v2/conclusion"
+    ],
+    "lm-v2": [
+      "lm-v2/title",
+      "lm-v2/who@6.8",
+      "lm-v2/who",
+      "lm-v2/pending@14.4",
+      "lm-v2/pending",
+      "lm-v2/process",
+      "lm-v2/completed",
+      "lm-v2/duration",
+      "lm-v2/alert@35.4",
+      "lm-v2/alert",
+      "lm-v2/conclusion"
+    ],
+    "ce-v2": [
+      "ce-v2/title",
+      "ce-v2/given@5.7",
+      "ce-v2/given",
+      "ce-v2/renew@10.0",
+      "ce-v2/renew@11.3",
+      "ce-v2/renew",
+      "ce-v2/upload@16.3",
+      "ce-v2/upload@17.5",
+      "ce-v2/upload",
+      "ce-v2/courses@23.4",
+      "ce-v2/courses@25.0",
+      "ce-v2/courses",
+      "ce-v2/reassign@30.1",
+      "ce-v2/reassign",
+      "ce-v2/kept",
+      "ce-v2/missed@40.5",
+      "ce-v2/missed",
+      "ce-v2/lessons@47.0",
+      "ce-v2/lessons@48.8",
+      "ce-v2/lessons",
+      "ce-v2/lesson@53.6",
+      "ce-v2/lesson",
+      "ce-v2/lessonMissed",
+      "ce-v2/dashboards@65.2",
+      "ce-v2/dashboards@66.3",
+      "ce-v2/dashboards",
+      "ce-v2/conclusion"
     ]
   },
   "library": {
@@ -2421,5 +2600,5 @@
     "titles": {},
     "deleted": []
   },
-  "rev": 575
+  "rev": 627
 }

@@ -22,7 +22,7 @@ export const PhotoIcon = () => <svg viewBox="0 0 24 24" fill="none" stroke="curr
 // ---- The mission by itself ----
 // `scrollTo`: the data-iq-target at the top of the window under the pinned summary card ('<name>@bottom': just enough to see it whole at the window's bottom); `expand` 0 to 1: popped as its summary card in the middle, then opened (MissionPanel's own way).
 // `footer`: {label, target, tone} the product's footer button (OpenedMission's om-footer / om-cta: 'primary' blue, 'closed' gray). `lang`: the language button's letters (null: none). `tone`: the Timer pill's color.
-export function Panel({kind = 'Checklist', points = 25, title, location, who = 'Anna F', date = '09-23-26 08:00 AM', timer = '00:00:00', tone = 'green', exec = null, brief = null, scrollTo = 'top', expand = 1,
+export function Panel({heading = 'Mission Details', kind = 'Checklist', points = 25, title, location, who = 'Anna F', date = '09-23-26 08:00 AM', timer = '00:00:00', tone = 'green', exec = null, brief = null, scrollTo = 'top', expand = 1,
   scale = 1.5, left = 341, top = 163, height = 573, name = 'Mission', lang = null, footer = null, children}) {
   const panel = useRef(null);
   useLayoutEffect(() => {
@@ -39,7 +39,7 @@ export function Panel({kind = 'Checklist', points = 25, title, location, who = '
   });
   return <div ref={panel} className="iq2-mission sec-tr-panel" data-sec-part={name} style={{left, top, width: 360, height, transform: `scale(${scale})`}}>
     <div className="iq2-m">
-      <header className="iq2-m-head"><span className="iq2-m-back"><IconBack/></span><b>Mission Details</b>{lang && <span className="iq2-m-translate" data-iq-target="translate">{lang}</span>}</header>
+      <header className="iq2-m-head"><span className="iq2-m-back"><IconBack/></span><b>{heading}</b>{lang && <span className="iq2-m-translate" data-iq-target="translate">{lang}</span>}</header>
       <div className="iq2-m-window" data-sec-window><div className="iq2-m-content">
         <section className="iq2-m-summary" data-iq-target="mission-chip">
           <div className="iq2-m-kind"><img src="/mission-logo.png" alt=""/><span>{kind}</span>{points != null && <b>{points}</b>}{exec && <span className="sec-tr-exec" data-iq-target="mission-exec">{exec}</span>}<em className={`sec-timer sec-timer--${tone}`} data-iq-target="mission-timer">{timer}</em></div>
@@ -59,16 +59,22 @@ export function Panel({kind = 'Checklist', points = 25, title, location, who = '
 // (lib/storyboardLesson.mjs: a chunk's `lesson`, a spec's `lessonTopics`) takes its place exactly. `rows`: [[id, kind, label, length]] (what the cursor presses is row-<id>, its tag
 // tag-<id>); `pressed`: the row just tapped; `done`: the lessons done (a check in place of their length, as the product's lesson list has it); `expand` 0 to 1: popped as its summary
 // card, then opened (MissionPanel's way); `language`: the letters of its translate button (null: none); `description`: the summary's text (a written lesson is its notice).
-export function MediaMission({title, location, who = 'Anna F', date = '09-23-26', time = '08:00 AM', points = 5, pill = '00:03:15', exec = '00:00:05', description, rows, estimated, pressed = null, done = [], expand = 1, language = null, name = 'Mission'}) {
+// A LESSON OPENED INSIDE THE MISSION (the user, 2026-11-19, a comment on Automated Coaching's film: "expand and collapse video, same for audio and pop quiz to the right"; asked where
+// they open: "Inside the phone"): `bodies` {<row id>: what that row opens to under itself (a node: the film gives the lesson's player)}, `open` {<row id>: 0 to 1, how far it is open}:
+// the row unfolds under itself and folds again, the rows under it making room (every row that has a body keeps it in the page, folded: the same DOM in all its states).
+// `height`: the phone's own height (573; taller: "expand the phone vertically", the same comment's neighbor: it grows from its middle, its footer staying at its bottom).
+export function MediaMission({title, location, who = 'Anna F', date = '09-23-26', time = '08:00 AM', points = 5, pill = '00:03:15', exec = '00:00:05', description, rows, estimated, pressed = null, done = [], expand = 1, language = null, name = 'Mission',
+  height = 573, open = null, bodies = null}) {
   const ref = useRef(null), scale = 1.5;
+  const unfold = id => { const p = Math.min(1, Math.max(0, open?.[id] ?? 0)); return <div className="sec-co-open" data-open={id} style={{gridTemplateRows: `${p.toFixed(4)}fr`, opacity: Math.min(1, p / 0.5).toFixed(3), visibility: p > 0 ? 'visible' : 'hidden'}}><div><div className="sec-co-open-in">{bodies[id]}</div></div></div>; };
   const mission = {id: 'media', type: 'Media', points, title, location, date, time, pillTime: pill, pillClass: 'chip--green', postedBy: 'Posted by: J. Maverick', claimedWho: who, description, estimated,
-    contents: rows.map(([id, kind, label, length], i) => ({n: i + 1, label, kind, meta: done.includes(id) ? '✓' : length}))};
+    contents: rows.map(([id, kind, label, length], i) => ({n: i + 1, label, kind, meta: done.includes(id) ? '✓' : length, body: bodies?.[id] ? unfold(id) : undefined}))};
   useLayoutEffect(() => {
     const box = ref.current, om = box.querySelector('.om'), card = om?.querySelector('.om-card');
     if (!om || !card) return;
     om.querySelectorAll('.om-mrow').forEach((row, i) => { // (what the cursor presses and the outlines go round)
       const id = rows[i]?.[0];
-      row.setAttribute('data-iq-target', `row-${id}`); row.classList.toggle('is-pressed', pressed === id);
+      row.setAttribute('data-iq-target', `row-${id}`); row.classList.toggle('is-pressed', pressed === id); row.classList.toggle('is-open', (open?.[id] ?? 0) > 0.02);
       row.querySelector('.om-mtag')?.setAttribute('data-iq-target', `tag-${id}`);
     });
     om.querySelector('.om-media-est-box')?.setAttribute('data-iq-target', 'estimate');
@@ -79,7 +85,7 @@ export function MediaMission({title, location, who = 'Anna F', date = '09-23-26'
     box.style.transform = `translateY(${round(shift * scale)}px) scale(${scale})`;
     box.firstElementChild.style.clipPath = `inset(${round(top * (1 - expand))}px 0px ${round((H - bottom) * (1 - expand))}px 0px round ${14 + 4 * expand}px)`; // (an inset even when open: the video moves one inset to another)
   });
-  return <div ref={ref} className="iq2-mission sec-co-om" data-sec-part={name} style={{left: 341, top: 163, width: 360, height: 573, transform: `scale(${scale})`}}>
+  return <div ref={ref} className="iq2-mission sec-co-om" data-sec-part={name} style={{left: 341, top: 163 - (height - 573) / 2, width: 360, height, transform: `scale(${scale})`}}>
     <div className="sec-co-om-clip">
       <OpenedMission mission={mission} state="claimed" showExec execTime={exec} showStatusBar={false} translation={language ? {language, label: 'Translate'} : undefined}/>
     </div>

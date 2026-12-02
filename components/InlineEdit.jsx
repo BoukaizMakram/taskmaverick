@@ -252,6 +252,7 @@ export function SaveBar() {
       <span className="edit-savebar-title">Editing landing</span>
       <span className="edit-savebar-status">{ctx.status}</span>
       <a className="edit-savebar-btn" href="/" target="_blank" rel="noreferrer">Open ↗</a>
+      <a className="edit-savebar-btn" href="/admin/industries">Industries →</a>
       <button type="button" className="edit-savebar-btn edit-savebar-btn--primary" onClick={ctx.save}>
         Save
       </button>

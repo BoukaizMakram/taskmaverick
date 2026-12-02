@@ -1,0 +1,72 @@
+/* Data & AI's two web pages in the mobile film (components/remotion/TrainingDataCompact.jsx; the user, 2026-11-23: "all dashboard have a smaller version where we use vertical
+   space more ... clean and clear", "the font used is not like desktop version ... do not change font"; written, NOT looked at): .tdc-*, a prefix no other file has. The card's
+   shell and the monitor are the approved card's (.mcb-*, CompactBoard.css: white, round corners, the logo and the page's name on top); these are the rows inside it.
+   Every size is in the film's px (the card is 860 wide, the mobile stage's width). THE PAGES' OWN FONT AND WEIGHTS: Poppins medium (app/globals.css .ow-workspace and
+   ImprovedQualityDemo.css .iq-ur: 13 px / 500; here 22 px, as the approved card), and their own colors:
+     the Reports page (the Overview's look, LiveOversightDemo.css .iq-ow): lines #e4e4e4, the header's blue line #1271b7, the picked row #ffe5c8, a tag's chip #a0a3a3;
+     the Training Summary (the Data Board's, LiveOversightDemo.css .iq-dr): lines #e5e7e8, the header's blue line and the toggles #1976ae, the people's rows #f3f8fc, a
+     training's L #b9c0c5, the bar under a percentage green #0f8a4b / orange #d4661f / red #c0304f.
+   EVERY RULE IS FOR WHAT IS IN THE CARD (.tdc-card, or a .tdc-* class that only the card has): the desktop page on the monitor is inside the same root and must stay as it is. */
+
+/* a row: a grid of the card's columns (`--tdc-cols`, given by the card), 72 px and its line (73: the approved card's rows) */
+.tdc-table { --tdc-line:#e4e4e4; --tdc-blue:#1271b7; }
+.tdc-table.is-report { --tdc-line:#e5e7e8; --tdc-blue:#1976ae; }
+.tdc-row { display:grid; grid-template-columns:var(--tdc-cols); box-sizing:content-box; height:72px; border-bottom:1px solid var(--tdc-line); background:#fff; font:500 22px/1.2 var(--font-poppins),sans-serif; color:#181d1f; }
+.tdc-row > span { display:flex; align-items:center; box-sizing:border-box; min-width:0; padding:0 10px 0 18px; border-right:1px solid var(--tdc-line); white-space:nowrap; overflow:hidden; }
+.tdc-row > span:last-child { border-right:0; }
+.tdc-row > span.is-num { justify-content:center; padding:0 6px; }
+/* the header: bold line under it; a column's name is never cut (the widest, "Created By" and "Closed %", have room to spare) */
+.tdc-row.is-head { height:64px; border-top:1px solid var(--tdc-line); border-bottom:3px solid var(--tdc-blue); line-height:1.1; color:#000; }
+.tdc-row.is-head > span { justify-content:space-between; gap:4px; }
+.tdc-row.is-head > span > i { flex:none; font-style:normal; font-size:24px; line-height:1; color:#272c2f; }
+/* the rows' window: never scrolled, it shows the rows the stage has room for and cuts at a row's line */
+.tdc-list { overflow:hidden; }
+.tdc-card .tdc-list.sec-scroll { flex:none; }
+/* a name: one line (the longest, "Food Temperature Control", is about 285 px of the 330 it has) */
+.tdc-name { flex:0 1 auto; min-width:0; font-weight:500; white-space:nowrap; }
+
+/* ---- the Reports page ---- */
+.tdc-row.is-picked { background:#ffe5c8; }/* (the page's own color for the report whose panel is open: .ow-data-row.is-open) */
+.tdc-chip { font-style:normal; font-size:19px; line-height:1.25; padding:1px 7px; border:1.5px solid #a0a3a3; border-radius:3px; }/* (the page's tag: .ow-position, 11 px there) */
+/* the report's panel, as a sheet from the card's bottom (on the page: a side panel from the right, .sec-td-panel; every size is the page's, 1.7 times) */
+.tdc-sheet { position:absolute; left:0; right:0; bottom:0; z-index:2; display:flex; flex-direction:column; gap:22px; padding:26px 30px 34px; border-top:1px solid #e3e6e8; border-radius:28px 28px 0 0; background:#fff; box-shadow:0 -10px 30px rgb(0 0 0 / 20%); font:500 22px/1.3 var(--font-poppins),sans-serif; color:#161919; }
+.tdc-sheet > header { display:flex; align-items:center; justify-content:space-between; }
+.tdc-sheet h2 { margin:0; font:500 29px/1.2 var(--font-poppins),sans-serif; }
+.tdc-x { display:grid; place-items:center; box-sizing:border-box; width:40px; height:40px; border:2px solid #1976ae; border-radius:7px; color:#1976ae; }
+.tdc-x svg { display:block; width:25px; height:25px; }
+.tdc-actions { display:flex; align-items:center; justify-content:space-between; }
+.tdc-actbtn { display:inline-flex; align-items:center; gap:13px; height:54px; padding:0 20px; border-radius:10px; background:#1976ae; color:#fff; font-size:22px; font-weight:600; }
+.tdc-actbtn svg { display:block; width:25px; height:25px; }
+.tdc-actbtn i, .tdc-open i { display:block; width:1.5px; height:24px; background:#ffffff66; }
+.tdc-open { display:inline-flex; align-items:center; gap:13px; color:#1976ae; font-size:23px; }
+.tdc-open i { background:#cfd6da; }
+.tdc-open svg { display:block; width:29px; height:29px; }
+.tdc-info { padding:24px 20px; border:1.5px solid #e6e9eb; border-radius:14px; }
+.tdc-info > b { display:flex; align-items:center; gap:16px; font-size:23px; font-weight:500; }
+.tdc-info-ic { display:grid; place-items:center; width:50px; height:50px; border-radius:50%; background:#f1f3f4; }
+.tdc-info-ic svg { display:block; width:29px; height:29px; }
+.tdc-info dl { display:grid; grid-template-columns:250px 1fr; gap:20px 16px; margin:26px 0 0; font-size:22px; }
+.tdc-info dt { color:#3c4347; font-weight:400; }
+.tdc-info dd { margin:0; font-weight:500; }
+
+/* ---- the Training Summary ---- */
+.tdc-row.is-group { background:#f3f8fc; }
+.tdc-row small { flex:none; margin-left:auto; padding-left:10px; font-size:22px; color:#3c4347; }/* (how many trainings a person has: at the right of the name's cell, as on the page) */
+.tdc-toggle { flex:none; display:flex; }
+/* the Data Board's own toggle (components/DataReport.jsx `Toggle`: .iq-ur-toggle, 18 px there), set again here in full: a blue square with a white arrow; closed: outlined */
+.tdc-card .iq-ur-toggle { display:grid; place-items:center; flex:none; box-sizing:border-box; width:26px; height:26px; margin-right:12px; border:0; border-radius:5px; background:#1976ae; color:#fff; }
+.tdc-card .iq-ur-toggle .iq-ur-ic { display:block; width:19px; height:19px; }
+.tdc-card .iq-ur-toggle.is-closed { border:2px solid #1976ae; background:#fff; color:#1976ae; }
+/* a training under its person: further in, the gray L from the row's top to its middle (the page's .iq-dr-branch), its row white */
+.tdc-row.is-training > span:first-child { padding-left:31px; }
+.tdc-branch { flex:none; box-sizing:border-box; width:20px; height:36px; margin:-36px 12px 0 0; border-left:1.5px solid #b9c0c5; border-bottom:1.5px solid #b9c0c5; border-radius:0 0 0 8px; }
+/* her trainings' box: it opens by its height (the card sets it, by the clock) */
+.tdc-reveal { overflow:hidden; }
+/* the Data Board's own percentage (components/DataReport.jsx `Pct`: .iq-dr-pct): the number over its bar, set again here in full, bigger */
+.tdc-card .iq-dr-pct { display:flex; flex-direction:column; align-items:center; gap:6px; width:100%; }
+.tdc-card .iq-dr-pct b { font-weight:500; font-size:21px; line-height:1.1; }
+.tdc-card .iq-dr-pct i { display:block; width:100%; height:5px; border-radius:3px; background:#e3e7ea; overflow:hidden; }
+.tdc-card .iq-dr-pct i em { display:block; height:100%; margin:0; }
+.tdc-card .iq-dr-pct i em.is-green { background:#0f8a4b; }
+.tdc-card .iq-dr-pct i em.is-orange { background:#d4661f; }
+.tdc-card .iq-dr-pct i em.is-red { background:#c0304f; }

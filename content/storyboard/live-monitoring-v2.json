@@ -417,5 +417,40 @@
       "at": "2026-10-17T00:03:28.284Z"
     }
   },
-  "rev": 10
+  "variations": {
+    "list": [
+      {
+        "id": "v2",
+        "name": "Variation 2 · Remotion cut",
+        "look": "remotion"
+      },
+      {
+        "id": "v3",
+        "name": "Variation 3 · Narrator",
+        "look": "remotion-narrator"
+      },
+      {
+        "id": "v4",
+        "name": "Mobile (vertical)",
+        "look": "remotion-mobile"
+      }
+    ],
+    "active": "v3",
+    "at": "2026-11-24T00:37:47.619Z"
+  },
+  "cuts": {
+    "LM-Cut": {
+      "words": {
+        "who:voice": "Managers can see who is currently training",
+        "pending:voice": "For each person, they can see which lessons are pending",
+        "process:voice": "Which lessons are being currently performed",
+        "completed:voice": "And which lessons were completed",
+        "duration:voice": "The execution duration of each lesson is measured to assess training efficiency by person",
+        "conclusion:voice": "Taskmaverick provides managers with live insight to assess training efficacy",
+        "conclusion": "Taskmaverick Provides Managers\nWith Live Insight To Assess Training Efficacy"
+      },
+      "at": "2026-11-21T01:09:26.827Z"
+    }
+  },
+  "rev": 38
 }

@@ -43,3 +43,7 @@ next-env.d.ts
 
 # files put on the storyboard's canvas as references (/api/storyboard/reference); they can be big
 /public/storyboard/references/
+
+# PowerPoints uploaded for the industries (/admin/industries): kept locally to convert them again.
+# Their manifests (content/industry-decks/*.json) and slide pictures (public/industries/decks/) ARE committed.
+/content/industry-decks/sources/

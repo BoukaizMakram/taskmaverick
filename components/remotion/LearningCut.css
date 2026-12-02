@@ -1,0 +1,24 @@
+/* Learning Efficiency, the Remotion cut (components/remotion/LearningCut.jsx, lib/remotion/learningCut.mjs): .rc-le-*. The stage, the words, the title, the outlines and the cursor
+   are every cut's (components/remotion/CutParts.css); the cards, the phone and the lesson paged in it are the section films' (SectionParts.css); the tablet's menu and the Knowledge
+   Base are QualityCut.css's; the History page, the work mission and the certificate are the sections' own. Everything is set by the clock, nothing here animates by itself. */
+
+/* a person: on a phone's island (no name), or at the right of a mission's card, its name under it (the sections' .sec-tr-face is a centered column; its box is as wide as the
+   avatar, so a name wider than it overflows the same on both sides). Over the phone (z-index 3) and the cards */
+.rc-le-face { z-index:12; transform-origin:50% 40%; pointer-events:none; }
+.rc-le-face .adx-avatar { flex:none; filter:drop-shadow(0 6px 14px rgb(0 0 0 / 45%)); }
+.rc-le-face b { flex:none; padding:2px 9px; font-size:13px; }
+/* THE MOBILE FILM (the user, 2026-11-23: "when avatars are on the right of the mission ... put them on top to use space"; written, NOT looked at): a mission's person OVER its
+   card, at its left: the avatar and its name side by side in one line (the box is then as wide as both: the inline width is the avatar's), the name bigger as the cards are;
+   it pops from its left (components/remotion/LearningCut.jsx `Face`, `over`; `MOB`) */
+.rc-le-face.is-over { flex-direction:row; align-items:center; gap:10px; width:max-content !important; transform-origin:0 60%; }
+.rc-le-face.is-over b { padding:4px 14px; font-size:20px; }
+/* a tree of the two (the audit's, the test's): each in a box of its own, so that one goes as the other comes in the same places */
+.rc-le-sub { position:absolute; inset:0; }
+/* the purple lines out of a thing to the missions it raises: an svg the picture's size */
+.rc-le-lines { position:absolute; left:0; top:0; width:1600px; height:900px; overflow:visible; }
+/* the purple arrow down from the certificate to the lesson it raises */
+.rc-le-down { position:absolute; overflow:visible; }
+/* the certificate's card: a box of its own size (560 x 316), placed and scaled from its top left corner */
+.rc-le-cert { position:absolute; z-index:2; transform-origin:0 0; }
+/* what is written beside the arrow down (the date the lesson is raised on): the section's label, its left edge at its place, its middle level with the arrow's */
+.sec-ac-label.rc-le-label { position:absolute; z-index:3; align-items:flex-start; width:auto; text-align:left; transform:translateY(-50%); }

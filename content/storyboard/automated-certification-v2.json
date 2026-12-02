@@ -1550,5 +1550,41 @@
       "at": "2026-10-17T00:03:28.284Z"
     }
   },
-  "rev": 13
+  "comments": {
+    "Automated Certification · Remotion cut [v3]": {
+      "items": [],
+      "updated": "2026-11-24T00:09:01.136Z"
+    }
+  },
+  "variations": {
+    "list": [
+      {
+        "id": "v2",
+        "name": "Variation 2 · Remotion cut",
+        "look": "remotion"
+      },
+      {
+        "id": "v3",
+        "name": "Variation 3 · Narrator",
+        "look": "remotion-narrator"
+      },
+      {
+        "id": "v4",
+        "name": "Mobile (vertical)",
+        "look": "remotion-mobile"
+      }
+    ],
+    "active": "v3",
+    "at": "2026-11-24T00:38:33.361Z"
+  },
+  "cuts": {
+    "CE-Cut": {
+      "words": {
+        "title:voice": "Certificate tracking and renewal can be automated in Taskmaverick",
+        "title": "Certificate Tracking And Renewal Can\nBe Automated In Taskmaverick"
+      },
+      "at": "2026-11-21T01:10:48.112Z"
+    }
+  },
+  "rev": 57
 }

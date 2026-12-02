@@ -1,0 +1,35 @@
+/* Automated Coaching's Timeline in the mobile film (components/remotion/CoachingTimeCard.jsx; the user, 2026-11-23: "a smaller version where we use vertical space more like what I
+   sent, like clean and clear"; of the first cards: "real dashboard has blue with L shapes", "do not change font"; written, NOT looked at): .rc-cot-*, a prefix no other file has.
+   The card, its top bar, the blue squares, the tree's lines, the totals' brown and the monitor are the cards' shared look (CompactBoard.css, .mcb-*: not changed here); what a
+   timeline of days needs is here. Every size is in the film's px (the card is 860 wide: the mobile stage). THE PAGE'S OWN FONT AND WEIGHTS (app/globals.css .ow-workspace and
+   components/sections/sections.css .sec-pl-*: Poppins, 13 px; a person's and a group's name medium, a lesson's regular, a count medium): here 22 px, the rows being 72 px for
+   the page's 37. Nothing animates by itself: the film's clock sets the fold of a person's rows and how much the days are seen (--rc-cot-days). */
+
+/* the top bar's right end: the period, as the page's toolbar has it: "31D" in its blue rectangle, then the dates */
+.rc-cot-period { display:flex; align-items:center; gap:12px; margin-left:auto; color:#30363a; font:400 20px/1 var(--font-poppins),sans-serif; white-space:nowrap; }
+.rc-cot-period > i { display:grid; place-items:center; height:38px; padding:0 8px; border:2px solid #1271b7; border-radius:7px; color:#171b1c; font-style:normal; font-weight:500; }
+
+/* a row: the names' cell, then the days. It is a `.sec-pl-row` too, as on the page, so that the film's underlines find the row their target is in and lie on its bottom line
+   (components/remotion/CutParts.jsx Marks, a mark's `line`): everything that class says elsewhere (sections.css: a grid of the page's columns, 38 px, 13 px letters) is said
+   again here, by a heavier selector. Heights are the lines included (box-sizing), so the rows are exactly 72 px apart */
+.rc-cot-table { position:relative; }
+.rc-cot .rc-cot-row.sec-pl-row { position:relative; display:flex; grid-template-columns:none; box-sizing:border-box; height:72px; border:0; border-bottom:1px solid #e4e4e4; background:#fff; color:#181d1f; font:500 22px/1.2 var(--font-poppins),sans-serif; }
+.rc-cot .rc-cot-row.sec-pl-row.is-top { height:67px; border-top:1px solid #e4e4e4; border-bottom:3px solid #1271b7; color:#000; }
+.rc-cot .rc-cot-row.sec-pl-row.is-person, .rc-cot .rc-cot-row.sec-pl-row.is-group { background:#f0f9ff; }/* (a person and their group: the page's pale blue) */
+/* the names' cell: the tree's lines are placed in it (.mcb-l, .mcb-stem, .rc-cot-pipe), then a group's blue square, the name on ONE line, how many it holds at its right */
+.rc-cot-name { position:relative; flex:none; display:flex; align-items:center; gap:8px; box-sizing:border-box; min-width:0; padding-right:10px; border-right:1px solid #e4e4e4; overflow:hidden; white-space:nowrap; }
+.rc-cot-name > b { font-weight:500; }
+.rc-cot-lesson { font-weight:400; }/* (a lesson's name is regular on the page: .sec-pl-title) */
+.rc-cot-pipe { position:absolute; top:0; bottom:0; border-left:1.5px solid #a2acb5; }/* (the line of a group that goes on past this row to the rows under it) */
+/* the days: a cell a day, as wide as the film gives it; its line at its right; a day's number in the header, underlined as the page's; a count; a small ring for nothing */
+.rc-cot-days { flex:1 1 0; display:flex; min-width:0; }
+.rc-cot-days > i { flex:none; display:grid; place-items:center; box-sizing:border-box; border-right:1px solid #e4e4e4; font-style:normal; font-variant-numeric:tabular-nums; opacity:var(--rc-cot-days, 1); }
+.rc-cot-days > i:last-child { border-right:0; }
+.rc-cot-days u { color:#2b3033; text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:4px; }
+.rc-cot-days b { font-weight:500; }
+.rc-cot-days small { display:block; box-sizing:border-box; width:7px; height:7px; border:1.5px solid #c4c9cc; border-radius:50%; font-size:0; line-height:0; }
+.rc-cot-row.is-group .rc-cot-days small { border-color:#d08752; }
+/* a person's rows, folded and unfolded by the clock (its height and opacity are written by the film) */
+.rc-cot-fold { overflow:hidden; }
+/* a part of the table the film outlines or puts a tag over (a day's column, a group's days): nothing is drawn */
+.rc-cot-pick { position:absolute; pointer-events:none; }

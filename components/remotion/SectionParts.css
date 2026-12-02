@@ -32,3 +32,241 @@
    2026-11-16, with the two side by side: "it shouldn't be a circle"); its shadow follows its shape, as Increased Efficiency's faces (EfficiencyCut.css .rc-face) */
 .rc-sp-face { position:absolute; left:0; top:0; z-index:12; opacity:0; }
 .rc-sp-face img { display:block; width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 4px 10px rgb(0 0 0 / 40%)); }
+
+/* a lesson of a Media mission as the product shows it (SectionParts.jsx MediaCard; the user's picture of 2026-11-18): a white viewer, in its own px (252 x 318), scaled from its corner by
+   the clock; its header (the count over the kind, the two arrows in their cells), the text / the picture / the video, the play bar (a blue play, the pale track, the time left) */
+.rc-sp-media { position:absolute; z-index:9; transform-origin:0 0; }
+.rc-sp-media-in { display:flex; flex-direction:column; width:100%; height:100%; overflow:hidden; border-radius:6px; background:#fff; color:#111; box-shadow:0 12px 28px rgb(0 0 0 / 45%); font-family:var(--font-poppins),var(--font-montserrat),sans-serif; transform-origin:50% 50%; }
+.rc-sp-media header { display:flex; flex:0 0 46px; border-bottom:1px solid #e6e9ec; }
+.rc-sp-media header > span { display:grid; align-content:center; gap:3px; margin-right:auto; padding:0 11px; }
+.rc-sp-media header small { font-size:9px; line-height:1; color:#333; }
+.rc-sp-media header b { font-size:12px; font-weight:500; line-height:1.1; }
+.rc-sp-media header > i { display:grid; place-items:center; flex:0 0 33px; border-left:1px solid #e6e9ec; color:#1b86d1; }
+.rc-sp-media header svg { display:block; width:17px; height:17px; }
+.rc-sp-media-body { position:relative; flex:1; min-height:0; overflow:hidden; background:#fff; }
+.rc-sp-media.is-audio .rc-sp-media-body { padding:13px 16px; }
+.rc-sp-media-body p { margin:0; font-size:12.5px; line-height:1.44; white-space:pre-line; }
+.rc-sp-media-body > img, .rc-sp-media-body video { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; }
+.rc-sp-media-play { position:absolute; left:50%; top:50%; display:grid; place-items:center; width:46px; height:46px; margin:-23px 0 0 -23px; border-radius:50%; background:#2f9ee0; color:#fff; box-shadow:0 4px 12px rgb(0 0 0 / 35%); }
+.rc-sp-media-play svg { display:block; width:22px; height:22px; margin-left:2px; }
+.rc-sp-media footer { display:flex; align-items:center; flex:0 0 44px; gap:14px; padding-right:14px; border-top:1px solid #e6e9ec; background:#fff; }
+.rc-sp-media footer > i { display:grid; place-items:center; align-self:stretch; flex:0 0 44px; border-right:1px solid #e6e9ec; color:#37afe0; }
+.rc-sp-media footer > i svg { display:block; width:18px; height:18px; }
+.rc-sp-media-track { position:relative; flex:1; height:5px; overflow:hidden; border-radius:3px; background:#cfeafb; }
+.rc-sp-media-track b { position:absolute; left:0; top:0; bottom:0; border-radius:3px; background:#3db3e2; }
+.rc-sp-media footer em { min-width:32px; font-style:normal; font-size:11px; text-align:right; font-variant-numeric:tabular-nums; }
+/* a quiz: its statements, a square mark each (ticked: the product's blue), and Submit & Close */
+.rc-sp-media.is-quiz .rc-sp-media-body { padding:12px 14px; }
+.rc-sp-media-body ul { display:grid; gap:10px; margin:0; padding:0; list-style:none; }
+.rc-sp-media-body li { display:flex; align-items:flex-start; gap:9px; font-size:11.5px; line-height:1.35; }
+.rc-sp-media-body li > i { display:grid; place-items:center; flex:0 0 16px; height:16px; margin-top:1px; border:1.5px solid #99a3ad; border-radius:4px; color:transparent; }
+.rc-sp-media-body li.is-on > i { border-color:#1271b7; background:#1271b7; color:#fff; }
+.rc-sp-media-body li svg { display:block; width:11px; height:11px; }
+.rc-sp-media footer.is-submit { justify-content:center; padding:0 12px; }
+.rc-sp-media footer.is-submit span { flex:1; padding:8px 0; border-radius:8px; background:#1271b7; color:#fff; font-size:12px; font-weight:600; text-align:center; }
+.rc-sp-media footer.is-submit span.is-pressed { background:#0d5a94; }
+/* a lesson played INSIDE the mission, under its row (SectionParts.jsx MediaInline; the user, 2026-11-19: "expand and collapse video, same for audio"): the viewer's body and play bar
+   with no header, as wide as the mission's list, in the mission's own px; a thin frame, no shadow (it is in the page). A video's picture is 160 px tall; a text as tall as it needs */
+.rc-sp-inline { display:flex; flex-direction:column; overflow:hidden; border:1px solid #dfe4e8; border-radius:6px; background:#fff; color:#111; font-family:var(--font-poppins),var(--font-montserrat),sans-serif; }
+.rc-sp-inline .rc-sp-media-body { flex:none; }
+.rc-sp-inline.is-video .rc-sp-media-body { height:160px; background:#0d1114; }
+.rc-sp-inline.is-audio .rc-sp-media-body { padding:11px 13px 12px; }
+.rc-sp-inline .rc-sp-media-body p { font-size:13px; line-height:1.46; }
+.rc-sp-inline footer { display:flex; align-items:center; flex:0 0 40px; gap:12px; padding-right:12px; border-top:1px solid #e6e9ec; background:#fff; }
+.rc-sp-inline footer > i { display:grid; place-items:center; align-self:stretch; flex:0 0 42px; border-right:1px solid #e6e9ec; color:#37afe0; }
+.rc-sp-inline footer > i svg { display:block; width:17px; height:17px; }
+.rc-sp-inline footer em { min-width:32px; font-style:normal; font-size:11px; text-align:right; font-variant-numeric:tabular-nums; }
+.rc-sp-inline.is-pressed footer > i { background:#e6f3fb; }
+.rc-sp-inline.is-pressed .rc-sp-media-play { transform:scale(.92); background:#1f86c4; }
+/* the purple line that branches out of the mission to a lesson's viewer */
+.rc-sp-branch { position:absolute; z-index:8; overflow:visible; }
+
+/* THE TABLET, when the story needs its plus and its On-Demand list (SectionParts.jsx SectionTablet; the user, 2026-11-19: "when we reach it show a tablet ... take those missions with the
+   open to the tablet"): it is a layer's ground, under the free tab and cards that land on it (QualityCut.css gives a tablet z 5, which would put it over them); its own Open column is
+   unseen while they are on their way (--rc-land), then takes over */
+.rc-sp-layer > .rc-sp-tablet.rc-device.rc-iq-tablet { z-index:0; }
+.rc-sp-tablet .mi-columns > section:first-child { opacity:var(--rc-land, 1); }
+/* the On-Demand list on the tablet: the board dims behind it (the product's own shade), the list comes in from the right, by the clock (the drawer's own entrance is off); its header and
+   its cards as the sections' tablet has them (sections.css `.iq-tablet .bn-demand-*`) */
+.rc-sp-drawer { position:absolute; inset:0; z-index:6; overflow:hidden; }
+.rc-sp-drawer-shade { position:absolute; inset:0; background:rgb(0 0 0 / 26%); }
+.rc-sp-drawer-list { position:absolute; inset:0; }
+.rc-sp-drawer-list .mi-drawer { animation:none; }
+.rc-sp-tablet .bn-demand-header h2 { font-size:17px; }
+.rc-sp-tablet .bn-demand-card { min-height:92px; }
+
+/* THE PHONE (SectionParts.jsx Device): the product's phone at its own size, scaled by the clock from its top left corner. `.ph-fit` scales its phone to its own width with a
+   container unit; here the size is the phone's own and the scale is the film's, so the proportions and the edges are the same at every size and in every renderer. Everything of it
+   is said HERE, so no other stylesheet decides how it looks.
+   ITS SHAPE (the user, 2026-11-19, with a picture of an iPhone 17 held in a hand; of a first try at 401 x 838 with a glass sheen: "remove that glass effect, and make it more the
+   proportions I sent where it's a bit wider", "it's wider and less rounded"): 401 wide, `--rc-dev-h` tall (800: lib/remotion/sectionCore.mjs DEVICE, set by the Device), so a bit
+   wider for its height than the product's preview phone; its corners 52 px (the screen's 43), less round than the preview's 62; a black bezel 9 px all round the screen; the island
+   a pill 122 x 35; NO GLASS over the screen (nothing is drawn over what the screen shows).
+     the body        black, a faint light line just inside its edge
+     ::before        the edge: 5 px of polished metal, lighter where the light falls, a bright line on its rim and a hairline round it; behind the body */
+.rc-sp-device { position:absolute; left:0; top:0; z-index:3; width:401px; height:var(--rc-dev-h, 800px); transform-origin:0 0; }
+.rc-sp-device.ph-fit { width:401px; max-width:none; margin:0; aspect-ratio:auto; container-type:normal; }
+.rc-sp-device > .ph-phone { position:relative; width:401px; height:var(--rc-dev-h, 800px); padding:9px; border-radius:52px; background:#050506; transform:none;
+  box-shadow:inset 0 0 0 1.5px rgb(255 255 255 / 14%), 0 0 0 1px #050506, 0 30px 58px rgb(0 0 0 / 55%), 0 8px 16px rgb(0 0 0 / 32%); }
+.rc-sp-device > .ph-phone::before { content:''; position:absolute; inset:-5px; z-index:-1; border-radius:57px;
+  background:linear-gradient(135deg, #f6f7f9 0%, #b4b9c1 11%, #e9ebee 24%, #858b94 44%, #c9cdd3 60%, #f2f3f5 78%, #9aa0a9 92%, #d7dade 100%);
+  box-shadow:0 0 0 1px #1f2226, inset 0 0 0 1px rgb(255 255 255 / 60%), inset 0 0 0 2px rgb(0 0 0 / 10%); }
+.rc-sp-device > .ph-phone::after { content:none; }
+.rc-sp-device .ph-screen { position:relative; width:383px; height:calc(var(--rc-dev-h, 800px) - 18px); overflow:hidden; border-radius:43px; background:#f8f8f5; }
+.rc-sp-device .ph-island { left:50%; top:12px; width:122px; height:35px; border-radius:18px; background:#000; transform:translateX(-50%); }
+.rc-sp-device .ph-side { position:absolute; width:4px; border-radius:2px; background:linear-gradient(90deg, #d5d8dd, #848a93); box-shadow:0 1px 2px rgb(0 0 0 / 45%); }
+.rc-sp-device .ph-side-left { left:-8.5px; }
+.rc-sp-device .ph-side-right { right:-8.5px; }
+.rc-sp-device .ph-cards, .rc-sp-device .ph-screen, .rc-sp-device .om-body { cursor:default; }
+/* A MISSION OUTSIDE THE PHONE (Device `bare`; Training Innovation's film, the user, 2026-11-28: "show the mission chip in a phone but on click show a mission outside phone";
+   NOT looked at): the screen where it is in the phone, its content laid out as there, but no frame, no metal edge, no sides, no status bar or island: the screen is cut 46 px
+   under its top (the status bar's room, nothing of the mission is in it) and its corners are rounder than the phone's inner ones would look alone; the shadow is a filter on
+   the phone's box, since a clip-path cuts a box-shadow */
+.rc-sp-device.is-bare > .ph-phone { background:transparent; filter:drop-shadow(0 26px 34px rgb(0 0 0 / 46%)) drop-shadow(0 4px 8px rgb(0 0 0 / 22%)); }
+.rc-sp-device.is-bare > .ph-phone::before { content:none; }
+.rc-sp-device.is-bare .ph-side, .rc-sp-device.is-bare .ph-status--persistent { display:none; }
+.rc-sp-device.is-bare .ph-screen { border-radius:26px; clip-path:inset(46px 0 0 0 round 26px); }
+/* A MEDIA MISSION OPENED IN THE PHONE (SectionParts.jsx LessonMission), drawn from the real software's own screens (the user's four pictures of 2026-11-19: "the phone UI is not
+   right, fix it"). Its own rules, at the sizes read off the pictures (632 px wide there; a size there is 0.606 of itself here), under the phone's status bar (54 px). Nothing of
+   another stylesheet is counted on: every size, color and font is said here. Set by the clock, nothing animates by itself.
+   AS BIG AS THE BOARD'S UI IN THE SAME PHONE (the user, 2026-11-19: "the UI inside the phone look small compared to the scene with phones having missions keep same size"): the
+   screens are laid out 290 px wide (`.rc-lsn-in`) and seen `--rc-lsn-k` times that (1.32: 383 / 290, set by LessonMission), so their header is 58 px tall as the board's is. Their
+   height follows the phone's (`--rc-dev-h`): `--rc-lsn-h`, in their own px */
+.rc-lsn { position:absolute; left:0; top:0; width:383px; height:calc(var(--rc-dev-h, 800px) - 18px); overflow:hidden; background:#f8f8f5; }
+.rc-lsn-in { --rc-lsn-h:calc((var(--rc-dev-h, 800px) - 72px) / var(--rc-lsn-k, 1.3207)); position:absolute; left:0; top:54px; width:290px; height:var(--rc-lsn-h); display:flex; flex-direction:column;
+  transform:scale(var(--rc-lsn-k, 1.3207)); transform-origin:0 0; color:#111; font:500 11px/1.25 var(--font-montserrat),sans-serif; text-align:left; }
+.rc-lsn *, .rc-lsn *::before, .rc-lsn *::after { box-sizing:border-box; }
+.rc-lsn b, .rc-lsn em, .rc-lsn i, .rc-lsn small, .rc-lsn u, .rc-lsn time { font:inherit; font-style:normal; text-decoration:none; }
+.rc-lsn svg, .rc-lsn img { display:block; }
+/* the header: Back, the title, the language (a blue square), a round button */
+.rc-lsn-head { position:relative; flex:0 0 44px; display:grid; place-items:center; border-bottom:1px solid #e0e5e8; background:#fff; }
+.rc-lsn-head > b { font-size:13.5px; font-weight:600; letter-spacing:.005em; }
+.rc-lsn-round { position:absolute; top:8px; display:grid; place-items:center; width:28px; height:28px; border:1px solid #dfe4e8; border-radius:50%; background:#fff; color:#1271b7; }
+.rc-lsn-round.is-back { left:14px; }
+.rc-lsn-round.is-right { right:14px; }
+.rc-lsn-round svg { width:14px; height:14px; }
+.rc-lsn-lang { position:absolute; right:49px; top:10.5px; display:grid; place-items:center; width:23px; height:23px; border-radius:5px; background:#1271b7; color:#fff; font-size:8.5px; font-weight:600; }
+.rc-lsn-lang.is-pressed { background:#0d5a94; transform:scale(.92); }
+/* the screens: a strip moved up a screen at a time, by px; every screen's size is said in px (`--rc-lsn-h` less the header, 44; a lesson's card 17 less: its margins). (.rc-lsn-*: NOT .rc-lm-*, Live Monitoring's film's prefix, whose `.rc-lm-page { position:absolute; inset:0 }` stacked these screens out of sight) */
+.rc-lsn-window { position:relative; flex:none; width:290px; height:calc(var(--rc-lsn-h) - 44px); overflow:hidden; }
+.rc-lsn-strip { display:block; width:290px; }
+.rc-lsn-page { position:relative; display:flex; flex-direction:column; width:290px; height:calc(var(--rc-lsn-h) - 44px); overflow:hidden; }
+/* the page of lessons: the summary */
+.rc-lsn-sum { flex:none; padding:10px 10px 10px; border-bottom:1px solid #e0e5e8; background:#fff; box-shadow:0 1px 3px rgb(0 0 0 / 8%); }
+.rc-lsn-top { display:flex; align-items:center; justify-content:space-between; }
+.rc-lsn-top > span { display:flex; align-items:center; gap:5px; font-size:10px; font-weight:600; }
+.rc-lsn-top img { width:13px; height:13px; object-fit:contain; }
+.rc-lsn-top time { font-size:9.5px; font-weight:500; font-variant-numeric:tabular-nums; }
+.rc-lsn-top em { display:grid; place-items:center; min-width:61px; height:19px; padding:0 6px; border-radius:10px; background:#007a33; color:#fff; font-size:10.5px; font-weight:700; font-variant-numeric:tabular-nums; }
+.rc-lsn-cat { display:flex; align-items:center; gap:3px; margin-top:6px; font-size:8.5px; }
+.rc-lsn-cat svg { width:10px; height:10px; }
+.rc-lsn-sum h3 { margin:1px 0 0; font:700 13.5px/1.25 var(--font-montserrat),sans-serif; }
+.rc-lsn-loc { margin-top:1px; font-size:10px; }
+.rc-lsn-date { margin-top:7px; font-size:9px; text-align:right; }
+.rc-lsn-sum hr { height:1px; margin:9px 0 7px; border:0; background:#e0e5e8; }
+.rc-lsn-sum p { margin:0; font-size:11.5px; line-height:1.3; }
+/* a white card: the lessons' list, a lesson */
+.rc-lsn-card { flex:1; min-height:0; display:flex; flex-direction:column; width:270px; margin:8px 10px 9px; overflow:hidden; border:1px solid #e0e3e5; border-radius:7px; background:#fff; box-shadow:0 1px 3px rgb(0 0 0 / 20%); }
+.rc-lsn-card.rc-lsn-viewer { flex:none; height:calc(var(--rc-lsn-h) - 61px); }
+.rc-lsn-list { padding:6px 12px 14px; }
+.rc-lsn-row { flex:none; display:flex; align-items:center; height:41px; border-bottom:1px solid #dce1e5; }
+.rc-lsn-row > span:first-child { flex:0 0 27px; font-size:11px; }
+.rc-lsn-row > b { flex:1; min-width:0; overflow:hidden; font-size:11px; font-weight:500; white-space:nowrap; text-overflow:ellipsis; }
+.rc-lsn-tag { flex:none; display:flex; width:51px; height:17px; overflow:hidden; border:1px solid currentColor; border-radius:3px; background:#fff; color:#1271b7; }
+.rc-lsn-tag.is-audio { color:#6f42c1; }
+.rc-lsn-tag.is-quiz { color:#feb702; }
+.rc-lsn-tag.is-illustration { color:#007a33; }
+.rc-lsn-tag.is-text { color:#475569; } /* (a text lesson: Micro-Training's film, 2026-11-25) */
+.rc-lsn-tag > i { flex:0 0 19px; display:grid; place-items:center; background:currentColor; }
+.rc-lsn-tag > i svg { width:11px; height:11px; color:#fff; }
+.rc-lsn-tag > em { flex:1; display:grid; place-items:center; color:#111; font-size:8px; font-weight:500; font-variant-numeric:tabular-nums; }
+.rc-lsn-est { flex:none; display:flex; align-items:center; justify-content:flex-end; gap:12px; height:43px; font-size:8.5px; }
+.rc-lsn-est > b { display:grid; place-items:center; min-width:45px; height:18px; padding:0 5px; border:1px solid #e0e5e8; border-radius:3px; font-size:9px; font-weight:700; font-variant-numeric:tabular-nums; }
+.rc-lsn-claim { flex:none; display:grid; place-items:center; height:33px; margin:auto -6px 0; border-radius:5px; background:#1271b7; color:#fff; font-size:12px; }
+.rc-lsn-claim.is-claimed { background:#e4e4e4; color:#111; }
+.rc-lsn-claim.is-pressed { background:#0d5a94; color:#fff; }
+/* a lesson: its header (the count over its name, the two arrows in their cells) */
+.rc-lsn-vhead { flex:0 0 42px; display:flex; border-bottom:1px solid #e8eaec; }
+.rc-lsn-vhead > span { flex:1; min-width:0; display:grid; align-content:center; gap:4px; padding:0 11px; }
+.rc-lsn-vhead small { color:#63768a; font-size:8.5px; }
+.rc-lsn-vhead b { font-size:10px; font-weight:700; }
+.rc-lsn-vhead > i { flex:0 0 36px; display:grid; place-items:center; border-left:1px solid #e8eaec; color:#1271b7; }
+.rc-lsn-vhead > i svg { width:16px; height:16px; }
+.rc-lsn-vhead > i.is-off svg { opacity:.4; }
+.rc-lsn-vhead > i.is-pressed { background:#e6f0f8; }
+/* ... the lesson itself: a text, set left, in the middle of the screen's height; a video, seen whole */
+.rc-lsn-stage { position:relative; flex:1; min-height:0; display:flex; align-items:center; padding:0 22px 0 12px; overflow:hidden; }
+.rc-lsn-stage > p { margin:0; font-size:11.5px; line-height:1.34; }
+/* a text lesson with the name of its language written over it (SectionParts.jsx LessonScreen `l.lang`; the user, 2026-11-23: "write spanish above the spanish text"): the name in
+   the product's blue, small capitals, at the text's left, then the text as it is without it; the yellow outline is still round the text alone */
+.rc-lsn-said { display:flex; flex-direction:column; align-items:flex-start; gap:5px; min-width:0; }
+.rc-lsn-said > p { margin:0; font-size:11.5px; line-height:1.34; }
+.rc-lsn-said-lang { font-size:9.5px; font-weight:700; line-height:1; letter-spacing:.09em; text-transform:uppercase; color:#1271b7; }
+.rc-lsn-viewer.is-video .rc-lsn-stage, .rc-lsn-viewer.is-illustration .rc-lsn-stage { padding:0; }
+.rc-lsn-clip { position:absolute; inset:0; background:#fff; }
+.rc-lsn-clip img, .rc-lsn-clip video { position:absolute !important; inset:0 !important; display:block; width:100% !important; height:100% !important; object-fit:contain !important; }
+/* ... its play bar: play in its cell, the track with its knob, the time left */
+.rc-lsn-bar { flex:0 0 45px; display:flex; align-items:center; border-top:1px solid #dcdfe2; }
+.rc-lsn-bar > i { align-self:stretch; flex:0 0 46px; display:grid; place-items:center; border-right:1px solid #dcdfe2; color:#37afe0; }
+.rc-lsn-bar > i svg { width:17px; height:17px; }
+.rc-lsn-bar > i.is-pressed { background:#e6f3fb; }
+.rc-lsn-track { position:relative; flex:1; height:6px; margin-left:11px; border-radius:3px; background:#e9e9e9; }
+.rc-lsn-viewer.is-audio .rc-lsn-track { background:#c0efff; }
+.rc-lsn-track > b { position:absolute; left:0; top:0; bottom:0; border-radius:3px; background:#3db3e2; }
+.rc-lsn-track > u { position:absolute; top:50%; width:16px; height:16px; margin:-8px 0 0 -8px; border:3.5px solid #1271b7; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgb(0 0 0 / 14%); }
+.rc-lsn-bar > em { flex:0 0 54px; padding-right:17px; font-size:11px; text-align:right; font-variant-numeric:tabular-nums; }
+/* ... a quiz: its question, the hint, its options (a square each; ticked: the product's blue), Submit & Close across the card's bottom (gray until it is answered) */
+.rc-lsn-stage.rc-lsn-quiz { display:block; padding:10px 14px 0 21px; }
+.rc-lsn-quiz > b { display:block; font-size:11.5px; font-weight:500; line-height:1.3; text-indent:-11px; }
+.rc-lsn-quiz > small { display:block; margin:3px 0 0 -11px; font-size:8px; }
+.rc-lsn-quiz ul { display:grid; gap:13px; margin:11px 0 0 -11px; padding:0; list-style:none; }
+.rc-lsn-quiz li { display:flex; align-items:flex-start; gap:8px; font-size:11.5px; line-height:1.25; }
+.rc-lsn-quiz li > i { flex:0 0 14px; display:grid; place-items:center; height:14px; border:1.5px solid #56606b; border-radius:3px; color:transparent; }
+.rc-lsn-quiz li.is-on > i { border-color:#1271b7; background:#1271b7; color:#fff; }
+.rc-lsn-quiz li svg { width:9px; height:9px; }
+.rc-lsn-quiz > .rc-lsn-note { margin:14px 0 0 -11px; color:#bd1f59; font-size:11px; font-weight:600; line-height:1.3; } /* (a failed quiz: "The lesson will repeat until you pass.") */
+.rc-lsn-submit { flex:0 0 32px; display:grid; place-items:center; background:#e4e4e4; color:#111; font-size:11.5px; }
+.rc-lsn-submit.is-ready { background:#1271b7; color:#fff; }
+.rc-lsn-submit.is-pressed { background:#0d5a94; color:#fff; }
+/* the dots at the right: which lesson is on */
+/* ALL OF A MISSION'S LESSONS ON ONE PAGE (LessonMission `m.onePage`; Training Innovation's film, the user, 2026-11-27: "all three all in one page", "no need to swipe up"): a
+   short summary, then a tile a lesson, one under the other, all inside the screen's 507 px (58 + 3 tiles: a text 86, an audio 63, a video 215, 7 px between). Not looked at */
+.rc-lsn-sum.is-compact { padding:9px 10px 8px; }
+.rc-lsn-sum.is-compact h3 { margin-top:5px; }
+.rc-lsn-sum.is-compact p { margin-top:3px; font-size:10px; line-height:1.3; color:#4b5563; }
+.rc-lsn-card.rc-lsn-tile { flex:none; margin:7px 10px 0; }
+.rc-lsn-thead { flex:0 0 28px; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 9px 0 10px; border-bottom:1px solid #e8eaec; }
+.rc-lsn-thead > span:first-child { display:flex; align-items:baseline; gap:6px; min-width:0; }
+.rc-lsn .rc-lsn-thead small { color:#63768a; font-size:8.5px; }
+.rc-lsn .rc-lsn-thead b { font-size:10px; font-weight:700; white-space:nowrap; }
+.rc-lsn-tile > p { margin:0; padding:7px 10px 8px; font-size:10.5px; line-height:1.32; }
+.rc-lsn-tclip { position:relative; flex:none; height:152px; background:#fff; }
+.rc-lsn-tile .rc-lsn-bar { flex:0 0 34px; }
+.rc-lsn-tile.is-audio .rc-lsn-bar { border-top:0; }
+.rc-lsn-tile.is-audio .rc-lsn-track { background:#c0efff; }
+/* an audio lesson that shows its words, translated (`showText`, `lang`), and a QUIZ on the page (Training Innovation's checklist lesson, 2026-11-28; NOT looked at): smaller
+   than a quiz's own screen, so that the two tiles fit the screen under the summary */
+.rc-lsn-tile > .rc-lsn-tsaid { padding:7px 10px 8px; }
+.rc-lsn-tile > .rc-lsn-tsaid > p { font-size:10.5px; line-height:1.32; }
+.rc-lsn-tquiz { padding:8px 12px 6px 12px; }
+.rc-lsn-tquiz > b { display:block; font-size:10.5px; font-weight:600; line-height:1.3; }
+.rc-lsn-tquiz > small { display:block; margin-top:2px; font-size:8px; color:#63768a; }
+.rc-lsn-tquiz ul { display:grid; gap:8px; margin:8px 0 0; padding:0; list-style:none; }
+.rc-lsn-tquiz li { display:flex; align-items:flex-start; gap:7px; font-size:10.5px; line-height:1.25; }
+.rc-lsn-tquiz li > i { flex:0 0 13px; display:grid; place-items:center; height:13px; border:1.5px solid #56606b; border-radius:3px; color:transparent; }
+.rc-lsn-tquiz li.is-on > i { border-color:#1271b7; background:#1271b7; color:#fff; }
+.rc-lsn-tquiz li svg { width:8px; height:8px; }
+.rc-lsn-tquiz > .rc-lsn-note { margin:9px 0 2px; color:#bd1f59; font-size:10px; font-weight:600; line-height:1.3; }
+.rc-lsn-tquiz > .rc-lsn-note.is-pass { color:#007a33; }
+.rc-lsn-tile > .rc-lsn-submit { flex:0 0 30px; font-size:10.5px; }
+.rc-lsn-dots { position:absolute; right:13px; top:50%; display:grid; gap:9px; transform:translateY(-50%); }
+.rc-lsn-dots > i { width:5px; height:5px; border-radius:50%; background:#d9dcdf; }
+.rc-lsn-dots > i.is-on { background:#1271b7; }
+
+/* a mission's panel INSIDE the phone's screen (the section films' panels, components/sections/trainingParts.jsx Panel, given to a PhoneShell's `overlay` in this box: Reactive
+   Training's audit and survey; the user, 2026-11-19: "change the phone same way in reactive training"): the box is the whole screen, the panel is put under the status bar and made
+   as wide as the screen by the film (its `place`). Inside a phone a panel has no shadow of its own: the phone has. A mission opened OVER it in the same phone (LessonMission, after it
+   in the overlay) is over it */
+.rc-sp-device .rc-sp-inphone { position:absolute; inset:0; z-index:0; overflow:hidden; background:#f8f9f6; }
+.rc-sp-device .rc-sp-inphone .iq2-mission { filter:none; }
+.rc-sp-device .rc-lsn { z-index:1; }

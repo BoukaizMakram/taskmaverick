@@ -26,6 +26,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {cutFor, cutLayoutOf} from '../lib/remotion/cuts.mjs';
 import {cutWordsOf} from '../lib/remotion/cutWords.mjs';
+import {narrationOf} from '../lib/remotion/cutNarration.mjs';
 import {ALL_STORYBOARDS, ALL_STORYBOARDS_NAME, STORYBOARDS_STAGE} from '../lib/storyboardAllStoryboards.mjs';
 
 const args = process.argv.slice(2), option = (name, fallback) => { const i = args.indexOf(`--${name}`); return i >= 0 ? args[i + 1] : fallback; };
@@ -45,6 +46,21 @@ const ROWS = [
   {cut: 'replenishing-inventory-v2', row: 'ri-v2', title: 'Replenishing Inventory · Variation 2'},
   {cut: 'exception-management-v2', row: 'em-v2', title: 'Exception Management · Variation 2'},
   {cut: 'reporting-ai-v2', row: 'ra-v2', title: 'Reporting & AI · Variation 2'},
+  {cut: 'automated-coaching-v2', row: 'ac-v2', title: 'Automated Coaching · Variation 2'},
+  {cut: 'reactive-training-v2', row: 'rt-v2', title: 'Reactive Training · Variation 2'},
+  {cut: 'dynamic-testing-v2', row: 'dt-v2', title: 'Dynamic Testing · Variation 2'},
+  {cut: 'live-monitoring-v2', row: 'lm-v2', title: 'Live Monitoring · Variation 2'},
+  {cut: 'automated-certification-v2', row: 'ce-v2', title: 'Automated Certification · Variation 2'},
+  {cut: 'learning-efficiency-v2', row: 'le-v2', title: 'Learning Efficiency · Variation 2'}, // (the rest of Training: the user, 2026-11-23)
+  {cut: 'mass-broadcasting-v2', row: 'mb-v2', title: 'Mass Broadcasting · Variation 2'},
+  {cut: 'training-data-ai-v2', row: 'td-v2', title: 'Data & AI · Variation 2'},
+  {cut: 'risk-liability-v2', row: 'rk-v2', title: 'Risk & Liability · Variation 2'}, // (the Risk and Knowledge films: the user, 2026-11-24: "now do risk and knowledge and do their mobile version")
+  {cut: 'meal-rest-breaks-v2', row: 'bk-v2', title: 'Meal & Rest Breaks · Variation 2'},
+  {cut: 'prediction-ai-v2', row: 'pa-v2', title: 'Prediction & AI · Variation 2'},
+  {cut: 'standardizing-enterprise-v2', row: 'se-v2', title: 'Standardizing Enterprise · Variation 2'},
+  {cut: 'powering-franchising-v2', row: 'pf-v2', title: 'Powering Franchising · Variation 2'},
+  {cut: 'innovating-consulting-v2', row: 'ic-v2', title: 'Innovating Consulting · Variation 2'},
+  {cut: 'content-adaptation-v2', row: 'ca-v2', title: 'Content Adaptation · Variation 2'},
 ];
 const only = option('only', '')?.split(',').filter(Boolean);
 const JOBS = args.includes('--all') ? ROWS.filter(r => !only.length || only.includes(r.row))
@@ -57,7 +73,11 @@ async function prepare({cut: BOARD, row: ROW, title: TITLE}) {
   try { edits = JSON.parse(await readFile(path.join(ROOT, 'content', 'storyboard', `${BOARD}.json`), 'utf8')); } catch {}
   let made = null;
   try { made = JSON.parse(await readFile(OUT, 'utf8')).chapters?.find(c => c.id === ROW)?.cut ?? null; } catch {}
-  const asked = args.includes('--all') ? undefined : option('layout', undefined);
+  // `--narrator` (the user, 2026-11-19: "the titles in storyboard slides should have exactly the same narator script just with lines shown in that scene in video"): the row is made from the
+  // film as its NARRATOR variation plays it (the one that plays on every board), whatever layout it was made with: the white words of each slide are then the lines of the narrator's script
+  // the film shows at that moment. A board with no narrator keeps its layout. The row remembers it, so a later --all makes it the same way.
+  const narrated = args.includes('--narrator') && cutFor(BOARD, 'narrator')?.layout === 'narrator';
+  const asked = narrated ? 'narrator' : args.includes('--all') ? undefined : option('layout', undefined);
   const layout = asked !== undefined ? (asked === 'none' ? null : asked) : made && made.board === BOARD ? made.layout ?? null : cutLayoutOf(edits);
   const cut = cutFor(BOARD, layout);
   if (!cut) throw new Error(`${BOARD} has no Remotion cut (lib/remotion/cuts.mjs).`);
@@ -65,7 +85,9 @@ async function prepare({cut: BOARD, row: ROW, title: TITLE}) {
   // The scenes: the title once its yellow line is drawn, then each sentence once its words are written and what it shows is done (its outlines still on)
   const scenes = [{id: 'title', label: plan.title.lines.join(' '), t: plan.B.mark + 0.7},
     ...plan.captions.map(c => ({id: c.id, label: `${c.kicker ? `${c.kicker}: ` : ''}${c.lines.join(' ')}`, t: Math.max(c.written + 0.2, c.until - 0.15)}))];
-  return {BOARD, ROW, TITLE, layout, cut, words, plan, scenes};
+  // what the narrator says at each scene (the user, 2026-11-19: "make notes narator for that slide"): kept on each frame, the board shows it in the frame's notes (none: the film has no narrator)
+  const narration = narrationOf(BOARD, edits) ?? {};
+  return {BOARD, ROW, TITLE, layout, cut, words, plan, scenes, narration};
 }
 
 // ---- Runs in the page: the frame taken apart. Every piece (`data-cut-part`) as it is seen: its HTML (a text of the band put at its own box, its color written on it), its box in stage px, its
@@ -96,7 +118,12 @@ function takeApart() {
   const LINES = {'rc-lines': '.rc-line', 'rc-kicker': '.rc-kicker-line', 'rc-title': '.rc-title-line'};
   let titleBox = null;
   const asWords = (clone, live) => {
-    const kind = Object.keys(LINES).find(c => live.classList.contains(c)), lines = kind ? [...clone.querySelectorAll(LINES[kind])] : [];
+    const kind = Object.keys(LINES).find(c => live.classList.contains(c)), every = kind ? [...clone.querySelectorAll(LINES[kind])] : [];
+    // (a narrator's variation shows its script two lines at a time, the others waiting unseen in the same place, `.rc-lines.is-said`. EVERY SLIDE SPEAKS FOR ITSELF (the user, 2026-11-18:
+    // "make each slide it's own thing without connection, each slide should speak for itself", then "Whole narrator line"): a slide has the WHOLE line of the narrator's script of its
+    // scene, not the two lines the film shows at that second, which were the end of a sentence begun on the slide before. Its text box is made wide and its font small enough to hold
+    // it in the band: `whole` below)
+    const said = live.classList.contains('is-said'), lines = every;
     if (!lines.length) return;
     const first = live.querySelector(LINES[kind]), cs = getComputedStyle(first);
     // The sentence, the blue label and the title: plain text, nothing but its words (the user, 2026-11-06: "just make it as a sentence I don't need it to be like the video in terms of layers"), in a
@@ -114,6 +141,22 @@ function takeApart() {
     clone.setAttribute('data-sb-box', 'text');
     Object.assign(clone.style, {font: `${cs.fontStyle} ${cs.fontWeight} ${size}px/${lh ? num(lh / size) : 'normal'} ${cs.fontFamily}`, letterSpacing: `${num(ls / size * 1000) / 1000}em`, textShadow: cs.textShadow,
       textTransform: cs.textTransform, whiteSpace: 'normal', width: `${Math.ceil(parseFloat(clone.style.width) || 0) + 4}px`, height: 'auto'});
+    // the whole line of the narrator: from where the film's two lines start to the picture's right margin, about the middle of where they were, its font smaller (down to 60 %) until it
+    // is no higher than the band has room for; measured here, on a copy laid out in the stage (its box on the board is that one: `titleBox`)
+    if (said && clone.style.left) {
+      const left = parseFloat(clone.style.left) || 0, top = parseFloat(clone.style.top) || 0, h0 = parseFloat(live.style.height) || live.offsetHeight || 0;
+      const w = Math.max(parseFloat(clone.style.width) || 0, Math.floor(1600 - 56 - left)), room = Math.max(h0, 900 - 16 - (top - 20));
+      const probe = document.createElement('div');
+      probe.textContent = clone.textContent;
+      Object.assign(probe.style, {position: 'absolute', left: '0', top: '0', visibility: 'hidden', width: `${w}px`, font: clone.style.font, letterSpacing: clone.style.letterSpacing, textTransform: cs.textTransform, whiteSpace: 'normal'});
+      stage.append(probe);
+      let fs = size;
+      while (probe.offsetHeight > room && fs > size * 0.6) { fs = num(fs - size * 0.04); probe.style.fontSize = `${fs}px`; }
+      const h = probe.offsetHeight, y = num(Math.max(top - 20, Math.min(top + h0 / 2 - h / 2, 900 - 16 - h)));
+      probe.remove();
+      Object.assign(clone.style, {width: `${w}px`, top: `${y}px`, fontSize: `${fs}px`});
+      titleBox = {x: num(left), y, w, h};
+    }
   };
   const parts = found.map(({el, r, op, inner}) => {
     const clone = el.cloneNode(true), b = box(r);
@@ -277,7 +320,7 @@ try {
   if (!(await evaluate('!!window.__cut'))) throw new Error(`${SITE}/cut-stage did not load (is the site running?)`);
 
   for (const job of JOBS) {
-    const {BOARD, ROW, TITLE, layout, cut, words, plan, scenes} = await prepare(job);
+    const {BOARD, ROW, TITLE, layout, cut, words, plan, scenes, narration} = await prepare(job);
     console.log(`\n== ${TITLE} (${BOARD}${layout ? `, layout ${layout}` : ''}, ${plan.seconds.toFixed(1)} s) ==`);
     // the frames of the row, one a scene
     const assets = {}, frames = [];
@@ -296,7 +339,7 @@ try {
     if (!args.includes('--scenes-only')) {
       const beats = [];
       (function walk(o, d) { if (o == null || d > 4) return; if (typeof o === 'number') { if (Number.isFinite(o)) beats.push(o); } else if (Array.isArray(o)) o.forEach(v => walk(v, d + 1)); else if (typeof o === 'object') Object.values(o).forEach(v => walk(v, d + 1)); })(plan.B, 0);
-      const last = plan.seconds - 0.6, times = [...new Set(beats.filter(b => b > 0.4 && b < last).map(b => Math.round(b * 4) / 4))].sort((a, b) => a - b);
+      const last = (plan.planAt ? plan.planAt(plan.seconds) : plan.seconds) - 0.6, times = [...new Set(beats.filter(b => b > 0.4 && b < last).map(b => Math.round(b * 4) / 4))].sort((a, b) => a - b);
       for (const [i, beat] of times.entries()) {
         let t = Math.min(last, beat + 0.35), parts = null, moving = false;
         for (let k = 0; k < 6; k++) { // (settled: it looks the same 0.3 s later; a thing that never stops is taken as it is at the last try, and said to be `moving`)
@@ -364,7 +407,7 @@ try {
       taken.add(id);
       // (the frame's own stage on the board: the board's, with the film's scopes; components/Storyboard.jsx `frame.stageClass`, `frame.stageStyle`)
       const scope = {...(parts.stageClass ? {stageClass: `${STORYBOARDS_STAGE.className} ${parts.stageClass}`} : {}), ...(parts.stageStyle ? {stageStyle: [STORYBOARDS_STAGE.style, parts.stageStyle].filter(Boolean).join(';')} : {})};
-      frames.push({id, chapter: ROW, chapterNumber: 0, kind: 'scene', label, time: t, at: t, bubble: null, scene: {id: sceneId, view: 'cut'}, layers, n: i + 1, ...scope});
+      frames.push({id, chapter: ROW, chapterNumber: 0, kind: 'scene', label, time: t, at: t, bubble: null, scene: {id: sceneId, view: 'cut'}, layers, n: i + 1, ...scope, ...(narration[sceneId] ? {narration: narration[sceneId]} : {})});
       console.log(`${String(i + 1).padStart(2)}  ${t.toFixed(2).padStart(6)} s  ${layers.length} pieces  ${e.scene ? '' : '· '}${label}`);
     }
 

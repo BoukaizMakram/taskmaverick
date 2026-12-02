@@ -1,0 +1,62 @@
+/* THE MOTION LOOK of a Remotion film (lib/remotion/motionCore.mjs, components/remotion/MotionLook.jsx; the user, 2026-12-01: "closely match the motion, the morphing the beauty
+   of [a product explainer] while keeping our elements", then, of a first version that was the film on new backdrops: "I want this variation to be different totally like the
+   video I sent"): .rc-mo-*, and what the films' own pieces need to sit on a flat pale or blue backdrop instead of the films' dark (`.is-motion ...`: a rule here changes that
+   look only). THREE LAYERS, each the size of the stage and fitted to the video the same way: the backdrop (`.rc-mo-layer`), the film's stage, MOVED BY THE CAMERA
+   (`.rc-stage.is-motion`), and the words (`.rc-mo-top`). Each says the tone the picture is in: `.is-on-pale` / `.is-on-blue` (motionCore's `TONES`).
+   Nothing animates by itself: everything is written by the clock. */
+.rc-root.is-motion { background:#eef2fb; }
+.rc-mo-layer { position:absolute; left:0; top:0; width:1600px; height:900px; transform-origin:0 0; pointer-events:none; }
+.rc-mo-layer *, .rc-mo-layer *::before, .rc-mo-layer *::after { animation:none !important; transition:none !important; }
+.is-motion { --mo-pale:#eef2fb; --mo-blue:#1271b7; --mo-ink:#0f2740; }
+.is-motion.is-on-pale { --mo-fg:var(--mo-ink); --mo-em:var(--mo-blue); --mo-soft:rgb(15 39 64 / 60%); --mo-shadow:rgb(15 39 64 / 20%); }
+.is-motion.is-on-blue { --mo-fg:#fff; --mo-em:#fff; --mo-soft:rgb(255 255 255 / 78%); --mo-shadow:rgb(6 32 56 / 34%); }
+
+/* the backdrop: a tone is a flat color 400 px past the stage on every side (a page can show a little more than the stage: CutParts.css, `.rc-band-shade`), with two giant
+   outlines a little lighter than it; while it flips, the new tone is cut to a circle (written by the film, in this box's own px: the stage's + 400) */
+.rc-mo-bg { position:absolute; inset:0; }
+.rc-mo-tone { position:absolute; inset:-400px; }
+.rc-mo-tone.is-pale { background:#eef2fb; }
+.rc-mo-tone.is-blue { background:#1271b7; }
+.rc-mo-deco { position:absolute; left:400px; top:400px; width:1600px; height:900px; overflow:visible; fill:none; stroke-width:76; stroke-linejoin:round; }
+.rc-mo-tone.is-pale .rc-mo-deco { stroke:rgb(18 113 183 / 5.5%); }
+.rc-mo-tone.is-blue .rc-mo-deco { stroke:rgb(255 255 255 / 6.5%); }
+.rc-stage.is-motion .rc-band-shade { display:none; }
+/* while a page is on, its outlines are cut where the page ends, as its art is (an outline of a column the film's own camera has gone in on ran down across the words' room) */
+.rc-stage.is-motion.is-page .rc-marks { clip-path:inset(-40px -40px 156px -40px); }
+
+/* AN EDGE-TO-EDGE PAGE IS A WINDOW (MotionFrame, while `look.motion.pageAt` is on): a white box the page's size (1600 x 744, the art is cut there) with a bar over it, three
+   dots and an address box, round corners and a deep shadow; in the stage's own px, under the art, so the camera moves it with the page. Pushed in to the picture's edges, the
+   bar is over the picture's top and the corners are square (`--mo-r`, by the camera) */
+.rc-mo-window { position:absolute; left:0; top:-52px; z-index:0; width:1600px; height:796px; border-radius:16px 16px var(--mo-r, 0px) var(--mo-r, 0px); background:#fff; box-shadow:0 60px 120px rgb(6 32 56 / 42%), 0 0 0 1px rgb(15 39 64 / 10%); }
+.rc-mo-window::before { content:''; position:absolute; left:0; right:0; top:0; height:52px; border-radius:16px 16px 0 0; background:#edf0f5; border-bottom:1px solid #dde3ec; }
+.rc-mo-window > i { position:absolute; top:19px; width:14px; height:14px; border-radius:50%; }
+.rc-mo-window > i:nth-of-type(1) { left:22px; background:#ff5f57; }
+.rc-mo-window > i:nth-of-type(2) { left:46px; background:#febc2e; }
+.rc-mo-window > i:nth-of-type(3) { left:70px; background:#28c840; }
+.rc-mo-window > b { position:absolute; left:50%; top:11px; width:560px; height:30px; margin-left:-280px; border-radius:8px; background:#fff; box-shadow:inset 0 0 0 1px #dde3ec; }
+
+/* the type: regular, the part that matters bold (in the brand's color on the pale) */
+.rc-mo-w { transform-origin:50% 85%; }
+/* (two classes: CutParts.css is loaded after this file and its `.rc-title` says white, 700, 60 px; with one class the title's regular words were white on the pale) */
+.rc-title.rc-mo-title { color:var(--mo-fg); font-weight:500; font-size:66px; line-height:1.2; letter-spacing:-.022em; }
+.rc-title.rc-mo-title .rc-mo-w.is-em { font-weight:800; color:var(--mo-em); }
+.rc-mo-logo { display:flex; justify-content:center; margin:0 0 44px; transform-origin:50% 50%; }
+.rc-mo-logo img { display:block; width:396px; height:54px; }
+.rc-key.rc-mo-key { color:var(--mo-fg); font-weight:500; letter-spacing:-.02em; }
+.rc-mo-key .rc-mo-w.is-em { font-weight:800; color:var(--mo-em); }
+.rc-key.rc-mo-key.is-beside { font-size:58px; line-height:1.14; }
+.rc-key.rc-mo-key.is-band { font-size:46px; }
+/* a sentence's words that change as it goes (`look.motion.steps`: "→ Video", "→ Text", "→ Audio"): bigger, each one in the place of the one before */
+.rc-mo-key .rc-mo-part.is-callout { font-size:84px; line-height:1.1; }
+/* the words under a page the camera has gone into: on a white plate over the page, in the pale's colors whatever the tone (`--mo-plate`, 0 to 1, by the camera) */
+.rc-mo-key.is-band .rc-mo-plate { display:inline-block; padding:calc(14px * var(--mo-plate, 0)) calc(34px * var(--mo-plate, 0)); border-radius:999px;
+  background:rgb(255 255 255 / calc(96% * var(--mo-plate, 0))); box-shadow:0 18px 44px rgb(6 32 56 / calc(30% * var(--mo-plate, 0)));
+  color:color-mix(in srgb, var(--mo-ink) calc(100% * var(--mo-plate, 0)), var(--mo-fg)); }
+.rc-mo-key.is-band .rc-mo-plate .rc-mo-w.is-em { color:color-mix(in srgb, var(--mo-blue) calc(100% * var(--mo-plate, 0)), var(--mo-em)); }
+
+/* ---- the films' own pieces on the flat backdrops (this look only) ---- */
+/* the labels over the lessons' cards in the middle ("Day 1", "Month 2", "Week 3"): the films' are blue plates with white letters, which are not seen on the blue backdrop:
+   white plates with blue letters there */
+.rc-stage.is-motion.is-on-blue :is(.rc-wm-line-label, .rc-wm-stack-day) { background:#fff; color:#1271b7; box-shadow:0 6px 16px rgb(6 32 56 / 22%); }
+/* the lines between the cards of the wall of lessons are the brand's blue, which is the backdrop there: lighter lines on the blue */
+.rc-stage.is-motion.is-on-blue .rc-wm-wall-line { background:rgb(255 255 255 / 34%); }

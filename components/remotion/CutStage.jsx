@@ -2,6 +2,8 @@
 // A board's Remotion cut drawn at one second, for scripts/capture-cuts.mjs (the board "All storyboards": the user, 2026-11-06, "put the increased efficiency video variation 4 in that storyboard by
 // just putting what's in the video scene by scene"). Development only (/cut-stage). The script asks `window.__cut.show(board, seconds, words, layout)`, which resolves once the frame is drawn, its
 // outlines placed and its pictures and fonts in; then it takes the frame apart (its pieces say their names: `data-cut-part`).
+// (`size`, a fifth argument, 2026-12-01: {width, height, shown: [w, h]}, the composition's own size and how big it is drawn here, for looking at a film's MOBILE picture, a portrait
+// composition, lib/remotion/mobileCore.mjs `MOBILE.video`; none: the cut's own 1600 x 900, as before)
 import {useEffect, useRef, useState} from 'react';
 import {Thumbnail} from '@remotion/player';
 import {CUT_COMPONENTS} from './index';
@@ -12,7 +14,7 @@ const twoFrames = () => new Promise(resolve => requestAnimationFrame(() => reque
 export default function CutStage() {
   const [shot, setShot] = useState(null), done = useRef(null);
   useEffect(() => {
-    window.__cut = {show: (board, seconds, words = {}, layout = null) => new Promise(resolve => { done.current = resolve; setShot({board, seconds, words, layout, n: Date.now()}); })};
+    window.__cut = {show: (board, seconds, words = {}, layout = null, size = null) => new Promise(resolve => { done.current = resolve; setShot({board, seconds, words, layout, size, n: Date.now()}); })};
     return () => { delete window.__cut; };
   }, []);
   useEffect(() => {
@@ -30,9 +32,10 @@ export default function CutStage() {
   }, [shot]);
   const cut = shot && cutFor(shot.board, shot.layout), Comp = shot && CUT_COMPONENTS[shot.board]; // (a layout can be a cut of its own: Increased Efficiency's 'storyboard')
   if (!cut || !Comp) return <div id="cut-stage" style={{width: 1600, height: 900}}/>;
-  const plan = cut.make(shot.words, {layout: shot.layout}), frame = Math.max(0, Math.min(plan.frames - 1, Math.round(shot.seconds * cut.fps)));
-  return <div id="cut-stage" style={{position: 'relative', width: 1600, height: 900, overflow: 'hidden'}}>
-    <Thumbnail component={Comp} compositionWidth={cut.width} compositionHeight={cut.height} frameToDisplay={frame} durationInFrames={plan.frames} fps={cut.fps}
-      inputProps={{words: shot.words, layout: shot.layout, hide: null}} style={{width: 1600, height: 900}}/>
+  const plan = cut.make(shot.words, {layout: shot.layout}), frame = Math.max(0, Math.min(plan.frames - 1, Math.round((plan.realAt ? plan.realAt(shot.seconds) : shot.seconds) * cut.fps)));
+  const [w, h] = shot.size?.shown ?? [1600, 900];
+  return <div id="cut-stage" style={{position: 'relative', width: w, height: h, overflow: 'hidden'}}>
+    <Thumbnail component={Comp} compositionWidth={shot.size?.width ?? cut.width} compositionHeight={shot.size?.height ?? cut.height} frameToDisplay={frame} durationInFrames={plan.frames} fps={cut.fps}
+      inputProps={{words: shot.words, layout: shot.layout, hide: null}} style={{width: w, height: h}}/>
   </div>;
 }

@@ -24,6 +24,9 @@ const teamsOf = data => data.teams.map(t => {
   const missions = (t.missions ?? []).map(m => [m.id, m]);
   return {...t, missions, count: t.missions ? missions.length : t.count, perHour: missions.length ? sum(missions.map(([, m]) => cells(m.hours))) : cells(t.hours ?? [])};
 });
+// (for the mobile film's smaller board, components/remotion/PlanningCard.jsx: the very teams, counts and hour labels of this page, so a name or a schedule changed here is changed
+// there. An export only: nothing on this page uses it, the page draws exactly as before)
+export const PLANNING_PARTS = {teamsOf, cells, hourLabel};
 
 // ---- the product's icons ----
 const P = {

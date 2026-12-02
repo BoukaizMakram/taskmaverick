@@ -1,0 +1,16 @@
+/* Requesting Support, the Remotion cut (components/remotion/SupportCut.jsx, lib/remotion/supportCut.mjs): .rc-rs-*. The stage, the words, the title, the outlines and the cursor
+   are every cut's (components/remotion/CutParts.css); the cards, the tabs, the names, the arrows, the tablet and THE PHONE are the section films' (SectionParts.css); the request's
+   panel, the QR card, the sign, the package and the scan's screens are the section's own (components/sections/sections.css). Everything is set by the clock, nothing here
+   animates by itself. */
+
+/* whose phone it is: a face on the phone, over its island (as the Training films': .rc-co-face, .rc-ce-face); over the phone (z-index 3) */
+.rc-rs-face { position:absolute; z-index:4; pointer-events:none; }
+.rc-rs-face .adx-avatar { filter:drop-shadow(0 6px 14px rgb(0 0 0 / 45%)); }
+
+/* THE MOBILE FILM (a vertical picture: components/remotion/SupportCut.jsx `mobile`; the user, 2026-11-23: "use the vertical space ... if a mission is on the right in the
+   desktop version, move it down"; written, NOT looked at). Nothing here is in the horizontal film: these classes are only drawn when the picture is taller than wide. */
+/* the team's name over its card, bigger as the card is: a point of no size at the name's left middle, scaled about it (the name itself is SectionParts' `.rc-sp-name`) */
+.rc-rs-m-label { position:absolute; width:0; height:0; transform-origin:0 0; }
+/* the dashboard's card (components/remotion/SupportBoardCard.jsx; its look is CompactBoard.css, .mcb-*): a unit's line going on down past the rows of a team that is not its
+   last one, to its next team (the desktop board's .iq-ow-rail and the line of .iq-ow-branch, LiveOversightDemo.css), in the card's tree lines' own gray and weight */
+.rc-rs-rail { position:absolute; top:0; bottom:0; border-left:1.5px solid #a2acb5; }

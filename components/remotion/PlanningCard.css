@@ -1,0 +1,60 @@
+/* Precision Planning's dashboard in the mobile film (components/remotion/PlanningCard.jsx; the user, 2026-11-23: "all dashboard have a smaller version where we use vertical space
+   more ... clean and clear"; of the Overview's card: "it looks crammed", "real dashboard has blue with L shapes", "the font used is not like desktop version ... do not change font";
+   written, NOT looked at): .mplan-*, a prefix no other file has. The card's shell (white, round corners, the logo and the board's name) and the monitor of the desktop are the
+   Overview card's (.mcb, .mcb-card, .mcb-top, .mcb-desk ...: CompactBoard.css). Every size is in the film's px: the card is 860 wide, the mobile picture's width less its margins.
+   THE PAGE'S OWN FONT AND WEIGHT (components/sections/sections.css .sec-pl: Poppins, 13 px, an hour's label 12 px), 1.7 times bigger: 22 px, the hours' labels 20 px. MEDIUM
+   EVERYWHERE: the page asks for regular for a mission's name and an hour's label, but the site has no regular Poppins (app/layout.jsx: 500 to 800), so the page itself is drawn
+   medium, which is what the user called "cleaner and bolder"; asking for 500 here keeps it so wherever the film is drawn. The tree and the groups are the real dashboard's: a blue
+   square #1271b7 with a white arrow, thin gray lines #a2acb5 with an L into each row, a group's row pale blue #f0f9ff, a team's counts the board's brown #bd4b00.
+   The classes it shares with the page (.sec-scroll, .sec-pl-hours) are there for the film to find things; what the page's stylesheet says of them is set again here. */
+
+/* the header: Name, then the hours (the hour over AM / PM, as the page has them); the board's blue line under it. 67 px with its lines */
+.mplan-head { display:flex; height:67px; box-sizing:border-box; border-top:1px solid #e4e4e4; border-bottom:3px solid #1271b7; }
+.mplan-name { position:relative; flex:none; display:flex; align-items:center; box-sizing:border-box; min-width:0; padding-right:9px; border-right:1px solid #e4e4e4; white-space:nowrap; }
+.mplan-name.is-head { padding-left:18px; color:#000; }
+.mplan-name.is-head > b { flex:1; font:500 22px/1.1 var(--font-poppins),sans-serif; }
+.mplan-name.is-head > i { flex:none; font-style:normal; font-size:24px; line-height:1; color:#272c2f; }
+
+/* the hours: as many equal columns as the card shows (set on the element), a thin gray line between them. (A mission's hours are also `.sec-pl-hours`, the page's 24 columns of
+   47 px: the columns are set on the element, which goes before the page's rule) */
+.mplan .mplan-hours { flex:1; min-width:0; display:grid !important; }
+.mplan .mplan-hours > span { display:grid; place-items:center; min-width:0; border-right:1px solid #e4e4e4; }
+.mplan .mplan-hours > span:last-child { border-right:0; }
+.mplan .mplan-hours > span > em { display:flex; flex-direction:column; align-items:center; justify-content:center; font-style:normal; }
+/* (an hour's label: "09:00" is 56 px of a column's 70 at 20 px medium, so a header is never cut) */
+.mplan .mplan-hours.is-head > span > em { font:500 20px/1.2 var(--font-poppins),sans-serif; color:#454b4f; white-space:nowrap; }
+.mplan .mplan-hours.is-head > span > em > small { display:block; font:500 20px/1.2 var(--font-poppins),sans-serif; color:#454b4f; }
+/* a count: big; none in that hour: the page's small pale 0. A team's are the board's brown */
+.mplan .mplan-hours b { display:inline-block; font:500 24px/1 var(--font-poppins),sans-serif; font-variant-numeric:tabular-nums; color:#181d1f; }
+.mplan .mplan-hours small { font:500 15px/1 var(--font-poppins),sans-serif; color:#c4c9cc; }
+.mplan .mplan-hours.is-total b { color:#bd4b00; }
+.mplan .mplan-hours.is-total small { color:#dcb89f; }
+
+/* the list: never scrolled; what does not fit under the card's last row is not seen (the page's window scrolls instead) */
+.mplan .mplan-rows { display:block; flex:none; overflow:hidden; min-height:0; }
+.mplan-block { position:relative; }
+/* what is closed is folded to nothing, by the film's clock (the page's .iq2-reveal) */
+.mplan-fold { display:grid; overflow:hidden; }
+.mplan-fold > div { min-height:0; }
+
+/* a row: 72 px and its line. A location and a team are groups: pale blue; a mission is white. Every name on one line (the longest, "Restroom Cleaning", is 213 px of the 217 a
+   mission's name has) */
+.mplan-row { position:relative; display:flex; height:73px; box-sizing:border-box; border-bottom:1px solid #e4e4e4; background:#fff; font:500 22px/1.2 var(--font-poppins),sans-serif; color:#181d1f; }
+.mplan-row.is-group { background:#f0f9ff; }
+.mplan-row .mplan-name > b { flex:0 1 auto; min-width:0; font-weight:500; }
+.mplan-row .mplan-name > small { flex:none; margin-left:auto; padding-left:8px; font-size:22px; font-weight:500; color:#6a6a6a; }/* (how many a group holds: gray, at the right of its cell, as on the page) */
+.mplan-title { flex:0 1 auto; min-width:0; font-weight:500; }
+
+/* a group's square: blue with a white arrow when open; white with a blue edge, its arrow to the right, when shut (the real board's) */
+.mplan-toggle { position:absolute; top:50%; z-index:1; display:grid; place-items:center; width:26px; height:26px; margin-top:-13px; border-radius:6px; background:#1271b7; color:#fff; }
+.mplan-toggle svg { display:block; width:19px; height:19px; }
+.mplan-toggle.is-shut { background:#fff; box-shadow:inset 0 0 0 2px #1271b7; color:#1271b7; }
+.mplan-toggle.is-shut svg { transform:rotate(-90deg); }
+/* the tree's lines: one that goes on down past a row; an L from the row's top to its middle, then to the right, its corner round; the line down from an open group's square */
+.mplan-pipe, .mplan-l, .mplan-stem { position:absolute; box-sizing:border-box; pointer-events:none; }
+.mplan-pipe { top:-1px; bottom:-1px; width:0; border-left:1.5px solid #a2acb5; }
+.mplan-l { top:-1px; height:calc(50% + 1px); border-left:1.5px solid #a2acb5; border-bottom:1.5px solid #a2acb5; border-radius:0 0 0 9px; }
+.mplan-stem { top:calc(50% + 13px); bottom:-1px; width:0; border-left:1.5px solid #a2acb5; }
+
+/* not seen: where the cursor presses a row (its box starts so that the plan's place in it is the row's square), and the hours of every team (what "the workload by the hour" outlines) */
+.mplan-hit, .mplan-dist { position:absolute; top:0; right:0; bottom:0; pointer-events:none; }
