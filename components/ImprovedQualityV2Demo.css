@@ -81,6 +81,7 @@
 .iq2-m-shot { background:center / cover no-repeat; }
 .iq2-flash { position:absolute; inset:0; background:#fff; }
 .iq2-m-file { display:flex; align-items:center; gap:8px; margin-top:8px; color:#2f7ec2; font-size:13px; white-space:nowrap; }
+.iq2-m-proof.is-bare .iq2-m-file { margin-top:0; } /* (only its file line: components/sections/parts.jsx `Proof`, `bare`) */
 .iq2-m-file svg { flex:none; width:20px; height:20px; }
 .iq2-m-file span { overflow:hidden; text-overflow:ellipsis; }
 .iq2-rec { position:absolute; top:10px; left:10px; display:flex; align-items:center; gap:6px; padding:3px 9px; border-radius:6px; background:#000a; color:#fff; font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; }

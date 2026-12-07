@@ -27,7 +27,7 @@ import {spokenOf, voiceHash} from '@/lib/remotion/efficiencyVoice.mjs';
 const DEV = process.env.NODE_ENV !== 'production';
 const flat = s => String(s ?? '').replace(/\s+/g, ' ').trim();
 
-export default function StoryboardScriptBar({board, cut, plan, layout, edits, rows, scene, onCutText, stop}) {
+export default function StoryboardScriptBar({board, cut, plan, layout, edits, rows, scene, onCutText, stop, voicing = null}) {
   const index = Math.max(0, rows.findIndex(r => r.id === scene)), row = rows[index];
   const [made, setMade] = useState({}), [busy, setBusy] = useState(false), [error, setError] = useState('');
   const [draft, setDraft] = useState(null), draftRef = useRef(null); // what is being typed and not kept yet: {id, text}
@@ -55,21 +55,24 @@ export default function StoryboardScriptBar({board, cut, plan, layout, edits, ro
   };
 
   // ElevenLabs makes the audio that is missing, for the words as they will be (the server makes the cut from them)
-  const generate = useCallback(async words => {
+  // (`id`: the line the box is on. Once its voice is made the video is put a little before it, so Play says the whole new line: `voicing`, the film's, 2026-12-02)
+  const generate = useCallback(async (words, id = null) => {
     if (!DEV) return;
     const mine = ++run.current;
     setBusy(true); setError('');
+    voicing?.(id, 'start');
+    let ok = false;
     try {
       const res = await fetch('/api/storyboard/voice', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({board, layout, words})});
       const out = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(out.error || `The voice could not be made (${res.status}).`);
       if (run.current === mine) {
         setMade(m => ({...m, ...Object.fromEntries((out.lines ?? []).filter(l => l.ready).map(l => [l.id, {hash: voiceHash(l.text, plan.voiceKey)}]))}));
-        if (out.missing?.length) setError('No ElevenLabs key on this machine (ELEVENLABS_API_KEY in .env.local): the voice is not made.');
+        if (out.missing?.length) setError('No ElevenLabs key on this machine (ELEVENLABS_API_KEY in .env.local): the voice is not made.'); else ok = true;
       }
     } catch (e) { if (run.current === mine) setError(e.message); }
-    finally { if (run.current === mine) setBusy(false); }
-  }, [board, layout]);
+    finally { if (run.current === mine) { setBusy(false); voicing?.(id, ok ? 'done' : 'failed'); } }
+  }, [board, layout, voicing]);
 
   // what is typed is kept (in the board's file, by the page); -> the cut's words as they are then (null: nothing changed)
   // ON THE OPENING TITLE'S SCENE AND A CLOSING TITLE'S (`row.titleKey`; the user, 2026-11-25: the script box retyped on Risk & Liability's closing title, the film's title unchanged;
@@ -93,7 +96,7 @@ export default function StoryboardScriptBar({board, cut, plan, layout, edits, ro
     }
     return cutWordsOf(kept, cut.id);
   };
-  const voice = () => generate(keep() ?? cutWordsOf(edits, cut.id));
+  const voice = () => { const id = draftRef.current?.id ?? rows[index]?.id ?? null; generate(keep() ?? cutWordsOf(edits, cut.id), id); };
   const onKey = event => {
     event.stopPropagation();
     if (event.key === 'Escape') { event.preventDefault(); type(null); event.currentTarget.blur(); }

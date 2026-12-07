@@ -1,0 +1,116 @@
+/* Risk Prevention in the motion look: the risks round the opening title, the risks found and resolved early, the records kept, the protection
+   (components/remotion/RiskWebMotion.jsx; the user, 2026-12-05). .rc-rpm-*, a prefix no other film has. In the stage's own px, placed by the clock: nothing animates by
+   itself. The capsules, discs, tones and shadows are Auditing Effectively's (AuditingWebMotion.css), so the website videos read as one hand. */
+.rc-rpm-scene { position:absolute; inset:0; font-family:var(--font-montserrat),system-ui,sans-serif; }
+
+/* 1 · round the opening title, on the pale backdrop: a person is a white tile; flagged (`--rpm-hot`, 0 to 1), the person turns red and a red disc is on its corner. Under
+   the title: the law, a gavel on a navy disc with red rings beating out of it; the cost, a bill whose bars grow, the last one red */
+.rc-rpm-tile { position:absolute; display:grid; place-items:center; box-sizing:border-box; border-radius:28px; background:#fff; box-shadow:0 16px 34px rgb(15 39 64 / 17%); transform-origin:50% 60%;
+  color:color-mix(in srgb, #e0224e calc(var(--rpm-hot, 0) * 100%), #1271b7); }
+.rc-rpm-tile > svg { display:block; width:58%; height:58%; }
+.rc-rpm-tile > b { position:absolute; right:-14px; top:-16px; display:grid; place-items:center; width:46px; height:46px; border-radius:50%; background:#e0224e; color:#fff; box-shadow:0 0 0 4px #eef2fb, 0 8px 16px rgb(224 34 78 / 30%); }
+.rc-rpm-tile > b svg { display:block; width:28px; height:28px; }
+.rc-rpm-law { position:absolute; z-index:2; display:grid; place-items:center; border-radius:50%; background:#0f2740; color:#fff; box-shadow:0 18px 38px rgb(15 39 64 / 28%); transform-origin:50% 50%; }
+.rc-rpm-law svg { display:block; width:56%; height:56%; }
+.rc-rpm-beat { position:absolute; box-sizing:border-box; border:6px solid #e0224e; border-radius:50%; }
+.rc-rpm-cost { position:absolute; display:flex; align-items:flex-end; gap:14px; box-sizing:border-box; padding:22px 26px 20px; border-radius:26px; background:#fff; box-shadow:0 16px 34px rgb(15 39 64 / 17%); transform-origin:50% 60%; }
+.rc-rpm-cost > i { flex:1; display:block; min-height:0; border-radius:7px 7px 3px 3px; background:#1271b7; }
+.rc-rpm-cost > i.is-hot { background:#e0224e; }
+.rc-rpm-cost > b { position:absolute; right:-16px; top:-18px; display:grid; place-items:center; width:50px; height:50px; border-radius:50%; background:#e0224e; color:#fff; box-shadow:0 0 0 4px #eef2fb, 0 8px 16px rgb(224 34 78 / 30%); }
+.rc-rpm-cost > b svg { display:block; width:30px; height:30px; }
+
+/* 2 · a risk: a capsule at its own angle. Nobody has seen it yet: a ghost, dashed, a question on its disc. Found by the beam: solid, a red disc. Resolved: a green disc */
+.rc-rpm-risk { position:absolute; }
+.rc-rpm-pill { display:flex; align-items:center; gap:13px; height:70px; box-sizing:border-box; padding:0 26px 0 11px; border:3px solid transparent; border-radius:999px; font-size:27px; font-weight:700; line-height:1; letter-spacing:-.012em; white-space:nowrap;
+  box-shadow:0 16px 34px rgb(15 39 64 / 17%); }
+.rc-rpm-pill.is-navy { background:#0f2740; color:#fff; }
+.rc-rpm-pill.is-white { background:#fff; color:#0f2740; }
+.rc-rpm-pill.is-soft { background:#d5e3f3; color:#0f2740; }
+.rc-rpm-pill > em { flex:0 0 48px; display:grid; place-items:center; width:48px; height:48px; border-radius:50%; background:#e0224e; color:#fff; }
+.rc-rpm-pill > em svg { display:block; width:28px; height:28px; }
+.rc-rpm-pill.is-ghost { background:rgb(255 255 255 / 45%); border:3px dashed rgb(15 39 64 / 26%); box-shadow:none; color:rgb(15 39 64 / 38%); }
+.rc-rpm-pill.is-ghost > em { background:rgb(15 39 64 / 16%); color:rgb(15 39 64 / 50%); }
+.rc-rpm-pill.is-ok > em { background:#007a33; box-shadow:0 0 0 3.5px rgb(0 122 51 / 22%); }
+/* the lens: a flat disc of the brand's blue (the backdrop it becomes: lib/remotion/motionCore.mjs `TONES.blue`); its beam, a soft wedge that goes round; the ring that
+   closes round it */
+.rc-rpm-hub { position:absolute; z-index:3; display:grid; place-items:center; border-radius:50%; background:#1271b7; color:#fff; box-shadow:0 22px 50px rgb(18 113 183 / 32%); transform-origin:50% 50%; }
+.rc-rpm-hub > span { grid-area:1 / 1; display:grid; place-items:center; width:100%; height:100%; }
+.rc-rpm-hub > span svg { display:block; width:56%; height:56%; }
+.rc-rpm-beam { position:absolute; border-radius:50%; -webkit-mask-image:radial-gradient(circle, #000 0 48%, transparent 100%); mask-image:radial-gradient(circle, #000 0 48%, transparent 100%); }
+.rc-rpm-ring { position:absolute; left:0; top:0; z-index:2; width:1600px; height:900px; overflow:visible; fill:none; stroke:rgb(15 39 64 / 12%); stroke-width:7; }
+.rc-rpm-ring circle.is-on { stroke:#007a33; stroke-linecap:round; }
+
+/* 3 · a record: a white card, Taskmaverick's mark and its type, its name, its date (lit yellow when the accusation comes: `--rpm-lit`), its resolution in green */
+.rc-rpm-rec { position:absolute; display:flex; flex-direction:column; gap:12px; box-sizing:border-box; padding:20px 20px 18px; border-radius:24px; background:#fff; box-shadow:0 18px 40px rgb(15 39 64 / 20%); transform-origin:50% 90%; color:#0f2740; }
+.rc-rpm-rec > header { display:flex; align-items:center; gap:9px; font-size:19px; font-weight:700; color:#51607a; }
+.rc-rpm-rec > header img { display:block; width:26px; height:26px; object-fit:contain; }
+.rc-rpm-rec > strong { font-size:20px; font-weight:800; line-height:1.16; letter-spacing:-.02em; }
+.rc-rpm-rec > time { align-self:flex-start; margin-top:auto; padding:7px 12px; border-radius:10px; font-size:21px; font-weight:700; font-variant-numeric:tabular-nums;
+  background:color-mix(in srgb, #ffd400 calc(var(--rpm-lit, 0) * 100%), #e6eef9); box-shadow:0 0 0 calc(var(--rpm-lit, 0) * 4px) rgb(255 212 0 / 35%); }
+.rc-rpm-rec > em { display:flex; align-items:center; gap:7px; font-size:19px; font-style:normal; font-weight:700; color:#007a33; }
+.rc-rpm-rec > em svg { display:block; width:22px; height:22px; }
+/* a meter: a tall track, its level red while it is high and green once it is down (`--rpm-good`), its name under it, an arrow down on its corner */
+.rc-rpm-meter { position:absolute; display:flex; flex-direction:column; align-items:center; gap:20px; transform-origin:50% 60%; color:#0f2740; }
+.rc-rpm-track { position:relative; display:flex; align-items:flex-end; box-sizing:border-box; border-radius:28px; background:#fff; box-shadow:0 16px 34px rgb(15 39 64 / 17%); overflow:hidden; }
+.rc-rpm-track > i { display:block; width:100%; border-radius:0 0 28px 28px; background:color-mix(in oklch, #007a33 calc(var(--rpm-good, 0) * 100%), #e0224e); }
+.rc-rpm-meter > b { font-size:30px; font-weight:800; line-height:1; letter-spacing:-.012em; white-space:nowrap; }
+.rc-rpm-meter > u { position:absolute; left:calc(50% + 34px); top:-20px; display:grid; place-items:center; width:54px; height:54px; border-radius:50%; background:#007a33; color:#fff; text-decoration:none; box-shadow:0 0 0 4px #eef2fb, 0 8px 16px rgb(0 122 51 / 30%); }
+.rc-rpm-meter > u svg { display:block; width:32px; height:32px; }
+/* the shield before the records; the false accusation, a red message with a bang, gray once it has broken (`--rpm-dead`), a line struck through it; the sparks of the hit */
+.rc-rpm-guard { position:absolute; z-index:8; display:grid; place-items:center; color:#1271b7; filter:drop-shadow(0 18px 30px rgb(18 113 183 / 34%)); transform-origin:50% 55%; }
+.rc-rpm-guard svg { display:block; width:100%; height:100%; }
+.rc-rpm-claim { position:absolute; z-index:9; display:flex; align-items:center; gap:16px; box-sizing:border-box; padding:0 24px; border-radius:30px 30px 30px 8px; box-shadow:0 18px 38px rgb(15 39 64 / 22%);
+  background:color-mix(in srgb, #9aa8ba calc(var(--rpm-dead, 0) * 100%), #e0224e); color:#fff; transform-origin:50% 50%; }
+.rc-rpm-claim > em { flex:0 0 66px; display:grid; place-items:center; width:66px; height:66px; border-radius:50%; background:rgb(255 255 255 / 22%); }
+.rc-rpm-claim > em svg { display:block; width:40px; height:40px; }
+.rc-rpm-claim > span { flex:1; display:flex; flex-direction:column; gap:12px; }
+.rc-rpm-claim > span > i { display:block; height:11px; border-radius:11px; background:rgb(255 255 255 / 80%); }
+.rc-rpm-claim > span > i:nth-child(2) { width:78%; }
+.rc-rpm-claim > span > i:nth-child(3) { width:52%; }
+.rc-rpm-claim > s { position:absolute; left:-12px; right:-12px; top:calc(50% - 5px); height:10px; border-radius:10px; background:#0f2740; transform-origin:0 50%; }
+.rc-rpm-spark { position:absolute; z-index:9; display:block; width:36px; height:7px; border-radius:7px; background:#ffd400; transform-origin:0 50%; }
+
+/* 4 · the two that combine: a white card each (its mark on a blue disc, its name, Taskmaverick's own mark, its count, its rows ticked one by one), a plus between them;
+   then at the shield's sides, a line from each to it; what comes at it, a red pill with its name, gray and struck once it has broken; the team, a green check on each */
+.rc-rpm-row { position:absolute; inset:0; }
+.rc-rpm-side { position:absolute; z-index:2; display:flex; flex-direction:column; gap:12px; box-sizing:border-box; padding:25px 27px; border-radius:32px; background:#fff; box-shadow:0 18px 40px rgb(15 39 64 / 20%); color:#0f2740; }
+.rc-rpm-side > header { display:flex; align-items:center; gap:14px; height:64px; }
+.rc-rpm-side > header > em { flex:0 0 64px; display:grid; place-items:center; width:64px; height:64px; border-radius:50%; background:#1271b7; color:#fff; }
+.rc-rpm-side > header > em svg { display:block; width:36px; height:36px; }
+.rc-rpm-side > header > b { flex:1; font-size:33px; font-weight:800; line-height:1.05; letter-spacing:-.012em; white-space:nowrap; }
+.rc-rpm-side > header > img { flex:none; display:block; width:32px; height:32px; object-fit:contain; }
+.rc-rpm-side-num { display:flex; align-items:baseline; gap:12px; height:68px; }
+.rc-rpm-side-num > strong { display:block; font-size:68px; font-weight:800; line-height:1; letter-spacing:-.02em; color:#1271b7; font-variant-numeric:tabular-nums; transform-origin:50% 70%; }
+.rc-rpm-side-num > span { font-size:25px; font-weight:700; color:#51607a; white-space:nowrap; }
+.rc-rpm-side-rows { display:flex; flex-direction:column; gap:8px; }
+.rc-rpm-side-rows.is-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px 10px; }
+.rc-rpm-side-rows > span { display:flex; align-items:center; gap:10px; height:40px; box-sizing:border-box; padding:0 12px 0 8px; border-radius:12px; background:#eef2fb; font-size:21px; font-weight:700; color:#8a97ab; white-space:nowrap; }
+.rc-rpm-side-rows > span > i { flex:none; display:grid; place-items:center; width:24px; height:24px; box-sizing:border-box; border:2px solid #b9c4d6; border-radius:50%; }
+.rc-rpm-side-rows > span > i svg { display:block; width:16px; height:16px; }
+.rc-rpm-side-rows > span.is-lit { color:#0f2740; }
+.rc-rpm-side-rows > span.is-lit > i { border-color:#007a33; background:#007a33; color:#fff; }
+.rc-rpm-plus { position:absolute; z-index:4; display:grid; place-items:center; width:60px; height:60px; border-radius:50%; background:#1271b7; color:#fff; font-size:44px; font-weight:800; line-height:1; box-shadow:0 0 0 5px #eef2fb, 0 10px 22px rgb(18 113 183 / 30%); }
+.rc-rpm-link { position:absolute; z-index:1; display:block; height:8px; border-radius:8px; background:#1271b7; }
+.rc-rpm-tag { position:absolute; z-index:6; display:flex; align-items:center; gap:12px; height:68px; box-sizing:border-box; padding:0 22px 0 10px; border-radius:999px; color:#fff; font-size:26px; font-weight:800; line-height:1; letter-spacing:-.01em;
+  white-space:nowrap; background:color-mix(in srgb, #9aa8ba calc(var(--rpm-dead, 0) * 100%), #e0224e); box-shadow:0 14px 30px rgb(15 39 64 / 24%); transform-origin:50% 50%; }
+.rc-rpm-tag > em { flex:0 0 48px; display:grid; place-items:center; width:48px; height:48px; border-radius:50%; background:rgb(255 255 255 / 24%); }
+.rc-rpm-tag > em svg { display:block; width:29px; height:29px; }
+.rc-rpm-tag > s { position:absolute; left:-10px; right:-10px; top:calc(50% - 4px); height:8px; border-radius:8px; background:#0f2740; transform-origin:0 50%; }
+.rc-rpm-shield { position:absolute; z-index:5; display:grid; place-items:center; color:#1271b7; filter:drop-shadow(0 24px 40px rgb(18 113 183 / 36%)); transform-origin:50% 55%; }
+.rc-rpm-shield svg { display:block; width:100%; height:100%; }
+.rc-rpm-mate { position:absolute; z-index:3; transform-origin:50% 60%; }
+.rc-rpm-mate > img { display:block; width:100%; height:100%; border-radius:50%; object-fit:cover; background:#fff; box-shadow:0 0 0 5px #fff, 0 14px 28px rgb(15 39 64 / 22%); }
+.rc-rpm-mate > b { position:absolute; right:-10px; bottom:-8px; display:grid; place-items:center; width:38px; height:38px; border-radius:50%; background:#007a33; color:#fff; box-shadow:0 0 0 3.5px #eef2fb, 0 8px 16px rgb(0 122 51 / 30%); }
+.rc-rpm-mate > b svg { display:block; width:23px; height:23px; }
+
+/* ON THE BLUE BACKDROP (the user's rule of 2026-12-03: bare white UI, a drawn scene's white cards too, is never on the pale: the records' scene and the protection's
+   stand on the blue): what those two scenes drew for the pale is said here for the blue. The shield is white, its tick blue; a meter's name is white; the lines to the
+   shield and the plus are white; the white cards' shadows are the blue's; the rings round the small discs are white */
+.rc-stage.is-motion.is-on-blue :is(.rc-rpm-guard, .rc-rpm-shield) { color:#fff; --rpm-check:#1271b7; filter:drop-shadow(0 22px 38px rgb(6 32 56 / 40%)); }
+.rc-stage.is-motion.is-on-blue :is(.rc-rpm-rec, .rc-rpm-side, .rc-rpm-track) { box-shadow:0 18px 40px rgb(6 32 56 / 34%); }
+.rc-stage.is-motion.is-on-blue .rc-rpm-meter > b { color:#fff; }
+.rc-stage.is-motion.is-on-blue .rc-rpm-meter > u { box-shadow:0 0 0 4px #fff, 0 8px 16px rgb(6 32 56 / 30%); }
+.rc-stage.is-motion.is-on-blue .rc-rpm-link { background:#fff; }
+.rc-stage.is-motion.is-on-blue .rc-rpm-plus { background:#fff; color:#1271b7; box-shadow:0 10px 22px rgb(6 32 56 / 30%); }
+.rc-stage.is-motion.is-on-blue .rc-rpm-mate > b { box-shadow:0 0 0 3.5px #fff, 0 8px 16px rgb(6 32 56 / 30%); }
+.rc-stage.is-motion.is-on-blue :is(.rc-rpm-tag, .rc-rpm-claim) { box-shadow:0 14px 30px rgb(6 32 56 / 36%); }

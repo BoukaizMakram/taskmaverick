@@ -11,6 +11,21 @@
     "titles": {},
     "deleted": []
   },
+  "comments": {
+    "Workflow Automation · Remotion cut [v5]": {
+      "items": [
+        {
+          "id": "comment-1",
+          "x": 9,
+          "y": 73.3,
+          "at": 175.73,
+          "text": "stop at tasks",
+          "created": "2026-12-04T00:24:28.300Z"
+        }
+      ],
+      "updated": "2026-12-04T00:24:36.085Z"
+    }
+  },
   "variations": {
     "list": [
       {
@@ -27,10 +42,15 @@
         "id": "v4",
         "name": "Mobile (vertical)",
         "look": "remotion-mobile"
+      },
+      {
+        "id": "v5",
+        "name": "Motion look",
+        "look": "remotion-narrator-motion"
       }
     ],
-    "active": "v3",
-    "at": "2026-11-30T08:07:57.650Z"
+    "active": "v5",
+    "at": "2026-12-03T18:35:55.923Z"
   },
-  "rev": 3
+  "rev": 7
 }

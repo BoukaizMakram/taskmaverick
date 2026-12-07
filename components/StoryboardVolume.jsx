@@ -74,3 +74,28 @@ export function VolumeControl() {
       aria-label={shown > 0 ? 'Mute the sound' : 'Turn the sound on'} title={`Volume ${Math.round(shown * 100)}% · click: ${shown > 0 ? 'mute' : 'sound on'} · arrows: louder, quieter`}><Speaker level={shown}/></button>
   </div>;
 }
+
+// The same volume as one ROW of the video's menu (components/StoryboardVideoMenu.jsx; the user, 2026-12-02: "put all properties like volume caption whatever as expandable
+// menu"): the speaker (a click mutes and unmutes), a slider from left to right, the percentage. Arrows by 5 % with the keyboard in the slider
+export function VolumeRow() {
+  const {v, m} = useVolume(), shown = m ? 0 : v, track = useRef(null), drag = useRef(false);
+  const at = event => { const r = track.current.getBoundingClientRect(); return clamp01((event.clientX - r.left) / Math.max(1, r.width)); };
+  const press = event => { if (event.button !== 0) return; event.preventDefault(); event.stopPropagation(); event.currentTarget.setPointerCapture(event.pointerId); drag.current = true; setVolume({v: at(event), m: false}); };
+  const move = event => { if (drag.current) setVolume({v: at(event), m: false}); };
+  const release = () => { drag.current = false; };
+  const keys = event => {
+    const step = {ArrowUp: 0.05, ArrowRight: 0.05, ArrowDown: -0.05, ArrowLeft: -0.05, PageUp: 0.2, PageDown: -0.2}[event.key];
+    if (step == null && event.key !== 'Home' && event.key !== 'End') return;
+    event.preventDefault(); event.stopPropagation();
+    setVolume({v: event.key === 'Home' ? 0 : event.key === 'End' ? 1 : shown + step, m: false});
+  };
+  const flip = () => setVolume(shown > 0 ? {m: true} : {m: false, v: v > 0 ? v : 0.6});
+  return <div className="sb-pl-volrow">
+    <button type="button" className="sb-pl-volrow-btn" onMouseDown={e => e.preventDefault()} onClick={flip} aria-label={shown > 0 ? 'Mute the sound' : 'Turn the sound on'}><Speaker level={shown}/></button>
+    <div className="sb-pl-volrow-seek" role="slider" tabIndex={0} aria-label="Volume" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(shown * 100)}
+      onPointerDown={press} onPointerMove={move} onPointerUp={release} onPointerCancel={release} onKeyDown={keys}>
+      <div ref={track} className="sb-pl-volrow-track"><i className="sb-pl-volrow-fill" style={{transform: `scaleX(${shown.toFixed(3)})`}}/><i className="sb-pl-volrow-knob" style={{left: `${(shown * 100).toFixed(2)}%`}}/></div>
+    </div>
+    <span className="sb-pl-volrow-pct">{Math.round(shown * 100)}%</span>
+  </div>;
+}

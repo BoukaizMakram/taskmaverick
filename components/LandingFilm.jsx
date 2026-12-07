@@ -9,10 +9,18 @@
 // rendered, the films are still being retyped on the storyboard, and the Player
 // plays the film's own plan with the words as they are saved, so the page never
 // shows an old cut. To keep the page light NOTHING of a film is loaded with the
-// page: until Play is pressed the frame is a POSTER made of text, drawn in the
-// films' own look (their dark background, the blue label, the title in white
-// Montserrat with the yellow line under it). Play then loads the Player and that
-// one film (components/landingFilmLoaders.js) and starts it.
+// page: until Play is pressed the frame is a POSTER. Since 2026-12-07 it is the
+// video's THUMBNAIL (the user: "generate a thumbnail for each video using same
+// style of video and give somesort of conclusion/introduction with unique
+// illustration"): a picture in the films' motion look, an illustration drawn for
+// it alone (never a frame of the video: "u took a screen from the videos, I want
+// you to recreate them ... unique not just in video") beside the section's name
+// and the film's title (`thumbOf` in lib/chapters.js; made by
+// scripts/landing-thumbs.mjs), with a play pill at its bottom that says how
+// long the film is. A section with no thumbnail has the poster made of text
+// (the films' dark background, the blue label, the title in white Montserrat
+// with the yellow line under it). Play then loads the Player and that one film
+// (components/landingFilmLoaders.js) and starts it.
 //
 //   chapter  the page's chapter (lib/chapters.js): {film, group, title, heroTitle}
 //   film     what the server read for it (lib/landingFilmData.mjs): {layout,
@@ -31,7 +39,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { useT } from '@/lib/i18n/LanguageProvider';
-import { groupName } from '@/lib/chapters';
+import { groupName, thumbOf } from '@/lib/chapters';
 import { leaveFloor, takeFloor } from '@/lib/storyboardOnePlays.mjs';
 import { register, requestPlay, setPlaying } from '@/lib/landingPlayback';
 import { FILM_LOADERS, loadPlayer } from '@/components/landingFilmLoaders';
@@ -235,6 +243,8 @@ export default function LandingFilm({ chapter, film, next = null }) {
     );
   const source = film?.title?.length ? film.title.join('\n') : chapter.heroTitle || chapter.title || '';
   const lines = t(source).split('\n');
+  // the thumbnail: a picture with the section's name and the title in it (16:9; 9:16 on a phone held upright, the same media query as the frame's shape)
+  const thumb = thumbOf(chapter);
 
   if (loaded && plan) {
     const { Player, Film } = loaded;
@@ -289,8 +299,15 @@ export default function LandingFilm({ chapter, film, next = null }) {
   }
 
   return (
-    <div ref={root} className={`lf-film${state === 'loading' ? ' is-loading' : ''}`} onClick={start}>
+    <div ref={root} className={`lf-film${thumb ? ` has-thumb is-${thumb.tone}` : ''}${state === 'loading' ? ' is-loading' : ''}`} onClick={start}>
       <button type="button" className="lf-poster" aria-label={`${t('Play')}: ${t(chapter.title)}`} aria-busy={state === 'loading'}>
+        {thumb ? (
+          <picture className="lf-thumb">
+            <source media={PHONE} srcSet={thumb.tall} />
+            <img src={thumb.wide} alt={source.replace(/\n/g, ' ')} decoding="async" draggable={false} />
+          </picture>
+        ) : null}
+        {/* (with a thumbnail the words are in the picture: the label, the title and the yellow line are not shown, app/globals.css `.has-thumb`) */}
         <span className="lf-label">{label}</span>
         <span className="lf-title">
           {lines.map((line, i) => (

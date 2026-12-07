@@ -20,7 +20,7 @@ import {clock} from '@/lib/storyboardPlayer.mjs';
 
 const DEV = process.env.NODE_ENV !== 'production';
 
-export default function StoryboardTitlesPanel({board, cut, layout, edits, apply, seek}) {
+export default function StoryboardTitlesPanel({board, cut, layout, edits, apply, seek, voicing = null}) {
   const words = useMemo(() => cutWordsOf(edits, cut.id), [edits?.cuts, cut.id]); // eslint-disable-line react-hooks/exhaustive-deps
   const plan = useMemo(() => cut.make(words, {layout}), [cut, words, layout]);
   const anchors = useMemo(() => Object.fromEntries(addedOf(words).map(a => [a.id, a.after])), [words]); // (an added title's id -> the sentence it follows)
@@ -37,21 +37,24 @@ export default function StoryboardTitlesPanel({board, cut, layout, edits, apply,
   const voiced = lines.filter(readyOf).length;
 
   // ElevenLabs makes the audio that is missing, for the words as they will be (the server makes the cut from them)
-  const generate = useCallback(async nextWords => {
+  // (`id`: the title that was changed. Once its voice is MADE the video is put a little before it, so Play says the whole new line: `voicing`, 2026-12-02)
+  const generate = useCallback(async (nextWords, id = null) => {
     if (!DEV) return;
     const mine = ++run.current;
     setBusy(true); setError('');
+    voicing?.(id, 'start');
+    let ok = false;
     try {
       const res = await fetch('/api/storyboard/voice', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({board, layout, words: nextWords})});
       const out = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(out.error || `The voice could not be made (${res.status}).`);
       if (run.current === mine) {
         setMade(m => ({...m, ...Object.fromEntries((out.lines ?? []).filter(l => l.ready).map(l => [l.id, {hash: voiceHash(l.text, plan.voiceKey), duration: l.duration}]))}));
-        if (out.missing?.length) setError('No ElevenLabs key on this machine (ELEVENLABS_API_KEY in .env.local): the voice is not made.');
+        if (out.missing?.length) setError('No ElevenLabs key on this machine (ELEVENLABS_API_KEY in .env.local): the voice is not made.'); else ok = !!id && (out.made ?? []).includes(id);
       }
     } catch (e) { if (run.current === mine) setError(e.message); }
-    finally { if (run.current === mine) setBusy(false); }
-  }, [board, layout]);
+    finally { if (run.current === mine) { setBusy(false); voicing?.(id, ok ? 'done' : 'failed'); } }
+  }, [board, layout, voicing]);
 
   // the titles as the film plays them (an added one is said as the cut chains its sentences: by its second)
   const narrated = !!plan.narrated; // (a narrator's variation: `says` is what the narrator says for a title)
@@ -59,16 +62,16 @@ export default function StoryboardTitlesPanel({board, cut, layout, edits, apply,
     ...[...plan.captions].sort((a, b) => a.at - b.at).map(c => ({key: c.id, id: c.id, at: plan.realAt ? plan.realAt(c.white ?? c.at) : c.white ?? c.at, label: c.kickerLines?.join(' ') ?? c.kicker, text: c.lines.join('\n'), label0: c.kicker, after: anchors[c.id] ?? null, added: c.id in anchors, says: c.voice ?? ''}))];
   const lineOf = id => lines.find(l => l.id === id);
 
-  const change = fn => { apply(board, fn); generate(cutWordsOf(fn(edits), cut.id)); }; // kept in the board's file, then the voice
+  const change = (fn, id = null) => { apply(board, fn); generate(cutWordsOf(fn(edits), cut.id), id); }; // kept in the board's file, then the voice (`id`: the title it is about)
   // a text retyped
-  const retype = (key, text) => { const original = (plan.textOf(key)?.original ?? []).join('\n'); change(e => setCutText(e, cut.id, key, text, original)); };
+  const retype = (key, text) => { const original = (plan.textOf(key)?.original ?? []).join('\n'); change(e => setCutText(e, cut.id, key, text, original), key.endsWith(':kicker') ? null : key); };
   // what the narrator says for a title, retyped (kept on lines of at most 100 letters; the same as the script's line: the key goes and the script's is back)
-  const resay = (id, text) => { const key = `${id}:voice`, original = (plan.textOf(key)?.original ?? []).join(' '); change(e => setCutText(e, cut.id, key, wrapVoice(text), wrapVoice(original))); };
+  const resay = (id, text) => { const key = `${id}:voice`, original = (plan.textOf(key)?.original ?? []).join(' '); change(e => setCutText(e, cut.id, key, wrapVoice(text), wrapVoice(original)), id); };
   // a new title right after the row `index` (the last row: at the end)
   const addAfter = (index, {label, text}) => {
     if (!text.trim()) return;
     const k = newTitleId(), where = placeAfter(rows, index, k);
-    change(e => addTitle(e, cut.id, {label, text, ...where}, k));
+    change(e => addTitle(e, cut.id, {label, text, ...where}, k), `add:${k}`);
   };
   const remove = id => { const k = id.slice(4); change(e => removeTitle(e, cut.id, k)); };
 

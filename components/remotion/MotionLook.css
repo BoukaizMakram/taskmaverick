@@ -60,3 +60,10 @@
 .rc-stage.is-motion.is-on-blue :is(.rc-wm-line-label, .rc-wm-stack-day) { background:#fff; color:#1271b7; box-shadow:0 6px 16px rgb(6 32 56 / 22%); }
 /* the lines between the cards of the wall of lessons are the brand's blue, which is the backdrop there: lighter lines on the blue */
 .rc-stage.is-motion.is-on-blue .rc-wm-wall-line { background:rgb(255 255 255 / 34%); }
+/* BLUE BEHIND BARE WHITE UI (the user, 2026-12-03: "if UI shown in video is white, like a mission chip or mission details with no phone border, always show a blue background"):
+   the bare cards and opened missions of the three films stand on the blue now, and what the films draw beside them was drawn for the pale or for the films' dark. On the blue:
+   the purple arrows and lines are white (purple on the brand's blue is hardly seen); a section's own blue tab standing by itself (over a mission lifted out, over a ticket)
+   has a white ring, or it is the backdrop's own color; the board's name over a ticket is white (it is the ticket's pink) */
+.rc-stage.is-motion.is-on-blue :is(.rc-sp-arrow, .rc-sp-branch, .rc-wa-lines, .rc-wm-lines, .rc-wm-link, .rc-wm-stem, .rc-ct-lines) { stroke:#fff; }
+.rc-stage.is-motion.is-on-blue .rc-sp-tab .mi-reference.mi-interactive--tablet .mi-tablet-board .tbl-tab { box-shadow:0 0 0 2.5px rgb(255 255 255 / 94%); }
+.rc-stage.is-motion.is-on-blue .rc-sp-name.is-ticket { color:#fff; }

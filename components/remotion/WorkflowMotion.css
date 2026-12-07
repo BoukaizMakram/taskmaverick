@@ -1,0 +1,112 @@
+/* Workflow Automation in the motion look: the manager's reminders round his megaphone, Taskmaverick's dial, the day of three people (components/remotion/WorkflowMotion.jsx;
+   the user, 2026-12-03: "do next video", after Certification Tracking's Variation 5). .rc-wam-*, a prefix no other film has. In the stage's own px, placed by the clock:
+   nothing animates by itself. The pills are the pile's (MicroTrainingMotion.css, CertTrackingMotion.css): the same capsules, tones and shadows. */
+.rc-wam-scene { position:absolute; inset:0; font-family:var(--font-montserrat),system-ui,sans-serif; }
+
+/* 1 · a thing the manager keeps saying: a capsule at its own angle, an icon in a blue disc (a reminder: a bell on the product's yellow), its words. The capsule is
+   `.rc-wam-pill` (it grays: `--wam-gray`, 0 to 1); the red line through it is over it, not grayed */
+.rc-wam-nudge { position:absolute; }
+.rc-wam-pill { display:flex; align-items:center; gap:14px; height:74px; box-sizing:border-box; padding:0 28px 0 13px; border-radius:999px; font-size:30px; font-weight:700; line-height:1; letter-spacing:-.012em; white-space:nowrap;
+  box-shadow:0 16px 34px rgb(15 39 64 / 17%); filter:grayscale(var(--wam-gray, 0)) opacity(calc(1 - .32 * var(--wam-gray, 0))); }
+.rc-wam-pill.is-navy { background:#0f2740; color:#fff; }
+.rc-wam-pill.is-white { background:#fff; color:#0f2740; }
+.rc-wam-pill.is-soft { background:#d5e3f3; color:#0f2740; }
+.rc-wam-pill > em { flex:0 0 48px; display:grid; place-items:center; width:48px; height:48px; border-radius:50%; background:#1271b7; color:#fff; transform-origin:50% 18%; }
+.rc-wam-pill.is-bell > em { background:#ffec00; color:#0f2740; }
+.rc-wam-pill > em svg { display:block; width:28px; height:28px; }
+.rc-wam-strike { position:absolute; left:16px; right:16px; top:50%; height:5px; margin-top:-2.5px; border-radius:5px; background:#e0224e; transform-origin:0 50%; }
+
+/* the megaphone: a flat disc of the brand's blue (the backdrop it becomes: lib/remotion/motionCore.mjs `TONES.blue`), its waves going out of it; struck in red once there is
+   no need for it (the line has a ring of the disc's own blue round it, so it reads over the white megaphone) */
+.rc-wam-hub { position:absolute; z-index:2; display:grid; place-items:center; border-radius:50%; background:#1271b7; color:#fff; box-shadow:0 22px 50px rgb(18 113 183 / 32%); transform-origin:50% 50%; }
+.rc-wam-hub > span { display:grid; place-items:center; width:100%; height:100%; transform-origin:50% 50%; }
+.rc-wam-hub > span svg { display:block; width:60%; height:60%; }
+.rc-wam-slash { position:absolute; inset:0; width:100%; height:100%; overflow:visible; fill:none; stroke:#e0224e; stroke-width:7; stroke-linecap:round; paint-order:stroke; filter:drop-shadow(0 0 0 #1271b7) drop-shadow(0 0 3px #1271b7) drop-shadow(0 0 3px #1271b7); }
+.rc-wam-wave { position:absolute; box-sizing:border-box; border:3px solid rgb(18 113 183 / 45%); border-radius:50%; }
+
+/* 2 · the logo, the disc with the product's mark, the clock's dial round it (a ring, twelve marks, a hand), the missions round the dial */
+.rc-wam-logo { position:absolute; width:660px; height:90px; }
+.rc-wam-logo img { display:block; width:100%; height:100%; }
+.rc-wam-dial { position:absolute; left:0; top:0; width:1600px; height:900px; overflow:visible; fill:none; stroke:rgb(255 255 255 / 30%); stroke-width:3; stroke-linecap:round; }
+.rc-wam-dial path { stroke:rgb(255 255 255 / 50%); stroke-width:4; }
+.rc-wam-dial path.is-big { stroke:rgb(255 255 255 / 85%); stroke-width:6; }
+.rc-wam-dial path.is-hand { stroke:#ffec00; stroke-width:9; }
+.rc-wam-dial circle.is-tip { fill:#ffec00; stroke:none; }
+.rc-wam-disc { position:absolute; z-index:2; display:grid; place-items:center; border-radius:50%; background:#fff; box-shadow:0 26px 60px rgb(6 32 56 / 34%); }
+.rc-wam-disc img { display:block; width:56%; height:56%; }
+/* a mission it gives: a white capsule, the person's face (the product's avatars, an octagon), the mission, its hour; a bell on the product's yellow at its corner, then a
+   green check in its place */
+.rc-wam-task { position:absolute; z-index:3; display:flex; align-items:center; gap:13px; height:70px; box-sizing:border-box; padding:0 14px 0 10px; border-radius:999px; background:#fff; color:#0f2740; font-size:27px; font-weight:700; line-height:1;
+  letter-spacing:-.012em; white-space:nowrap; box-shadow:0 14px 34px rgb(6 32 56 / 30%); }
+.rc-wam-task > img { flex:0 0 52px; display:block; width:52px; height:52px; }
+.rc-wam-task > u { display:grid; place-items:center; height:42px; padding:0 14px; border-radius:999px; background:#0f2740; color:#fff; font-size:21px; font-weight:700; text-decoration:none; font-variant-numeric:tabular-nums; }
+.rc-wam-task > b { position:absolute; right:-10px; top:-14px; display:grid; place-items:center; width:38px; height:38px; border-radius:50%; box-shadow:0 0 0 3px #1271b7; transform-origin:50% 50%; }
+.rc-wam-task > b svg { display:block; width:22px; height:22px; }
+.rc-wam-task > b.is-bell { background:#ffec00; color:#0f2740; transform-origin:50% 20%; }
+.rc-wam-task > b.is-check { background:#007a33; color:#fff; }
+
+/* 3 · the day of three people, on the pale backdrop: a face and a name, a white track of the day, the tasks as navy and blue capsules, the idle time between them dashed in
+   red; the tasks that fit in once the gaps have closed are the product's yellow */
+.rc-wam-row { position:absolute; left:0; right:0; }
+.rc-wam-who { position:absolute; top:-10px; display:flex; flex-direction:column; align-items:center; gap:6px; }
+.rc-wam-who img { display:block; filter:drop-shadow(0 8px 16px rgb(15 39 64 / 22%)); }
+.rc-wam-who b { padding:4px 12px 5px; border-radius:999px; background:#0f2740; color:#fff; font-size:17px; font-weight:700; line-height:1; white-space:nowrap; }
+.rc-wam-track { position:absolute; top:0; border-radius:999px; background:#fff; box-shadow:0 18px 40px rgb(15 39 64 / 13%); }
+.rc-wam-track > i { position:absolute; top:13px; bottom:13px; margin-left:16px; display:flex; align-items:center; justify-content:center; border-radius:999px; transform-origin:50% 50%; }
+.rc-wam-do.is-t0 { background:#0f2740; }
+.rc-wam-do.is-t1 { background:#1271b7; }
+.rc-wam-do.is-t2 { background:#33506f; }
+.rc-wam-do.is-more { background:#ffec00; box-shadow:0 10px 22px rgb(255 213 0 / 40%); }
+.rc-wam-idle { box-sizing:border-box; border:2.5px dashed rgb(224 34 78 / 60%); background:rgb(224 34 78 / 7%); }
+.rc-wam-idle b { color:#e0224e; font-size:15px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+
+/* 4 · the team's scoreboard, at the right of the tablet on the blue: a white card, a trophy on the product's yellow over its top edge, a row a person (the place, the face,
+   the name, the points on the missions' own yellow badge: app/globals.css `.chip-points`). The first place, once won, is tinted yellow (`--wam-won`, 0 to 1) and its number
+   is a star. A mission's points fly to it as the same badge (`.rc-wam-gain`) */
+.rc-wam-score { position:absolute; z-index:2; box-sizing:border-box; border-radius:30px; background:#fff; box-shadow:0 26px 60px rgb(6 32 56 / 34%); transform-origin:0 50%; }
+.rc-wam-cup { position:absolute; left:50%; top:0; z-index:4; display:grid; place-items:center; width:84px; height:84px; border-radius:50%; background:radial-gradient(circle at 25% 85%, #ffd706, #ffbe16 90%); color:#0f2740;
+  box-shadow:0 0 0 6px #fff, 0 12px 26px rgb(6 32 56 / 26%); }
+.rc-wam-cup svg { display:block; width:50px; height:50px; }
+.rc-wam-rank { position:absolute; left:14px; right:14px; display:flex; align-items:center; gap:14px; box-sizing:border-box; padding:0 14px 0 12px; border-radius:20px; color:#0f2740; font-size:27px; font-weight:700; line-height:1; letter-spacing:-.012em;
+  white-space:nowrap; background:color-mix(in srgb, #fff3b0 calc(var(--wam-won, 0) * 100%), #f1f5fb); box-shadow:0 0 0 calc(var(--wam-won, 0) * 3px) #ffd706; transform-origin:50% 50%; }
+.rc-wam-rank > i { flex:0 0 36px; display:grid; place-items:center; width:36px; height:36px; border-radius:50%; background:#0f2740; color:#fff; font-size:19px; font-weight:700; font-style:normal; font-variant-numeric:tabular-nums; }
+.rc-wam-rank > i > em { display:grid; place-items:center; width:36px; height:36px; border-radius:50%; background:#ffd706; color:#0f2740; }
+.rc-wam-rank > i > em svg { display:block; width:24px; height:24px; }
+.rc-wam-rank > img { flex:0 0 50px; display:block; width:50px; height:50px; }
+.rc-wam-rank > span { flex:1 1 auto; }
+.rc-wam-rank > u, .rc-wam-gain { display:grid; place-items:center; box-sizing:border-box; border-radius:12px; background:radial-gradient(circle at 25% 85%, #ffd706, #ffbe16 90%); color:#000; font-weight:700; text-decoration:none;
+  font-variant-numeric:tabular-nums; }
+.rc-wam-rank > u { flex:0 0 auto; min-width:68px; height:44px; padding:0 12px; font-size:25px; transform-origin:50% 50%; }
+.rc-wam-gain { position:absolute; z-index:5; height:46px; padding:0 13px; font-family:var(--font-montserrat),system-ui,sans-serif; font-size:27px; line-height:1; box-shadow:0 10px 22px rgb(6 32 56 / 30%); }
+
+/* 5 · a process that builds itself, round the title on the blue: white lines drawn one after the other, yellow dots running along them once drawn; a mission is a white
+   capsule with Taskmaverick's mark and two bars for its words (nothing is written: the title is what is read); the condition is a diamond on the product's yellow; the
+   outcome taken gets the green check, the other one and its line are dimmed */
+.rc-wam-flow { position:absolute; left:0; top:0; width:1600px; height:900px; overflow:visible; fill:none; stroke:rgb(255 255 255 / 62%); stroke-width:4; stroke-linecap:round; stroke-linejoin:round; }
+.rc-wam-flow .is-off { stroke:rgb(255 255 255 / 30%); }
+.rc-wam-flow .is-dots { stroke:#ffec00; stroke-width:8; }
+.rc-wam-node { position:absolute; z-index:2; display:flex; align-items:center; gap:13px; box-sizing:border-box; padding:0 20px 0 14px; border-radius:999px; background:#fff; box-shadow:0 14px 32px rgb(6 32 56 / 30%); transform-origin:50% 50%; }
+.rc-wam-node > img { flex:0 0 36px; display:block; width:36px; height:36px; }
+.rc-wam-node > span { flex:1 1 auto; display:grid; gap:8px; }
+.rc-wam-node > span > i { display:block; height:9px; border-radius:9px; background:#0f2740; }
+.rc-wam-node > span > i + i { width:58%; background:rgb(15 39 64 / 30%); }
+.rc-wam-node > b, .rc-wam-lead > b { position:absolute; display:grid; place-items:center; width:38px; height:38px; border-radius:50%; background:#007a33; color:#fff; box-shadow:0 0 0 3px #1271b7; transform-origin:50% 50%; }
+.rc-wam-node > b { right:-10px; top:-14px; }
+.rc-wam-node > b svg, .rc-wam-lead > b svg { display:block; width:22px; height:22px; }
+.rc-wam-cond { position:absolute; z-index:2; display:grid; place-items:center; width:78px; height:78px; border-radius:16px; background:#ffec00; color:#0f2740; box-shadow:0 14px 32px rgb(6 32 56 / 30%); transform-origin:50% 50%; }
+.rc-wam-cond > em { display:grid; place-items:center; transform:rotate(-45deg); }
+.rc-wam-cond > em svg { display:block; width:40px; height:40px; }
+
+/* 6 · the team takes the lead, on the blue: scene 1's megaphone, white here, over the title (it grays, `--wam-gray`, and is struck in red); the team under the title, the product's
+   avatars, yellow arrows rising from each of them, a green check on each once they lead */
+.rc-wam-wave.is-light { border-color:rgb(255 255 255 / 55%); }
+.rc-wam-boss { position:absolute; z-index:2; display:grid; place-items:center; border-radius:50%; background:color-mix(in srgb, #c3d3e6 calc(var(--wam-gray, 0) * 100%), #fff);
+  color:color-mix(in srgb, #7c8ea3 calc(var(--wam-gray, 0) * 100%), #1271b7); box-shadow:0 18px 40px rgb(6 32 56 / 30%); transform-origin:50% 50%; }
+.rc-wam-boss > span { display:grid; place-items:center; width:100%; height:100%; transform-origin:50% 50%; }
+.rc-wam-boss > span svg { display:block; width:60%; height:60%; }
+.rc-wam-slash.is-light { filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 3px #fff); }
+.rc-wam-lead { position:absolute; width:0; height:0; }
+.rc-wam-lead > img { position:absolute; left:0; top:0; display:block; max-width:none; filter:drop-shadow(0 12px 22px rgb(6 32 56 / 36%)); transform-origin:50% 50%; }
+.rc-wam-lead > em { position:absolute; left:-23px; display:block; width:46px; height:27px; margin-top:-13px; color:#ffec00; }
+.rc-wam-lead > em svg { display:block; width:100%; height:100%; }
+.rc-wam-lead > b { left:22px; top:-58px; }

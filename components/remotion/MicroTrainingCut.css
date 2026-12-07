@@ -150,7 +150,9 @@
 .rc-wm-wall-grid { position:absolute; left:0; top:0; transform-origin:0 0; }
 .rc-wm-mini { position:absolute; box-sizing:border-box; display:flex; flex-direction:column; width:334px; height:129px; padding:14px 18px 12px; border-radius:16px; background:#fff; color:#111; box-shadow:0 6px 16px rgb(0 0 0 / 30%); font-family:var(--font-montserrat),sans-serif; transform-origin:50% 50%; }
 .rc-wm-mini-top { display:flex; align-items:center; gap:8px; font-size:15px; font-weight:600; }
-.rc-wm-mini-top i { width:18px; height:18px; border-radius:50%; background:conic-gradient(#ffb020, #ff4d6d, #7b3cf0, #1271b7, #22b07d, #ffb020); }
+/* (a mission's mark is TASKMAVERICK'S LOGO, /mission-logo.png, as on the product's own card: the user, 2026-12-03, of a rainbow circle I had drawn in its place: "do not use
+   this logo, use taskmaverick's logo") */
+.rc-wm-mini-top img { flex:none; width:18px; height:18px; display:block; object-fit:contain; }
 .rc-wm-mini-top u { display:grid; place-items:center; min-width:18px; height:18px; padding:0 3px; border-radius:4px; background:#ffd400; color:#111; font-size:11px; font-weight:700; text-decoration:none; }
 .rc-wm-mini-top em { margin-left:auto; padding:5px 10px; border-radius:999px; background:#007a33; color:#fff; font-size:15px; font-style:normal; font-weight:700; font-variant-numeric:tabular-nums; }
 .rc-wm-mini b { margin-top:10px; font-size:22px; font-weight:700; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -171,3 +173,24 @@
 /* the wall's grid (`Wall`, 2026-12-01): thick blue lines between the cards, the site's blue, round at their ends; in the grid's own px (a line, NOT a board under the cards) */
 .rc-wm-wall-lines { position:absolute; left:0; top:0; }
 .rc-wm-wall-line { position:absolute; display:block; border-radius:999px; background:#1271b7; }
+
+/* ---- 2026-12-02 (the CEO's review): a line-up as ONE COLUMN: a card's label at its left, the count at the column's right ---- */
+.rc-wm-line-label.is-left { transform:translate(-100%, -50%); white-space:nowrap; }
+.rc-wm-line-note.is-side { transform:translateY(-50%); display:grid; gap:10px; justify-items:start; text-align:left; white-space:nowrap; font-size:26px; }
+.rc-wm-line-note.is-side b { font-size:44px; line-height:1.05; }
+/* the test: a right answer raises nothing: "No Training Needed", a white pill level with it, its tick the site's green */
+.rc-wm-none { position:absolute; display:inline-flex; align-items:center; gap:12px; padding:14px 24px 14px 18px; border-radius:999px; background:#fff; color:#111; font:600 22px/1 var(--font-montserrat),sans-serif; white-space:nowrap; box-shadow:0 10px 28px rgb(17 30 60 / 18%); transform-origin:0 50%; }
+.rc-wm-none::before { content:""; width:26px; height:26px; border-radius:50%; background:#007A33 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 16px no-repeat; flex:none; }
+/* the Knowledge Base's item about the company: a picture where a training has its video */
+.rc-wm-kbpic { display:block; width:100%; height:100%; object-fit:cover; }
+/* the audit: the small line from the one lesson down to everyone who gets it (the CEO, 2026-12-03) */
+.rc-wm-stem { position:absolute; left:0; top:0; overflow:visible; pointer-events:none; }
+/* the History board popped over the report (the CEO, 2026-12-03: "on top of it, with a shadow"): a window of its own over the page (.iq2-report is z 4), the report a little
+   dimmed under it; the mobile film's is the board's own card, in a box the size of the stage so that its places hold */
+.rc-wm-histshade { position:absolute; left:0; top:0; width:1600px; height:744px; z-index:6; background:rgb(12 24 44 / 18%); pointer-events:none; }
+.iq2-report.rc-wm-hist { z-index:7; border:1px solid #cfd6dc; border-radius:14px; box-shadow:0 46px 100px rgb(10 20 40 / 40%), 0 10px 26px rgb(10 20 40 / 24%); will-change:transform,opacity; }
+.rc-wm-histpage { position:absolute; left:0; top:0; background:#fff; }
+.rc-wm-histm { position:absolute; inset:0; z-index:7; transform-origin:800px 520px; }
+/* (its top bar in 1240 px: the page's own has 1600, and its menu, centered, was cut at both ends: "ıs People ... Ov", seen on the frames) */
+.rc-wm-hist .ow-topbar { gap:14px; padding:0 16px; }
+.rc-wm-hist.iq2-report .iq-ow .ow-topbar nav { gap:11px; }

@@ -34,6 +34,10 @@ import MicroTrainingCut from './MicroTrainingCut';
 import CertTrackingCut from './CertTrackingCut';
 import WorkflowCut from './WorkflowCut';
 import AuditingWebCut from './AuditingWebCut';
+import RiskWebCut from './RiskWebCut';
+import BreakWebCut from './BreakWebCut';
+import MonitoringWebCut from './MonitoringWebCut';
+import KnowledgeWebCut from './KnowledgeWebCut';
 
 function IncreasedEfficiency(props) {
   return props.layout === 'storyboard' || props.layout === 'straight' || props.layout === 'flow' || props.layout === 'soft' || props.layout === 'narrator' || props.layout === 'story' ? <EfficiencyRedo {...props}/> : <EfficiencyCut {...props}/>;
@@ -47,4 +51,4 @@ export const CUT_COMPONENTS = {'increased-efficiency-v3': IncreasedEfficiency, '
   'risk-liability-v2': RiskCut, 'meal-rest-breaks-v2': BreaksCut, 'prediction-ai-v2': PredictionCut,
   'standardizing-enterprise-v2': StandardizingCut, 'powering-franchising-v2': FranchisingCut, 'innovating-consulting-v2': ConsultingCut, 'content-adaptation-v2': AdaptationCut,
   'taskmaverick-intro': IntroCut,
-  'website-micro-training': MicroTrainingCut, 'website-certification': CertTrackingCut, 'website-workflow': WorkflowCut, 'website-auditing': AuditingWebCut}; // (the website's new videos, the page Website videos: Micro-Training, 2026-11-25) // (the introduction to Taskmaverick, the landing page's first video: 2026-11-23; lib/remotion/cuts.mjs `INTRO_BOARD`) // (the rest of Training, 2026-11-23) // (the Training films, 2026-11-17) // (the section films of 2026-11-16: Requesting Support to Reporting & AI) // (Live Oversight's: the user, 2026-11-11; Dynamic Auditing's and Precision Planning's: 2026-11-12)
+  'website-micro-training': MicroTrainingCut, 'website-certification': CertTrackingCut, 'website-workflow': WorkflowCut, 'website-auditing': AuditingWebCut, 'website-risk': RiskWebCut, 'website-break': BreakWebCut, 'website-monitoring': MonitoringWebCut, 'website-knowledge': KnowledgeWebCut}; // (the website's new videos, the page Website videos: Micro-Training, 2026-11-25) // (the introduction to Taskmaverick, the landing page's first video: 2026-11-23; lib/remotion/cuts.mjs `INTRO_BOARD`) // (the rest of Training, 2026-11-23) // (the Training films, 2026-11-17) // (the section films of 2026-11-16: Requesting Support to Reporting & AI) // (Live Oversight's: the user, 2026-11-11; Dynamic Auditing's and Precision Planning's: 2026-11-12)

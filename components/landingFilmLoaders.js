@@ -16,6 +16,10 @@ export const FILM_LOADERS = {
   'website-certification': film(() => import('./remotion/CertTrackingCut'), () => import('@/lib/remotion/certTrackingCut.mjs'), 'makeCertTrackingCut'),
   'website-workflow': film(() => import('./remotion/WorkflowCut'), () => import('@/lib/remotion/workflowCut.mjs'), 'makeWorkflowCut'),
   'website-auditing': film(() => import('./remotion/AuditingWebCut'), () => import('@/lib/remotion/auditingWebCut.mjs'), 'makeAuditingWebCut'),
+  'website-risk': film(() => import('./remotion/RiskWebCut'), () => import('@/lib/remotion/riskWebCut.mjs'), 'makeRiskWebCut'),
+  'website-break': film(() => import('./remotion/BreakWebCut'), () => import('@/lib/remotion/breakWebCut.mjs'), 'makeBreakWebCut'),
+  'website-monitoring': film(() => import('./remotion/MonitoringWebCut'), () => import('@/lib/remotion/monitoringWebCut.mjs'), 'makeMonitoringWebCut'),
+  'website-knowledge': film(() => import('./remotion/KnowledgeWebCut'), () => import('@/lib/remotion/knowledgeWebCut.mjs'), 'makeKnowledgeWebCut'),
   // Training
   'automated-coaching-v2': film(() => import('./remotion/CoachingCut'), () => import('@/lib/remotion/coachingCut.mjs'), 'makeCoachingCut'),
   'reactive-training-v2': film(() => import('./remotion/ReactiveCut'), () => import('@/lib/remotion/reactiveCut.mjs'), 'makeReactiveCut'),

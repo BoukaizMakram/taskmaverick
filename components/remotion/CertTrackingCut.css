@@ -5,14 +5,27 @@
 .rc-ct-cam { position:absolute; inset:0; }
 /* A LAYER OVER THE PAGE: the page is a `.iq2-report`, z-index 4 in the art, and a phone is z-index 3 (`.rc-sp-device`): a z-index here makes the layer one stack of its own, above
    the page (Automated Certification's `.rc-ce-over`, the same reason) */
+/* the page's own outlines (a mark `on: 'page'`: CutParts `Marks`): over the page (4), under what stands over it (6), so a row's outline goes UNDER the mission at the page's
+   right and not across it (the user, 2026-12-03) */
+.rc-ct-pagemarks { z-index:5; pointer-events:none; }
+/* (2026-12-03: the phone is in the MIDDLE of the picture: a row's outline passes under it and goes on at its other side, and stops where the page's details panel covers the
+   row, 1266 px: it went on across the panel) */
+.rc-ct-pageclip { position:absolute; left:0; top:0; width:1266px; height:744px; overflow:hidden; }
 .rc-ct-over { z-index:6; }
 .rc-ct-over .rc-sp-device { filter:drop-shadow(0 18px 30px rgb(0 0 0 / 38%)); }
 /* the page a little darker under the phone at its right (from the table's last columns on: what is outlined stays as it is) */
-.rc-ct-shade { position:absolute; left:1150px; top:0; width:450px; height:744px; background:linear-gradient(90deg, rgb(13 22 32 / 0%), rgb(13 22 32 / 40%) 28%); pointer-events:none; }
+/* (2026-12-03: what stands over the page is in the MIDDLE of the picture: the page is darker behind it and lighter towards its two sides, where a row's outline is seen) */
+.rc-ct-shade { position:absolute; left:0; top:0; width:1600px; height:744px; background:linear-gradient(90deg, rgb(13 22 32 / 16%), rgb(13 22 32 / 44%) 36%, rgb(13 22 32 / 44%) 64%, rgb(13 22 32 / 16%)); pointer-events:none; }
 /* a mission card on his board: it pops from its top; its timer's pill pops by the clock as it changes color (--rc-pop); seen pressed */
 .rc-ct-post { transform-origin:50% 0; }
 .rc-ct-post .chip-pill { transform:scale(var(--rc-pop, 1)); transform-origin:50% 50%; }
 .rc-ct-post.is-pressed .chip { transform:scale(.97); }
+/* a lesson that is completed: the film's check on its card (the seal's of the first scene: a green disc, a white check; the user, 2026-12-06), at the card's right, in the
+   room between its timer's pill and its date (41 px down the card: clear of both on an Open card, 104 px tall, and at the same place on a Closed one, which is taller); a ring
+   beats out of it once (by the clock). Looked at as stills, 2026-12-06 */
+.rc-ct-done { position:absolute; right:14px; top:41px; z-index:3; display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:#007a33; color:#fff; box-shadow:0 0 0 2.5px #fff, 0 2px 6px rgb(0 0 0 / 22%); transform-origin:50% 50%; pointer-events:none; }
+.rc-ct-done svg { display:block; width:20px; height:20px; overflow:visible; }
+.rc-ct-done > i { position:absolute; inset:-2.5px; box-sizing:border-box; border:2.5px solid #007a33; border-radius:50%; transform-origin:50% 50%; }
 
 /* ---- 2 · THE DRAWN CLIPBOARD (CertTrackingCut.jsx `SheetArt`): not the product, a manager's list by hand. A board with a metal clip, a sheet on it, its rows; the ticks, the
    red ring, the pen and the strike are drawn by the clock ---- */
@@ -47,3 +60,7 @@
 /* what is outlined that is not drawn: the three certificates as one, the mobile card's three lessons as one */
 .rc-ct-box { position:absolute; display:block; pointer-events:none; }
 .rc-ct-mblock { position:absolute; left:8px; right:8px; display:block; pointer-events:none; }
+/* 7 · THE CERTIFICATE HE IS ISSUED (2026-12-03): the product's card popping about its middle over the page, which is a little darker under it from under the certificate's own
+   row down (that row and its Status, outlined, stay as they are) */
+.rc-ct-issued { z-index:3; transform-origin:50% 50%; filter:drop-shadow(0 26px 44px rgb(0 0 0 / 45%)); }
+.rc-ct-dim { position:absolute; left:0; top:200px; width:1226px; height:544px; background:linear-gradient(180deg, rgb(13 22 32 / 0%), rgb(13 22 32 / 36%) 80px); pointer-events:none; }

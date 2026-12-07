@@ -70,7 +70,7 @@ const Tree = ({pipes = [], elbow = null, stem = null}) => <>
 // `sec-pl-hours` (a mission's: the name the film's outline of a schedule looks for)
 function Hours({counts = null, hours, fade, pop, className = ''}) {
   return <div className={`mplan-hours ${className}`} style={{gridTemplateColumns: `repeat(${hours.length}, 1fr)`}}>
-    {hours.map(h => <span key={h}><em style={fade < 1 ? {opacity: fade} : undefined}>{!counts ? null : counts[h] ? <b style={pop}>{counts[h]}</b> : <small>0</small>}</em></span>)}
+    {hours.map(h => <span key={h} data-hour={h}><em style={fade < 1 ? {opacity: fade} : undefined}>{!counts ? null : counts[h] ? <b style={pop}>{counts[h]}</b> : <small>0</small>}</em></span>)}
   </div>;
 }
 
@@ -114,7 +114,7 @@ export function PlanningCard({state, t = 0, age = Infinity, shows, data = DEFAUL
       <header className="mcb-top"><Img src="/mission-logo.png" alt=""/><b>{title}</b></header>
       <div className="mplan-head">
         <div className="mplan-name is-head" style={name}><b>Name</b><i aria-hidden="true">⋮</i></div>
-        <div className="mplan-hours is-head" style={grid}>{hours.map(h => { const [hour, half] = hourLabel(h); return <span key={h}><em style={seen}>{hour}<small>{half}</small></em></span>; })}</div>
+        <div className="mplan-hours is-head" data-iq-target="hours-head" style={grid}>{hours.map(h => { const [hour, half] = hourLabel(h); return <span key={h} data-hour={h}><em style={seen}>{hour}<small>{half}</small></em></span>; })}</div>
       </div>
       {/* the list: its window (`.sec-scroll`: what the film's outlines are cut to) shows `rows` rows and is never scrolled */}
       <div className="sec-scroll mplan-rows" style={{maxHeight: C.rows * (C.row + 1)}}>

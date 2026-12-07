@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "frames": {},
+  "copies": {},
+  "rows": {},
+  "library": {},
+  "deleted": [],
+  "trash": [],
+  "lines": {
+    "added": {},
+    "titles": {},
+    "deleted": []
+  },
+  "variations": {
+    "list": [
+      {
+        "id": "v2",
+        "name": "Variation 2 · Remotion cut",
+        "look": "remotion"
+      },
+      {
+        "id": "v3",
+        "name": "Variation 3 · Narrator",
+        "look": "remotion-narrator"
+      },
+      {
+        "id": "v4",
+        "name": "Mobile (vertical)",
+        "look": "remotion-mobile"
+      },
+      {
+        "id": "v5",
+        "name": "Motion look",
+        "look": "remotion-narrator-motion"
+      }
+    ],
+    "active": "v5",
+    "at": "2026-12-05T19:44:25.699Z"
+  },
+  "rev": 4
+}

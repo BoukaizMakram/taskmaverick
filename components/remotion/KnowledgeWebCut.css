@@ -1,0 +1,39 @@
+/* KNOWLEDGE CONTINUITY, the website's film (components/remotion/KnowledgeWebCut.jsx): what is this film's own. The stage, the words, the titles, the outlines and the cursor
+   are every cut's (CutParts.css); the cards, the phones and the arrows the section films' (SectionParts.css); the Library, its side panel and the builder Standardizing's
+   (components/sections/standardizing-enterprise.css, web.css, StandardizingCut.css); the Marketplace Franchising's (powering-franchising.css); the tablet and its Knowledge
+   Base Training Innovation's (MotionBoard.css, QualityCut.css). Everything is set by the clock, nothing here animates by itself. */
+
+/* the purple lines of a mission's copies */
+.rc-kc-lines { position:absolute; left:0; top:0; width:1600px; height:900px; overflow:visible; }
+.rc-stage.is-motion.is-on-blue .rc-kc-lines { stroke:#fff; } /* (the motion look's blue: white, as every flow's arrow there: MotionLook.css) */
+
+/* who a copy is for: faces, a name, what it is (Standardizing's block at a card's right; over the card in the vertical film) */
+.rc-kc-faces { display:flex; align-items:center; }
+.rc-kc-faces.is-island { position:absolute; z-index:12; pointer-events:none; }
+.rc-kc-face { display:block; flex:none; object-fit:contain; filter:drop-shadow(0 6px 14px rgb(0 0 0 / 45%)); }
+.rc-kc-who { position:absolute; z-index:12; display:flex; flex-direction:column; align-items:center; gap:6px; transform:translateY(-50%); font-family:var(--font-montserrat),sans-serif; pointer-events:none; }
+.rc-kc-who b { padding:2px 10px; border-radius:14px; background:#fff; color:#111; font-size:14px; font-weight:600; line-height:1.4; white-space:nowrap; box-shadow:0 4px 12px rgb(0 0 0 / 18%); }
+.rc-kc-who small { color:#cfe4f5; font-size:12px; font-weight:600; white-space:nowrap; }
+.rc-kc-who.is-over { flex-direction:row; gap:10px; transform:none; }
+.rc-kc-who.is-over b { padding:4px 14px; font-size:20px; }
+/* a client's place and name (Franchising's head), centered over its card; in one line at the card's left in the vertical film */
+.rc-kc-place { position:absolute; z-index:10; transform:translateX(-50%); font-family:var(--font-montserrat),sans-serif; pointer-events:none; }
+.rc-kc-place.is-line { transform-origin:0 0; }
+.rc-kc-place.is-line .sec-se-who { flex-direction:row; align-items:baseline; gap:9px; }
+
+/* the phones over the page: over the web page (z 4), the page dimmed under them */
+.rc-kc-over { z-index:6; }
+.rc-kc-shade { position:absolute; left:0; top:0; background:rgb(8 12 16 / 42%); }
+.rc-kc-posted { transform-origin:50% 0; }
+
+/* 4 · what was learned: a source (a white pill, its icon on the brand's blue), and a Media mission's lesson on its card's corner */
+.rc-kc-src { position:absolute; z-index:3; display:flex; align-items:center; gap:14px; box-sizing:border-box; padding:0 22px 0 12px; border-radius:999px; background:#fff; color:#0f2740;
+  font:700 22px/1 var(--font-montserrat),system-ui,sans-serif; letter-spacing:-.01em; white-space:nowrap; box-shadow:0 14px 30px rgb(6 24 44 / 30%); transform-origin:50% 50%; }
+.rc-kc-src > em { flex:0 0 52px; display:grid; place-items:center; width:52px; height:52px; border-radius:50%; background:#1271b7; color:#fff; }
+.rc-kc-src > em svg { display:block; width:30px; height:30px; }
+.rc-kc-lesson { position:absolute; z-index:12; display:flex; align-items:center; gap:7px; height:30px; box-sizing:border-box; padding:0 12px 0 9px; border-radius:999px; background:#8b5cf6; color:#fff;
+  font:700 14px/1 var(--font-montserrat),system-ui,sans-serif; white-space:nowrap; box-shadow:0 6px 14px rgb(60 30 140 / 35%); transform-origin:0 100%; }
+.rc-kc-lesson svg { display:block; width:18px; height:18px; }
+
+/* the Knowledge Base's opened item: a photograph that fills its viewer */
+.rc-kc-kbpic { display:block; width:100%; height:100%; object-fit:cover; }

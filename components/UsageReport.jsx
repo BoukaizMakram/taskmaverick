@@ -16,8 +16,8 @@ const QUESTIONS={restroom:'Take photos of the cleaned restroom.',fire:'Take phot
 const webDate=d=>{const [date,...time]=d.split(' ');const [m,day,y]=date.split('-');return `${m}/${day}/20${y}, ${time.join(' ')}`;};
 
 const path={back:'M19 12H5M11 6l-6 6 6 6',chev:'m6 9 6 6 6-6',right:'m9 6 6 6-6 6',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M20 20l-4-4',tree:'M6 3v6M6 9h6M12 9v6M6 15h12M18 15v6',collapse:'M4 4v16M20 7l-5 5 5 5',view:'M4 5h16v14H4zM4 9h16',group:'M8 6h12M8 12h12M8 18h12M4 6h.5M4 12h.5M4 18h.5',expand:'M6 3v6M6 9h6M12 9v6M6 15h12M18 15v6',summary:'M3 16l5-7 4 5 3-4 6 8',gear:'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2',cloud:'M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8M12 12v7M9 16l3 3 3-3',mail:'M3 6h18v12H3zM3 7l9 6 9-6',sync:'M20 11a8 8 0 0 0-14.5-4M4 13a8 8 0 0 0 14.5 4M5 3v4h4M19 21v-4h-4',bell:'M18 8a6 6 0 0 0-12 0v7l-2 3h16l-2-3zM10 21h4',arrow:'M7 17 17 7M9 7h8v8',filter:'M4 5h16l-6 7v6l-4 2v-8z',dots:'M12 5h.01M12 12h.01M12 19h.01',chart:'M4 20V10M10 20V4M16 20v-8M22 20H2',video:'M3 6h13v12H3zM16 10l5-3v10l-5-3',image:'M3 5h18v14H3zM8 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4M21 16l-6-6-9 9',person:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21a8 8 0 0 1 16 0',team:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M2 20a7 7 0 0 1 14 0M16 4.5a3.5 3.5 0 0 1 0 6.5M18 13.5a7 7 0 0 1 4 6.5'};
-const Icon=({name,className='iq-ur-ic'})=><svg className={className} viewBox="0 0 24 24" aria-hidden="true"><path d={path[name]} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg>;
-const Toggle=()=><span className="iq-ur-toggle" aria-hidden="true"><Icon name="chev"/></span>;
+export const Icon=({name,className='iq-ur-ic'})=><svg className={className} viewBox="0 0 24 24" aria-hidden="true"><path d={path[name]} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg>;
+export const Toggle=({closed=false})=><span className={`iq-ur-toggle${closed?' is-closed':''}`} aria-hidden="true"><Icon name={closed?'right':'chev'}/></span>; // (`closed`: a row that is not opened: the film's own rows, Auditing Effectively's)
 const Stat=({label,value,total,pct,dot,active})=><div className={`iq-ur-stat${active?' is-active':''}`}><span>{label}<Icon name="arrow"/></span><b>{value}<small> / {total}</small><em>{pct}<i className={`is-${dot}`}/></em></b></div>;
 
 function Sidebar(){
@@ -40,7 +40,7 @@ function Sidebar(){
 // Grouped report rows: group rows (unit / mission / person / checkpoint), then
 // one row per response with its media row, opened by Gallery View.
 const VIDEO_POSTER='/demo-quality/damaged-hinge.png';
-function Media({row,rows}){
+export function Media({row,rows}){
  const video=row.media.kind==='video';
  return <div className="iq-ur-gallery-row" style={{gridTemplateRows:`${rows}fr`}}><div><div className="iq-ur-images" style={{paddingLeft:row.indent}} data-ur-anchor={row.anchor?'':undefined}><small>{video?'Video':'Images'}</small><div>{video?<span className="iq-ur-video" role="img" aria-label="Recorded video" style={{backgroundImage:`url('${VIDEO_POSTER}')`}}><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z" fill="currentColor"/></svg></i></span>:<span role="img" aria-label={row.media.alt||row.checkpoint} style={{backgroundImage:`url('${proofSrc(row.media.name)}')`}}/>}</div></div></div></div>;
 }
@@ -64,7 +64,7 @@ export function GroupMenu({open,value,options,target='group-'}){
  </div>;
 }
 
-export default function UsageReport({web,range='09/21/2026 – 09/27/2026',groupBy='Person',menu=0,options=[],dip=0,children}){
+export default function UsageReport({web,range='09/21/2026 – 09/27/2026',groupBy='Person',menu=0,options=[],dip=0,picker=null,children}){ // (`picker`: what opens under the dates, the product's calendar: a film's own, Auditing Effectively's)
  const body=useRef(null),[max,setMax]=useState(0);
  // Scroll range: to the anchored row's bottom if one is marked, else to the
  // end of the table body; measured once laid out.
@@ -79,7 +79,7 @@ export default function UsageReport({web,range='09/21/2026 – 09/27/2026',group
   <header className="iq-ur-topbar"><img src="/logo.svg" alt="taskmaverick"/><nav>{NAV.map(n=><span key={n} className={n==='Reports'?'is-active':undefined}>{n}</span>)}</nav><div><Icon name="bell"/><Icon name="gear"/><span className="iq-ur-avatar">JM</span></div></header>
   <div className="iq-ur-page"><Sidebar/>
    <main className="iq-ur-main">
-    <div className="iq-ur-head"><b>Usage Report</b><span className="iq-ur-link">Show Details</span><span className="iq-ur-range" data-iq-target="date-range">{range}<Icon name="chev"/></span><span className="iq-ur-btn">Update Default View</span><span className="iq-ur-btn is-primary">Save To My View</span></div>
+    <div className="iq-ur-head"><b>Usage Report</b><span className="iq-ur-link">Show Details</span><span className="iq-ur-range" data-iq-target="date-range">{range}<Icon name="chev"/>{picker}</span><span className="iq-ur-btn">Update Default View</span><span className="iq-ur-btn is-primary">Save To My View</span></div>
     <div className="iq-ur-tools"><span><Icon name="view" className="iq-ur-ic is-blue"/>My View:Default</span><span className={`iq-ur-group${menu>0?' is-open':''}`} data-iq-target="group-by"><Icon name="group"/>Group by: {groupBy}{menu>0&&<GroupMenu open={menu} value={groupBy} options={options}/>}</span><span><Icon name="expand"/>Expand/Collapse</span><span><Icon name="summary"/>Report Summary</span>
      <span className="iq-ur-gallery" data-iq-target="gallery-view"><i className={`iq-ur-checkbox${web.gallery?' is-checked':''}`}>{web.gallery&&<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>}</i>Gallery View</span>
      <span className="iq-ur-icons"><Icon name="gear"/><Icon name="cloud"/><Icon name="mail"/><Icon name="sync"/></span></div>

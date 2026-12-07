@@ -13,7 +13,8 @@ import path from 'node:path';
 import {mp3Duration} from './mp3-duration.mjs';
 import {FLOW_CUT_ID, NARRATOR_CUT_ID, SOFT_CUT_ID, STORY_CUT_ID, makeRedoCut, REDO_CUT_ID, STRAIGHT_CUT_ID, STRAIGHT_LAYOUT} from '../lib/remotion/efficiencyRedo.mjs';
 import {cutWordsOf} from '../lib/remotion/cutWords.mjs';
-import {VOICE_ID, VOICE_MODEL, VOICE_SETTINGS, voiceFile, voiceHash, voiceLinesOf} from '../lib/remotion/efficiencyVoice.mjs';
+import {voiceFile, voiceFor, voiceHash, voiceLinesOf} from '../lib/remotion/efficiencyVoice.mjs';
+const SAYS = voiceFor(null); // (the films' voice: lib/remotion/filmVoices.mjs `FILMS_VOICE`)
 import {VOICE_AUDIO} from '../lib/remotion/efficiencyVoiceAudio.mjs';
 
 const ROOT = process.cwd();
@@ -54,10 +55,10 @@ for (const line of lines) {
   let duration = was?.duration;
   if (ok) console.log(`skip  ${line.id}`);
   else {
-    const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${VOICE_ID}`, {
+    const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${SAYS.id}`, {
       method: 'POST',
       headers: {'xi-api-key': key, 'content-type': 'application/json', accept: 'audio/mpeg'},
-      body: JSON.stringify({text: line.text, model_id: VOICE_MODEL, voice_settings: VOICE_SETTINGS}),
+      body: JSON.stringify({text: line.text, model_id: SAYS.model, voice_settings: SAYS.settings}),
     });
     if (!res.ok) { console.error(`FAIL  ${line.id}: ${res.status} ${await res.text()}`); process.exit(1); }
     const buf = Buffer.from(await res.arrayBuffer());

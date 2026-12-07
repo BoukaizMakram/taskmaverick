@@ -5,6 +5,7 @@
 //   node scripts/generate-voice.mjs --layout plain     # the film as it is told without the narrator (the title and the sentences read), whatever variation plays
 //   node scripts/generate-voice.mjs --layout narrator  # the narrator's variation of every board that has one (any voiced layout: not the one that plays)
 //   node scripts/generate-voice.mjs --force            # all the lines again
+//   node scripts/generate-voice.mjs --video <board> --line conclusion[,brief]   # these lines again, their text unchanged (a word the voice said wrong: efficiencyVoice `SAY_AS`)
 //   node scripts/generate-voice.mjs --dry              # list what is said, when, and what is made already; call nothing, write nothing
 //
 // The lines are the cut's own (lib/remotion/efficiencyVoice.mjs `voiceLinesOf`: the title, each sentence, the titles added on the All videos page), with the words as retyped there
@@ -26,6 +27,7 @@ import {loadVoiceKey, makeVoice} from '../lib/remotion/cutVoiceMake.mjs';
 const ROOT = process.cwd();
 const args = process.argv.slice(2), FORCE = args.includes('--force'), DRY = args.includes('--dry');
 const only = args.includes('--video') ? args[args.indexOf('--video') + 1] : null;
+const AGAIN = args.includes('--line') ? String(args[args.indexOf('--line') + 1] ?? '').split(',').map(x => x.trim()).filter(Boolean) : null;
 const asked = args.includes('--layout') ? args[args.indexOf('--layout') + 1] : null; // (a layout by name; none: the one each board plays)
 if (only && !CUTS[only]) { console.error(`No Remotion cut for "${only}". Boards: ${Object.keys(CUTS).join(', ')}`); process.exit(1); }
 
@@ -49,7 +51,7 @@ for (const board of only ? [only] : Object.keys(CUTS)) {
     });
     continue;
   }
-  const out = await makeVoice({root: ROOT, layout, cut: plan, force: FORCE, log: text => console.log(`  ${text}`)});
+  const out = await makeVoice({root: ROOT, layout, cut: plan, force: FORCE, again: AGAIN, log: text => console.log(`  ${text}`)});
   sent += out.sent; made += out.made.length;
   if (out.missing.length) console.log(`  no audio for: ${out.missing.join(', ')}`);
 }

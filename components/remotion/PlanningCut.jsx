@@ -51,10 +51,11 @@ function RowPop({open}) {
     for (const [key, p] of [['teams-block', open.unit], ['missions-ops', open.ops], ['missions-kitchen', open.kitchen]]) {
       const box = root.querySelector(`[data-iq-target="${key}"]`);
       if (!box) continue;
-      [...box.children].forEach((block, i) => {
-        const row = block.querySelector(':scope > .sec-pl-row');
-        if (!row) return;
-        const q = clamp((p - 0.04 - i * 0.12) / 0.5), pop = clamp((p - 0.2 - i * 0.12) / 0.4);
+      // (EVERY row is there, solid, once its group is open: the rows came in 0.12 of the way apart whatever their number, so a sixth row stayed at 72 % for good, seen by the
+      // user on Workflow Automation's six teams, 2026-12-03: "sometimes some section are fade out, they should look 100% solid when expanded!")
+      const rows = [...box.children].map(block => block.querySelector(':scope > .sec-pl-row')).filter(Boolean), gap = Math.min(0.12, 0.4 / Math.max(1, rows.length - 1));
+      rows.forEach((row, i) => {
+        const q = clamp((p - 0.04 - i * gap) / 0.5), pop = clamp((p - 0.2 - i * gap) / 0.4);
         row.style.opacity = q < 1 ? OUT(q).toFixed(3) : '';
         row.style.transform = q < 1 ? `translateY(${((1 - OUT(q)) * 12).toFixed(2)}px)` : '';
         row.querySelectorAll('.sec-pl-hours > i > b').forEach(b => { b.style.display = 'inline-block'; b.style.transform = pop < 1 ? `scale(${mix(0.4, 1, POP(pop)).toFixed(4)})` : ''; });

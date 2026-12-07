@@ -84,7 +84,7 @@ function Mission({index, id, m, open, lastTeam, last, noBox = false}) { // (`noB
     <div className="sec-pl-row is-mission" data-iq-target={`mission-${id}`}>
       <span className="sec-pl-name"><Lines pipes={pipes} elbow={[X2, END3]}/><em>{index}.</em><span className="sec-pl-title">{m.name}</span><Kebab/></span>
       <span className="sec-pl-pos"><i className="sec-pl-tag">{m.position}</i></span>
-      <span className="sec-pl-hours">{cells(m.hours).map((n, h) => <i key={h} data-iq-target={h === m.hours[0] ? `badge-${id}` : undefined}>{count(n)}</i>)}</span>
+      <span className="sec-pl-hours">{cells(m.hours).map((n, h) => <i key={h} data-hour={h} data-iq-target={h === m.hours[0] ? `badge-${id}` : undefined}>{count(n)}</i>)}</span>
     </div>
     {!noBox && <Reveal open={open}><div className="sec-pl-boxrow"><Lines pipes={pipes}/>
       <div className="sec-pl-box" data-iq-target={`box-${id}`}><Svg d="calendar"/><b>{m.name}</b><span>{m.rule}</span><em>{m.hours.map(h => <i key={h}>{timeOf(h)}</i>)}</em></div>
@@ -133,7 +133,7 @@ export default function PlanningStage({state, data = DEFAULTS['precision-plannin
           <div className="sec-pl-row is-head">
             <span className="sec-pl-name"><b>Name</b><Svg d="sort" className="sec-pl-sort" sw={1.8}/><Kebab/></span>
             <span className="sec-pl-pos"><b>Positions</b><Kebab/></span>
-            <span className="sec-pl-hours" data-iq-target="hours-head">{HOURS.map(h => <i key={h}>{hourLabel(h)[0]}<small>{hourLabel(h)[1]}</small></i>)}</span>
+            <span className="sec-pl-hours" data-iq-target="hours-head">{HOURS.map(h => <i key={h} data-hour={h}>{hourLabel(h)[0]}<small>{hourLabel(h)[1]}</small></i>)}</span>
           </div>
           <div className="sec-scroll"><div className="sec-pl-body">
             <Block id="units-block">

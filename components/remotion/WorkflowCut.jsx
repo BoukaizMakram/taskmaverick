@@ -16,14 +16,15 @@
 // triggers one under the other; the QR card over the phone; the process's mission over the three it posts, then the sequence and the condition as two columns, the arrows down; the day of
 // the three people with narrower tracks.
 // Classes of its own: .rc-wa-* (components/remotion/WorkflowCut.css).
-import {useLayoutEffect, useMemo, useRef} from 'react';
+import {useId, useLayoutEffect, useMemo, useRef} from 'react';
 import {Img, useCurrentFrame, useVideoConfig} from 'remotion';
 import {CutFrame, CutVideo, MobileBox} from './CutParts';
-import {Arrow, ArrowDown, Card, Device, Layer, Name, PanelScroll, Rider, Tab} from './SectionParts';
+import {Arrow, ArrowDown, Card, Crew, Device, Layer, Name, PanelScroll, Rider, Tab} from './SectionParts';
 import {MotionTablet} from './MotionBoard';
 import {BoardCard, FULL, Swap} from './MicroTrainingCut'; // (Training Innovation's: a mission's card in the phone, then the mission outside it; the panel's place in it)
 import {Card as IeCard, Tablet as IeTablet} from './EfficiencyRedo'; // (Increased Efficiency's board and missions, its css with them: scenes 5 to 14)
 import {PlanningCard} from './PlanningCard';
+import {MotionDay, MotionDial, MotionFlow, MotionNudges, MotionRise, MotionScore} from './WorkflowMotion'; // (the motion look's own drawn scenes: lines 2, 3 and 33)
 import PlanningStage from '../sections/PlanningStage';
 import LearningStage from '../sections/LearningStage';
 import {SUPPORT_BASE, QrCard, ScanScreens} from '../sections/SupportStage';
@@ -34,6 +35,7 @@ import MissionChip from '../MissionChip';
 import {ALONE, BOARD, CHAIN, COND, DEMAND, LAND, NODE_K, PEOPLE, PHONES, PHONE_AT, PLAN_DATA, PROCESS, QR_AT, ROW, SEAT, SHIFT, SHIFTS, TAB, TEAM, TREE, TRIG, makeWorkflowCut} from '@/lib/remotion/workflowCut.mjs';
 import {LIFT, TILE_META, WORK_COPY} from '@/lib/remotion/microTrainingCut.mjs';
 import {ANCHOR, POP, clamp, mix} from '@/lib/remotion/cutCore.mjs';
+import {layerMotion} from '@/lib/remotion/motionCore.mjs';
 import {CARD, DEVICE, MID, tabletLayout} from '@/lib/remotion/sectionCore.mjs';
 import {TABLET as TABLET_PX} from '@/lib/remotion/efficiencyCut.mjs'; // (the tablet as the site draws it: its box and its frame in it, for the mobile film's tablet)
 import {MOBILE, isMobile} from '@/lib/remotion/mobileCore.mjs';
@@ -131,6 +133,45 @@ function Tablet({k, tab}) {
     vars={{'--rc-menu': k.menuPop.toFixed(3), '--rc-wa-name': k.stamp.op.toFixed(3), '--rc-wa-stamp': k.stamp.scale.toFixed(4)}}/>;
 }
 
+// ---- 31 · "what was done, what is being done, and what remains due": EACH SECTION IN ITS TURN, EVERYTHING ELSE DIMMED (the user, 2026-12-03: "highlight each section by diming
+// everything else, except for the section we are highlighting like the open blue button and mission and background and tablet etc.."). One shade over the whole picture (the
+// backdrop, the tablet, the other sections) with a hole on the section named: its blue tab and its missions, measured on the tablet each frame, so it is right in every telling
+// and in the vertical film. `spot.col`: 2 Closed, 1 Claimed, 0 Open; between two, the one dims as the other lights (a hole that slid from one to the other cut the missions in
+// half on its way: seen on the frame of 151.4 s). `spot.op`: the shade. The words are over it. The shade is far wider than the stage: the vertical film sees under it.
+// `SPOT.cut`: where the motion look cuts the tablet the camera has gone in on (`.rc-wa-cut`, WorkflowCut.css: 156 px from the stage's bottom): a hole never goes under it,
+// or it would light a patch of the backdrop under the tablet while the camera goes from one section to the next (seen on the frame of 151.45 s) ----
+const SPOT = {pad: 9, r: 16, blur: 4, shade: 'rgb(6 16 32)', op: 0.64, x: -1200, y: -1200, w: 4000, h: 3300, cut: 900 - 156};
+function ColumnSpot({spot}) {
+  const me = useRef(null), id = `rc-wa-spot-${useId().replace(/[^a-z0-9]/gi, '')}`;
+  useLayoutEffect(() => {
+    const el = me.current, root = el?.closest('.rc-stage');
+    if (!el || !root) return;
+    const S = root.getBoundingClientRect(), k = S.width / root.offsetWidth || 1, holes = el.querySelectorAll('[data-col]');
+    const floor = root.querySelector('[data-rc-layer="tablet"].rc-wa-cut') ? SPOT.cut : Infinity;
+    [...root.querySelectorAll('[data-rc-layer="tablet"] [data-mt="to"] .mi-columns > section')].forEach((sec, i) => {
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      for (const part of sec.querySelectorAll('.tbl-tab, .mi-card-button')) { const b = part.getBoundingClientRect(); if (b.width < 1) continue; x0 = Math.min(x0, b.left); y0 = Math.min(y0, b.top); x1 = Math.max(x1, b.right); y1 = Math.max(y1, b.bottom); }
+      const hole = holes[i];
+      if (!hole || !(x1 > x0)) return;
+      const top = (y0 - S.top) / k - SPOT.pad, bottom = Math.min((y1 - S.top) / k + SPOT.pad, floor);
+      hole.setAttribute('x', ((x0 - S.left) / k - SPOT.pad).toFixed(2)); hole.setAttribute('y', top.toFixed(2));
+      hole.setAttribute('width', ((x1 - x0) / k + 2 * SPOT.pad).toFixed(2)); hole.setAttribute('height', Math.max(0, bottom - top).toFixed(2));
+      hole.setAttribute('fill-opacity', clamp(1 - Math.abs(spot.col - i)).toFixed(3));
+    });
+    el.style.opacity = (clamp(spot.op) * SPOT.op).toFixed(3);
+  });
+  return <svg ref={me} className="rc-wa-spot" viewBox={`${SPOT.x} ${SPOT.y} ${SPOT.w} ${SPOT.h}`} style={{left: SPOT.x, top: SPOT.y, width: SPOT.w, height: SPOT.h, opacity: 0}}>
+    <defs>
+      <filter id={`${id}-soft`} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={SPOT.blur}/></filter>
+      <mask id={id} maskUnits="userSpaceOnUse" x={SPOT.x} y={SPOT.y} width={SPOT.w} height={SPOT.h}>
+        <rect x={SPOT.x} y={SPOT.y} width={SPOT.w} height={SPOT.h} fill="#fff"/>
+        <g filter={`url(#${id}-soft)`}>{[0, 1, 2].map(i => <rect key={i} data-col={i} rx={SPOT.r} fill="#000" fillOpacity="0"/>)}</g>
+      </mask>
+    </defs>
+    <rect x={SPOT.x} y={SPOT.y} width={SPOT.w} height={SPOT.h} fill={SPOT.shade} mask={`url(#${id})`}/>
+  </svg>;
+}
+
 // ---- THE MANAGER'S SECTION over a ticket, as Exception Management has it: the board's name in the ticket's color, its Open tab counting the tickets raised (`n`), the ticket
 // popping under it (components/remotion/ExceptionsCut.jsx `TAB`: 22 px between the tab and the ticket, the name 24 board units over the tab) ----
 export function Manager({at, n, op = 1, board = 'Operations'}) { // (exported, 2026-11-30: Auditing Effectively's ticket has the same manager's section; `board`: its name, none: this film's)
@@ -221,15 +262,34 @@ function RowPop({open}) {
     for (const [key, p] of [['teams-block', open.unit], ['missions-ops', open.ops]]) {
       const box = root.querySelector(`[data-iq-target="${key}"]`);
       if (!box) continue;
-      [...box.children].forEach((block, i) => {
-        const row = block.querySelector(':scope > .sec-pl-row');
-        if (!row) return;
-        const q = clamp((p - 0.04 - i * 0.12) / 0.5), pop = clamp((p - 0.2 - i * 0.12) / 0.4);
+      // (EVERY row is there, solid, once its group is open: the rows came in 0.12 of the way apart whatever their number, so a sixth row stayed at 72 % for good, seen by the
+      // user on Workflow Automation's six teams, 2026-12-03: "sometimes some section are fade out, they should look 100% solid when expanded!")
+      const rows = [...box.children].map(block => block.querySelector(':scope > .sec-pl-row')).filter(Boolean), gap = Math.min(0.12, 0.4 / Math.max(1, rows.length - 1));
+      rows.forEach((row, i) => {
+        const q = clamp((p - 0.04 - i * gap) / 0.5), pop = clamp((p - 0.2 - i * gap) / 0.4);
         row.style.opacity = q < 1 ? q.toFixed(3) : '';
         row.style.transform = q < 1 ? `translateY(${((1 - q) * 12).toFixed(2)}px)` : '';
         row.querySelectorAll('.sec-pl-hours > i > b').forEach(b => { b.style.display = 'inline-block'; b.style.transform = pop < 1 ? `scale(${mix(0.4, 1, POP(pop)).toFixed(4)})` : ''; });
       });
     }
+  });
+  return <i ref={me} hidden/>;
+}
+// 22 · THE TIMES OF ONE MISSION, HOVERED (the user, 2026-12-03: "show scheduling by hovering over the different times of one mission, do not randomly highlight and jump between
+// highlights"): the plan's `hover` {id, row, cells: [{h, lit, on}]}: the mission's row is tinted while the cursor is on it; the count in each hour it gets to pops and stays lit
+// on the product's yellow, and so does that hour in the header (WorkflowCut.css, `[data-wa-lit]`, `[data-wa-row]`). The page's and the vertical card's cells say their hour
+// (`data-hour`). Every frame sets or clears all of it: nothing is left on a cell from another moment
+function HourHover({hover}) {
+  const me = useRef(null);
+  useLayoutEffect(() => {
+    const root = me.current?.parentElement;
+    if (!root || !hover) return;
+    const set = (el, name, v) => { if (!el) return; if (v > 0.001) { el.setAttribute(`data-wa-${name}`, ''); el.style.setProperty(`--wa-${name}`, v.toFixed(3)); } else { el.removeAttribute(`data-wa-${name}`); el.style.removeProperty(`--wa-${name}`); } };
+    for (const row of root.querySelectorAll(`[data-iq-target="mission-${hover.id}"]`)) {
+      set(row, 'row', hover.row);
+      for (const c of hover.cells) { const cell = row.querySelector(`[data-hour="${c.h}"]`); set(cell, 'lit', c.lit); set(cell, 'on', c.on); }
+    }
+    for (const head of root.querySelectorAll('[data-iq-target="hours-head"]')) for (const c of hover.cells) set(head.querySelector(`[data-hour="${c.h}"]`), 'lit', c.lit);
   });
   return <i ref={me} hidden/>;
 }
@@ -240,6 +300,7 @@ function Plan({pl, t, mobile}) {
   return <div className="rc-pl-page" data-cut-part="Page">
     {mobile ? <PlanningCard state={pl} t={t} age={pl.since} shows={HOURS_SHOWN} data={PLAN_DATA}>{page}</PlanningCard> : page}
     {!mobile && <RowPop open={pl}/>}
+    <HourHover hover={pl.hover}/>
     {!mobile && <ListScroll scroll={pl.scroll}/>}
   </div>;
 }
@@ -339,20 +400,39 @@ export default function WorkflowCut({words = null, hide = null, layout = null, c
   const frame = useCurrentFrame(), config = useVideoConfig(), {fps} = config, stage = useRef(null), mobile = isMobile(config); // (a portrait picture: the mobile film, lib/remotion/mobileCore.mjs)
   const cut = useMemo(() => makeWorkflowCut(words ?? undefined, {layout}), [words, layout]), t = cut.planAt ? cut.planAt(frame / fps) : frame / fps;
   const s = cut.stateAt(t), k = s.tablet;
+  // THE MOTION LOOK (the layout 'narrator-motion': lib/remotion/motionCore.mjs, the plan's `motionLook`; the horizontal film only): what comes in springs in (`move`: a
+  // layer's transform while it comes or goes; the tablet has one for each time it comes back, `tabKey`); lines 2, 3 and 33 are its own drawn scenes (WorkflowMotion.jsx);
+  // the frame has no band there, so the board the film's own camera has gone in on is cut where the band's edge is in every other telling (`rc-wa-cut`, WorkflowCut.css)
+  const mo = mobile ? null : cut.look?.motion, move = id => layerMotion(mo, id, t), cutAt = mo ? 'rc-wa-cut' : '';
+  const tabKey = !mo || t < cut.B.dem - 0.2 ? 'tablet' : t < cut.B.inf - 0.2 ? 'tablet2' : 'tablet3';
   const workAt = mobile ? {...MOB.tall, op: 1} : {x: PHONE_AT.x, y: PHONE_AT.y, k: PHONE_AT.k, op: 1};
   return <CutFrame cut={cut} t={t} hide={hide} stage={stage} captions={captions}>
     {mobile && <MobileBox/>}
+    {/* 2, 3 · the motion look: the manager's reminders round his megaphone, then Taskmaverick's dial (titles in the middle in every other telling) */}
+    {mo?.scenes && <Layer id="nudges"><MotionNudges sc={mo.scenes.nudges} t={t}/></Layer>}
+    {mo?.scenes && <Layer id="dial"><MotionDial sc={mo.scenes.dial} t={t}/></Layer>}
+    {/* 27, 30 · the motion look: a drawing round each of the two titles in the middle (a process that builds itself; the team taking the lead) */}
+    {mo?.scenes?.flow && <Layer id="flow"><MotionFlow sc={mo.scenes.flow} t={t}/></Layer>}
+    {mo?.scenes?.rise && <Layer id="rise"><MotionRise sc={mo.scenes.rise} t={t}/></Layer>}
     {/* 4 · the three phones, their Personal Boards getting their missions */}
-    {s.phones && <Layer id="phones" op={s.phones.op} group="Phones"><Phones ph={s.phones} mobile={mobile}/></Layer>}
+    {s.phones && <Layer id="phones" op={s.phones.op} group="Phones" move={move('phones')}><Phones ph={s.phones} mobile={mobile}/></Layer>}
     {/* 5 to 14 · THE TEAM'S BOARD AS INCREASED EFFICIENCY SHOWS IT (the user, 2026-11-30: "by doing what we did in increased effeciency exactly"): its own tablet and missions,
         the four alone first, landing on it, the camera closer on what is talked about, the names and timers popping onto their strips (lib/remotion/workflowCut.mjs `ie`) */}
-    {s.ie && (() => { const ctx = cut.ie.frameCtx(t, mobile ? MOB.tab : null); return <Layer id="ieboard" group="Team board"><div className="rc-redo" style={{'--rc-exec-strip': EXEC_STRIP}}>
+    {s.ie && (() => { const ctx = cut.ie.frameCtx(t, mobile ? MOB.tab : null); return <Layer id="ieboard" group="Team board" className={cutAt}><div className="rc-redo" style={{'--rc-exec-strip': EXEC_STRIP}}>
       <IeTablet cut={cut.ie} t={t} ctx={ctx}/>
       <div className="rc-cards">{cut.ie.ids.map(id => <IeCard key={id} cut={cut.ie} id={id} t={t} ctx={ctx}/>)}</div>
     </div></Layer>; })()}
+    {/* 14 · the motion look: the team's scoreboard at the right of the tablet, the points of the missions done flying to who did them */}
+    {mo?.scenes?.score && <Layer id="score"><MotionScore sc={mo.scenes.score} t={t}/></Layer>}
     {/* 15, 24, 25, 31, 32 · the team's tablet (one piece on the board All storyboards) */}
     {/* (its camera, the plan's `tabCamAt`: closer on what is talked about, Increased Efficiency's way; the mobile film's never moves) */}
-    {k && <Layer id="tablet" op={k.op} part="Tablet" box=".rc-device"><div style={camStyle(mobile ? {fx: ANCHOR.x, fy: ANCHOR.y, z: 1} : cut.tabCamAt(t))}><Tablet k={k} tab={mobile ? MOB.tab : TAB}/></div></Layer>}
+    {k && <Layer id="tablet" op={k.op} part="Tablet" box=".rc-device" className={cutAt} move={move(tabKey)}><div style={camStyle(mobile ? {fx: ANCHOR.x, fy: ANCHOR.y, z: 1} : cut.tabCamAt(t))}><Tablet k={k} tab={mobile ? MOB.tab : TAB}/></div></Layer>}
+    {/* 31 · each section lit in its turn, everything else dimmed (every telling: it is measured on the tablet) */}
+    {k?.spot.op > 0.001 && <Layer id="spot"><ColumnSpot spot={k.spot}/></Layer>}
+    {/* 25 · Leo T takes the request: his face at the tablet's left in front of its row (on the left bezel in the mobile film), on the request's right edge to Claimed and to Closed */}
+    {k && s.reqCrew && <Layer id="crew" op={k.op} group="Team"><Crew people={s.reqCrew.map(p => ({...p, src: AVATAR[p.who]}))} board={'[data-rc-layer="tablet"]'} inside={mobile}/></Layer>}
+    {/* 32 · the team's circle: each closes the mission they are doing, is back at the tablet's left, takes the next (the plan's `circle`; the faces come on the names) */}
+    {k && s.circle && <Layer id="circle" op={k.op * s.circle.op} group="Team"><Crew people={s.circle.people.map(p => ({...p, src: AVATAR[p.who]}))} board={'[data-rc-layer="tablet"]'} inside={mobile} op={s.circle.op}/></Layer>}
     {/* 8 · Ben R's avatar taking the mission to Claimed (it is measured on the tablet's card each frame, so it goes with it) */}
     {s.rider.op > 0.001 && s.rider.face.on && <Layer id="rider" op={s.rider.op}><Rider face={s.rider.face} seat={mobile ? MOB.seat : SEAT} src={AVATAR.ben} on={'[data-rc-layer="ieboard"] [data-rc-card="restock"] .chip'}/></Layer>}
     {/* 11, 12 · the mission that raises a concern and its ticket (Exception Management's) */}
@@ -360,21 +440,21 @@ export default function WorkflowCut({words = null, hide = null, layout = null, c
     {/* 7 · the mission lifted out of the tablet and the alert ticket it raises */}
     {s.chain && <Layer id="chain"><Chain c={s.chain} mobile={mobile}/></Layer>}
     {/* 16 to 18 · Ben R's checklist, opened outside his phone, translated, its training in place */}
-    {s.work && <Layer id="work" op={s.work.op}><Work w={s.work} at={workAt}/></Layer>}
+    {s.work && <Layer id="work" op={s.work.op * (mo?.fades ? mo.fades.work(t) : 1)} move={move('work')}><Work w={s.work} at={workAt}/></Layer>}
     {/* 19 to 22 · the planning dashboard, edge to edge over the band (the mobile film: its smaller card, the desktop first) */}
     {s.plan && <Layer id="plan" op={s.plan.op}><Plan pl={s.plan} t={t} mobile={mobile}/></Layer>}
     {/* 23 · a mission and the one it triggers */}
     {s.trig && <Layer id="trig" op={s.trig.op}><Trig g={s.trig} mobile={mobile}/></Layer>}
     {/* 26 · the QR card and the visitor's phone (an outsider's: no face on it), its camera, then the survey */}
     {s.qr && <>
-      <Layer id="qrcard" op={s.qr.op} part="QR card" box=".sec-qrcard"><QrCard place={placed(mobile ? MOB.qr.card : QR_AT.card)}/></Layer>
-      <Layer id="qrphone" op={s.qr.op}>
+      <Layer id="qrcard" op={s.qr.op} part="QR card" box=".sec-qrcard" move={move('qrcard')}><QrCard place={placed(mobile ? MOB.qr.card : QR_AT.card)}/></Layer>
+      <Layer id="qrphone" op={s.qr.op} move={move('qrphone')}>
         <Device x={(mobile ? MOB.qr.phone : QR_AT.phone).x} y={(mobile ? MOB.qr.phone : QR_AT.phone).y} k={(mobile ? MOB.qr.phone : QR_AT.phone).k} name="Phone"><PhoneShell title="Scan" tabs={[]} overlay={<ScanScreens s={{...SUPPORT_BASE, scan: s.qr.scan}}/>}/></Device>
       </Layer>
     </>}
     {/* 28, 29 · the process, one tree of cards */}
     {s.tree && <Layer id="tree" op={s.tree.op} group="Process"><Tree tr={s.tree} mobile={mobile}/></Layer>}
     {/* 33 · the day of three people, its idle gaps closing */}
-    {s.shifts && <Layer id="day" op={s.shifts.op}><ShiftArt sh={s.shifts} mobile={mobile}/></Layer>}
+    {s.shifts && <Layer id="day" op={s.shifts.op}>{mo ? <MotionDay sh={s.shifts}/> : <ShiftArt sh={s.shifts} mobile={mobile}/>}</Layer>}
   </CutFrame>;
 }

@@ -5,7 +5,7 @@
 // and a video played by the cut's clock. Classes: .rc-* (components/remotion/CutParts.css). The texts that can be retyped say so: `data-rc-text` (a sentence's id, '<id>:kicker', 'title').
 import {Fragment, useEffect, useLayoutEffect, useMemo, useRef} from 'react';
 import {AbsoluteFill, Audio, Freeze, Img, OffthreadVideo, Sequence, getRemotionEnvironment, prefetch, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {BAND, CURSOR, CUT_H, CUT_W, GENTLE, OUT, SAID, SMOOTH, TITLE, WORDS, clamp, mix, prog, wordsOf} from '@/lib/remotion/cutCore.mjs';
+import {BAND, CURSOR, CUT_H, CUT_W, GENTLE, MARK, OUT, SAID, SMOOTH, TITLE, WORDS, clamp, mix, prog, wordsOf} from '@/lib/remotion/cutCore.mjs';
 import {MOBILE, REST, contentOf, follow, inPicture, isMobile, placeOf, union, viewOf, wrapEven} from '@/lib/remotion/mobileCore.mjs';
 import {VOICE_GAIN, voiceHash, voiceLinesOf} from '@/lib/remotion/efficiencyVoice.mjs';
 import {cutVoiceFile} from '@/lib/remotion/cutVoice.mjs';
@@ -13,7 +13,7 @@ import {CUT_VOICE_AUDIO} from '@/lib/remotion/cutVoiceAudio.mjs';
 import {captionCuesOf} from '@/lib/remotion/cutCaptions.mjs';
 import '../DemoHand.css'; // .iq2-mark
 import {CompactBoardContext} from './CompactBoard';
-import {MotionBackdrop, MotionTitle, MotionWords} from './MotionLook'; // (the motion look, a cut that says `look.motion`: `MotionFrame` below)
+import {MotionBackdrop, MotionTitle, MotionWords, keyWordsAt} from './MotionLook'; // (the motion look, a cut that says `look.motion`: `MotionFrame` below)
 import {PAGE_H, WHOLE, camAt, camTransform, toneAt} from '@/lib/remotion/motionCore.mjs';
 import './CutParts.css';
 
@@ -122,14 +122,16 @@ function placeRun(el, starts, until, t, len = TITLE_RUN.len) {
 function TypedTitle({cut, t, hide, op, y = 0, lines: given = null, run = TITLE_RUN.len}) { // (`y`: a narrator's film, the title going up a little as it fades)
   // (a narrator's film: the words come one by one over the whole of his line, each when its share of the title's letters has been said, `cut.titleSaid`: the user, 2026-11-19, "the title
   // should be slowed down, word by word following narator"; else at the pen's pace)
-  const said = cut.titleSaid ?? null, from = said?.from, seconds = said?.seconds;
+  const said = cut.titleSaid ?? null, from = said?.from, seconds = said?.seconds, heard = said?.starts ?? null;
   const src = given ?? cut.title.lines; // (the same words on other lines: a word's second is its place among the letters, whatever the lines)
   const lines = useMemo(() => {
     const own = wordsOf(src);
     if (seconds == null) return own;
+    // (each word where it was measured in his audio, `titleSaid.starts`, when the title has as many words as his line: 2026-12-02; else its share of the letters)
+    if (heard && heard.length === own.reduce((n, line) => n + line.length, 0)) { let k = 0; return own.map(line => line.map(({w}) => ({w, s: from + heard[k++]}))); }
     const total = Math.max(1, src.join('').replace(/s+/g, '').length);
     return own.map(line => line.map(({w, s}) => ({w, s: from + ((s * WORDS.lps) / total) * seconds})));
-  }, [src, from, seconds]);
+  }, [src, from, seconds, heard]);
   // A TITLE THAT IS THERE FROM THE FIRST FRAME (`cut.title.still`; the user, 2026-11-19, a comment on Automated Coaching's film: "start with this no fade in, and highlight with
   // yellow"): its words are not written, they are all there at once. ITS MARKED WORDS (`cut.title.mark.words`, as the titles that are not typed have them) are underlined in yellow,
   // each as its turn comes (when the narrator gets to it, in his film; else at the pen's pace), drawn from its left; two marked words side by side on a line share one line
@@ -168,9 +170,12 @@ function ClosingTitle({cut, c, t, hide, lines: given = null, run = TITLE_RUN.len
   const lines = useMemo(() => {
     const own = wordsOf(src);
     if (seconds == null) return own;
+    // (a title that is word for word what he says: each word when he says it, `saidOf`, measured in his audio when it was; else its share of the letters)
+    const heard = said.lines.flatMap(line => line.words.map(x => x.s));
+    if (heard.length === own.reduce((n, line) => n + line.length, 0)) { let k = 0; return own.map(line => line.map(({w}) => ({w, s: heard[k++]}))); }
     const total = Math.max(1, src.join('').replace(/\s+/g, '').length);
     return own.map(line => line.map(({w, s}) => ({w, s: ((s * WORDS.lps) / total) * seconds})));
-  }, [src, seconds]);
+  }, [src, seconds, said]);
   const out = c.stays ? 0 : prog(t, c.until, WORDS.out, GENTLE); // (`c.stays`: it does not go: the film ends on it; the user, 2026-11-19, "do not fade out conclusion")
   // THE CLOSING TITLE HAS THE OPENING TITLE'S TRAVELLING LINE (the user, 2026-11-20: "add it to conclusions too"), in a film whose opening title has it (`cut.title.mark.all`):
   // the one yellow bar under the word the voice is saying, as its words are typed (`placeRun`); it has gone once the last word is said, the title staying
@@ -321,19 +326,150 @@ export function cutTo(r, win, pad, S, k) {
 // selector, a table's row (the user, 2026-11-20, of Automated Coaching's Timeline, with a picture where the yellow stood between a number and its row's line, the line marked in
 // red: "can that yellow be on the bottom line exactly"): over a date it covers the header's blue line, over a count its row's line; its width is still its target's
 const UNDER = 4, UNDER_GAP = 2, UNDER_IN = 5;
+
+// ---- WHERE AN OUTLINE IS DRAWN ROUND ITS TARGET (`MARK`, lib/remotion/cutCore.mjs; every film, every telling). Two rules, both the user's:
+//   IT NEVER LIES ON WHAT IT MARKS  the yellow line is 6 px thick INSIDE its box, and a mark's `pad` was the box's distance from the target: a pad of 4 to 6 put the yellow
+//                                   on the target's own edge, over a text that starts there. Now the yellow's INNER edge is at least `MARK.clear` px outside the target on
+//                                   every side (a bigger `pad` is kept). The one exception is a side where the target is PACKED against a neighbour (a row among rows, a
+//                                   cell among cells: its box ends where the next one starts, and an outline 10 px outside it would lie on the neighbour's words): there
+//                                   the outline stays on the boundary, as far as `pad` says, and steps out only as much as its own content (its words, pictures, pills)
+//                                   comes nearer than `MARK.clear` to that boundary ("365 Days" at a cell's left). Between two things a small gap apart, it is in the
+//                                   middle of the gap
+//   IT HAS ITS TARGET'S SHAPE       its corners are the target's own corners, pushed out with it (a phone's, a card's, a pill's), `MARK.soft` round something square: it
+//                                   was 18 px whatever it went round. And a target that FILLS a rounded thing it is in (a screen in its phone, a card's content in its
+//                                   card) is outlined as that thing: the product's phone with its metal edge, not its screen. Something that only reaches the SIDES of
+//                                   a phone's screen (a lesson's page under its header, a play bar at the bottom) stays INSIDE the screen, `MARK.inset` px from its edge,
+//                                   and takes the screen's round corners there: it lay on the phone's black edge
+// Returns the outline's OUTER box on the stage and its corners, or null ----
+const seenOf = (el, r) => (el.offsetWidth ? r.w / el.offsetWidth : 1) || 1; // how big the element is seen on the stage, against its own layout
+const ownCorner = (el, r) => {
+  const v = (getComputedStyle(el).borderTopLeftRadius || '0').split(' ')[0];
+  return v.endsWith('%') ? (parseFloat(v) / 100) * Math.min(r.w, r.h) : (parseFloat(v) || 0) * seenOf(el, r);
+};
+// the corner of what is seen: the element's own, or that of the one thing that fills it (a picture in its wrapper)
+function cornerOf(el, r, S, k) {
+  for (let n = el, b = r, deep = 0; n && deep < 4; deep++) {
+    const c = ownCorner(n, b);
+    if (c > 0.5) return c;
+    let next = null, nb = null;
+    for (const child of n.children) { const q = boxOn(child, S, k); if (q.w >= b.w * MARK.fill && q.h >= b.h * MARK.fill) { next = child; nb = q; break; } }
+    n = next; b = nb;
+  }
+  return 0;
+}
+const clearColor = c => c === 'transparent' || /rgba?\([^)]*,\s*0\)$/.test(c);
+const paints = cs => cs.backgroundImage !== 'none' || !clearColor(cs.backgroundColor);
+// the room to the nearest thing beside the target on each side (its own neighbours in the layout: the row over it, the cell at its right); Infinity: nothing there
+function roomAround(el, r, S, k, root, deep = 0) {
+  const room = {l: Infinity, t: Infinity, r: Infinity, b: Infinity};
+  if (/^table-(row|cell)$/.test(getComputedStyle(el).display) || el.hasAttribute('data-sec-row')) return {l: 0, t: 0, r: 0, b: 0};
+  // (a side that is its parent's own side has its parent's neighbours: a cell as tall as its row has the rows over and under it)
+  const p = el.parentElement, b = p && p !== root && deep < 3 ? boxOn(p, S, k) : null;
+  if (b && b.w > 1 && b.h > 1) {
+    const same = {l: Math.abs(b.x - r.x) < 1.5, t: Math.abs(b.y - r.y) < 1.5, r: Math.abs(b.x + b.w - r.x - r.w) < 1.5, b: Math.abs(b.y + b.h - r.y - r.h) < 1.5};
+    if (same.l || same.t || same.r || same.b) { const up = roomAround(p, b, S, k, root, deep + 1); for (const side of ['l', 't', 'r', 'b']) if (same[side]) room[side] = up[side]; }
+  }
+  for (const sib of [el.previousElementSibling, el.nextElementSibling]) {
+    if (!sib) continue;
+    const cs = getComputedStyle(sib);
+    if (cs.display === 'none' || cs.position === 'absolute' || cs.position === 'fixed' || Number(cs.opacity) < 0.05) continue;
+    const q = boxOn(sib, S, k);
+    if (q.w < 1 || q.h < 1) continue;
+    const overX = Math.min(r.x + r.w, q.x + q.w) - Math.max(r.x, q.x) > 1, overY = Math.min(r.y + r.h, q.y + q.h) - Math.max(r.y, q.y) > 1;
+    if (overX && !overY) { if (q.y + q.h <= r.y + 1) room.t = Math.min(room.t, Math.max(0, r.y - q.y - q.h)); else if (q.y >= r.y + r.h - 1) room.b = Math.min(room.b, Math.max(0, q.y - r.y - r.h)); }
+    if (overY && !overX) { if (q.x + q.w <= r.x + 1) room.l = Math.min(room.l, Math.max(0, r.x - q.x - q.w)); else if (q.x >= r.x + r.w - 1) room.r = Math.min(room.r, Math.max(0, q.x - r.x - r.w)); }
+  }
+  return room;
+}
+// how far the target's own content (its words, its pictures, what is painted in it) stands from each side of its box
+function contentInsets(el, r, S, k) {
+  const own = getComputedStyle(el);
+  if (parseFloat(own.borderTopLeftRadius) > 0 && paints(own)) return {l: 0, t: 0, r: 0, b: 0}; // (a box of its own, seen: it is what must be clear)
+  const ins = {l: Infinity, t: Infinity, r: Infinity, b: Infinity};
+  const take = q => {
+    if (q.width < 0.5 || q.height < 0.5) return;
+    const x = (q.left - S.left) / k, y = (q.top - S.top) / k, w = q.width / k, h = q.height / k;
+    ins.l = Math.min(ins.l, x - r.x); ins.t = Math.min(ins.t, y - r.y); ins.r = Math.min(ins.r, r.x + r.w - x - w); ins.b = Math.min(ins.b, r.y + r.h - y - h);
+  };
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), range = document.createRange();
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) { if (!n.nodeValue.trim()) continue; range.selectNodeContents(n); for (const q of range.getClientRects()) take(q); }
+  for (const n of el.querySelectorAll('img, svg, video, canvas, input, button')) take(n.getBoundingClientRect());
+  for (const n of el.children) { const cs = getComputedStyle(n); if (paints(cs) && parseFloat(cs.borderTopLeftRadius) > 0) take(n.getBoundingClientRect()); } // (a pill in a cell)
+  return ins;
+}
+export function outlineOf(root, target, {pad = 9, within = null} = {}, S, k) {
+  if (!target) return null;
+  let el = target, r = boxOn(el, S, k);
+  // (a mission card's TYPE, `.chip-kind`: its logo is 6 px at its left and its points 6 px at its right, less than the yellow line itself: outlined by itself, the line lay on
+  // both. The type is outlined as the card shows it, with its logo and its points: MissionChip's `.chip-id`)
+  if (el.matches('.chip-kind') && el.parentElement?.matches('.chip-id')) { el = el.parentElement; r = boxOn(el, S, k); }
+  // the rounded thing the target fills, if any (never for a mark cut to a window that scrolls: it is about a part of that window)
+  if (!within) for (let p = el.parentElement; p && p !== root; p = p.parentElement) {
+    const b = boxOn(p, S, k);
+    if (b.w < 2 || b.h < 2) continue; // (a layer: no box of its own)
+    if (r.w < b.w * MARK.fill || r.h < b.h * MARK.fill) break; // (the target is only a part of it)
+    const cs = getComputedStyle(p);
+    if (parseFloat(cs.borderTopLeftRadius) > 0 && (cs.clipPath || 'none') === 'none' && (cs.overflowX !== 'visible' || paints(cs))) { el = p; r = b; } // (not one that is itself cut: a bare phone's screen)
+  }
+  const full = r, need = MARK.border + MARK.clear;
+  const cut = cutTo(r, within ? root.querySelector(within) : null, Math.max(pad, need), S, k);
+  if (!cut) return null;
+  r = cut;
+  const seen = seenOf(el, full);
+  // (the product's phone: its metal edge, 5 px, and its side buttons, 8.5 px, are drawn round its body, outside its box: SectionParts.css `.rc-sp-device > .ph-phone::before`,
+  // `.ph-side`; a phone shown `bare` has neither. `data-mark-edge`: what any other thing draws outside its own box)
+  const edge = (el.matches('.rc-sp-device:not(.is-bare) > .ph-phone') ? 8 : Number(el.dataset?.markEdge) || 0) * seen;
+  const room = roomAround(el, full, S, k, root), packed = Math.min(room.l, room.t, room.r, room.b) < need + MARK.clear;
+  const ins = packed ? contentInsets(el, full, S, k) : null;
+  const out = side => {
+    const g = room[side];
+    if (g >= need + MARK.clear) return Math.max(pad, need) + edge; // (free on that side: clear of the target)
+    if (g > 1) return MARK.border + Math.min(MARK.clear, Math.max(0, (g - MARK.border) / 2)); // (a small gap to the next thing: in its middle)
+    return Math.max(Math.min(pad, MARK.border), need - Math.max(0, ins[side])); // (packed: on the boundary, out only as far as its own content needs)
+  };
+  const o = {l: out('l'), t: out('t'), r: out('r'), b: out('b')};
+  let x0 = r.x - o.l, y0 = r.y - o.t, x1 = r.x + r.w + o.r, y1 = r.y + r.h + o.b;
+  const round = Math.max(MARK.soft, cornerOf(el, full, S, k) + Math.max(o.l, o.t, o.r, o.b)), corners = [round, round, round, round]; // (top left, top right, bottom right, bottom left)
+  // (inside a phone's screen: a side that would go over the screen's edge, onto the phone's black edge, stays `MARK.inset` px inside it, and a corner that is in one of the
+  // screen's round corners takes its shape. A phone shown `bare` has no edge to lie on)
+  const screen = el.closest('.ph-screen'), win = screen && screen !== el && !screen.closest('.rc-sp-device.is-bare') ? boxOn(screen, S, k) : null;
+  if (win && win.w > 2 && win.h > 2) {
+    const R = ownCorner(screen, win), d = MARK.inset;
+    x0 = Math.max(x0, win.x + d); y0 = Math.max(y0, win.y + d); x1 = Math.min(x1, win.x + win.w - d); y1 = Math.min(y1, win.y + win.h - d);
+    const near = [[x0 - win.x, y0 - win.y], [win.x + win.w - x1, y0 - win.y], [win.x + win.w - x1, win.y + win.h - y1], [x0 - win.x, win.y + win.h - y1]];
+    near.forEach(([dx, dy], i) => { if (dx < R && dy < R) corners[i] = Math.max(MARK.soft, R - Math.min(dx, dy)); });
+  }
+  // (never cut by the edge of what is seen, the picture or the vertical film's window: a side that would leave it stays 2 px inside)
+  const V = root.parentElement ? boxOn(root.parentElement, S, k) : {x: 0, y: 0, w: CUT_W, h: CUT_H};
+  x0 = Math.max(V.x + 2, x0); y0 = Math.max(V.y + 2, y0); x1 = Math.min(V.x + V.w - 2, x1); y1 = Math.min(V.y + V.h - 2, y1);
+  if (x1 - x0 < 4 || y1 - y0 < 4) return null;
+  return {x: x0, y: y0, w: x1 - x0, h: y1 - y0, radius: round, corners};
+}
 // ---- the yellow outlines: round what the words are about, measured on the picture each frame (so they follow what moves); `within`: cut to that element's box (a window that scrolls) ----
-export function Marks({cut, t, stage}) {
-  const list = cut.marksAt(t), layer = useRef(null);
+// A MARK CAN SAY WHERE IT IS DRAWN, `on` (the user, 2026-12-03, of Certification Tracking, with a picture of a row's outline running across the mission opened at the page's
+// right: "the highlight goes over the right side"): the frame's own layer, over all the art, draws the marks that say nothing; a mark `on: 'page'` is drawn by the FILM, in a
+// layer of its art between the page and what stands over it (`<Marks ... on="page"/>`), so a phone over the page is over the outline too. `all`: every mark whatever it says
+// (the vertical film, where nothing stands over the page: as before).
+export function Marks({cut, t, stage, on = null, all = false}) {
+  const list = cut.marksAt(t).filter(m => all || (m.on ?? null) === on), layer = useRef(null);
   useLayoutEffect(() => {
     const el = layer.current, root = stage.current;
     if (!el || !root) return;
     const S = root.getBoundingClientRect(), k = S.width / CUT_W || 1;
     el.querySelectorAll('[data-mark]').forEach(n => {
       const target = root.querySelector(n.dataset.mark), pad = Number(n.dataset.pad) || 9;
+      if (n.dataset.kind !== 'under') { // (a rectangle round its target: where `outlineOf` says, in its target's shape)
+        const q = outlineOf(root, target, {pad, within: n.dataset.within}, S, k);
+        if (!q) { n.style.visibility = 'hidden'; return; }
+        n.style.visibility = '';
+        n.style.width = `${q.w.toFixed(2)}px`; n.style.height = `${q.h.toFixed(2)}px`; n.style.borderRadius = q.corners.map(c => `${c.toFixed(2)}px`).join(' ');
+        n.style.transform = `translate(${q.x.toFixed(2)}px, ${q.y.toFixed(2)}px) scale(${n.dataset.pop})`;
+        return;
+      }
       const r = target && cutTo(boxOn(target, S, k), n.dataset.within ? root.querySelector(n.dataset.within) : null, pad, S, k);
       if (!r) { n.style.visibility = 'hidden'; return; }
       n.style.visibility = '';
-      if (n.dataset.kind === 'under') {
+      {
         const inside = n.dataset.inside === '1', w = Math.max(8, r.w - 2 * UNDER_IN);
         let y = inside ? r.y + r.h - UNDER - 2 : r.y + r.h + UNDER_GAP, thick = UNDER;
         // ON THE BOTTOM LINE of what the target is in (`line`: a selector, the target's nearest ancestor of it: a table's row): the yellow line lies exactly over that element's
@@ -346,15 +482,12 @@ export function Marks({cut, t, stage}) {
         }
         n.style.width = `${w.toFixed(2)}px`; n.style.height = `${thick.toFixed(2)}px`;
         n.style.transform = `translate(${(r.x + (r.w - w) / 2).toFixed(2)}px, ${y.toFixed(2)}px) scaleX(${n.dataset.grow})`;
-        return;
       }
-      n.style.width = `${r.w + 2 * pad}px`; n.style.height = `${r.h + 2 * pad}px`;
-      n.style.transform = `translate(${r.x - pad}px, ${r.y - pad}px) scale(${n.dataset.pop})`;
     });
   });
   // (`kind` 'under': a yellow UNDERLINE under the target instead of a rectangle round it, drawn from its left to its right as it comes: the user, 2026-11-19, of Automated Coaching's
   // Timeline, "highlight with an underline on both date and the lesson instead of rectangles on each lesson"; a cut pushes such a mark itself: {from, to, targets, kind: 'under'})
-  return <div ref={layer} className="rc-marks">{list.flatMap((m, i) => m.targets.map(sel => (m.kind === 'under'
+  return <div ref={layer} className="rc-marks" data-marks-on={on ?? undefined}>{list.flatMap((m, i) => m.targets.map(sel => (m.kind === 'under'
     ? <i key={`${i}:${sel}`} className="rc-mark rc-under" data-cut-part="Yellow underline" data-kind="under" data-inside={m.inside ? '1' : undefined} data-line={m.line ?? undefined} data-mark={sel} data-pad={0} data-grow={Math.min(1, Math.max(0, (1.06 - m.pop) / 0.06)).toFixed(4)} style={{opacity: m.op}}/>
     : <i key={`${i}:${sel}`} className="iq2-mark rc-mark" data-cut-part="Yellow outline" data-mark={sel} data-pad={m.pad} data-within={m.within ?? undefined} data-pop={m.pop} style={{opacity: m.op}}/>)))}</div>;
 }
@@ -363,40 +496,69 @@ export function Marks({cut, t, stage}) {
 // spot it goes from and the one it goes to (measured on the picture: they follow what moves), on a slight arc; pressed, it shrinks a little about its fingertip; a click leaves a yellow ring. A spot:
 // {entry} the left of the words (where it comes in from); a click: `anchor` in its target; a point: the outline's bottom right corner (its target's box cut to `within`, plus `pad`); a swipe: near the
 // list's right edge until 2026-11-20, now THE MIDDLE of what is swiped, from a little under it to a little over it as it scrolls (`q`); a drag: the middle of what it carries ----
-function spotAt(root, spot, S, k) {
+function spotAt(root, spot, S, k, words = null) {
   if (!spot) return null;
   if (spot.entry) {
     const el = root.querySelector('.rc-band .rc-kicker') ?? root.querySelector('.rc-band .rc-lines');
     // (a film laid out in the mobile stage has no words in its layer: the hand comes in from under the stage's bottom edge, at its left third, where the words are on the picture.
     // It came in at (560, 790), which is in the middle of the art there: every film's report said so, 2026-11-23)
-    if (!el) return root.querySelector('[data-cut-frame]') ? {x: MOBILE.frame.x + MOBILE.frame.w * 0.3, y: MOBILE.frame.y + MOBILE.frame.h + 24} : {x: 560, y: 790};
+    if (!el) {
+      if (root.querySelector('[data-cut-frame]')) return {x: MOBILE.frame.x + MOBILE.frame.w * 0.3, y: MOBILE.frame.y + MOBILE.frame.h + 24};
+      // (THE MOTION LOOK has no band: its key words are in a layer of their own over the stage, and the hand came in at (560, 790), ON those words, seen on the frames of
+      // Certification Tracking and Workflow Automation, 2026-12-03. "The left of the words" is measured there, as it is in the band of every other telling)
+      // (2026-12-04: NOT MEASURED any more. The words on the screen change while the hand is on its way, between two sentences, and its starting point jumped with them for
+      // two or three frames: the user's "the cursor is glitching out". `words`: where the key words of the sentence the hand goes to stand, from the plan, in the picture's
+      // px (MotionLook `keyWordsAt`); put here in the stage's own px, through the camera)
+      const P = words && root.classList.contains('is-motion') ? root.parentElement?.getBoundingClientRect() : null, base = P ? P.width / CUT_W || 1 : 1;
+      const kr = P ? {x: (P.left + words.x * base - S.left) / k, y: (P.top + words.y * base - S.top) / k, w: 2} : null;
+      // (at the words' left AND just over their first line: the hand is 52 x 64 under its fingertip, and from the left at the words' own height it swept over their first
+      // letters on its way up to the art: seen on the frame of 27.8 s, "Licenses")
+      return kr && kr.w > 1 ? {x: kr.x - 44, y: kr.y - CURSOR.h - 6} : {x: 560, y: 790};
+    }
     const r = boxOn(el, S, k);
     return {x: r.x - 40, y: r.y + r.h / 2 + 20};
   }
   const el = root.querySelector(spot.target);
   if (!el) return null;
   const r = boxOn(el, S, k);
-  if (spot.kind === 'point') { const pad = spot.pad ?? 7, c = cutTo(r, spot.within ? root.querySelector(spot.within) : null, pad, S, k) ?? r; return {x: c.x + c.w + pad - 5, y: c.y + c.h + pad - 5}; }
+  // (pointing: the bottom right corner of the outline as it is drawn, `outlineOf`)
+  if (spot.kind === 'point') { const pad = spot.pad ?? 7, q = outlineOf(root, el, {pad, within: spot.within}, S, k); return q ? {x: q.x + q.w - 5, y: q.y + q.h - 5} : {x: r.x + r.w + pad - 5, y: r.y + r.h + pad - 5}; }
   // (a swipe is FROM THE CENTER of what is swiped, in every film: the user, 2026-11-20, "always swipe up from center on all of the videos"; it was 46 px from its right edge)
   if (spot.kind === 'swipe') return {x: r.x + r.w / 2, y: r.y + r.h * mix(0.64, 0.36, spot.q ?? 0)};
   if (spot.kind === 'drag') return {x: r.x + r.w / 2, y: r.y + r.h / 2};
+  // (hovering: the fingertip just UNDER the middle of what is hovered, by the size of its type as it is seen, so the hand never covers the number it shows: on the frame of
+  // Workflow's scheduling scene the fingertip was on the hovered count, 2026-12-03)
+  if (spot.kind === 'hover') { const f = parseFloat(getComputedStyle(el.querySelector('b') ?? el).fontSize) || 13, s = el.offsetWidth ? r.w / el.offsetWidth : 1; return {x: r.x + r.w * (spot.anchor?.x ?? 0.5), y: r.y + r.h / 2 + f * s}; }
   return {x: r.x + r.w * (spot.anchor?.x ?? 0.5), y: r.y + r.h * (spot.anchor?.y ?? 0.55)};
 }
-export function Cursor({cut, t, stage}) {
-  const c = cut.cursorAt ? cut.cursorAt(t) : null, hand = useRef(null), ring = useRef(null);
+// (THE HAND NEVER VANISHES BECAUSE WHAT IT PRESSED IS GONE, 2026-12-04: a button that is replaced by what it asked for, "Add photo" by the photo, was no longer found 0.3 s
+// after its click, and the hand was hidden at once, in the middle of its rest; the next move then began ON its target, with no trip. Seen frame by frame on Auditing
+// Effectively, exports/mt-frames/cursor-scan.mjs: the user's "the cursor is glitching out". `seen`: where each spot was last measured, and at which second of the film; a
+// spot that is not found is where it was, for a few seconds of the film and never from another moment of it: the hand rests there, fades there, and sets off from there)
+const HAND_REST = 3;
+export function Cursor({cut, t, stage, captions = false}) {
+  const c = cut.cursorAt ? cut.cursorAt(t) : null, hand = useRef(null), ring = useRef(null), seen = useRef(new Map());
+  const words = c?.from?.entry && cut.look?.motion ? keyWordsAt(cut, c.from.at ?? t, captions) : null; // (the motion look: where the hand comes in from is the plan's)
   useLayoutEffect(() => {
     const h = hand.current, rg = ring.current, root = stage.current;
     if (!h || !rg) return;
     const hide = el => { el.style.opacity = '0'; };
     if (!c || !root || c.op <= 0.001) { hide(h); hide(rg); return; }
     const S = root.getBoundingClientRect(), k = S.width / CUT_W || 1;
-    const b = spotAt(root, c.to, S, k), a = spotAt(root, c.from, S, k) ?? b;
+    const place = (spot, w = null) => {
+      const at = spotAt(root, spot, S, k, w);
+      if (!spot || spot.entry) return at;
+      const key = `${spot.kind}|${spot.target}`, was = seen.current.get(key);
+      if (at) { seen.current.set(key, {at, t}); return at; }
+      return was && t >= was.t && t - was.t < HAND_REST ? was.at : null;
+    };
+    const b = place(c.to), a = place(c.from, words) ?? b;
     if (!b) { hide(h); hide(rg); return; }
     const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy), bow = d ? (Math.min(46, d * 0.14) * Math.sin(Math.PI * c.p)) / d : 0; // (a slight arc between two spots)
     const x = mix(a.x, b.x, c.p) - dy * bow, y = mix(a.y, b.y, c.p) + dx * bow;
     h.style.opacity = c.op.toFixed(3);
     h.style.transform = `translate(${(x - CURSOR.tip.x).toFixed(2)}px, ${(y - CURSOR.tip.y).toFixed(2)}px) scale(${(1 - 0.12 * c.press).toFixed(3)})`;
-    const at = c.ripple && spotAt(root, c.ripple.spot, S, k);
+    const at = c.ripple && place(c.ripple.spot);
     if (!at) { hide(rg); return; }
     const size = mix(16, 76, OUT(c.ripple.p));
     rg.style.opacity = ((1 - c.ripple.p) * c.op).toFixed(3);
@@ -465,7 +627,7 @@ function MotionFrame({cut, t, hide, stage, over = null, captions = false, only =
         clipPath: page > 0.02 ? `inset(0 0 ${CUT_H - PAGE_H}px 0 round 0 0 var(--mo-r) var(--mo-r))` : undefined}}>{children}</div>
       <Marks cut={cut} t={t} stage={stage}/>
       {over}
-      <Cursor cut={cut} t={t} stage={stage}/>
+      <Cursor cut={cut} t={t} stage={stage} captions={captions}/>
     </div>
     <div className={`rc-mo-layer rc-mo-top is-motion is-on-${tone}`} style={{transform: `scale(${base})`, '--mo-plate': plate.toFixed(3)}}>
       <MotionTitle cut={cut} t={t} hide={hide}/>
@@ -660,7 +822,7 @@ function MobileFrame({cut, t, hide, stage, over = null, captions = false, childr
         <div ref={stage} className="rc-stage">{/* (cut at its bottom edge by the camera, each picture: MobileCamera) */}
           <CompactBoardContext.Provider value={board}>
           <div className="rc-art" style={{opacity: art.op, transform: art.x || art.y ? `translate(${(art.x ?? 0).toFixed(2)}px, ${(art.y ?? 0).toFixed(2)}px)` : undefined}}>{children}</div>
-          <Marks cut={cut} t={t} stage={stage}/>
+          <Marks cut={cut} t={t} stage={stage} all/>
           {over}
           <Cursor cut={cut} t={t} stage={stage}/>
           </CompactBoardContext.Provider>

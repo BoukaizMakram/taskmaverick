@@ -225,6 +225,7 @@
 .rc-lsn-quiz li.is-on > i { border-color:#1271b7; background:#1271b7; color:#fff; }
 .rc-lsn-quiz li svg { width:9px; height:9px; }
 .rc-lsn-quiz > .rc-lsn-note { margin:14px 0 0 -11px; color:#bd1f59; font-size:11px; font-weight:600; line-height:1.3; } /* (a failed quiz: "The lesson will repeat until you pass.") */
+.rc-lsn-quiz > .rc-lsn-note.is-pass { color:#007a33; } /* (a passed one: "Success! You passed the quiz.", Training Innovation, the CEO, 2026-12-03) */
 .rc-lsn-submit { flex:0 0 32px; display:grid; place-items:center; background:#e4e4e4; color:#111; font-size:11.5px; }
 .rc-lsn-submit.is-ready { background:#1271b7; color:#fff; }
 .rc-lsn-submit.is-pressed { background:#0d5a94; color:#fff; }

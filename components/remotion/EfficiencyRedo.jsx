@@ -118,7 +118,9 @@ const placeholders = counts => ['open', 'claimed', 'closed'].flatMap(status => A
 const Board = memo(function Board({open, claimed, closed, dim, title}) {
   const missions = useMemo(() => placeholders({open, claimed, closed}), [open, claimed, closed]);
   const demo = useMemo(() => ({missions, elapsed: 0, selected: null, menuOpen: false, boardTitle: title, businessMediaLabel: 'Business Media'}), [missions, title]);
-  const shade = dim > 0 ? [0].map(c => <i key={c} className="rc-colshade" aria-hidden="true" style={{left: `calc(${BOARD.col(c) - 9} * var(--ref-u))`, width: `calc(${BOARD.pitch} * var(--ref-u))`, opacity: dim * 0.55}}/>) : null;
+  // (FROM THE BOARD'S LEFT EDGE: the shade began at the column, 9 units before its cards, and left the board's own margin at its left bright, a white strip beside the darkened
+  // column wherever the whole tablet is seen: the user, 2026-12-03, of Workflow Automation's "Can Indicate Incompetence, Or Inefficiency", "dim the part on the left it looks weird")
+  const shade = dim > 0 ? <i className="rc-colshade" aria-hidden="true" style={{left: 0, width: `calc(${BOARD.col(0) - 9 + BOARD.pitch} * var(--ref-u))`, opacity: dim * 0.55}}/> : null;
   return <InteractiveMissionBoard device="tablet" referenceLayout initialScreen="board" initialMissions={missions} demoState={demo} demoBoard={shade}/>;
 });
 // (the mobile film, `mob`: `ctx` is the mobile one, the tablet as wide as the stage where it stays, no camera. While its Claimed and Closed columns are out of it, big, for their

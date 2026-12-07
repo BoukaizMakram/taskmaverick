@@ -11,6 +11,22 @@
     "titles": {},
     "deleted": []
   },
+  "comments": {
+    "Certification Tracking · Remotion cut [v5]": {
+      "items": [
+        {
+          "id": "comment-1",
+          "x": 729,
+          "y": 207.1,
+          "at": 22.63,
+          "text": "expiration date should show always the lowest number of closest mission in this case 180",
+          "done": true,
+          "created": "2026-12-04T21:12:52.666Z"
+        }
+      ],
+      "updated": "2026-12-06T22:09:36.824Z"
+    }
+  },
   "variations": {
     "list": [
       {
@@ -27,10 +43,15 @@
         "id": "v4",
         "name": "Mobile (vertical)",
         "look": "remotion-mobile"
+      },
+      {
+        "id": "v5",
+        "name": "Motion look",
+        "look": "remotion-narrator-motion"
       }
     ],
-    "active": "v3",
-    "at": "2026-11-30T21:53:52.547Z"
+    "active": "v5",
+    "at": "2026-12-03T00:36:50.938Z"
   },
-  "rev": 5
+  "rev": 20
 }

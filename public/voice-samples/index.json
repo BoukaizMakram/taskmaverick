@@ -4,7 +4,7 @@
   {
    "id": "jessica",
    "name": "Jessica",
-   "about": "Playful, bright, warm · young (the film's narrator now)",
+   "about": "Playful, bright, warm · young",
    "voice": "cgSgspJ2msm6clMCkdW9",
    "file": "/voice-samples/jessica.mp3"
   },
@@ -53,7 +53,7 @@
   {
    "id": "marie",
    "name": "Marie",
-   "about": "Young and optimistic: warm, bright, trustworthy",
+   "about": "Young and optimistic: warm, bright, trustworthy (the voice of every film)",
    "voice": "ijbjxuucMt4vnA0kA9IO",
    "file": "/voice-samples/marie.mp3"
   },

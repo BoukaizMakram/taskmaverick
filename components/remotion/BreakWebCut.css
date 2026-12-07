@@ -1,0 +1,75 @@
+/* Break Automation, a website video (components/remotion/BreakWebCut.jsx; the plan: lib/remotion/breakWebCut.mjs). .rc-ba-*, a prefix no other film has. In the stage's own
+   px; everything is placed by the clock, nothing animates by itself. The tablet, its cards and their shadows are the films' own (MotionBoard.css, CutParts.css); the
+   people's faces are SectionParts.css's. */
+
+/* the layers, one over the other: the tablet; the people (over its cards); the shade that lights a section (over the people: who is not in the light is dimmed with the
+   rest); the work schedule; "Limit reached". Each is a stacking context of its own, all under the frame's outlines, cursor and words */
+.rc-ba-l-tablet { z-index:1; }
+.rc-ba-l-crew { z-index:2; }
+.rc-ba-l-spot { z-index:3; }
+.rc-ba-l-sched { z-index:4; }
+.rc-ba-l-tag { z-index:5; }
+/* the motion look has no band: the tablet the film's own camera has gone in on is cut where the band's edge is in every other telling, so the key words under it stand
+   on the backdrop (Workflow Automation's `.rc-wa-cut`) */
+.rc-stage.is-motion .rc-ba-cut { clip-path:inset(-300px -300px 156px -300px); }
+/* the pill is green on this board whatever the card's age (the product's default: color aging is opt-in) */
+.rc-ba-tablet .chip--green .chip-pill { background:var(--demo-timer-color, #007a33); }
+
+/* the tablet's own clock, at its top left: the board's hour and the day its missions are dated (the shared tablet writes a fixed "4:10 PM  Thu Sep 17"); `--ba-now`: the
+   words, said by the film each frame */
+.rc-ba-tablet .mi-status-bar > span:first-child { font-size:0; }
+.rc-ba-tablet .mi-status-bar > span:first-child::after { content:var(--ba-now, "12:00 PM   Wed Sep 23"); font-size:calc(12 * var(--ref-u)); white-space:pre; }
+
+/* 6 · the shade that lights a section (BreakWebCut.jsx `Spot`) */
+.rc-ba-spot { position:absolute; display:block; overflow:visible; pointer-events:none; }
+
+/* ---- THE WORK SCHEDULE: a drawn card (not a screen of the product). 560 x 452: a head of 66, five rows of 60, a foot of 86 ---- */
+.rc-ba-sched-at { position:absolute; transform-origin:0 0; font-family:var(--font-montserrat),system-ui,sans-serif; }
+.rc-ba-sched { display:flex; flex-direction:column; width:100%; height:100%; box-sizing:border-box; border-radius:28px; background:#fff; color:#0f2740; overflow:hidden; transform-origin:0 50%;
+  box-shadow:0 26px 60px rgb(6 32 56 / 34%); }
+.rc-ba-sched > header { flex:0 0 66px; display:flex; align-items:center; gap:10px; padding:0 18px 0 22px; background:#0f2740; color:#fff; }
+.rc-ba-sched > header i { display:block; width:26px; height:26px; }
+.rc-ba-sched > header i svg { display:block; width:100%; height:100%; }
+.rc-ba-sched > header b { font-size:22px; font-weight:700; line-height:1; letter-spacing:-.012em; white-space:nowrap; }
+.rc-ba-sched > header span { margin-left:2px; font-size:15px; font-weight:600; line-height:1; opacity:.66; }
+.rc-ba-sched > header time { margin-left:auto; display:grid; place-items:center; min-width:104px; height:38px; box-sizing:border-box; padding:0 14px; border-radius:999px; background:#1271b7; font-size:19px; font-weight:700;
+  line-height:1; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.rc-ba-sched > ul { flex:1 1 auto; margin:0; padding:0; list-style:none; }
+/* a row a person: the face, the name over the shift, the hour of the break, its state. `--ba-ping` (0 to 1, once): its state has just changed */
+.rc-ba-sched li { display:grid; grid-template-columns:44px minmax(0, 1fr) 92px 122px; align-items:center; column-gap:12px; height:60px; box-sizing:border-box; padding:0 16px 0 16px; border-bottom:1px solid #e4eaf3;
+  background:color-mix(in srgb, #d9e9fb calc(var(--ba-ping, 0) * 100%), #fff); }
+.rc-ba-sched li > img { display:block; width:44px; height:44px; border-radius:50%; object-fit:cover; }
+.rc-ba-sched li > span { min-width:0; }
+.rc-ba-sched li > span b { display:block; font-size:18px; font-weight:700; line-height:1.1; white-space:nowrap; }
+.rc-ba-sched li > span small { display:block; margin-top:4px; font-size:13px; font-weight:500; line-height:1; color:#66778d; white-space:nowrap; }
+.rc-ba-sched li > time { font-size:17px; font-weight:700; line-height:1.1; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.rc-ba-sched li > time small { display:block; margin-bottom:3px; font-size:11px; font-weight:700; line-height:1; letter-spacing:.05em; text-transform:uppercase; color:#66778d; }
+.rc-ba-sched li > em { justify-self:end; display:inline-flex; align-items:center; gap:5px; height:30px; box-sizing:border-box; padding:0 13px; border-radius:999px; font-size:14px; font-weight:700; font-style:normal;
+  line-height:1; white-space:nowrap; transform:scale(calc(1 + .14 * var(--ba-ping, 0))); transform-origin:100% 50%; }
+.rc-ba-sched li > em svg { display:block; width:15px; height:15px; margin-left:-3px; }
+.rc-ba-sched li.is-scheduled > em { background:#eef2f7; color:#66778d; }
+.rc-ba-sched li.is-posted > em { background:#1271b7; color:#fff; }
+.rc-ba-sched li.is-onbreak > em { background:#007a33; color:#fff; }
+.rc-ba-sched li.is-waiting > em { background:#ed7f04; color:#fff; }
+.rc-ba-sched li.is-back > em { background:#e4eaf3; color:#3d4f66; }
+/* the foot: who is on break (a place a person; the number amber when every place is taken, red when someone is refused), and who is working */
+.rc-ba-sched > footer { flex:0 0 86px; display:flex; align-items:center; justify-content:space-between; box-sizing:border-box; padding:0 20px 0 10px; background:#f1f5fa; }
+.rc-ba-count { display:flex; align-items:center; gap:12px; height:62px; box-sizing:border-box; padding:0 16px 0 12px; border-radius:18px; }
+.rc-ba-count > span { font-size:14px; font-weight:700; line-height:1.15; letter-spacing:.05em; text-transform:uppercase; color:#66778d; white-space:nowrap; }
+.rc-ba-count > i { display:flex; gap:7px; font-style:normal; }
+.rc-ba-count > i u { display:block; width:44px; height:44px; box-sizing:border-box; border:2.5px dashed #b3c0d2; border-radius:50%; overflow:hidden; text-decoration:none; }
+.rc-ba-count > i u.is-on { border:3px solid #007a33; }
+.rc-ba-count > i u img { display:block; width:100%; height:100%; object-fit:cover; }
+.rc-ba-count > b { font-size:34px; font-weight:800; line-height:1; letter-spacing:-.02em; white-space:nowrap; font-variant-numeric:tabular-nums; transform:scale(calc(1 + .2 * var(--ba-bump, 0))); transform-origin:30% 55%; color:#0f2740; }
+.rc-ba-sched.is-full .rc-ba-count > b { color:color-mix(in srgb, #e0224e calc(var(--ba-no, 0) * 100%), #d96f00); }
+.rc-ba-staff { text-align:right; white-space:nowrap; }
+.rc-ba-staff > span { display:block; margin-bottom:4px; font-size:12px; font-weight:700; line-height:1; letter-spacing:.05em; text-transform:uppercase; color:#66778d; }
+.rc-ba-staff > b { display:block; font-size:24px; font-weight:800; line-height:1; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+.rc-ba-staff > strong { display:inline-grid; place-items:center; height:40px; box-sizing:border-box; padding:0 17px; border-radius:999px; background:#e0224e; color:#fff; font-size:17px; font-weight:800; line-height:1; }
+
+/* 5 · "Limit reached", under the mission that could not be taken: a red capsule, a lock, the count */
+.rc-ba-refused { position:absolute; left:0; top:0; display:flex; align-items:center; gap:8px; height:42px; box-sizing:border-box; padding:0 8px 0 12px; border-radius:999px; background:#e0224e; color:#fff;
+  font-family:var(--font-montserrat),system-ui,sans-serif; font-size:17px; font-weight:800; line-height:1; white-space:nowrap; transform-origin:50% 0; box-shadow:0 12px 24px rgb(224 34 78 / 40%); }
+.rc-ba-refused svg { display:block; width:21px; height:21px; }
+.rc-ba-refused b { font-weight:800; }
+.rc-ba-refused em { display:grid; place-items:center; height:28px; padding:0 10px; border-radius:999px; background:#fff; color:#e0224e; font-size:14px; font-weight:800; font-style:normal; font-variant-numeric:tabular-nums; }

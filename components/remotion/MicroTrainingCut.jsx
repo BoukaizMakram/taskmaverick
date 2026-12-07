@@ -25,11 +25,14 @@
 import {useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {Img, useCurrentFrame, useVideoConfig} from 'remotion';
 import {CutFrame, CutVideo, MobileBox} from './CutParts';
-import {Card, Device, Layer, LessonAudio, LessonMission, PanelScroll, TagIcon} from './SectionParts';
+import {Card, Crew, Device, Layer, LessonAudio, LessonMission, PanelScroll, TagIcon} from './SectionParts';
 import {AnswerArrow} from './MobilePhoneStack';
 import {PHONE_STACK, reactiveMobile, testingMobile} from './phoneStackMobile.mjs';
 import {Tags, Zoomed} from './CoachingCut'; // (Automated Coaching's tags, and its camera on the Timeline: the CEO, 2026-11-30, "I would just zoom")
 import {MotionTablet, running} from './MotionBoard';
+import {BoardMarks} from './BoardParts'; // (the History board's columns, outlined whole: every dashboard's way)
+import {CompactBoardContext, useCompactBoard} from './CompactBoard';
+import {OverviewBoard} from '../sections/MonitoringStage'; // (the Overview's board: the Personal Board's History, popped over the report)
 import {ReportsCard} from './TrainingDataCompact'; // (the mobile film's smaller Reports page: Data & AI's)
 import {ReportMenu, TrainingReport, TrainingReportCard} from './MicroTrainingReport'; // (the film's own report: its levels, its Group by, its column's search)
 import {CoachingTimeCard} from './CoachingTimeCard';
@@ -42,7 +45,7 @@ import {KnowledgeBase} from '../ImprovedQualityV2Panels';
 import PhoneShell from '../PhoneShell';
 import MissionChip from '../MissionChip';
 import {AVATAR} from '../sections/parts';
-import {AUDIT_AT, AUDIT_COPY, BEN_LESSONS, BOARD, CRITICAL_DAYS, DESK_LESSONS, DESK_PEOPLE, PHONE_AT, LIFT, PICKS, REPORT_LIST, STACK, TEST, TEST_ANSWERS, TILE_META, TIMES_AT, TIMELINE_PEOPLE, WEEK, WEEK_TRAINING, WORK_COPY, makeMicroTrainingCut} from '@/lib/remotion/microTrainingCut.mjs';
+import {AUDIT_AT, AUDIT_COPY, AUDIT_TEAM, HIST, HISTORY_COLUMNS, HISTORY_RANGE, HISTORY_SEEN, historyRows, BEN_LESSONS, BOARD, CRITICAL_DAYS, DESK_LESSONS, DESK_PEOPLE, KB, PHONE_AT, LIFT, TABLET_POST, TABLET_WORK, PICKS, REPORT_LIST, STACK, TEST, TEST_ANSWERS, TILE_META, TIMES_AT, TIMELINE_PEOPLE, WEEK, WEEK_TRAINING, WORK_COPY, makeMicroTrainingCut} from '@/lib/remotion/microTrainingCut.mjs';
 import {LEVEL as TEST_LEVEL, PEOPLE as TEST_PEOPLE, TREE as TEST_TREE, placesOf as testPlaces} from '@/lib/remotion/testingCut.mjs';
 import {CUT_W, OUT, POP, clamp, mix} from '@/lib/remotion/cutCore.mjs';
 import {BIG_PHONE, DEVICE, IN_PHONE, TABLET} from '@/lib/remotion/sectionCore.mjs';
@@ -61,7 +64,7 @@ import './OversightCut.css';               // .rc-lo-board: the web page edge to
 import './CoachingCut.css';                // .rc-co-*: the tags, the rows, a face on a phone
 import './QualityCut.css';                 // .rc-iq-kb, .rc-iq-tablet: the tablet's menu and the Knowledge Base over its board
 import './MicroTrainingCut.css';
-import {MotionOrbit, MotionPile, MotionUseful, MotionYear} from './MicroTrainingMotion'; // (the motion look's own scenes: the pile of pills, the logo and its lessons, the year of lessons, what the records are useful for)
+import {MotionBoth, MotionEvents, MotionOrbit, MotionPile, MotionUseful, MotionYear} from './MicroTrainingMotion'; // (the motion look's own scenes: the pile of pills, the logo and its lessons, the year of lessons, what the records are useful for)
 
 const PURPLE = '#7b3cf0'; // (the arrows of the flows: components/sections/parts.jsx)
 const round = n => Math.round(n * 100) / 100;
@@ -205,7 +208,7 @@ export function BoardCard({c}) {
 export const FULL = (() => { const scale = DEVICE.w / 360, height = DEVICE.h / scale; return {left: (DEVICE.w - 360) / 2, top: (DEVICE.h - height) / 2, scale, height}; })();
 const LSN_FULL = (() => { const k = DEVICE.w / (DEVICE.w - 2 * DEVICE.bezel); return {k, devH: DEVICE.h / k + 2 * DEVICE.bezel + DEVICE.status}; })(); // (the product's Media mission filling a box as big as the phone: how many times bigger, and the phone it is laid out for)
 const MORPH = {card: 10, full: 20, fade: 0.45}; // the card's corners and the mission's (the phone's px); the card is gone once `expand` is at `fade`
-export function Swap({at, board, open, expand = 1, name, card, cardId, anchor = false, plain = false, children}) { // (`plain`: the opened mission has NO CARD OF ITS OWN AT ITS TOP, its header says what it is; the user, 2026-12-01, a cross on the checklist's summary: "u see how missions shows up with no mission at the top, do it for all of them"; what starts under the clicked card is then its header) // (`anchor`: the mission's summary starts under the card, below; this film asks for it, the other website videos have not yet) // (exported for the other website videos: the same opening, 2026-11-30)
+export function Swap({at, board, open, expand = 1, name, card, cardId, anchor = false, plain = false, tabs = BOARD_TABS, children}) { /* (`tabs`: the board's own counts, Certification Tracking's renewal: nothing is posted until it is; 2026-12-03, additive) */ // (`plain`: the opened mission has NO CARD OF ITS OWN AT ITS TOP, its header says what it is; the user, 2026-12-01, a cross on the checklist's summary: "u see how missions shows up with no mission at the top, do it for all of them"; what starts under the clicked card is then its header) // (`anchor`: the mission's summary starts under the card, below; this film asks for it, the other website videos have not yet) // (exported for the other website videos: the same opening, 2026-11-30)
   const op = at.op ?? 1, mop = op * open, e = clamp(expand), box = useRef(null), only = useRef(null);
   useLayoutEffect(() => {
     const el = box.current;
@@ -225,10 +228,10 @@ export function Swap({at, board, open, expand = 1, name, card, cardId, anchor = 
   const cardOp = mop * (1 - clamp(e / MORPH.fade));
   return <>
     {board > 0.001 && <><Face at={{...at, op: op * board}} size={PHONE_AT.face}/>
-      <Device x={at.x} y={at.y} k={at.k} op={op * board} name={`Phone ${name}`}><PhoneShell title="Personal Board" tabs={BOARD_TABS}>{card}</PhoneShell></Device></>}
+      <Device x={at.x} y={at.y} k={at.k} op={op * board} name={`Phone ${name}`}><PhoneShell title="Personal Board" tabs={tabs}>{card}</PhoneShell></Device></>}
     {open > 0.001 && <div ref={box} className={`rc-wm-full${plain ? ' is-plain' : ''}`} data-cut-part={name} style={{width: DEVICE.w, height: DEVICE.h, transform: `translate(${at.x.toFixed(2)}px, ${at.y.toFixed(2)}px) scale(${at.k.toFixed(4)})`, opacity: mop < 1 ? mop.toFixed(3) : undefined}}>{children}</div>}
     {open > 0.001 && e < 1 && <div ref={only} className="rc-wm-cardonly" aria-hidden="true" style={{opacity: cardOp.toFixed(3)}}>
-      <Device x={at.x} y={at.y} k={at.k} op={1} name={`Card ${name}`}><PhoneShell title="Personal Board" tabs={BOARD_TABS}>{card}</PhoneShell></Device></div>}
+      <Device x={at.x} y={at.y} k={at.k} op={1} name={`Card ${name}`}><PhoneShell title="Personal Board" tabs={tabs}>{card}</PhoneShell></Device></div>}
   </>;
 }
 
@@ -256,13 +259,19 @@ function DayStack({st}) {
 // (`slot` of `n`), a day's or a week's name over each (`label`, the site's blue), "x2" on a card that came back again that week (`badge`, the caption's yellow), and a line under
 // them (`note`: the total, a month and a year, how many times). The pair glides out of the panel it was in to its place (`glide`, the horizontal film). The mobile film: two
 // columns (one for the pair), in the middle of its stage ----
+// (ONE UNDER THE OTHER, BIGGER, since the CEO's review of 2026-12-02: "we got a lot of space, we can make them bigger ... vertically, one on top of each other": the pair, the
+// weeks and the critical lesson's weeks are ONE COLUMN in the middle of the room over the words (`col`: its cards' size, the room between two), each one's label at its LEFT and
+// the count at the column's RIGHT (under it in the mobile film); the four days stay a row, four across)
 const LINE = {
-  desk: {cx: CUT_W / 2, cy: 340, gap: 40, rowGap: 34, label: 44, note: 62, k: {pair: 1.15, days: 1, weeks: 1, critical: 0.8}, // (days, weeks: the cards at their own size, four across the picture; they were 0.86, small on it, seen 2026-12-01)
-    cols: {pair: 2, days: 4, weeks: 4, critical: 5}},
-  mobile: {cx: MOBILE.frame.x + MOBILE.frame.w / 2, cy: MOBILE.frame.y + MOBILE.frame.h / 2 - 30, gap: 28, rowGap: 36, label: 52, note: 76, k: {pair: 1.45, days: 1.12, weeks: 1.12, critical: 1.12}, cols: {pair: 1, days: 2, weeks: 2, critical: 2}},
+  desk: {cx: CUT_W / 2, cy: 340, gap: 40, rowGap: 34, label: 44, note: 62, k: {pair: 1.15, days: 1, weeks: 1, critical: 0.8}, // (days: the cards at their own size, four across the picture)
+    cols: {pair: 2, days: 4, weeks: 4, critical: 5}, col: {pair: {k: 1.6, gap: 46}, weeks: {k: 1.2, gap: 22}, critical: {k: 0.97, gap: 16}}, top: 30, bottom: 730},
+  mobile: {cx: MOBILE.frame.x + MOBILE.frame.w / 2, cy: MOBILE.frame.y + MOBILE.frame.h / 2 - 30, gap: 28, rowGap: 36, label: 52, note: 76, k: {pair: 1.45, days: 1.12, weeks: 1.12, critical: 1.12}, cols: {pair: 1, days: 2, weeks: 2, critical: 2},
+    col: {weeks: {k: 1.5, gap: 30}, critical: {k: 1.2, gap: 20}}},
 };
 function Lineup({l, mobile}) {
-  const G = mobile ? LINE.mobile : LINE.desk, k = G.k[l.id] ?? 1, cols = Math.min(l.n, G.cols[l.id] ?? l.n), rows = Math.ceil(l.n / cols), w = 334 * k, h = 129 * k;
+  const G = mobile ? LINE.mobile : LINE.desk, C = G.col?.[l.id] ?? null;
+  if (C && !(mobile && l.id === 'pair')) return <Column l={l} G={G} C={C} mobile={mobile}/>;
+  const k = G.k[l.id] ?? 1, cols = Math.min(l.n, G.cols[l.id] ?? l.n), rows = Math.ceil(l.n / cols), w = 334 * k, h = 129 * k;
   const lab = l.items.some(r => r.label) || l.id !== 'pair' ? G.label : 0, cellH = lab + h, H = rows * cellH + (rows - 1) * G.rowGap + G.note, top = G.cy - H / 2;
   const at = slot => { const r = Math.floor(slot / cols), inRow = Math.min(cols, l.n - r * cols), c = slot - r * cols, rowW = inRow * w + (inRow - 1) * G.gap;
     return {x: G.cx - rowW / 2 + c * (w + G.gap), y: top + r * (cellH + G.rowGap) + lab}; };
@@ -277,6 +286,25 @@ function Lineup({l, mobile}) {
         {r.badge && <span className="rc-wm-line-badge" data-cut-part="Twice this week" style={{left: x + w - 2, top: y - (mobile ? 30 : 26), opacity: clamp(r.badge.pop * 1.6).toFixed(3), transform: `translate(-50%, 0) scale(${mix(0.6, 1, POP(clamp(r.badge.pop))).toFixed(4)})`, fontSize: mobile ? 22 : 18}}>{r.badge.text}</span>}
       </div>; })}
     {l.note && <div className="rc-wm-line-note" data-cut-part="Count" style={{left: G.cx, top: noteY, opacity: l.note.op.toFixed(3), fontSize: mobile ? 30 : 24}}><span>{l.note.label}</span><b>{l.note.value}</b></div>}
+  </div>;
+}
+// a line-up as ONE COLUMN: every card at its own slot from the top (the column does not move as they come), its label at its left, level with its middle; the count at the
+// column's right, level with its middle (the mobile film: under it). The pair glides out of the panel it was in to its two places
+function Column({l, G, C, mobile}) {
+  const k = C.k, w = 334 * k, h = 129 * k, H = l.n * h + (l.n - 1) * C.gap, note = mobile && l.note ? G.note : 0;
+  const top = mobile ? G.cy - (H + note) / 2 : (G.top + G.bottom - H) / 2, x0 = G.cx - w / 2 + (mobile ? 40 : 0);
+  const S = STACK, from = i => ({x: S.x + (S.w - 334 * S.k) / 2, y: S.y + S.pad + S.head + i * (129 * S.k + S.gap), k: S.k});
+  return <div className="rc-wm-line is-column" style={{opacity: l.op < 1 ? l.op.toFixed(3) : undefined}}>
+    {l.items.map(r => { const to = {x: x0, y: top + r.slot * (h + C.gap)}, e = !mobile && l.glide != null ? l.glide : 1, a = mobile || l.glide == null ? to : from(r.slot);
+      const x = mix(a.x, to.x, e), y = mix(a.y, to.y, e), kk = mix(a.k ?? k, k, e), pop = clamp(r.mission.pop ?? 1);
+      return <div key={r.id} className="rc-wm-line-item">
+        {r.label && <span className="rc-wm-line-label is-left" data-cut-part={`Label ${r.label}`} style={{left: x - (mobile ? 16 : 26), top: y + h / 2, opacity: clamp(pop * 1.6).toFixed(3), fontSize: mobile ? 22 : 24}}>{r.label}</span>}
+        <Card c={{id: r.id, x, y, k: kk, pop, mission: r.mission}} name={`Card ${r.mission.title}`} pill={r.pill}/>
+        {r.badge && <span className="rc-wm-line-badge" data-cut-part="Twice this week" style={{left: x + w - 2, top: y - (mobile ? 16 : 14), opacity: clamp(r.badge.pop * 1.6).toFixed(3), transform: `translate(-50%, 0) scale(${mix(0.6, 1, POP(clamp(r.badge.pop))).toFixed(4)})`, fontSize: mobile ? 22 : 20}}>{r.badge.text}</span>}
+      </div>; })}
+    {l.note && (mobile
+      ? <div className="rc-wm-line-note" data-cut-part="Count" style={{left: G.cx, top: top + H + 26, opacity: l.note.op.toFixed(3), fontSize: 30}}><span>{l.note.label}</span><b>{l.note.value}</b></div>
+      : <div className="rc-wm-line-note is-side" data-cut-part="Count" style={{left: x0 + w + 64, top: top + H / 2, opacity: l.note.op.toFixed(3)}}><span>{l.note.label}</span><b>{l.note.value}</b></div>)}
   </div>;
 }
 
@@ -309,7 +337,7 @@ function Wall({w, mobile}) {
   const shown = Math.min(w.n, Math.ceil(c) + 1), minis = [];
   for (let i = w.first; i < shown; i++) { const pop = clamp(c - i); if (pop <= 0) continue;
     minis.push(<div key={i} className="rc-wm-mini" style={{left: (i % w.cols) * cw, top: Math.floor(i / w.cols) * ch, opacity: pop < 1 ? pop.toFixed(3) : undefined, transform: pop < 1 ? `scale(${(0.86 + 0.14 * pop).toFixed(3)})` : undefined}}>
-      <div className="rc-wm-mini-top"><i/><span>Media</span><u>5</u><em>{miniTime(i)}</em></div><b>{w.titles[i % w.titles.length]}</b><small>{`${String(1 + Math.floor(i / w.cols) % 12).padStart(2, '0')}-${String(1 + (i % w.cols)).padStart(2, '0')}-${26 + Math.floor(i / (w.cols * 12))}`} 09:00 AM</small>
+      <div className="rc-wm-mini-top"><img src="/mission-logo.png" alt="" aria-hidden="true"/><span>Media</span><u>5</u><em>{miniTime(i)}</em></div><b>{w.titles[i % w.titles.length]}</b><small>{`${String(1 + Math.floor(i / w.cols) % 12).padStart(2, '0')}-${String(1 + (i % w.cols)).padStart(2, '0')}-${26 + Math.floor(i / (w.cols * 12))}`} 09:00 AM</small>
     </div>); }
   return <div className="rc-wm-wall" data-cut-part="Lessons over time" style={{opacity: w.op < 1 ? w.op.toFixed(3) : undefined}}>
     <div className="rc-wm-wall-grid" style={{transform: `translate(${tx.toFixed(2)}px, ${ty.toFixed(2)}px) scale(${s.toFixed(5)})`}}>
@@ -407,7 +435,7 @@ function Links({links}) {
 // the test's phone, its arrows and its lessons. The horizontal film: the test scrolled up to question 1, this MEASURES where the answers then are and puts each lesson level with
 // its own (`placesOf`), so every arrow is straight (before the first measure: `LEVEL`). The mobile film: the phone at the top of the stage, the two lessons in the row under it,
 // each arrow out of its answer and down beside the phone (`testingMobile`)
-function Test({te, mobile, move}) {
+function Test({te, mobile, move, level = false}) {
   const me = useRef(null), [geo, setGeo] = useState(null);
   useLayoutEffect(() => {
     const stage = me.current?.closest('.rc-stage');
@@ -417,9 +445,12 @@ function Test({te, mobile, move}) {
     if (next.some(y => y == null)) return;
     if (!geo || next.some((y, i) => y !== geo[i])) setGeo(next);
   });
-  const at = testPlaces(geo ?? TEST_LEVEL), phone = mobile ? PHONE_STACK.top : {x: te.x, y: te.y, k: te.k};
+  // (`level`, the motion look: "No Training Needed" is LEVEL WITH ITS ANSWER, its arrow a straight line as the two lessons' are. Dynamic Testing's `placesOf` keeps the label
+  // over the words that stand down right of the mission: the narrator's telling has its words there and keeps that; the motion look has no words at that moment, and its label
+  // stood 110 px over its answer with a bent arrow, seen on the frames, 2026-12-03)
+  const q = geo ?? TEST_LEVEL, placed = testPlaces(q), at = level ? {...placed, none: Math.max(placed.none, q[2])} : placed, phone = mobile ? PHONE_STACK.top : {x: te.x, y: te.y, k: te.k};
   const lessons = te.lessons.map(c => (mobile ? {...c, x: PHONE_STACK.row.x[MT.place[c.id] ?? 0], y: MT.cards, k: PHONE_STACK.row.k} : {...c, y: at.y[c.id === 'lesson-2' ? 1 : 0]}));
-  const links = te.links.map(l => ({...l, to: [l.to[0], at.y[l.i] + TEST_TREE.h / 2]}));
+  const links = te.links.map(l => ({...l, to: [l.to[0], l.i === 2 ? at.none : at.y[l.i] + TEST_TREE.h / 2]})); // (the third answer's goes to "No Training Needed")
   return <>
     <i ref={me} hidden/>
     <Layer id="test" op={te.op} className="rc-wm-test" move={move}>
@@ -430,7 +461,12 @@ function Test({te, mobile, move}) {
     {links.length > 0 && <Layer id="tlinks" op={te.op} group="Arrows">{mobile
       ? links.map(l => <AnswerArrow key={l.id} answer={`${IN_TEST} [data-iq-target="${l.q}"]`} within={`${IN_TEST} .iq2-m-window`} {...MT.links[l.i]} op={l.op}/>)
       : <Links links={links}/>}</Layer>}
-    {lessons.length > 0 && <Layer id="tlessons" op={te.op}>{lessons.map(c => <Card key={c.id} c={c} name={c.name}/>)}</Layer>}
+    {/* (a RIGHT answer raises nothing: "No Training Needed", a white pill level with it, the user's line of 2026-12-02, "no micro-trainings are assigned when they answer correctly") */}
+    {(lessons.length > 0 || te.none) && <Layer id="tlessons" op={te.op}>{lessons.map(c => <Card key={c.id} c={c} name={c.name}/>)}
+      {te.none && <span className="rc-wm-none" data-iq-target="no-training" data-cut-part="No training label" style={mobile
+        ? {left: PHONE_STACK.mid, top: MT.none.y, opacity: clamp(te.none.pop * 1.6).toFixed(3), transform: `translate(-50%, -50%) scale(${mix(0.7, 1, POP(clamp(te.none.pop))).toFixed(4)})`}
+        : {left: TEST_TREE.cardX, top: at.none, opacity: clamp(te.none.pop * 1.6).toFixed(3), transform: `translateY(-50%) scale(${mix(0.7, 1, POP(clamp(te.none.pop))).toFixed(4)})`}}>No Training Needed</span>}
+    </Layer>}
   </>;
 }
 
@@ -438,6 +474,7 @@ function Test({te, mobile, move}) {
 // the picture (the second render of a frame has it; the first takes `failY`'s default): the first card stands level with it (the room over the words kept), the second under it,
 // its arrow branching down; each one's person a face at its card's right; the two outlined as one (`audit-lessons`). The mobile film: the phone at the top, the two cards at the
 // row's two places under it, each one's person over it, one line out of the Fail splitting at the bar (`reactiveMobile().pair`) ----
+const TEAM_AT = {stem: 36, slot: 104, h: 94}; // under the card: the room for the small line down to the people; a person's place, side by side; a face and its name
 function Audit({a, mobile}) {
   const me = useRef(null), [failY, setFailY] = useState(260);
   useLayoutEffect(() => {
@@ -447,29 +484,36 @@ function Audit({a, mobile}) {
     if (y !== failY) setFailY(y);
   });
   const panel = <div className="rc-sp-inphone">
-    <AuditPanel s={{...REACTIVE_BASE, failed: a.failed, triggered: [], expand: 1, scrollTo: 'top', run: a.run, place: FULL, who: 'Ben R', copy: AUDIT_COPY, heading: 'Audit'}}/>
+    <AuditPanel s={{...REACTIVE_BASE, failed: a.failed, triggered: [], expand: 1, scrollTo: 'top', run: a.run, place: FULL, who: 'Ben R', copy: AUDIT_COPY, heading: 'Audit', photo: a.photo}}/>
     <PanelScroll scroll={a.scroll}/>
   </div>;
   const swap = at => <Swap at={at} board={a.board} open={a.open} expand={a.expand} name="Audit" card={<BoardCard c={a.card}/>} cardId={a.card.id} anchor plain>{panel}</Swap>;
-  const mission = c => ({kind: c.kind, title: c.title, points: c.points, date: c.date, time: c.time, exec: null, pill: c.pill, tone: 'green'});
+  const mission = c => ({kind: c.kind, title: c.title, points: c.points, date: c.date, time: c.time, exec: null, pill: c.pill, tone: 'green'}), card = a.cards[0] ?? null;
   if (mobile) {
-    const at = PHONE_STACK.top, pair = MR.pair, Y = MR.cards, faceY = Y - MR.face.up;
+    // (the mobile film: the ONE card at the row's first place, under the lane its arrow comes down; everyone who gets it in the other place, two by two, a face and its name)
+    const at = PHONE_STACK.top, pair = MR.pair, Y = MR.cards, G = {x: pair.x(1) + 8, w: pair.w / 2, y: Y + (pair.h - 2 * 58) / 2 + 4, h: 58};
     return <div ref={me} className="rc-wm-sub">
       {swap(at)}
-      {a.cards.map((c, i) => <AnswerArrow key={`a-${c.id}`} answer={`${IN_AUDIT} [data-iq-target="hinges-fail"]`} within={`${IN_AUDIT} .iq2-m-window`} lane={MR.lane} to={pair.to(i)} p={c.arrow}/>)}
-      {a.cards.map((c, i) => <Card key={c.id} c={{id: c.id, x: pair.x(i), y: Y, k: pair.k, pop: c.pop, mission: mission(c)}} name={`Lesson ${c.title} · ${c.who.name}`}/>)}
-      {a.cards.map((c, i) => <Person key={`f-${c.id}`} who={c.who} x={pair.x(i)} y={faceY} s={MR.face.s} pop={c.pop} over/>)}
+      {card && <AnswerArrow answer={`${IN_AUDIT} [data-iq-target="hinges-fail"]`} within={`${IN_AUDIT} .iq2-m-window`} lane={MR.lane} to={pair.to(0)} p={card.arrow}/>}
+      {card && <Card c={{id: card.id, x: pair.x(0), y: Y, k: pair.k, pop: card.pop, mission: mission(card)}} name={`Lesson ${card.title}`}/>}
+      {a.people.map((who, i) => <Person key={who.key} who={who} x={G.x + (i % 2) * G.w} y={G.y + Math.floor(i / 2) * G.h} s={MR.face.s + 6} pop={who.pop} over/>)}
       {a.boxed && <i className="rc-wm-box" data-iq-target="audit-lessons" style={{left: pair.box.x, top: pair.box.y, width: pair.box.w, height: pair.box.h}}/>}
     </div>;
   }
-  const A = AUDIT_AT, h = A.card.h, span = 2 * h + A.between, c1 = clamp(failY - h / 2, A.top, A.bottom - span), ys = [c1, c1 + h + A.between];
+  // (ONE card, level with the Fail, a straight arrow into it; UNDER it a small line down to everyone who gets the lesson, a face and a name each, side by side: the CEO,
+  // 2026-12-03, "have something small come out and put like four or five avatars here ... under this"; the card and its people are what is outlined as one)
+  const A = AUDIT_AT, h = A.card.h, N = AUDIT_TEAM.length, T = TEAM_AT, span = h + T.stem + T.h, c1 = clamp(failY - h / 2, A.top, A.bottom - span);
   const lineY = clamp(failY, c1 + 12, c1 + h - 12), from = A.right - DEVICE.bezel * A.k + A.pad, to = A.card.x - 8, bus = (from + to) / 2;
+  const x0 = A.card.x + (A.card.w - N * T.slot) / 2, fx = i => x0 + i * T.slot + (T.slot - A.face) / 2, mid = i => (fx(i) + A.face / 2).toFixed(1), fy = c1 + h + T.stem, barY = (fy - 13).toFixed(1);
   return <div ref={me} className="rc-wm-sub">
     {swap({x: A.x, y: A.y, k: A.k, op: 1})}
-    {a.cards.map((c, i) => (c.arrow > 0.001 ? <Elbow key={`a-${c.id}`} from={[from, lineY]} bus={bus} to={[to, i ? ys[i] + h / 2 : lineY]} p={c.arrow}/> : null))}
-    {a.cards.map((c, i) => <Card key={c.id} c={{id: c.id, x: A.card.x, y: ys[i], k: A.card.k, pop: c.pop, mission: mission(c)}} name={`Lesson ${c.title} · ${c.who.name}`}/>)}
-    {a.cards.map((c, i) => <Person key={`f-${c.id}`} who={c.who} x={A.card.x + A.card.w + A.faceGap} y={ys[i] + (h - A.face) / 2 - 10} s={A.face} pop={c.pop}/>)}
-    {a.boxed && <i className="rc-wm-box" data-iq-target="audit-lessons" style={{left: A.card.x, top: c1, width: A.card.w, height: span}}/>}
+    {card && card.arrow > 0.001 && <Elbow from={[from, lineY]} bus={bus} to={[to, lineY]} p={card.arrow}/>}
+    {card && <Card c={{id: card.id, x: A.card.x, y: c1, k: A.card.k, pop: card.pop, mission: mission(card)}} name={`Lesson ${card.title}`}/>}
+    {a.stem > 0.001 && <svg className="rc-wm-stem" viewBox={`0 0 ${CUT_W} 900`} width={CUT_W} height={900} fill="none" stroke={PURPLE} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{opacity: a.stem.toFixed(3)}}>
+      <path d={`M${(A.card.x + A.card.w / 2).toFixed(1)} ${(c1 + h + 6).toFixed(1)}V${barY}M${mid(0)} ${barY}H${mid(N - 1)}${Array.from({length: N}, (_, i) => `M${mid(i)} ${barY}v7`).join('')}`}/>
+    </svg>}
+    {a.people.map((who, i) => <Person key={who.key} who={who} x={fx(i)} y={fy} s={A.face} pop={who.pop}/>)}
+    {a.boxed && <i className="rc-wm-box" data-iq-target="audit-lessons" style={{left: A.card.x - 4, top: c1, width: A.card.w + 8, height: span}}/>}
   </div>;
 }
 
@@ -478,7 +522,7 @@ function Audit({a, mobile}) {
 // (its training opens IN PLACE, the video expanding under step 4's tile, the quiz under it; the ES button at its top turns it Spanish: a Spanish copy fading in over it, in a
 // layer of its own, `work-es`, so that what is outlined in Spanish is found there. The user, 2026-11-30: "make it like improved quality ... without going to a different screen")
 function Work({w, at}) {
-  const state = {view: 'work', expand: 1, scrollTo: 'top', side: 0, place: FULL, timer: w.timer, pressed: w.pressed, tileMeta: TILE_META, answered: w.answered, answering: w.answering,
+  const state = {view: 'work', expand: 1, scrollTo: 'top', side: 0, place: FULL, timer: w.timer, pressed: w.pressed, tileMeta: TILE_META, answered: w.answered, answering: w.answering, step5: w.step5, pressing5: w.pressing5,
     copy: WORK_COPY, translating: w.translating, video: w.video, quiz: w.quiz, flip: w.flip, fold: w.fold}; // (`flip`: the lesson's card turning over into its quiz and back, the CEO, 2026-11-30)
   const video = w.video.open > 0.001 ? <CutVideo src={LIFT.src} time={w.video.clip} playing={w.video.playing}/> : null;
   return <Swap at={at} board={w.board} open={w.open} expand={w.expand} name="Ben R checklist" card={<BoardCard c={w.card}/>} cardId={w.card.id} anchor plain>
@@ -504,13 +548,60 @@ function Work({w, at}) {
   </Swap>;
 }
 
+// ---- 21 · THE HISTORY BOARD, POPPED OVER THE REPORT (the CEO's review of 2026-12-03: "pop the History board on these lessons, so you can do an overlap and show for each
+// lesson how long it took ... have the same lessons ... on top of it, with a shadow. Just like you pop it from there"): the Overview's own board (MonitoringStage
+// `OverviewBoard`: Personal Board › History, Ben Rivera opened, the plan's `historyRows`), a window `HIST` over the report, growing out of his lessons where the picture has
+// them (measured), a deep shadow under it and the report a little dimmed. Its Closed At and Duration columns are outlined whole by `BoardMarks` (over the art, the layer
+// 'hist'). The mobile film: the board's own smaller card (CompactBoard), with no desktop first: it is a pop over the report's card, which goes as it comes ----
+function HistoryPop({h, mobile}) {
+  const me = useRef(null), rows = useMemo(() => historyRows(true, mobile ? HISTORY_SEEN : undefined), [mobile]), compact = useCompactBoard(), p = clamp(h.pop), seen = clamp(p * 2.2) * h.op;
+  useLayoutEffect(() => {
+    const el = me.current, stage = el?.closest('.rc-stage');
+    if (!el || !stage || mobile) return;
+    const S = stage.getBoundingClientRect(), k = S.width / CUT_W || 1, r = stage.querySelector('[data-rc-layer="report"] [data-iq-target="missions-block"]')?.getBoundingClientRect(), ok = r && r.height > 1;
+    const ox = ok ? ((r.left + r.right) / 2 - S.left) / k - HIST.x : HIST.w / 2, oy = ok ? ((r.top + r.bottom) / 2 - S.top) / k - HIST.y : HIST.h / 2;
+    el.style.transformOrigin = `${clamp(ox, 0, HIST.w).toFixed(1)}px ${clamp(oy, 0, HIST.h).toFixed(1)}px`;
+  });
+  const board = <OverviewBoard board="Personal Board" view="History" groupBy="Person" tools="history" columns={HISTORY_COLUMNS} rows={rows} range={HISTORY_RANGE}/>;
+  if (mobile) return <CompactBoardContext.Provider value={compact ? {...compact, age: Infinity} : null}>
+    <div className="rc-wm-histm" style={{opacity: seen.toFixed(3), transform: `scale(${mix(0.86, 1, POP(p)).toFixed(4)})`}}>{board}</div>
+  </CompactBoardContext.Provider>;
+  return <>
+    <i className="rc-wm-histshade" style={{opacity: (clamp(p * 1.6) * h.op).toFixed(3)}}/>
+    <div ref={me} className="iq2-report rc-wm-hist" data-cut-part="History board" style={{left: HIST.x, top: HIST.y, width: HIST.w, height: HIST.h, opacity: seen.toFixed(3), transform: `scale(${mix(0.5, 1, POP(p)).toFixed(4)})`}}>
+      <div className="iq2-report-page rc-wm-histpage" style={{width: HIST.w, height: HIST.h}}><div className="iq-ol-page">{board}</div></div>
+    </div>
+  </>;
+}
+
 // ---- 18 · the team's tablet: the product's board in the flat black frame, its timers running; the menu pops from its corner and the Knowledge Base comes in over its board, by
 // the clock (Learning Efficiency's) ----
 const TABLET_TITLES = {'Restock Dry Storage': 'Restock Supplies', 'Clean The Slicer': 'Clean The Workspace'};
+// (THE WORK IS BEING DONE ON IT FIRST, the CEO, 2026-12-02: "show the work being done, then they go to knowledge": its missions are claimed, then one is closed, the plan's
+// `TABLET_WORK`, a board a move, each card gliding to its column (`k.work`: how many moves have started, how far the last one is, the board's second each started at). Then the
+// Knowledge Base: an item ABOUT THE COMPANY is opened (a picture and its title), closed, then A TRAINING, whose video plays (`k.item`, `k.viewer`, `k.video`: "the first thing
+// should be something about the company, and you close it and you open something that's about the training")
+// (2026-12-03: one more mission is POSTED as the first is taken, `TABLET_POST`: it is in the list from the start, not counted and not seen (`gone`, and its pop at 0) until
+// it is posted (`k.work.posted`), its timer from 00:00:00 then (`born`). The board's clock runs fast while the team works: `k.elapsed` and `k.work.at` are the plan's)
 function Tablet({k, tab}) {
-  const missions = useMemo(() => running(LEARNING_MISSIONS().map(m => ({...m, title: TABLET_TITLES[m.title] ?? m.title}))), []); // (this film's names: nothing about food)
-  const overlay = k.kb > 0.001 ? <div className="rc-iq-kb" style={{'--rc-shade': k.kb.toFixed(3)}}><KnowledgeBase frame={{kb: {reveal: k.kb, since: k.kbSince + 1, viewer: 0, video: 0}}} playing speed={1} Video={CutVideo}/></div> : null;
-  return <MotionTablet tab={tab} title="Operations Team" to={missions} elapsed={k.elapsed} menuOpen={k.menu} overlay={overlay} vars={{'--rc-menu': k.menuPop.toFixed(3)}}/>;
+  const at = k.work.at, posted = k.work.posted, born = k.work.born;
+  const boards = useMemo(() => {
+    const first = LEARNING_MISSIONS().map(m => ({...m, title: TABLET_TITLES[m.title] ?? m.title})); // (this film's names: nothing about food)
+    const base = [...first, {...first[1], id: TABLET_POST.id, title: TABLET_POST.title, type: TABLET_POST.type, points: TABLET_POST.points, ageSeconds: 0, openOrder: 9, time: TABLET_POST.time, gone: !posted}];
+    const life = {born: {[TABLET_POST.id]: born}}, claimedAt = {}, stoppedAt = {}, out = [running(base, life)];
+    let list = base;
+    TABLET_WORK.forEach((w, i) => {
+      list = list.map(m => (m.id !== w.id ? m : w.to === 'claimed' ? {...m, status: 'claimed', lane: i, performer: w.name, performerAvatar: AVATAR[w.by], executionSeconds: 0} : {...m, status: 'closed', lane: undefined, showPerformerName: true})); // (closed: the card says who did it by NAME, the face is home again at the tablet's left) // (`lane`: it lands under the ones claimed before it, so every move is a straight line: the CEO, 2026-12-03)
+      if (w.to === 'claimed') claimedAt[w.id] = at[i]; else stoppedAt[w.id] = at[i];
+      out.push(running(list, {...life, claimedAt: {...claimedAt}, stoppedAt: {...stoppedAt}}));
+    });
+    return out;
+  }, [at, posted, born]);
+  const step = Math.min(k.work.step, boards.length - 1);
+  const item = k.item === 'company' ? {items: KB.items, opened: KB.company, title: KB.companyTitle, node: <Img className="rc-wm-kbpic" src={KB.picture} alt=""/>}
+    : {items: KB.items, opened: KB.lesson, title: KB.lessonTitle, src: KB.src, poster: KB.poster, clip: KB.clip};
+  const overlay = k.kb > 0.001 ? <div className="rc-iq-kb" style={{'--rc-shade': k.kb.toFixed(3)}}><KnowledgeBase frame={{kb: {reveal: k.kb, since: k.kbSince + 1, viewer: k.viewer, video: k.video}}} playing speed={1} Video={CutVideo} item={item}/></div> : null;
+  return <MotionTablet tab={tab} title="Operations Team" to={boards[step]} from={step ? boards[step - 1] : null} p={k.work.p} pops={{[TABLET_POST.id]: k.work.pop}} elapsed={k.elapsed} menuOpen={k.menu} overlay={overlay} vars={{'--rc-menu': k.menuPop.toFixed(3)}}/>;
 }
 
 export default function MicroTrainingCut({words = null, hide = null, layout = null, captions = false, only = null}) { // (`only`: [from, to] real seconds, the film shown as a clip of itself: only that part's voice, CutParts `CutVoice`) // (`captions`: what the voice says at the bottom of the picture, the player's CC button or a render's props; the key-words telling, `layout` 'narrator-words')
@@ -532,7 +623,7 @@ export default function MicroTrainingCut({words = null, hide = null, layout = nu
     return gone ? Math.max(1, (cut.since ? cut.since(gone, cut.B.openReport) : gone - cut.B.openReport) + 0.03) : undefined;
   }, [cut]);
   // (over the art: the tags of the Timeline; the report's Name column's menu, put under that column's dots)
-  return <CutFrame cut={cut} t={t} hide={hide} stage={stage} captions={captions} only={only} over={<>{s.tags.length ? <Tags tags={s.tags} stage={stage} mobile={mobile}/> : null}{rp.report?.menu ? <ReportMenu m={rp.report.menu} stage={stage} big={mobile ? 1.7 : 1} min={mobile ? MOBILE.frame.x + 14 : null}/> : null}</>}>
+  return <CutFrame cut={cut} t={t} hide={hide} stage={stage} captions={captions} only={only} over={<>{s.tags.length ? <Tags tags={s.tags} stage={stage} mobile={mobile}/> : null}{rp.report?.menu ? <ReportMenu m={rp.report.menu} stage={stage} big={mobile ? 1.7 : 1} min={mobile ? MOBILE.frame.x + 14 : null}/> : null}<BoardMarks cut={cut} t={t} stage={stage} layer="hist"/></>}>
     {mobile && <MobileBox/>}
     {/* (the micro-lesson's audio lesson, HEARD once the cursor has pressed its play: the plan's `lessonAudio`; the user, 2026-11-27, "play audio and play video") */}
     <LessonAudio clips={cut.lessonAudio}/>
@@ -567,10 +658,13 @@ export default function MicroTrainingCut({words = null, hide = null, layout = nu
     {s.year && <Layer id="year"><MotionYear y={s.year}/></Layer>}
     {/* (the motion look's "Training records can be useful ...": an illustration, the report away: records flowing into a curriculum that gets better and an audit that is passed) */}
     {mo?.useful && <Layer id="useful"><MotionUseful sc={mo.useful} t={t}/></Layer>}
+    {/* (the motion look's two titles in the middle have a drawing round them, with no words: events raising lessons; a week filling with lessons and one event raising two) */}
+    {mo?.titleArt && <Layer id="title-events"><MotionEvents sc={mo.titleArt.events} t={t}/></Layer>}
+    {mo?.titleArt && <Layer id="title-both"><MotionBoth sc={mo.titleArt.both} t={t}/></Layer>}
     {/* (7 · repetition and the critical lesson are on the same Timeline: the two missions side by side that were here are gone, the user, 2026-11-27: "no need for this art,
         show dashboard") */}
     {/* 8, 9 · the test, the lessons its wrong answers raise and their arrows */}
-    {s.test && <Test te={s.test} mobile={mobile} move={move('test')}/>}
+    {s.test && <Test te={s.test} mobile={mobile} move={move('test')} level={!!mo}/>}
     {/* 10 · the audit and the two lessons its Fail raises, each to a person */}
     {s.audit && <Layer id="audit" op={s.audit.op} move={move('audit')}><Audit a={s.audit} mobile={mobile}/></Layer>}
     {/* 11 to 14 · the Closing Checklist and the lesson its step 4 opens (translated, its quiz failed) */}
@@ -592,8 +686,12 @@ export default function MicroTrainingCut({words = null, hide = null, layout = nu
         ? <TrainingReportCard r={rp.report} hold={deskHold}><TrainingReport r={{...rp.report, op: 1}} bare={BOARD}/></TrainingReportCard>
         : <TrainingReport r={rp.report} bare={BOARD}/>}
     </Layer>}
+    {/* 21 · when and how long: the History board popped over the report, out of his lessons (the CEO, 2026-12-03) */}
+    {s.history && <Layer id="hist"><HistoryPop h={s.history} mobile={mobile}/></Layer>}
     {/* 8 · the team's tablet (one piece on the board All storyboards), its menu, the Knowledge Base: since the CEO's review of 2026-11-30 right after the Timeline, before the
         reactive training (it was the last scene) */}
     {s.tablet.op > 0.001 && <Layer id="tablet" op={s.tablet.op} part="Tablet" box=".rc-device" move={move('tablet')}><Tablet k={s.tablet} tab={mobile ? MOB.tablet : TABLET}/></Layer>}
+    {/* 8 · its team, a column at its left (on its left bezel in the mobile film): each person takes the mission on their right to the next section and goes back */}
+    {s.tablet.op > 0.001 && s.tablet.team && <Layer id="crew" op={s.tablet.op * s.tablet.team.op} group="Team"><Crew people={s.tablet.team.people.map(p => ({...p, src: AVATAR[p.who]}))} board={'[data-rc-layer="tablet"]'} inside={mobile} op={s.tablet.team.op} on={s.tablet.team.on}/></Layer>}
   </CutFrame>;
 }

@@ -32,16 +32,19 @@ export function MotionBackdrop({cut, t, part = true}) {
 }
 
 // a title's words with the second each is said (a narrator's film: over the whole of his line, each when its share of the letters has been said, `seconds`; else the pen's pace)
-function timed(lines, em, from, seconds) {
+// (`heard`: the second of each word as it was measured in his audio, from `from`: lib/remotion/cutVoiceAlign.mjs; used when it has a second for every word of the title)
+function timed(lines, em, from, seconds, heard = null) {
   const own = wordsOf(lines), marks = emBy(lines, em), total = Math.max(1, lines.join('').replace(/\s+/g, '').length);
-  return own.map((line, i) => line.map(({w, s}, j) => ({w, em: marks[i]?.[j]?.em ?? false, s: seconds == null ? from + s : from + ((s * WORDS.lps) / total) * seconds})));
+  const exact = !!heard && heard.length === own.reduce((n, line) => n + line.length, 0);
+  let k = 0;
+  return own.map((line, i) => line.map(({w, s}, j) => ({w, em: marks[i]?.[j]?.em ?? false, s: exact ? from + heard[k++] : seconds == null ? from + s : from + ((s * WORDS.lps) / total) * seconds})));
 }
 
 // ---- THE OPENING TITLE: typed in the middle of the empty picture as the reference's sentences are, each word rising into its place with a spring as the narrator says it;
 // the words that matter bold in the brand's color. It goes as every title goes (`titleAt`), a little smaller ----
 export function MotionTitle({cut, t, hide}) {
   const said = cut.titleSaid ?? null, src = cut.title.lines, em = cut.look.motion.em?.title;
-  const lines = useMemo(() => timed(src, em, said?.from ?? 0.2, said?.seconds ?? null), [src, em, said?.from, said?.seconds]);
+  const lines = useMemo(() => timed(src, em, said?.from ?? 0.2, said?.seconds ?? null, said?.starts ?? null), [src, em, said?.from, said?.seconds, said?.starts]);
   const a = cut.titleAt(t);
   if (a.op <= 0.001) return null;
   const T = MOTION.typed;
@@ -57,7 +60,7 @@ export function MotionTitle({cut, t, hide}) {
 // a spring when the narrator gets to it; its words that matter bold. The film's last one has the logo over it, which pops first (`look.motion.logo`: that sentence's id) ----
 export function MotionClosing({cut, c, t, hide}) {
   const said = cut.saidOf ? cut.saidOf(c) : null, seconds = said?.seconds ?? null, at = c.white ?? c.at, em = cut.look.motion.em?.[c.id];
-  const lines = useMemo(() => timed(c.lines, em, 0, seconds), [c.lines, em, seconds]);
+  const lines = useMemo(() => timed(c.lines, em, 0, seconds, said ? said.lines.flatMap(line => line.words.map(x => x.s)) : null), [c.lines, em, seconds, said]);
   const out = c.stays ? 0 : prog(t, c.until, WORDS.out, GENTLE), T = MOTION.typed, logo = cut.look.motion.logo === c.id ? spring((t - at + 0.25) / 0.7) : null;
   return <div className="rc-title rc-mo-title" data-rc-text={c.id} data-cut-part="Title" style={{opacity: 1 - out, transform: `translateY(calc(-50% - ${(16 * out).toFixed(2)}px)) scale(${(1 - 0.04 * out).toFixed(4)})`, visibility: hide === c.id ? 'hidden' : undefined}}>
     {logo != null ? <div className="rc-mo-logo" data-cut-part="Logo" style={{opacity: clamp(logo * 2.5), transform: `scale(${mix(0.7, 1, logo).toFixed(4)})`}}><Img src="/logo.svg" alt=""/></div> : null}
@@ -76,10 +79,11 @@ const KEY = {band: 822, up: 30, clear: 62}; // (components/remotion/CutParts.jsx
 // step's words come in the place of the ones before, bigger, which go up as they fade. Under a page the camera has gone into, the words are on a white plate (`--mo-plate`)
 function MotionKey({cut, c, t, hide, captions}) {
   const key = `${c.id}:key`, b = c.beside, steps = cut.look.motion.steps?.[c.id] ?? null;
-  const parts = useMemo(() => [{at: null, lines: fitLines(emLines(c.key), b ? MOTION.beside : MOTION.wide), callout: false}, ...(steps ?? []).map(s => ({at: s.at, lines: emLines(s.key), callout: true}))], [c.key, b, steps]);
+  const parts = useMemo(() => [{at: null, lines: fitLines(emLines(c.key), b ? MOTION.beside : MOTION.wide), callout: false}, ...(steps ?? []).map(s => ({at: s.at, lines: s.plain ? fitLines(emLines(s.key), b ? MOTION.beside : MOTION.wide) : emLines(s.key), callout: !s.plain}))], [c.key, b, steps]); /* (a step marked `plain`: a part of what is said, at the words' own size, its lines fitted: the CEO, 2026-12-02, "have the words reflect the words that are being said") */
   if (!parts[0].lines.length) return null;
   const g = b ? cut.besideOf(c, t) : cut.slideOf(c, t), at = b && cut.besideAt ? cut.besideAt(c, t) : null, W = MOTION.word, gone = t > c.at + 1 ? 1 - g.op : 0;
   const place = !b ? {left: 0, width: CUT_W, top: KEY.band - (captions ? KEY.up : 0), transform: `translateY(calc(-50% - ${(14 * gone).toFixed(2)}px))`}
+    : at?.bottom != null && at.y != null && at.p > 0 ? {left: b.x, top: at.bottom - (captions ? KEY.clear : 0) + (at.y - (at.bottom - (captions ? KEY.clear : 0))) * at.p, transform: `translateY(calc(${(-100 + 50 * at.p).toFixed(3)}% - ${(14 * gone).toFixed(2)}px))`} /* (`p`: the words go up from down right, bottom at `bottom`, to the middle, at `y`: Reactive Training's way; Auditing Effectively's ticket, whose words wait under the tree until the camera's pan has cleared the room at its right) */
     : at?.bottom != null ? {left: b.x, top: at.bottom - (captions ? KEY.clear : 0), transform: `translateY(calc(-100% - ${(14 * gone).toFixed(2)}px))`}
       : {left: b.x, top: at?.y ?? b.y, transform: `translateY(calc(-50% - ${(14 * gone).toFixed(2)}px))`};
   return <div className={`rc-key rc-mo-key ${b ? 'is-beside' : 'is-band'}`} data-rc-text={key} data-cut-part="Key words" data-cut-pin="" style={{...place, display: 'grid', opacity: t > c.at + 1 ? g.op : 1, visibility: hide === key ? 'hidden' : undefined}}>
@@ -96,6 +100,24 @@ function MotionKey({cut, c, t, hide, captions}) {
       </div>;
     })}
   </div>;
+}
+// WHERE THE KEY WORDS OF THE SENTENCE ON AT `at` STAND, FROM THE PLAN ALONE (their top left corner, in the picture's px): what the cursor comes in from (CutParts `Cursor`).
+// It was MEASURED on the words that are on the screen, and those change while the hand is on its way (a sentence's words go, nothing for a few frames, the next ones come
+// word by word): the hand's starting point jumped and the hand with it, for two or three frames (the user, 2026-12-04, of Auditing Effectively: "the cursor is glitching
+// out ... it was going then it glitches weirdly for like 2 frames"; seen frame by frame, exports/mt-frames/cursor-scan.mjs). The same second through a whole trip gives the
+// same place: `at` is when the hand gets to what it goes to
+export function keyWordsAt(cut, at, captions = false) {
+  const list = (cut.captions ?? []).filter(c => !c.closing && c.key?.length);
+  const c = [...list].reverse().find(x => x.at <= at + 0.01) ?? list[0];
+  if (!c) return null;
+  const b = c.beside, lines = fitLines(emLines(c.key), b ? MOTION.beside : MOTION.wide), n = Math.max(1, lines.length);
+  if (!b) { // one centered line in the band's room
+    const letters = lines[0].reduce((a, w) => a + String(w.w).length + 1, -1), w = letters * 46 * 0.57;
+    return {x: CUT_W / 2 - w / 2, y: KEY.band - (captions ? KEY.up : 0) - 26};
+  }
+  const h = n * 58 * 1.14, down = cut.besideAt ? cut.besideAt(c, at) : null;
+  if (down?.bottom != null) { const bottom = down.bottom - (captions ? KEY.clear : 0), p = down.y != null ? down.p ?? 0 : 0; return {x: b.x, y: bottom + ((down.y ?? bottom) - bottom) * p - h * (1 - 0.5 * p)}; }
+  return {x: b.x, y: (down?.y ?? b.y) - h / 2};
 }
 export function MotionWords({cut, t, hide, captions}) {
   return cut.captionsAt(t).map(c => (c.closing ? <MotionClosing key={c.id} cut={cut} c={c} t={t} hide={hide}/> : <MotionKey key={c.id} cut={cut} c={c} t={t} hide={hide} captions={captions}/>));

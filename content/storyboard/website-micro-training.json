@@ -123,10 +123,20 @@
           "y": 883.5,
           "at": 23.6,
           "text": "show micro-trainings in board then open it.",
+          "done": true,
           "created": "2026-12-02T00:31:40.545Z"
+        },
+        {
+          "id": "comment-2",
+          "x": 1193.1,
+          "y": 879.5,
+          "at": 248.83,
+          "text": "fix report to what we have in admin dashboard",
+          "done": true,
+          "created": "2026-12-03T00:28:02.359Z"
         }
       ],
-      "updated": "2026-12-02T00:31:54.468Z"
+      "updated": "2026-12-03T18:44:45.985Z"
     }
   },
   "variations": {
@@ -163,32 +173,30 @@
   "cuts": {
     "MT-Cut": {
       "words": {
-        "dashboards:voice": "For any given time period, training can be distributed on a daily, [pause] weekly, [pause] and\nmonthly basis",
-        "divided:voice": "Long trainings can be divided into micro-trainings, and automatically assigned to educate staff,\n[pause 1] a micro-training can be in the form of a video, [pause 2] or a micro-training can be in\nthe form of text, [pause 3] Taskmaverick automatically converts all text to audio, making it\npossible to read a lesson, or to hear it as a podcast.",
+        "dashboards:voice": "For any given time period, training can be distributed on a daily, weekly, and\nmonthly basis",
+        "divided:voice": "Long trainings can be divided into micro-trainings, and automatically assigned to educate staff,\n[pause 1] a micro-training can be in the form of a video, [pause 0.5] or a micro-training can be in\nthe form of text, [pause 0.5] All text is automatically converted to audio, making it possible to\nread a lesson, or to hear it as a podcast.",
         "day:voice": "On day 1 of this month, only two lessons are assigned. One on fire safety, and one on emergency\nprocedures",
         "minute:voice": "Each lesson is short, making it possible to train people in small increments, without pulling them\naway for too long from their work.",
-        "knowledge:voice": "As teams are guided to perform missions on their team boards, information is readily accessible\nthem, in the Knowledge Base. Here, they can quicly access company information, or retrieve training\nlessons in the context of their work.",
+        "knowledge:voice": "As teams are guided to perform missions on their team boards, information is readily accessible to\nthem, in the Knowledge Base. Here, they can quickly access company information, or retrieve training\nlessons in the context of their work.",
         "checkOpen:voice": "For example, a training can be injected into a checklist to inform people while they perform.",
         "steps:voice": "People can be guided step-by-step to ensure precision. But prior to performing a critical step, a\nmicro-training is injected to ensure their competence before proceeding.",
-        "checklists:voice": "This micro-training is focused only on this critical step, and can only take a few seconds to\ncomplete.",
+        "checklists:voice": "This micro-training is focused only on this critical step, and it only takes a few seconds to\ncomplete.",
         "translate:voice": "In support of multi-lingual environments, anything displayed can be instantly translated, at a press\nof a button.",
         "quiz:voice": "After any training, passing a quiz can be required to confirm the person's full understanding, prior\nto proceeding to a critical action.",
         "fail:voice": "Failing the Quiz automatically reposts the lesson, until the person's competence is fully confirmed.",
-        "auditOpen:voice": "In addition to being planned, training can also be reactive. Micro-trainings can be automatically\nassigned to teams, in reaction to business audits.",
         "audits:voice": "When failures are detected in audits, everyone responsible can be automatically assigned a related\ntraining.",
         "testOpen:voice": "Micro-Trainings can also be assigned in reaction to Test results.",
         "tests:voice": "When a person answers a test question wrong, a micro-training can be automatically assigned to fill\ntheir knowledge gap. No training is assigned, when they answer correctly.",
         "reportsPage:voice": "Reports can be created and saved on every business or training aspect.",
-        "records:voice": "An unparallelled level of detail can be retrieved for any time period.",
         "levels:voice": "You can see training execution by Location, [pause] or within any location by team, [pause] or\nwithin any team by person, [pause] and for any person, you can see each and every completed lesson",
         "useful:voice": "Detailed training data and statistics can be useful to improve curriculums, to prove compliance\nduring regulatory audits, and to negotiate lower insurance rates.",
         "byMission:voice": "You can pull by mission to see for each lesson, all the people who completed it.",
-        "conclusion:voice": "Training and working should not be performed in silos. Taskmaverick optimizes outcomes by\nincorporating training into the workflow.",
-        "conclusion": "Training And Working Should Not Be Performed In Silos Taskmaverick Optimizes Outcomes By\nIncorporating Training Into The Workflow",
-        "retry:voice": "With the right answers, [pause] the quiz is passed, and the process can proceed."
+        "conclusion:voice": "Training and working should not be performed in silos. Taskmaverick optimizes outcomes by\nincorporating training into the workflow",
+        "retry:voice": "With the right answers, [pause] the quiz is passed, and the process can proceed.",
+        "records:voice": "Management reports contain an unparalleled level of detail, and can be retrieved for any time\nperiod."
       },
-      "at": "2026-12-02T01:41:36.754Z"
+      "at": "2026-12-07T22:04:36.440Z"
     }
   },
-  "rev": 240
+  "rev": 258
 }

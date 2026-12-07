@@ -13,14 +13,14 @@ const TEXT = 'Constant training is essential to business success. But due to tim
 const SETTINGS = {stability: 0.4, similarity_boost: 0.75, style: 0.35, use_speaker_boost: true}, MODEL = 'eleven_multilingual_v2';
 // [file id, name, what ElevenLabs says of it, the voice's id]
 export const VOICES = [
-  ['jessica', 'Jessica', 'Playful, bright, warm · young (the film\'s narrator now)', 'cgSgspJ2msm6clMCkdW9'],
+  ['jessica', 'Jessica', 'Playful, bright, warm · young', 'cgSgspJ2msm6clMCkdW9'],
   ['christina', 'Christina', 'Energetic commercial voice, confident, clear', 'BuaKXS4Sv1Mccaw3flfU'],
   ['mia', 'Mia', 'Lively, crisp, expressive · upbeat', '052jzHJceQiZr7ltnY0C'],
   ['maya', 'Maya', 'The upbeat creator: bright, naturally confident', 'Y2pP8eXRDH19yyV1Tslt'],
   ['beth', 'Beth', 'Commercial, upbeat, engaging, high energy', 'FLj50PrMa40MhGHappOt'],
   ['caroline', 'Caroline', 'Warm, bright and genuine, optimistic', 'yK2Ny0mq8WplixhD1td3'],
   ['sia', 'Sia', 'Energetic, confident, commercial', 'qTRV75fy2dUja4REMifv'],
-  ['marie', 'Marie', 'Young and optimistic: warm, bright, trustworthy', 'ijbjxuucMt4vnA0kA9IO'],
+  ['marie', 'Marie', 'Young and optimistic: warm, bright, trustworthy (the voice of every film)', 'ijbjxuucMt4vnA0kA9IO'],
   ['lyan', 'Lyan', 'Friendly girl-next-door, upbeat, sweet', 'OHbs18UsFunlwffsTLNn'],
   ['lara', 'Lara', 'Natural, relatable, engaging · casual', 'vChnJZ1Cu89g2XXumPfT'],
   ['brielle', 'Brielle', 'Podcast girl, extremely natural · chill', '6u6JbqKdaQy89ENzLSju'],

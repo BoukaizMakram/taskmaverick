@@ -373,6 +373,20 @@ export default function LandingToc({ outline = [], chapters = [], activeId, onNa
               </div>
             );
           })}
+          {/* CASES BY INDUSTRY, UNDER KNOWLEDGE (the user, 2026-12-07: "move cases by industry under knowledge";
+              written, NOT looked at). The blue link that stood under every video is the outline's LAST ROW now,
+              right under the last section: a blue round button with a down arrow where the sections have their
+              play button, then the blue words. A press takes you down to the Use Cases section, as the link did. */}
+          <div className="ireel-toc-group lp-flat lp-cases">
+            <button type="button" className="lp-flat-row lp-cases-row" onClick={() => onIndustries?.()}>
+              <span className="lp-play lp-cases-go" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M5 12l7 7 7-7" /></svg>
+              </span>
+              <span className="ireel-toc-sec lp-flat-name lp-cases-name">
+                <span className="ireel-toc-name">{t('Cases')} <span className="uc-by">{t('by')}</span> {t('Industry')}</span>
+              </span>
+            </button>
+          </div>
         </div>
       </nav>
 
@@ -477,24 +491,26 @@ export default function LandingToc({ outline = [], chapters = [], activeId, onNa
               </div>
             );
           })}
-        {/* The full-video reel (F4, `reel-full` on <html>: components/MobileReel.jsx) hides the
-            blue "Cases by Industry" link under the films, so the menu has it instead: it takes
-            you down to the Use Cases section (hidden without it: app/globals.css). */}
-        <button
-          type="button"
-          className="ch-menu-item ch-menu-item--featured lp-menu-industries"
-          onClick={() => {
-            setMenuOpen(false);
-            onIndustries?.();
-          }}
-        >
-          <span className="ch-menu-title">
-            {t('Cases')} <span className="uc-by">{t('by')}</span> {t('Industry')}
-          </span>
-          <svg className="ch-menu-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M12 5v14M5 12l7 7 7-7" />
-          </svg>
-        </button>
+        {/* CASES BY INDUSTRY, UNDER KNOWLEDGE (the user, 2026-12-07): the menu's last row, always there (it was
+            shown only in the full-video reel, F4, while the link stood under the films): the blue round button
+            with the down arrow, then the blue words; it takes you down to the Use Cases section. */}
+        <div className="ch-menu-group lp-flat lp-cases">
+          <button
+            type="button"
+            className="lp-flat-row lp-cases-row"
+            onClick={() => {
+              setMenuOpen(false);
+              onIndustries?.();
+            }}
+          >
+            <span className="lp-play lp-cases-go" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M5 12l7 7 7-7" /></svg>
+            </span>
+            <span className="ch-menu-item lp-flat-name lp-cases-name">
+              <span className="ch-menu-title">{t('Cases')} <span className="uc-by">{t('by')}</span> {t('Industry')}</span>
+            </span>
+          </button>
+        </div>
       </div>
     </>
   );

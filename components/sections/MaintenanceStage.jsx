@@ -2,7 +2,7 @@
 // Requesting Maintenance's art for the section videos (lib/sections/requesting-maintenance.mjs): the tablet board and its On-Demand list, the request by itself (a typed description, a video),
 // the alert ticket that follows (Isolated missions, with the arrow), the timer aging to red with its escalation alert, the ticket opened with its video, the ticket claimed and closed.
 // The names (the team, its missions, the On-Demand list, the issue, the ticket board, the people) are the section's data (lib/sections/liveData.mjs: the board's own unless the AI demo
-// call draws it with the visitor's); the evidence video is always the damaged door hinge.
+// call draws it with the visitor's); the evidence video is the damaged door hinge unless the ticket says its own (`d.poster`, `d.clip`: Auditing Effectively's exposed wiring, 2026-12-05).
 import {TabletPart, DemandPanel, MissionPanel, FlowPart, mission, AVATAR, FLOW, card, across} from './parts';
 import {DEFAULTS} from '@/lib/sections/liveData.mjs';
 
@@ -53,7 +53,7 @@ export function TicketPanel({s, d}) {
   // (`s.timer`, `s.tone`: the ticket's timer by a cut's clock, components/remotion/MaintenanceCut.jsx: there it is the one ticket of the whole story, red by then; the slides keep 00:00:14, green)
   return <MissionPanel kind="Ticket" points={null} title={d.ticket} location={`${d.ticketBoard} Board`} who={`Posted by ${d.people[0]}`} date="09-23-26 10:21 AM" timer={s.timer ?? '00:00:14'} tone={s.tone ?? 'green'} expand={s.expand}
     brief={{instructions: d.problem, alert: `Reported from the ${d.area}.`}}
-    items={[{id: 'evidence', type: 'training', q: 'Evidence from the request', title: d.evidence, poster: HINGE, meta: 'Video · 0:06', done: false, player: s.watch ? {src: CLIP, poster: HINGE, time: s.watch, length: 6} : null}]} scrollTo="top" {...(s.place ?? {})}/>;
+    items={[{id: 'evidence', type: 'training', q: 'Evidence from the request', title: d.evidence, poster: d.poster ?? HINGE, meta: 'Video · 0:06', done: false, player: s.watch ? {src: d.clip ?? CLIP, poster: d.poster ?? HINGE, time: s.watch, length: 6} : null}]} scrollTo="top" {...(s.place ?? {})}/>;
 }
 
 // ---- the cards on their own ----

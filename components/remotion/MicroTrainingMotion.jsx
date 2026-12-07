@@ -11,6 +11,8 @@
 //       "45 sec", "30 sec"); at "effective" each gets its green check
 //   3 · THE YEAR ("But over time, this can add up to significant knowledge, without ever disrupting the work"; `MotionYear`, from the plan's state `year`): in place of the
 //       row of days and the wall of 276 small cards (the user, of the wall in this look: "change this to a better motion design")
+//   5 · THE DRAWINGS ROUND THE TWO TITLES IN THE MIDDLE (`MotionEvents`, `MotionBoth`, at the end of this file): events raising lessons round "Training Can Also Be Automated In
+//       Reaction To Events"; a week filling with lessons over "In Addition To Being Planned, Training Can Also Be Reactive" and one event raising two lessons under it
 // 1 and 2 are placed by the clock from the plan's beats (`look.motion.scenes`: lib/remotion/microTrainingCut.mjs `motionLook`). Classes: .rc-wmm-* (MicroTrainingMotion.css).
 import {Img} from 'remotion';
 import {clamp, mix} from '@/lib/remotion/cutCore.mjs';
@@ -105,7 +107,7 @@ export function MotionYear({y}) {
   for (let i = 0; i < shown; i++) {
     const p = clamp(count - i), m = Math.floor(i / cols), r = i % cols, up = spring(p);
     cards.push(<div key={i} className="rc-wm-mini" style={{left: m * YEAR.cw, top: r * YEAR.rh, opacity: clamp(p * 2.5), transform: p < 1 ? `translateZ(${((1 - up) * YEAR.lift).toFixed(1)}px) scale(${mix(0.84, 1, up).toFixed(4)})` : undefined}}>
-      <div className="rc-wm-mini-top"><i/><span>Media</span><u>5</u><em>{`00:00:${two(40 + (i * 7) % 16)}`}</em></div><b>{i < y.first ? y.days[i] : y.titles[i % y.titles.length]}</b><small>{`${two(1 + m)}-${two(1 + r)}-26 09:00 AM`}</small>
+      <div className="rc-wm-mini-top"><img src="/mission-logo.png" alt="" aria-hidden="true"/><span>Media</span><u>5</u><em>{`00:00:${two(40 + (i * 7) % 16)}`}</em></div><b>{i < y.first ? y.days[i] : y.titles[i % y.titles.length]}</b><small>{`${two(1 + m)}-${two(1 + r)}-26 09:00 AM`}</small>
     </div>);
   }
   return <div className="rc-wmm-year" data-cut-part="Year of lessons">
@@ -137,7 +139,10 @@ export function MotionYear({y}) {
 //   "comply with regulatory audits"   the same to a REGULATORY AUDIT card at the right: its four lines are ticked green one after the other, then a green "Compliant" seal
 //                    is stamped on its corner
 // All of it goes as the sentence's words go. Stage px; `.rc-wmm-use*` ----
-const USE = {deck: {x: 800, y: 122, w: 430, h: 58}, left: {x: 170, y: 306, w: 560, h: 392}, right: {x: 870, y: 306, w: 560, h: 392}, weak: 2, fan: [[-22, 0, -5], [18, 20, 4], [0, 44, 0]]};
+// (THREE CARDS since the user's line of 2026-12-02, "... to prove compliance during regulatory audits, and to negotiate lower insurance rates": the curriculum, the audit and
+// the insurance, in a row, each drawn `k` its size from its top's middle so that the three fit across the picture)
+const USE = {deck: {x: 800, y: 122, w: 430, h: 58}, k: 0.84, left: {x: 10, y: 316, w: 560, h: 392}, mid: {x: 520, y: 316, w: 560, h: 392}, right: {x: 1030, y: 316, w: 560, h: 392}, weak: 2, fan: [[-22, 0, -5], [18, 20, 4], [0, 44, 0]]};
+const USE_INSURANCE = ['Trained Workforce', 'Records As Proof'], USE_PREMIUM = 12; // (what the insurer is shown; how far the premium goes down, %)
 const USE_RECORDS = [['Hand Washing', '09/02 · 00:41'], ['Ladder Safety', '09/23 · 01:48'], ['Fire Safety', '09/05 · 00:52']];
 const USE_LESSONS = [['Fire Safety', 99], ['Hand Washing', 98], ['Ladder Safety', 72, 95], ['Safe Lifting', 96]]; // (a lesson, the share that completes it; the weak one: before, after)
 const USE_AUDIT = ['Training Completed', 'Records On File', 'Dates And Durations', 'Signed Off'];
@@ -153,16 +158,17 @@ function Flow({from, to, t, at}) {
   </>;
 }
 // a card popping at `at`: up into its place, growing out of its top
-const popCard = (box, t, at) => { const p = spring((t - at) / 0.6); return {left: box.x, top: box.y, width: box.w, height: box.h, opacity: clamp((t - at) / 0.15), transform: `translateY(${((1 - p) * 44).toFixed(2)}px) scale(${mix(0.86, 1, p).toFixed(4)})`}; };
+const popCard = (box, t, at, k = 1) => { const p = spring((t - at) / 0.6); return {left: box.x, top: box.y, width: box.w, height: box.h, opacity: clamp((t - at) / 0.15), transform: `translateY(${((1 - p) * 44).toFixed(2)}px) scale(${(mix(0.86, 1, p) * k).toFixed(4)})`}; };
 const rowIn = (t, at) => { const p = clamp((t - at) / 0.3); return {opacity: p, transform: `translateX(${((1 - inOut(p)) * -18).toFixed(2)}px)`}; };
 export function MotionUseful({sc, t}) {
   if (t < sc.from || t > sc.out + 0.4) return null;
   const gone = clamp((t - (sc.out - 0.05)) / 0.35), e = inOut(clamp((t - sc.fix) / 0.9)), ring = clamp((t - (sc.fix - 0.5)) / 0.2) * (1 - clamp((t - sc.fix - 1.5) / 0.3)), plus = spring((t - sc.fix - 0.7) / 0.5);
-  const seal = (t - sc.seal) / 0.5, D = USE.deck, up = inOut(clamp((t - (sc.improve - 0.5)) / 0.5));
+  const seal = (t - sc.seal) / 0.5, D = USE.deck, up = inOut(clamp((t - (sc.improve - 0.5)) / 0.5)), K = USE.k, lower = inOut(clamp((t - sc.lower) / 0.8)), tops = b => ({x: b.x + b.w / 2, y: b.y - 4});
   return <div className="rc-wmm-use" data-cut-part="What the records are for" style={{opacity: 1 - gone, transform: `scale(${(1 - 0.04 * gone).toFixed(4)})`}}>
     <svg className="rc-wmm-use-flow" viewBox="0 0 1600 900" aria-hidden="true">
-      <Flow from={{x: 700, y: 238}} to={{x: USE.left.x + USE.left.w / 2, y: USE.left.y - 4}} t={t} at={sc.improve - 0.2}/>
-      <Flow from={{x: 900, y: 238}} to={{x: USE.right.x + USE.right.w / 2, y: USE.right.y - 4}} t={t} at={sc.comply - 0.2}/>
+      <Flow from={{x: 700, y: 238}} to={tops(USE.left)} t={t} at={sc.improve - 0.2}/>
+      <Flow from={{x: 800, y: 250}} to={tops(USE.mid)} t={t} at={sc.comply - 0.2}/>
+      <Flow from={{x: 900, y: 238}} to={tops(USE.right)} t={t} at={sc.rates - 0.2}/>
     </svg>
     {/* the records: their name, then the deck, a row dropping after the other */}
     {/* (alone, the deck is big in the middle of the picture; it goes up to its place, smaller, as the first card comes: `up`. Only its front row has its words: the rows
@@ -171,21 +177,21 @@ export function MotionUseful({sc, t}) {
       <span className="rc-wmm-use-name" style={{left: D.x, top: 72, opacity: clamp((t - sc.deck + 0.1) / 0.2), transform: `translate(-50%, -50%) scale(${mix(0.7, 1, spring((t - sc.deck + 0.1) / 0.5)).toFixed(4)})`}}>Training Records</span>
       {USE_RECORDS.map(([name, when], i) => { const [dx, dy, turn] = USE.fan[i], since = t - sc.deck - i * 0.11, p = spring(since / 0.55), front = i === USE_RECORDS.length - 1;
         return since <= 0 ? null : <div key={name} className={`rc-wmm-use-rec${front ? '' : ' is-behind'}`} style={{left: D.x - D.w / 2 + dx, top: D.y + dy, width: D.w, height: D.h, opacity: clamp(since / 0.12), transform: `translateY(${((1 - p) * -46).toFixed(2)}px) rotate(${(turn + (1 - p) * 8).toFixed(2)}deg)`}}>
-          {front ? <><i/><b>{name}</b><span>{when}</span><em>Passed</em></> : null}
+          {front ? <><img src="/mission-logo.png" alt="" aria-hidden="true"/><b>{name}</b><span>{when}</span><em>Passed</em></> : null}
         </div>; })}
     </div>
     {/* the curriculum: its lessons, the weak one ringed, then better */}
-    {t > sc.improve && <div className="rc-wmm-use-card" style={popCard(USE.left, t, sc.improve)}>
+    {t > sc.improve && <div className="rc-wmm-use-card" style={popCard(USE.left, t, sc.improve, K)}>
       <div className="rc-wmm-use-head"><i className="is-blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h9.5A2.5 2.5 0 0 1 17 7v12.5H7.2A2.2 2.2 0 0 1 5 17.3zM17 8.5h2v11H8" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round"/><path d="M8.2 9h5.6M8.2 12.4h5.6" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round"/></svg></i><b>Curriculum</b><span>Workplace Basics</span></div>
       {USE_LESSONS.map(([name, was, will], i) => { const weak = will != null, now = weak ? Math.round(mix(was, will, e)) : was, good = weak ? e : 1;
         return <div key={name} className={`rc-wmm-use-row${weak ? ' is-weak' : ''}`} style={{...rowIn(t, sc.improve + 0.3 + i * 0.09), '--wmm-good': good.toFixed(3)}}>
           {weak && <u style={{opacity: ring.toFixed(3)}}/>}
           <b>{name}</b><span className="rc-wmm-use-bar"><i style={{width: `${now}%`}}/></span><em>{now}%</em>
-          {weak && t > sc.fix + 0.7 && <strong style={{opacity: clamp((t - sc.fix - 0.7) / 0.15), transform: `scale(${mix(0.4, 1, plus).toFixed(4)})`}}>+{will - was}%</strong>}
+          {weak && t > sc.fix + 0.7 && t < sc.comply && <strong style={{opacity: clamp((t - sc.fix - 0.7) / 0.15) * (1 - clamp((t - (sc.comply - 0.3)) / 0.25)), transform: `scale(${mix(0.4, 1, plus).toFixed(4)})`}}>+{will - was}%</strong>}
         </div>; })}
     </div>}
     {/* the audit: its lines ticked one after the other, then the seal */}
-    {t > sc.comply && <div className="rc-wmm-use-card" style={popCard(USE.right, t, sc.comply)}>
+    {t > sc.comply && <div className="rc-wmm-use-card is-inseal" style={popCard(USE.mid, t, sc.comply, K)}>
       <div className="rc-wmm-use-head"><i className="is-green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 5 6v5.6c0 4.2 2.9 7.4 7 8.9 4.1-1.5 7-4.7 7-8.9V6z" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round"/><path d="m8.8 12 2.3 2.3 4.2-4.6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg></i><b>Regulatory Audit</b><span>2026</span></div>
       {USE_AUDIT.map((text, i) => { const on = t >= sc.checks[i], p = spring((t - sc.checks[i]) / 0.45);
         return <div key={text} className={`rc-wmm-use-row is-check${on ? ' is-on' : ''}`} style={rowIn(t, sc.comply + 0.3 + i * 0.09)}>
@@ -195,5 +201,107 @@ export function MotionUseful({sc, t}) {
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5.5 12.5 4.3 4.3 8.7-9.4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/></svg><span>Compliant</span>
       </div>}
     </div>}
+    {/* the insurance: what the insurer is shown, ticked, then the premium going down and the lower rate (`sc.rates`: the card, `sc.lower`: the premium) */}
+    {t > sc.rates && <div className="rc-wmm-use-card" style={popCard(USE.right, t, sc.rates, K)}>
+      <div className="rc-wmm-use-head"><i className="is-purple"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.5a8.5 8.5 0 0 1 17 0z" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round"/><path d="M12 4V2.6M12 12.5v6a2 2 0 0 0 4 0" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round"/></svg></i><b>Insurance</b><span>Renewal</span></div>
+      {USE_INSURANCE.map((text, i) => { const at = sc.rates + 0.4 + i * 0.2, on = t >= at, p = spring((t - at) / 0.45);
+        return <div key={text} className={`rc-wmm-use-row is-check${on ? ' is-on' : ''}`} style={rowIn(t, sc.rates + 0.3 + i * 0.09)}>
+          <i style={on ? {transform: `scale(${mix(0.5, 1, p).toFixed(4)})`} : undefined}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5.5 12.5 4.3 4.3 8.7-9.4" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"/></svg></i><b>{text}</b>
+        </div>; })}
+      <div className="rc-wmm-use-row" style={{...rowIn(t, sc.rates + 0.48), '--wmm-good': lower.toFixed(3)}}>
+        <b>Annual Premium</b><span className="rc-wmm-use-bar is-short"><i style={{width: `${(100 - USE_PREMIUM * 2.5 * lower).toFixed(1)}%`}}/></span><em>{lower > 0.02 ? `−${Math.round(USE_PREMIUM * lower)}%` : '0%'}</em>
+      </div>
+      {(() => { const at = sc.lower + 0.75, on = t >= at, p = spring((t - at) / 0.45);
+        return <div className={`rc-wmm-use-row is-check${on ? ' is-on' : ''}`} style={rowIn(t, sc.rates + 0.57)}>
+          <i style={on ? {transform: `scale(${mix(0.5, 1, p).toFixed(4)})`} : undefined}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5.5 12.5 4.3 4.3 8.7-9.4" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"/></svg></i><b>Lower Rate Negotiated</b>
+        </div>; })()}
+    </div>}
+  </div>;
+}
+// ---- 5 · THE DRAWINGS ROUND THE TWO TITLES IN THE MIDDLE (the user, 2026-12-03, with a picture of "In Addition To Being Planned, Training Can Also Be Reactive" alone on the
+// blue: "I would love if you can some more illustrations to titles like these, like what you did in workflow which was good"). NO WORDS in them: the title says it. They
+// stand in the room over and under the title (its two lines: about y 355 to 500, x 280 to 1320; the captions are under y 830), and go with its words. Their vocabulary:
+// an EVENT is a white disc with what happened, landing with two yellow rings going out of it; a line is drawn out of it; a LESSON is a white card with Taskmaverick's logo
+// and a blue play square, popping at the line's end. Placed by the clock from the plan's beats (`look.motion.titleArt`: lib/remotion/microTrainingCut.mjs `motionLook`)
+const TT = {disc: 104, card: {w: 236, h: 104}, navy: '#0f2740', red: '#bd1f59'};
+const EVENT_ICONS = {
+  // an audit's item failed: a clipboard, a red cross on it
+  fail: <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10.5" y="9.5" width="27" height="32" rx="5.5" fill="none" stroke="currentColor" strokeWidth="3.4"/><path d="M18.5 9.5V8a2.5 2.5 0 0 1 2.5-2.5h6A2.5 2.5 0 0 1 29.5 8v1.5" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round"/><path d="m19 20.5 10 10m0-10-10 10" fill="none" stroke={TT.red} strokeWidth="4.2" strokeLinecap="round"/></svg>,
+  // a wrong answer in a test: a question mark in a ring
+  wrong: <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" strokeWidth="3.4"/><path d="M18.6 19.4a5.5 5.5 0 1 1 8.3 4.7c-1.8 1.1-2.9 2.1-2.9 4.3" fill="none" stroke={TT.red} strokeWidth="4" strokeLinecap="round"/><circle cx="24" cy="33.8" r="2.4" fill={TT.red}/></svg>,
+  // something went wrong on the floor: a warning sign
+  alert: <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8.5 42 39.5H6z" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinejoin="round"/><path d="M24 20v9.5" fill="none" stroke={TT.red} strokeWidth="4.2" strokeLinecap="round"/><circle cx="24" cy="34.6" r="2.4" fill={TT.red}/></svg>,
+  // an answer to a survey: a speech bubble, its last dot red
+  survey: <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8.5 13a4.5 4.5 0 0 1 4.5-4.5h22a4.5 4.5 0 0 1 4.5 4.5v14a4.5 4.5 0 0 1-4.5 4.5H23.5l-8 7.5v-7.5H13A4.5 4.5 0 0 1 8.5 27z" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinejoin="round"/><circle cx="16.5" cy="20" r="2.5" fill="currentColor"/><circle cx="24" cy="20" r="2.5" fill="currentColor"/><circle cx="31.5" cy="20" r="2.5" fill={TT.red}/></svg>,
+};
+const easeOut = u => 1 - (1 - u) * (1 - u);
+// an event landing at `at`: the disc out of nothing with a spring, two rings going out of it one after the other
+function EventDisc({x, y, icon, t, at, big = 1}) {
+  const since = t - at, d = TT.disc * big;
+  if (since <= 0) return null;
+  const p = spring(since / 0.55);
+  return <>
+    {[0, 0.22].map(lag => { const u = clamp((since - lag) / 0.8); if (u <= 0 || u >= 1) return null;
+      return <i key={lag} className="rc-wmm-tt-ping" style={{left: x, top: y, width: d, height: d, opacity: (0.95 * (1 - u)).toFixed(3), transform: `translate(-50%, -50%) scale(${mix(0.9, 2.15, easeOut(u)).toFixed(4)})`}}/>; })}
+    <div className="rc-wmm-tt-disc" style={{left: x, top: y, width: d, height: d, opacity: clamp(since / 0.1), transform: `translate(-50%, -50%) scale(${mix(0.3, 1, p).toFixed(4)})`}}>{EVENT_ICONS[icon]}</div>
+  </>;
+}
+// the line out of an event to the lesson it raises, drawn from `at`: out of the disc's side, into the card's, an arrow's head at its end, yellow dots going along it after
+function Raise({from, to, t, at, big = 1}) {
+  const since = t - at;
+  if (since <= 0) return null;
+  const sign = to.x > from.x ? 1 : -1, sx = from.x + sign * ((TT.disc * big) / 2 + 12), ex = to.x - sign * (TT.card.w / 2 + 14), mx = (sx + ex) / 2, p = inOut(clamp(since / 0.3)), head = clamp((since - 0.24) / 0.14);
+  const d = `M${sx} ${from.y}C${mx} ${from.y} ${mx} ${to.y} ${ex} ${to.y}`;
+  return <>
+    <path d={d} pathLength="1" strokeDasharray="1" strokeDashoffset={(1 - p).toFixed(4)}/>
+    {head > 0 && <path d={`M${ex - 12 * sign} ${to.y - 11}L${ex} ${to.y}L${ex - 12 * sign} ${to.y + 11}`} opacity={head.toFixed(3)}/>}
+    {since > 0.4 && <path className="is-dots" d={d} pathLength="1" strokeDasharray="0.001 0.24" strokeDashoffset={(-(since - 0.4) * 0.5).toFixed(4)} opacity={clamp((since - 0.4) / 0.25).toFixed(3)}/>}
+  </>;
+}
+// a lesson popping at `at`, out of the side its event is on: Taskmaverick's logo, what stands for its type and its name, a play square
+function LessonCard({x, y, from, turn = 0, t, at}) {
+  const since = t - at;
+  if (since <= 0) return null;
+  const p = spring(since / 0.55), back = (1 - p) * 0.28;
+  return <div className="rc-wmm-tt-card" style={{left: x, top: y, opacity: clamp(since / 0.12), transform: `translate(-50%, -50%) translate(${((from.x - x) * back).toFixed(2)}px, ${((from.y - y) * back).toFixed(2)}px) rotate(${(turn * p).toFixed(2)}deg) scale(${mix(0.5, 1, p).toFixed(4)})`}}>
+    <div><span><Img src="/mission-logo.png" alt=""/><i/></span><b/><s/></div>
+    <u>{ICONS.video}</u>
+  </div>;
+}
+// a drawing's frame: it fades with its title's words, and grows a little all the time it is there
+const titleScene = (sc, t) => ({opacity: 1 - clamp((t - sc.out) / 0.3), transform: `scale(${(1 + 0.03 * clamp((t - sc.from) / Math.max(1, sc.out - sc.from))).toFixed(4)})`});
+
+// "TRAINING CAN ALSO BE AUTOMATED IN REACTION TO EVENTS": four events, each raising a lesson. Two pairs over the title, two under it; the events on the outer sides, their
+// lessons towards the middle (stage px: the middles)
+export const EVENT_PAIRS = [
+  {icon: 'fail', disc: {x: 196, y: 198}, card: {x: 478, y: 170}, turn: -3},
+  {icon: 'wrong', disc: {x: 1404, y: 172}, card: {x: 1122, y: 204}, turn: 3},
+  {icon: 'alert', disc: {x: 264, y: 706}, card: {x: 546, y: 738}, turn: 2},
+  {icon: 'survey', disc: {x: 1336, y: 736}, card: {x: 1054, y: 704}, turn: -2},
+];
+export function MotionEvents({sc, t}) {
+  if (t < sc.from || t > sc.gone + 0.05) return null;
+  return <div className="rc-wmm-tt" data-cut-part="Events raising lessons" style={titleScene(sc, t)}>
+    <svg className="rc-wmm-tt-lines" viewBox="0 0 1600 900" aria-hidden="true">{EVENT_PAIRS.map((e, i) => <Raise key={i} from={e.disc} to={e.card} t={t} at={sc.pairs[i] + 0.16}/>)}</svg>
+    {EVENT_PAIRS.map((e, i) => <EventDisc key={`d${i}`} x={e.disc.x} y={e.disc.y} icon={e.icon} t={t} at={sc.pairs[i]}/>)}
+    {EVENT_PAIRS.map((e, i) => <LessonCard key={`c${i}`} x={e.card.x} y={e.card.y} from={e.disc} turn={e.turn} t={t} at={sc.pairs[i] + 0.4}/>)}
+  </div>;
+}
+
+// "IN ADDITION TO BEING PLANNED, TRAINING CAN ALSO BE REACTIVE". PLANNED, over the title: a week, seven days (the two last off), its lessons landing day after day on a
+// steady beat, then a second one on two of the days. REACTIVE, under it: one event lands, bigger, and two lessons are raised at once, one on each side
+export const PLAN_WEEK = {x: 310, y: 104, w: 128, h: 176, gap: 14, days: 7, work: 5, rows: [66, 116], chips: [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [1, 1], [3, 1]]}; // (a chip: its day, its row)
+export const REACT_AT = {disc: {x: 800, y: 704}, big: 1.14, cards: [{x: 470, y: 704, turn: -2}, {x: 1130, y: 704, turn: 2}]};
+export function MotionBoth({sc, t}) {
+  if (t < sc.from || t > sc.gone + 0.05) return null;
+  const W = PLAN_WEEK, R = REACT_AT, dayX = d => W.x + d * (W.w + W.gap);
+  return <div className="rc-wmm-tt" data-cut-part="Planned and reactive training" style={titleScene(sc, t)}>
+    {Array.from({length: W.days}, (_, d) => { const p = clamp((t - sc.week - d * 0.05) / 0.3);
+      return <div key={d} className={`rc-wmm-tt-day${d >= W.work ? ' is-off' : ''}`} style={{left: dayX(d), top: W.y, width: W.w, height: W.h, opacity: p, transform: `translateY(${((1 - inOut(p)) * 18).toFixed(2)}px)`}}><i/></div>; })}
+    {W.chips.map(([d, r], i) => { const since = t - sc.plan - i * sc.each; if (since <= 0) return null; const p = spring(since / 0.5);
+      return <div key={i} className="rc-wmm-tt-chip" style={{left: dayX(d) + W.w / 2, top: W.y + W.rows[r], opacity: clamp(since / 0.1), transform: `translate(-50%, -50%) translateY(${((1 - p) * -36).toFixed(2)}px) scale(${mix(0.6, 1, p).toFixed(4)})`}}><Img src="/mission-logo.png" alt=""/><i/></div>; })}
+    <svg className="rc-wmm-tt-lines" viewBox="0 0 1600 900" aria-hidden="true">{R.cards.map((c, i) => <Raise key={i} from={R.disc} to={c} t={t} at={sc.react + 0.14} big={R.big}/>)}</svg>
+    <EventDisc x={R.disc.x} y={R.disc.y} icon="fail" t={t} at={sc.react} big={R.big}/>
+    {R.cards.map((c, i) => <LessonCard key={i} x={c.x} y={c.y} from={R.disc} turn={c.turn} t={t} at={sc.react + 0.36}/>)}
   </div>;
 }

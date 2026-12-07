@@ -1,0 +1,84 @@
+/* KNOWLEDGE CONTINUITY's drawn scenes (components/remotion/KnowledgeWebMotion.jsx): the motion looks' language (white pills and tiles, the brand's blue #1271b7, navy
+   #0f2740, yellow #ffd400, green #007a33). Everything is placed by the clock; nothing here animates by itself. The two scenes every telling shows stand on the pale, the
+   blue or the films' dark alike: white pieces with their own shadow, lines in a blue that reads on all three. */
+.rc-kcm-scene { position:absolute; inset:0; font-family:var(--font-montserrat),system-ui,sans-serif; }
+.rc-kcm-svg { position:absolute; left:0; top:0; width:1600px; height:1200px; overflow:visible; fill:none; }
+.rc-kcm-group { position:absolute; left:0; top:0; width:0; height:0; transform-origin:0 0; }
+
+/* shared pieces: a tile of knowledge, a person, a small mission, a green check */
+.rc-kcm-tile { position:absolute; display:grid; place-items:center; width:84px; height:84px; box-sizing:border-box; border-radius:24px; background:#fff; box-shadow:0 14px 30px rgb(15 39 64 / calc(.2 * (1 - var(--kcm-lost, 0))));
+  color:color-mix(in srgb, #a3b1c4 calc(var(--kcm-lost, 0) * 100%), #1271b7); transform-origin:50% 60%; }
+.rc-kcm-tile > svg { display:block; width:52%; height:52%; }
+.rc-kcm-tile > b, .rc-kcm-hub > b { position:absolute; right:-12px; top:-13px; display:grid; place-items:center; width:38px; height:38px; border-radius:50%; background:#007a33; color:#fff; box-shadow:0 0 0 3.5px #eef2fb, 0 8px 16px rgb(0 122 51 / 30%); }
+.rc-kcm-tile > b svg, .rc-kcm-hub > b svg { display:block; width:23px; height:23px; }
+.rc-kcm-person { position:absolute; display:grid; place-items:center; width:92px; height:92px; box-sizing:border-box; border-radius:50%; background:#fff; box-shadow:0 14px 30px rgb(15 39 64 / 18%);
+  color:color-mix(in srgb, #a9b7c9 calc(var(--kcm-lost, 0) * 100%), #7d8da3); transform-origin:50% 60%; }
+.rc-kcm-person > svg { display:block; width:58%; height:58%; }
+.rc-kcm-person.is-key { width:124px; height:124px; background:#1271b7; color:#fff; box-shadow:0 20px 44px rgb(18 113 183 / 34%); }
+.rc-kcm-person > u { position:absolute; left:50%; top:-34px; width:22px; height:22px; box-sizing:border-box; border-left:6px solid #ffd400; border-top:6px solid #ffd400; border-radius:3px; rotate:45deg; text-decoration:none; transform-origin:0 0; }
+.rc-kcm-gone { position:absolute; width:124px; height:124px; box-sizing:border-box; margin:-62px 0 0 -62px; border:4px dashed rgb(15 39 64 / 30%); border-radius:50%; }
+.rc-kcm-tie { stroke:rgb(18 113 183 / 45%); stroke-width:3.5; stroke-dasharray:3 10; stroke-linecap:round; }
+.rc-kcm-mini { position:absolute; display:grid; grid-template-columns:30px 1fr; grid-template-rows:auto auto; gap:8px 10px; align-items:center; width:150px; box-sizing:border-box; padding:13px 14px 15px; border-radius:16px; background:#fff; box-shadow:0 14px 30px rgb(15 39 64 / 22%); transform-origin:50% 50%; }
+.rc-kcm-mini img { display:block; width:30px; height:30px; object-fit:contain; }
+.rc-kcm-mini i { display:block; height:9px; border-radius:9px; background:#c6d3e4; }
+.rc-kcm-mini i:last-child { grid-column:1 / 3; width:78%; background:#dde6f1; }
+.rc-kcm-mini.is-file { grid-template-columns:1fr; justify-items:center; width:96px; height:124px; padding:14px 12px; gap:10px; }
+.rc-kcm-mini.is-file i { width:100%; }
+.rc-kcm-mini.is-file i:last-child { grid-column:auto; width:70%; justify-self:start; }
+.rc-kcm-mini.is-small { width:84px; padding:8px 9px 10px; gap:6px 7px; grid-template-columns:20px 1fr; border-radius:12px; }
+.rc-kcm-mini.is-small img { width:20px; height:20px; }
+.rc-kcm-mini.is-small i { height:6px; }
+.rc-kcm-ava { position:absolute; display:block; width:116px; height:116px; object-fit:contain; filter:drop-shadow(0 12px 22px rgb(6 24 44 / 32%)); transform-origin:50% 60%; }
+
+/* 2 · stored and transferred */
+.rc-kcm-way { stroke:#1271b7; stroke-opacity:.42; stroke-width:4; stroke-dasharray:2 12; stroke-linecap:round; }
+.rc-kcm-ring { stroke:rgb(125 141 163 / 35%); stroke-width:7; }
+.rc-kcm-ring.is-on { stroke:#007a33; stroke-linecap:round; }
+.rc-kcm-dot { position:absolute; z-index:1; width:20px; height:20px; margin:-10px 0 0 -10px; border-radius:50%; background:#ffd400; box-shadow:0 0 0 4px rgb(255 212 0 / 28%); }
+.rc-kcm-pill { position:absolute; z-index:2; display:flex; align-items:center; gap:13px; height:76px; box-sizing:border-box; padding:0 24px 0 12px; border-radius:999px; background:#fff; color:#0f2740; font-size:25px; font-weight:700; line-height:1;
+  letter-spacing:-.012em; white-space:nowrap; box-shadow:0 16px 34px rgb(15 39 64 / 20%); transform-origin:50% 50%; }
+.rc-kcm-pill > em { flex:0 0 52px; display:grid; place-items:center; width:52px; height:52px; border-radius:50%; background:#0f2740; color:#fff; }
+.rc-kcm-pill > em svg { display:block; width:30px; height:30px; }
+.rc-kcm-member { position:absolute; left:0; top:0; }
+.rc-kcm-hub { position:absolute; z-index:3; display:grid; place-items:center; border-radius:50%; background:#1271b7; box-shadow:0 22px 50px rgb(18 113 183 / 32%); transform-origin:50% 50%; }
+.rc-kcm-hub > span { display:grid; place-items:center; width:62%; height:62%; border-radius:50%; background:#fff; }
+.rc-kcm-hub > span img { display:block; width:62%; height:62%; object-fit:contain; }
+.rc-kcm-hub > b { right:6px; top:2px; width:46px; height:46px; }
+.rc-kcm-hub > b svg { width:28px; height:28px; }
+
+/* 11 · the public marketplace, its adopters, the revenue a month */
+.rc-kcm-market { position:absolute; left:0; top:0; z-index:2; width:330px; box-sizing:border-box; padding:20px 22px 22px; border-radius:24px; background:#fff; color:#0f2740; box-shadow:0 24px 54px rgb(4 22 44 / 36%); transform-origin:50% 50%; }
+.rc-kcm-market header { display:flex; align-items:center; gap:12px; }
+.rc-kcm-market header span { flex:none; display:grid; place-items:center; width:44px; height:44px; border-radius:11px; color:#fff; font-size:17px; font-weight:800; }
+.rc-kcm-market header b { font-size:22px; font-weight:800; line-height:1.1; letter-spacing:-.015em; }
+.rc-kcm-market small { display:block; margin:8px 0 10px; color:#5d6f84; font-size:16px; font-weight:600; }
+/* (its catalogs: three places in a row, each catalog's picture popping into its place) */
+.rc-kcm-stock { display:grid; grid-template-columns:repeat(3, 1fr); gap:9px; margin:0 0 12px; }
+.rc-kcm-stock span { display:block; height:56px; border-radius:10px; background:#e6ecf3; overflow:hidden; }
+.rc-kcm-stock img { display:block; width:100%; height:100%; object-fit:cover; }
+.rc-kcm-market footer { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.rc-kcm-market p { display:flex; align-items:center; gap:8px; margin:0; font-size:17px; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.rc-kcm-market p img { display:block; width:26px; height:26px; object-fit:contain; }
+.rc-kcm-market em { display:inline-flex; align-items:center; gap:7px; height:38px; padding:0 14px 0 11px; border-radius:999px; background:#e3e8ef; color:#5d6f84; font-size:17px; font-weight:800; font-style:normal; transform-origin:70% 50%; }
+.rc-kcm-market em.is-public { background:#007a33; color:#fff; }
+.rc-kcm-market em svg { display:block; width:22px; height:22px; }
+/* (a third party's place, waiting empty: a dashed ring that reads on the blue and on the dark) */
+.rc-kcm-seat { position:absolute; width:64px; height:64px; box-sizing:border-box; border:3px dashed rgb(255 255 255 / 62%); border-radius:50%; }
+.rc-kcm-adopter { position:absolute; display:grid; place-items:center; width:64px; height:64px; border-radius:50%; background:#fff; color:#1271b7; box-shadow:0 12px 26px rgb(4 22 44 / 30%); }
+.rc-kcm-adopter svg { display:block; width:34px; height:34px; }
+.rc-kcm-coin { position:absolute; z-index:4; display:grid; place-items:center; width:44px; height:44px; margin:-22px 0 0 -22px; border-radius:50%; background:#ffd400; color:#0f2740; font-size:24px; font-weight:800; font-style:normal; box-shadow:0 8px 18px rgb(4 22 44 / 30%); }
+.rc-kcm-panel { position:absolute; left:0; top:0; width:500px; box-sizing:border-box; padding:26px 30px 24px; border-radius:28px; background:#fff; color:#0f2740; box-shadow:0 26px 60px rgb(4 22 44 / 38%); transform-origin:50% 50%; }
+.rc-kcm-panel header { display:flex; align-items:center; justify-content:space-between; }
+.rc-kcm-panel header b { font-size:24px; font-weight:800; letter-spacing:-.012em; }
+.rc-kcm-panel header span { display:inline-flex; align-items:center; gap:7px; height:38px; padding:0 14px 0 10px; border-radius:999px; background:#0f2740; color:#fff; font-size:17px; font-weight:700; }
+.rc-kcm-panel header span svg { display:block; width:21px; height:21px; }
+.rc-kcm-panel strong { display:block; margin:14px 0 2px; font-size:84px; font-weight:800; line-height:1; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
+.rc-kcm-panel small { display:block; color:#1271b7; font-size:21px; font-weight:800; }
+.rc-kcm-bars { display:grid; grid-template-columns:repeat(6, 1fr); gap:14px; height:176px; margin-top:16px; }
+.rc-kcm-bars span { position:relative; display:flex; flex-direction:column; justify-content:flex-end; align-items:stretch; height:100%; }
+.rc-kcm-bars i { display:block; border-radius:9px 9px 3px 3px; background:#1271b7; margin-bottom:30px; }
+.rc-kcm-bars u { position:absolute; left:0; right:0; bottom:0; color:#5d6f84; font-size:17px; font-weight:700; text-align:center; text-decoration:none; }
+
+/* 12 · the shelf, the lines out to people */
+.rc-kcm-shelf { position:absolute; height:12px; border-radius:12px; background:#0f2740; box-shadow:0 10px 20px rgb(15 39 64 / 20%); }
+.rc-kcm-fan { stroke:#1271b7; stroke-opacity:.5; stroke-width:4; stroke-linecap:round; }

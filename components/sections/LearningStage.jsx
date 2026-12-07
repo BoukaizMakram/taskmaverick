@@ -207,7 +207,8 @@ function Work({s}) {
             })() : null}
           </section>
           <section className="iq2-m-cp" data-iq-target="cp-5"><b>5. {C.step5 ?? 'Is the back door locked?'}</b>
-            <div className="iq2-m-options"><span><Box/>Yes</span><span><Box/>No</span></div></section>
+            {/* (`s.step5`: its Yes answered once the training is done, `s.pressing5`: seen pressed; Training Innovation, 2026-12-02: "then you can finally hit this". None: as it was) */}
+            <div className="iq2-m-options"><span className={s.step5 ? 'is-selected' : undefined} data-iq-target="yes-5" style={s.pressing5 ? {filter: 'brightness(.92)'} : undefined}><Box checked={!!s.step5}/>{C.yes ?? 'Yes'}</span><span><Box/>{C.no ?? 'No'}</span></div></section>
         </div></div>
       </div>
     </div>

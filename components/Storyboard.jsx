@@ -118,6 +118,10 @@ import './remotion/MicroTrainingCut.css';  // (the website's new videos: Micro-T
 import './remotion/CertTrackingCut.css';   // (Certification Tracking, 2026-11-30)
 import './remotion/WorkflowCut.css';       // (Workflow Automation, 2026-11-30)
 import './remotion/AuditingWebCut.css';    // (Auditing Effectively, 2026-11-30)
+import './remotion/RiskWebCut.css'; // (Risk Prevention, 2026-12-05)
+import './remotion/BreakWebCut.css'; // (Break Automation, 2026-12-05)
+import './remotion/MonitoringWebCut.css'; // (Monitoring Live, 2026-12-05)
+import './remotion/KnowledgeWebCut.css'; // (Knowledge Continuity, 2026-12-05)
 import './remotion/SectionParts.css';     // (the pieces of the films made of sections, cards and panels: a section's tab, a card, an arrow, the plus, the On-Demand list, the avatar)
 import './Storyboard.css';
 

@@ -13,7 +13,7 @@
 .rc-card-pop { transform-origin:167px 64.5px; }
 .rc-card .mi-interactive { width:1080px; }
 .rc-card .mi-reference.mi-interactive--tablet .mi-tablet-board.iq2-iso-board { width:1080px; height:auto; overflow:visible; background:none; }
-.rc-card:not(.is-up) .iq2-iso-stack .chip { box-shadow:0 1px 9px #1e293b1c; }/* on the board: the board's own shadow; lifted or moving: the lifted card's */
+.rc-card:not(.is-up) .iq2-iso-stack .chip { box-shadow:0 5px 12px rgb(15 23 42 / 32%), 0 1px 3px rgb(15 23 42 / 26%); }/* (a mission always has its drop shadow, moving or not: the user, 2026-12-03; it was the board's own 0 1px 9px at 11%) *//* on the board: the board's own shadow; lifted or moving: the lifted card's */
 .rc-card .chip .chip-pill { background:var(--rc-pill, #007a33); transform:scale(var(--rc-pop, 1)); transform-origin:50% 50%; }
 .rc-card .chip-points { opacity:var(--rc-pts-o, 1); transform:scale(var(--rc-pts-s, 1)); transform-origin:50% 50%; }
 .rc-card .chip-who { opacity:var(--rc-who, 1); }

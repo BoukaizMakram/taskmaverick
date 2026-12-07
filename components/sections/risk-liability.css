@@ -15,3 +15,6 @@
 .sec-rk-scroll .iq-dr-row.is-mission.is-expanded > span:first-child { padding-left:50px; }
 .sec-rk-st { margin-left:44px; }
 .sec-rk-st .iq-dr-st-head, .sec-rk-st .iq-dr-st-row { grid-template-columns:380px 140px 150px 210px; }
+/* the report with its Triggered column (`state.triggered`: Monitoring Live's film, "What risks were identified, WHEN": the user, 2026-12-06): 170 px after Position, so
+   its outline runs clear of an opened survey's answers (they end at x 924 of the table; the column is 1040 to 1210) */
+.sec-rk-trig .iq-dr-row { grid-template-columns:420px 140px 100px 100px 130px 150px 170px 100px 130px 120px 120px; }

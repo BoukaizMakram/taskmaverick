@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "frames": {},
+  "copies": {},
+  "rows": {},
+  "library": {},
+  "deleted": [],
+  "trash": [],
+  "lines": {
+    "added": {},
+    "titles": {},
+    "deleted": []
+  },
+  "comments": {
+    "Auditing Effectively · Remotion cut [v5]": {
+      "items": [
+        {
+          "id": "comment-1",
+          "x": 617.4,
+          "y": 808.2,
+          "at": 27.97,
+          "text": "glitched video, like zoom in and stop video in last frame with a blue play button",
+          "done": true,
+          "created": "2026-12-04T23:13:05.208Z"
+        },
+        {
+          "id": "comment-2",
+          "x": 569.7,
+          "y": 293.4,
+          "at": 45.53,
+          "text": "weird outline, outline the whole thing vertically, like right now it starts in 3/4 of the row.",
+          "done": true,
+          "created": "2026-12-04T23:13:53.695Z"
+        },
+        {
+          "id": "comment-3",
+          "x": 689.2,
+          "y": 313.1,
+          "at": 50.13,
+          "text": "hover with cursor over, person, mission then checkpoint\n\ncheckpoint is not part of group by, so please fix it to show mission, person, unit, team. I attached an image of the statement (checkpoint in claude.)",
+          "done": true,
+          "created": "2026-12-04T23:14:33.311Z"
+        },
+        {
+          "id": "comment-4",
+          "x": 1163.5,
+          "y": 103.6,
+          "at": 53.3,
+          "text": "show the date open up, I attached the date ui",
+          "done": true,
+          "created": "2026-12-04T23:17:56.407Z"
+        },
+        {
+          "id": "comment-5",
+          "x": 536.5,
+          "y": 343.9,
+          "at": 63.93,
+          "text": "do not show this image, just the blue title is enough",
+          "done": true,
+          "created": "2026-12-04T23:18:46.876Z"
+        },
+        {
+          "id": "comment-6",
+          "x": 572.2,
+          "y": 750.4,
+          "at": 67.03,
+          "text": "weirdly glitches, do not play it, just show a red record button, then it becomes a play button as a vidoe",
+          "done": true,
+          "created": "2026-12-04T23:19:12.684Z"
+        }
+      ],
+      "updated": "2026-12-04T23:58:35.152Z"
+    }
+  },
+  "variations": {
+    "list": [
+      {
+        "id": "v2",
+        "name": "Variation 2 · Remotion cut",
+        "look": "remotion"
+      },
+      {
+        "id": "v3",
+        "name": "Variation 3 · Narrator",
+        "look": "remotion-narrator"
+      },
+      {
+        "id": "v4",
+        "name": "Mobile (vertical)",
+        "look": "remotion-mobile"
+      },
+      {
+        "id": "v5",
+        "name": "Motion look",
+        "look": "remotion-narrator-motion"
+      }
+    ],
+    "active": "v5",
+    "at": "2026-12-04T22:05:57.170Z"
+  },
+  "cuts": {
+    "AE-Cut": {
+      "words": {
+        "review:voice": "The Ticket recipient can review the recorded issue, to prepare an informed response"
+      },
+      "at": "2026-12-05T00:05:14.321Z"
+    }
+  },
+  "rev": 101
+}

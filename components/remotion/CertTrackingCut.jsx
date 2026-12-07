@@ -17,9 +17,12 @@
 // `courses`, `short`, `fold`, `named`, `marks`, `over`), and while a phone is there the card keeps three rows (the certificate and the row the scene is about: the others fold away,
 // `foldOf`) and the phone stands UNDER it (`UNDER`), the arrow down; after the camera's move the phone is at the top of the stage (`TOP`) and what it raises is under it: the ticket,
 // then the three certificates one under the other on a line coming down at their left (`MOB`). Classes of its own: .rc-ct-* (CertTrackingCut.css).
+// THE MOTION LOOK (the layout 'narrator-motion', a cut that says `look.motion`: the user, 2026-12-02, "make the second video same style as first video variation of motion";
+// the horizontal film only): the frame is CutParts' `MotionFrame` (flat backdrops, the camera, the page a window, the key words); here the clipboard gives way to the
+// certificates tracked by hand (CertTrackingMotion.jsx `MotionNotes`), his phone rises each time it comes (`move`), and the three certificates stand higher (`certYOf`).
 import {useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {Img, useCurrentFrame, useVideoConfig} from 'remotion';
-import {CutFrame, MobileBox} from './CutParts';
+import {CutFrame, Marks, MobileBox} from './CutParts';
 import {Arrow, ArrowDown, Card, Device, Layer} from './SectionParts';
 import {FULL, Face, Swap} from './MicroTrainingCut'; // (a mission opened from his phone: the clicked card grows into it, outside the phone; his face on the phone's island)
 import {CEM, CertsCard, Compact, cardBottom} from './CertificationCompact'; // (the mobile film's smaller Certifications page)
@@ -27,10 +30,12 @@ import PhoneShell from '../PhoneShell';
 import MissionChip from '../MissionChip';
 import CertificationStage, {Certificate} from '../sections/CertificationStage';
 import {Panel, Question} from '../sections/trainingParts';
-import {BOARD, CERT, DRILL, MANAGER, OVER, PANEL_COPY, PERSON, PH, RENEWAL, RIGHT, SHEET, SHORT, UPLOAD, certY, makeCertTrackingCut} from '@/lib/remotion/certTrackingCut.mjs';
+import {BOARD, CERT, DRILL, ISSUED, MANAGER, OVER, PANEL_COPY, PERSON, PH, RENEWAL, RIGHT, SHEET, SHORT, UPLOAD, certBoxOf, makeCertTrackingCut} from '@/lib/remotion/certTrackingCut.mjs';
 import {CUT_W, M, POP, clamp, mix, prog} from '@/lib/remotion/cutCore.mjs';
 import {DEVICE, XF} from '@/lib/remotion/sectionCore.mjs';
 import {MOBILE, isMobile} from '@/lib/remotion/mobileCore.mjs';
+import {layerMotion} from '@/lib/remotion/motionCore.mjs'; // (the motion look: how a layer comes in and goes)
+import {MotionNotes} from './CertTrackingMotion';           // (the motion look's own scene: the certificates tracked by hand)
 import '../EfficiencyStoryDemo.css';       // (the films' shared pieces the sections' art leans on, as Training Innovation's film imports them)
 import '../ImprovedQualityDemo.css';
 import '../ImprovedQualityV2Demo.css';    // .iq2-report (the web window), .iq2-mission (a mission's panel)
@@ -99,11 +104,27 @@ function SheetArt({sh, mobile}) {
 
 // ---- a mission card on his board (the product's card; the class `rc-wm-card` is Training Innovation's, what its `Swap` keeps seen while the phone fades out under it): it pops
 // in as it is posted; its pill pops as it changes color (`--rc-pop`) ----
+// `c.leave` (0 to 1): a lesson that is completed LEAVES the Open list (2026-12-03, the user: "it should show in closed not in open"): it slides towards Closed and fades, then
+// its room closes up (the list's gap with it)
+// `c.check` (0 to 1) + `c.ring` (0 to 1): A LESSON THAT IS COMPLETED GETS A CHECK (the user, 2026-12-06: "once person completes a mission show a checkmark in same style of
+// video on each mission done"): the film's own check (the seal's of its first scene: a green disc, a white check) pops on the card's right, between its timer and its date, a ring beating out of it once;
+// it stays on the card as it leaves, and on the cards listed under Closed
+const DONE_CHECK = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"/></svg>;
+function DoneCheck({c}) {
+  const k = clamp(c.check ?? 0), r = clamp(c.ring ?? 1);
+  if (k <= 0) return null;
+  return <b className="rc-ct-done" data-cut-part="Check" style={{opacity: clamp(k * 3).toFixed(3), transform: `scale(${mix(0.3, 1, POP(k)).toFixed(4)})`}}>
+    {r > 0 && r < 1 && <i style={{opacity: ((1 - r) * 0.7).toFixed(3), transform: `scale(${mix(1, 2.1, r).toFixed(4)})`}}/>}{DONE_CHECK}
+  </b>;
+}
 function PostCard({c}) {
-  const p = c.pop ?? 1, q = POP(clamp(p));
+  const p = c.pop ?? 1, q = POP(clamp(p)), e = c.leave ?? 0, go = clamp(e / 0.6), shut = clamp((e - 0.45) / 0.55);
+  const gone = e > 0 ? {opacity: (1 - go).toFixed(3), transform: `translateX(${(go * 46).toFixed(2)}px) scale(${mix(1, 0.96, go).toFixed(4)})`,
+    ...(shut > 0 ? {maxHeight: `${((1 - shut) * 150).toFixed(1)}px`, marginBottom: `${(-12 * shut).toFixed(1)}px`, overflow: 'hidden'} : null)} : null;
   return <div className={`es-phone-mission sec-phone-card rc-wm-card rc-ct-post${c.pressed ? ' is-pressed' : ''}`} data-iq-target={c.id}
-    style={{opacity: p < 1 ? clamp(p * 1.6).toFixed(3) : undefined, transform: p < 1 ? `translateY(${((1 - q) * 14).toFixed(2)}px) scale(${mix(0.9, 1, q).toFixed(4)})` : undefined, '--rc-pop': c.pillPop ?? 1}}>
+    style={{opacity: p < 1 ? clamp(p * 1.6).toFixed(3) : undefined, transform: p < 1 ? `translateY(${((1 - q) * 14).toFixed(2)}px) scale(${mix(0.9, 1, q).toFixed(4)})` : undefined, '--rc-pop': c.pillPop ?? 1, ...gone}}>
     <MissionChip kind={c.kind} points={c.points} title={c.title} who={c.who ?? undefined} avatar={c.avatar ?? undefined} date={c.date} time={c.time} showExec={c.exec != null} execTime={c.exec ?? undefined} pillTime={c.pill} pillClass={`chip--${c.tone ?? 'green'}`}/>
+    <DoneCheck c={c}/>
   </div>;
 }
 // ---- 6, 7 · his phone over the page with the lessons of his two courses, closed one after the other ----
@@ -113,6 +134,18 @@ function LessonsPhone({ph, at}) {
     <Device x={at.x} y={at.y} k={at.k} op={at.op} name={`Phone ${PERSON.name}`}>
       <PhoneShell title="Personal Board" tabs={ph.tabs}>{ph.cards.map(c => <PostCard key={c.id} c={{...c, pillPop: c.bump}}/>)}</PhoneShell>
     </Device>
+  </>;
+}
+
+// ---- 7 · THE CERTIFICATE HE IS ISSUED (2026-12-03): the product's own card, big, popping over the page at the left of his phone, the page a little darker under it. The
+// mobile film: over his phone, in the middle of the stage ----
+function IssuedCard({c, mobile}) {
+  const at = mobile ? {cx: MX, cy: UNDER.y + 300, k: 1.4} : ISSUED, q = POP(clamp(c.pop));
+  return <>
+    <div className="rc-ct-cert rc-ct-issued" data-cut-part="Certificate issued" style={{left: at.cx - CERT.w / 2, top: at.cy - CERT.h / 2, width: CERT.w, height: CERT.h, opacity: (clamp(c.pop * 1.6) * c.op).toFixed(3),
+      transform: `translateY(${((1 - q) * 26).toFixed(2)}px) scale(${(at.k * mix(0.9, 1, q)).toFixed(4)})`}}>
+      <Certificate name={PERSON.name} {...ISSUED.cert} prefix="ic" named/>
+    </div>
   </>;
 }
 
@@ -182,9 +215,9 @@ function Raised({r, mobile}) {
 
 // ---- 17, 18 · his three certificates (the product's card), one under the other, an arrow out of the renewed card in the mission branching to each (measured: the attached
 // card's middle); each one's Expires turning to the new date with a small pop (`--rc-bump`). The mobile film: under the phone, a line coming down at their left ----
-function Certs({c, mobile}) {
+function Certs({c, mobile, tight = false}) {
   const me = useRef(null), docY = useMiddle(me, '[data-rc-layer="renew"] [data-iq-target="pdf-license"]', PH.y + 0.55 * DEVICE.h * PH.k, !mobile);
-  const C = mobile ? MOB.cert : RIGHT.cert, at = i => (mobile ? {x: C.x, y: C.y(i)} : {x: RIGHT.x, y: certY(i)});
+  const C = mobile ? MOB.cert : certBoxOf(tight), certY = C.y, at = i => (mobile ? {x: C.x, y: C.y(i)} : {x: RIGHT.x, y: certY(i)});
   const from = mobile ? null : [PH.right + RIGHT.pad, docY], bus = mobile ? null : (PH.right + RIGHT.pad + RIGHT.x - 8) / 2;
   return <div ref={me} className="rc-ct-sub">
     {c.cards.map((x, i) => (x.arrow > 0.001 ? (mobile
@@ -213,6 +246,7 @@ export default function CertTrackingCut({words = null, hide = null, layout = nul
   const frame = useCurrentFrame(), config = useVideoConfig(), {fps} = config, stage = useRef(null), mobile = isMobile(config); // (a portrait picture: the mobile film, lib/remotion/mobileCore.mjs)
   const cut = useMemo(() => makeCertTrackingCut(words ?? undefined, {layout}), [words, layout]), t = cut.planAt ? cut.planAt(frame / fps) : frame / fps;
   const s = cut.stateAt(t), w = s.web, B = cut.B;
+  const mo = mobile ? null : cut.look?.motion, move = id => layerMotion(mo, id, t); /* (the motion look, the horizontal film's: lib/remotion/motionCore.mjs) */
   // where his phone is: over the page at its right (the mobile film: under the page's card); the renewal's, after the camera's move, at the left (the mobile film: at the top)
   const over = mobile ? UNDER : {x: OVER.x, y: OVER.y, k: OVER.k};
   const renewAt = s.renew ? (mobile ? (() => { const a = grownAt(UNDER, s.renew.grow); return {x: mix(a.x, TOP.x, s.cam), y: mix(a.y, TOP.y, s.cam), k: mix(a.k, TOP.k, s.cam)}; })() : {x: s.renew.x, y: s.renew.y, k: s.renew.k}) : null;
@@ -223,23 +257,28 @@ export default function CertTrackingCut({words = null, hide = null, layout = nul
   return <CutFrame cut={cut} t={t} hide={hide} stage={stage} captions={captions}>
     {mobile && <MobileBox/>}
     {/* 2 · THE DRAWN CLIPBOARD: over the band, the words in the band; it goes as the page comes */}
-    {s.sheet && <Layer id="art"><SheetArt sh={s.sheet} mobile={mobile}/></Layer>}
+    {mo?.scenes ? <Layer id="notes"><MotionNotes sc={mo.scenes.notes} t={t}/></Layer> : s.sheet && <Layer id="art"><SheetArt sh={s.sheet} mobile={mobile}/></Layer>}
     {/* 3 to 14 · the Certifications page edge to edge over the band; it goes off to the left as the camera moves on. The mobile film: its card, the desktop first */}
-    {w.op > 0.001 && <Layer id="web" op={w.op}><div className="rc-ct-cam" style={w.x ? {transform: `translateX(${w.x.toFixed(2)}px)`} : undefined}>
+    {w.op > 0.001 && <Layer id="web" op={w.op} move={move('web')}><div className="rc-ct-cam" style={w.x ? {transform: `translateX(${w.x.toFixed(2)}px)`} : undefined}>
       {mobile ? <Compact age={w.since} intro={{hold: 0.9, morph: 0.6}} desk={<CertificationStage state={pageState} bare={BOARD}/>}>
         {q => <CertsCard q={q} level={w.level} live={w.live} list={w.rows} courses={w.items} short={SHORT} fold={foldOf(B, t, under)} named rowsH={mix(CEM.full, UNDER.rows * CEM.row, under)} marks={CARD_MARKS} over={CARD_OVER}/>}
       </Compact> : <CertificationStage state={pageState} bare={BOARD}/>}
     </div></Layer>}
-    {/* 6 to 14 · HIS PHONE ON TOP OF THE PAGE, at its right (the page a little darker under it): his lessons, then each mission first its card, opened outside the phone. A
+    {/* 6 to 14 · HIS PHONE ON TOP OF THE PAGE, IN THE MIDDLE OF THE PICTURE (`OVER`; the user, 2026-12-03: "put them center"; the page a little darker under it): his lessons, then each mission first its card, opened outside the phone. A
         layer over the page (`.rc-ct-over`: the page is z-index 4 in the art) */}
+    {/* the outlines that belong to the page (a mark `on: 'page'`): over the page, UNDER the shade and the phone that stand over it (`.rc-ct-pagemarks`): a row's outline goes under
+        the phone and comes out at its other side, up to the page's details panel */}
+    {!mobile && <Layer id="pagemarks" className="rc-ct-pagemarks"><div className="rc-ct-pageclip"><Marks cut={cut} t={t} stage={stage} on="page"/></div></Layer>}{/* (no cut at the phone's middle any more: the phone is in the MIDDLE of the picture, 2026-12-03, and a row's outline passes under it and goes on at its other side, up to the page's details panel, which covers the row: `.rc-ct-pageclip`) */}
     {s.shade > 0.001 && !mobile && <Layer id="shade" className="rc-ct-over"><i className="rc-ct-shade" data-cut-part="Phone shade" style={{opacity: s.shade.toFixed(3)}}/></Layer>}
-    {s.lessonsPhone && <Layer id="lessons" className="rc-ct-over"><LessonsPhone ph={s.lessonsPhone} at={{...grownAt(over, s.lessonsPhone.grow), op: s.lessonsPhone.op}}/></Layer>}
-    {s.upload && <Layer id="upload" op={s.upload.op} className="rc-ct-over">
+    {s.lessonsPhone && <Layer id="lessons" className="rc-ct-over" move={move('lessons')}><LessonsPhone ph={s.lessonsPhone} at={{...grownAt(over, s.lessonsPhone.grow), op: s.lessonsPhone.op * (mobile && s.issuedCard ? 1 - 0.7 * s.issuedCard.dim : 1)}}/></Layer>}
+    {/* 7 · the certificate he is issued, over the page at the left of his phone */}
+    {s.issuedCard && <Layer id="issuedcard" className="rc-ct-over"><IssuedCard c={s.issuedCard} mobile={mobile}/></Layer>}
+    {s.upload && <Layer id="upload" op={s.upload.op} className="rc-ct-over" move={move('upload')}>
       <Swap at={{...over, op: 1}} board={s.upload.board} open={s.upload.open} expand={s.upload.expand} name="Upload CPR Card" card={<PostCard c={s.upload.card}/>} cardId={s.upload.card.id}>
         <div className="rc-sp-inphone"><CertificationStage state={{view: 'phone', cut: true, doc: s.upload.doc, expand: 1, timer: s.upload.timer, place: FULL, mission: UPLOAD}}/></div>
       </Swap>
     </Layer>}
-    {s.drill && <Layer id="drill" op={s.drill.op} className="rc-ct-over">
+    {s.drill && <Layer id="drill" op={s.drill.op} className="rc-ct-over" move={move('drill')}>
       <Swap at={{...over, op: 1}} board={s.drill.board} open={s.drill.open} expand={s.drill.expand} name="Fire Drill Walkthrough" card={<PostCard c={s.drill.card}/>} cardId={s.drill.card.id}>
         <div className="rc-sp-inphone"><Panel kind="Checklist" points={15} title={DRILL.title} location={DRILL.location} who={PERSON.name} date={DRILL.date} exec={s.drill.exec} timer={s.drill.timer}
           scale={FULL.scale} height={FULL.height} left={FULL.left} top={FULL.top} expand={1}>
@@ -248,18 +287,17 @@ export default function CertTrackingCut({words = null, hide = null, layout = nul
       </Swap>
     </Layer>}
     {/* 13 · the arrow from the CPR card's Notification Period to his phone (the mobile film: down from under the card to the phone) */}
-    {s.rowArrow.op > 0.001 && <Layer id="rowarrow" className="rc-ct-over">{mobile
-      ? <ArrowDown a={{from: [MX, UNDER.from], to: [MX, UNDER.to], op: s.rowArrow.op}} s={1.5}/> : <RowArrow a={s.rowArrow}/>}</Layer>}
+    {s.rowArrow.op > 0.001 && mobile && <Layer id="rowarrow" className="rc-ct-over"><ArrowDown a={{from: [MX, UNDER.from], to: [MX, UNDER.to], op: s.rowArrow.op}} s={1.5}/></Layer>}
     {/* 13 to 18 · the renewal's phone: over the page, then at the left (the mobile film: at the top), its card late, opened outside the phone, the renewed card attached */}
-    {s.renew && renewAt && <Layer id="renew" op={s.renew.op} className="rc-ct-over">
-      <Swap at={{...renewAt, op: 1}} board={s.renew.board} open={s.renew.open} expand={s.renew.expand} name="Renew CPR Card" card={s.renew.card ? <PostCard c={s.renew.card}/> : null} cardId={s.renew.card?.id ?? 'renew-card'}>
+    {s.renew && renewAt && <Layer id="renew" op={s.renew.op} className="rc-ct-over" move={move('renew')}>
+      <Swap at={{...renewAt, op: 1}} board={s.renew.board} open={s.renew.open} expand={s.renew.expand} name="Renew CPR Card" tabs={s.renew.tabs} card={s.renew.card ? <PostCard c={s.renew.card}/> : null} cardId={s.renew.card?.id ?? 'renew-card'}>
         <div className="rc-sp-inphone"><CertificationStage state={{view: 'phone', cut: true, doc: s.renew.doc, expand: 1, timer: s.renew.timer, place: FULL, mission: RENEWAL}}/></div>
       </Swap>
     </Layer>}
     {/* 15 · the ticket and the manager */}
     {s.raised && <Layer id="raised" op={s.raised.op} className="rc-ct-over"><Raised r={s.raised} mobile={mobile}/></Layer>}
     {/* 17, 18 · his three certificates */}
-    {s.certs && <Layer id="certs" op={s.certs.op} className="rc-ct-over"><Certs c={s.certs} mobile={mobile}/></Layer>}
+    {s.certs && <Layer id="certs" op={s.certs.op} className="rc-ct-over"><Certs c={s.certs} mobile={mobile} tight={!!mo}/></Layer>}
   </CutFrame>;
 }
 

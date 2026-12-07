@@ -61,7 +61,8 @@
 .rc-wmm-use-rec { position:absolute; box-sizing:border-box; display:flex; align-items:center; gap:12px; padding:0 16px; border-radius:15px; background:#fff; box-shadow:0 12px 28px rgb(6 32 56 / 30%); font-size:21px; line-height:1; white-space:nowrap; transform-origin:50% 50%; }
 .rc-wmm-use-deck { position:absolute; inset:0; transform-origin:800px 150px; }
 .rc-wmm-use-rec.is-behind { background:#e9f0f8; }
-.rc-wmm-use-rec > i { flex:0 0 20px; height:20px; border-radius:50%; background:conic-gradient(#ffb020, #ff4d6d, #7b3cf0, #1271b7, #22b07d, #ffb020); }
+/* (the record's mark is Taskmaverick's logo, /mission-logo.png: the user, 2026-12-03, "do not use this logo, use taskmaverick's logo") */
+.rc-wmm-use-rec > img { flex:0 0 22px; width:22px; height:22px; display:block; object-fit:contain; }
 .rc-wmm-use-rec > b { font-weight:700; }
 .rc-wmm-use-rec > span { margin-left:auto; color:#51607a; font-weight:500; font-variant-numeric:tabular-nums; }
 .rc-wmm-use-rec > em { padding:6px 11px; border-radius:999px; background:#e3f4ea; color:#007a33; font-size:17px; font-style:normal; font-weight:700; }
@@ -90,3 +91,37 @@
 .rc-wmm-use-seal { position:absolute; right:-34px; bottom:-30px; display:grid; place-items:center; align-content:center; gap:2px; width:158px; height:158px; border-radius:50%; background:#007a33; color:#fff; box-shadow:0 0 0 6px #fff, 0 0 0 10px #007a33, 0 18px 40px rgb(0 80 34 / 45%); transform-origin:50% 50%; }
 .rc-wmm-use-seal svg { width:62px; height:62px; }
 .rc-wmm-use-seal span { font-size:19px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
+
+/* ---- 2026-12-02: three cards (curriculum, audit, insurance): the insurance's color, its shorter bar, and the audit's seal kept inside its card (the next card is at its right) ---- */
+.rc-wmm-use-head > i.is-purple { background:#7b3cf0; }
+.rc-wmm-use-bar.is-short { flex-basis:120px; }
+.rc-wmm-use-card.is-inseal .rc-wmm-use-seal { right:16px; bottom:-36px; width:140px; height:140px; }
+.rc-wmm-use-card.is-inseal .rc-wmm-use-seal svg { width:54px; height:54px; }
+.rc-wmm-use-card.is-inseal .rc-wmm-use-seal span { font-size:17px; }
+/* ---- 5 · the drawings round the two titles in the middle (MicroTrainingMotion.jsx `MotionEvents`, `MotionBoth`; the user, 2026-12-03: "more illustrations to titles like
+   these, like what you did in workflow"). On the blue. No words. ---- */
+.rc-wmm-tt { position:absolute; inset:0; transform-origin:800px 450px; }
+.rc-wmm-tt-lines { position:absolute; inset:0; width:1600px; height:900px; fill:none; stroke:rgb(255 255 255 / 72%); stroke-width:4.5; stroke-linecap:round; stroke-linejoin:round; }
+.rc-wmm-tt-lines .is-dots { stroke:#ffec00; stroke-width:9; }
+/* an event: a white disc with what happened; the rings going out of it */
+.rc-wmm-tt-disc { position:absolute; display:grid; place-items:center; border-radius:50%; background:#fff; color:#0f2740; box-shadow:0 16px 34px rgb(6 32 56 / 34%); }
+.rc-wmm-tt-disc svg { width:56%; height:56%; display:block; }
+.rc-wmm-tt-ping { position:absolute; box-sizing:border-box; border:6px solid #ffec00; border-radius:50%; }
+/* a lesson: Taskmaverick's logo and what stands for its type, its name, its time; a play square */
+.rc-wmm-tt-card { position:absolute; box-sizing:border-box; display:flex; align-items:center; gap:14px; width:236px; height:104px; padding:0 18px 0 20px; border-radius:20px; background:#fff; box-shadow:0 16px 34px rgb(6 32 56 / 34%); }
+.rc-wmm-tt-card > div { flex:1; display:flex; flex-direction:column; gap:10px; min-width:0; }
+.rc-wmm-tt-card span { display:flex; align-items:center; gap:8px; }
+.rc-wmm-tt-card img { flex:none; width:26px; height:26px; display:block; object-fit:contain; }
+.rc-wmm-tt-card span i { width:50px; height:10px; border-radius:5px; background:#1271b7; }
+.rc-wmm-tt-card b { width:100%; height:12px; border-radius:6px; background:#0f2740; opacity:.86; }
+.rc-wmm-tt-card s { width:60%; height:10px; border-radius:5px; background:#c5d0de; }
+.rc-wmm-tt-card u { flex:none; display:grid; place-items:center; width:58px; height:58px; border-radius:16px; background:#1271b7; color:#fff; text-decoration:none; }
+.rc-wmm-tt-card u svg { width:30px; height:30px; display:block; }
+/* the week: a day, a short bar for its name; the two last days off; a lesson landing in a day */
+.rc-wmm-tt-day { position:absolute; box-sizing:border-box; border:2px solid rgb(255 255 255 / 36%); border-radius:20px; background:rgb(255 255 255 / 11%); }
+.rc-wmm-tt-day.is-off { border-style:dashed; border-color:rgb(255 255 255 / 24%); background:rgb(255 255 255 / 4%); }
+.rc-wmm-tt-day > i { position:absolute; left:50%; top:18px; width:40px; height:8px; margin-left:-20px; border-radius:4px; background:rgb(255 255 255 / 64%); }
+.rc-wmm-tt-day.is-off > i { background:rgb(255 255 255 / 34%); }
+.rc-wmm-tt-chip { position:absolute; box-sizing:border-box; display:flex; align-items:center; gap:8px; width:100px; height:40px; padding:0 12px 0 10px; border-radius:999px; background:#fff; box-shadow:0 8px 18px rgb(6 32 56 / 30%); }
+.rc-wmm-tt-chip img { flex:none; width:22px; height:22px; display:block; object-fit:contain; }
+.rc-wmm-tt-chip i { flex:1; height:9px; border-radius:5px; background:#0f2740; opacity:.82; }

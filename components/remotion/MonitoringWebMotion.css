@@ -1,0 +1,129 @@
+/* Monitoring Live: its drawn scenes (components/remotion/MonitoringWebMotion.jsx). Flat, the brand's blue and navy; nothing animates by itself: every place and size is
+   set by the clock in the component. Classes: .rc-mlm-* */
+.rc-mlm-pulse, .rc-mlm-live, .rc-mlm-value, .rc-mlm-old { position:absolute; inset:0; font-family:var(--font-montserrat),sans-serif; }
+
+/* ---- the title's drawing: the business's sites over the title, the heartbeat under it, the manager's phone at its end ---- */
+.rc-mlm-beat { position:absolute; left:0; top:0; width:1600px; height:900px; overflow:visible; }
+.rc-mlm-beat path { fill:none; stroke:#1271b7; stroke-width:7; stroke-linecap:round; stroke-linejoin:round; }
+.rc-mlm-beat path.is-rail { stroke:#d5e3f3; stroke-width:5; }
+.rc-mlm-site { position:absolute; width:112px; height:112px; }
+.rc-mlm-site > span { position:absolute; inset:0; display:grid; place-items:center; border-radius:50%; background:color-mix(in srgb, #1271b7 calc(var(--mlm-on, 0) * 100%), #fff); color:color-mix(in srgb, #fff calc(var(--mlm-on, 0) * 100%), #1271b7); box-shadow:0 10px 24px rgb(15 39 64 / 14%); }
+.rc-mlm-site > span svg { width:54px; height:54px; }
+.rc-mlm-site > i { position:absolute; inset:0; box-sizing:border-box; border-radius:50%; border:4px solid #1271b7; }
+.rc-mlm-head { position:absolute; width:20px; height:20px; margin:-10px 0 0 -10px; border-radius:50%; background:#1271b7; box-shadow:0 0 0 7px rgb(18 113 183 / 22%); }
+.rc-mlm-phone { position:absolute; border-radius:24px; background:#0f2740; box-shadow:0 14px 30px rgb(15 39 64 / 24%); }
+.rc-mlm-phone::before { content:''; position:absolute; inset:7px; border-radius:18px; background:color-mix(in srgb, #1271b7 calc(var(--mlm-on, 0) * 100%), #1b3a59); }
+.rc-mlm-phone svg { position:absolute; left:16px; top:50%; width:calc(100% - 32px); transform:translateY(-50%); overflow:visible; }
+.rc-mlm-phone svg path { fill:none; stroke:#fff; stroke-width:4.5; stroke-linecap:round; stroke-linejoin:round; }
+.rc-mlm-phone > i { position:absolute; right:18px; top:20px; width:12px; height:12px; border-radius:50%; background:#37e08a; }
+
+/* ---- line 2: the manager's screen and the four live windows ---- */
+.rc-mlm-links { position:absolute; left:0; top:0; width:1600px; height:900px; overflow:visible; }
+.rc-mlm-links path { fill:none; stroke:#9fc3e6; stroke-width:5; stroke-linecap:round; }
+.rc-mlm-ring { position:absolute; box-sizing:border-box; border-radius:50%; border:5px solid #1271b7; }
+.rc-mlm-win { position:absolute; box-sizing:border-box; padding:14px 18px; border-radius:18px; background:#fff; box-shadow:0 18px 40px rgb(15 39 64 / 16%); }
+.rc-mlm-win header { display:flex; align-items:center; gap:10px; height:40px; margin-bottom:8px; }
+.rc-mlm-win header em { display:grid; place-items:center; flex:none; width:36px; height:36px; border-radius:10px; background:#1271b7; color:#fff; }
+.rc-mlm-win header em svg { width:21px; height:21px; }
+.rc-mlm-win header u { display:block; width:78px; height:10px; border-radius:5px; background:#c9d6e2; }
+.rc-mlm-win header u + u { width:38px; background:#e1e8ef; }
+.rc-mlm-win header b { margin-left:auto; width:12px; height:12px; border-radius:50%; background:#e0224e; }
+.rc-mlm-row { display:flex; align-items:center; gap:10px; height:34px; }
+.rc-mlm-row i { flex:none; width:10px; height:10px; border-radius:50%; }
+.rc-mlm-row s { display:block; flex:none; max-width:calc(100% - 124px); height:9px; border-radius:5px; background:#dfe7ef; }
+.rc-mlm-row span { margin-left:auto; padding:5px 9px; border-radius:7px; font:700 13px/1 var(--font-montserrat),sans-serif; color:#fff; font-variant-numeric:tabular-nums; }
+.rc-mlm-row .is-g { background:#007a33; }
+.rc-mlm-row .is-o { background:#ed7f04; }
+.rc-mlm-row .is-r { background:#bd1f59; }
+.rc-mlm-row .is-b { background:#686f76; }
+.rc-mlm-hub { position:absolute; display:grid; place-items:center; border-radius:50%; background:#1271b7; color:#fff; box-shadow:0 18px 44px rgb(18 113 183 / 30%); }
+.rc-mlm-hub span svg { display:block; width:98px; height:98px; }
+
+/* ---- line 10: the deck of records and the six reasons ---- */
+.rc-mlm-rec { box-sizing:border-box; width:190px; height:236px; padding:18px; border:1px solid #d9e2ea; border-radius:16px; background:#fff; box-shadow:0 10px 26px rgb(8 28 48 / 22%); }
+.rc-mlm-rec header { display:flex; align-items:center; gap:10px; margin-bottom:18px; }
+.rc-mlm-rec header img { display:block; width:32px; height:32px; }
+.rc-mlm-rec header u { flex:1; height:11px; border-radius:6px; background:#c9d6e2; }
+.rc-mlm-rec s { display:block; height:9px; margin-bottom:12px; border-radius:5px; background:#e1e8ef; }
+.rc-mlm-rec s + s { width:68%; }
+.rc-mlm-rec p { display:flex; align-items:center; gap:8px; margin:22px 0 0; }
+.rc-mlm-rec p i { width:46px; height:46px; border-radius:8px; background:#d5e3f3; }
+.rc-mlm-rec p b { display:grid; place-items:center; margin-left:auto; width:36px; height:36px; border-radius:50%; background:#007a33; color:#fff; }
+.rc-mlm-rec p b svg { width:21px; height:21px; }
+.rc-mlm-deck { position:absolute; width:190px; height:236px; }
+.rc-mlm-deck > div { position:absolute; inset:0; }
+.rc-mlm-card { position:absolute; box-sizing:border-box; padding:24px 26px; border-radius:22px; background:#fff; box-shadow:0 16px 36px rgb(8 28 48 / 26%); }
+.rc-mlm-card em { display:grid; place-items:center; width:62px; height:62px; border-radius:16px; background:color-mix(in srgb, #1271b7 calc(var(--mlm-lit, 0) * 100%), #e8f1fa); color:color-mix(in srgb, #fff calc(var(--mlm-lit, 0) * 100%), #1271b7); }
+.rc-mlm-card em svg { width:34px; height:34px; }
+.rc-mlm-card small { display:block; margin-top:20px; font:600 16px/1 var(--font-montserrat),sans-serif; letter-spacing:.05em; text-transform:uppercase; color:#5d6b78; white-space:nowrap; }
+.rc-mlm-card strong { display:block; margin-top:8px; font:800 24px/1.1 var(--font-montserrat),sans-serif; letter-spacing:-.01em; color:#0f2740; white-space:nowrap; }
+.rc-mlm-card u { position:absolute; left:26px; right:26px; bottom:22px; height:8px; border-radius:4px; background:#e1e8ef; overflow:hidden; text-decoration:none; }
+.rc-mlm-card u i { display:block; height:100%; background:#007a33; transform-origin:0 50%; }
+.rc-mlm-card > b { position:absolute; right:22px; top:22px; display:grid; place-items:center; width:46px; height:46px; border-radius:50%; background:#007a33; color:#fff; }
+.rc-mlm-card > b svg { width:28px; height:28px; }
+.rc-mlm-fly { position:absolute; z-index:2; }
+
+/* ---- line 11: the old way ---- */
+.rc-mlm-asks { position:absolute; left:0; top:0; width:1600px; height:900px; overflow:visible; }
+.rc-mlm-asks path { fill:none; stroke:#e0224e; stroke-width:4; stroke-linecap:round; }
+.rc-mlm-worker { position:absolute; width:250px; height:190px; }
+.rc-mlm-worker > img { position:absolute; z-index:1; left:50%; top:0; box-sizing:border-box; width:86px; height:86px; margin-left:-43px; border:4px solid #fff; border-radius:50%; object-fit:cover; background:#fff; box-shadow:0 6px 16px rgb(15 39 64 / 22%); }
+.rc-mlm-worker > div { position:absolute; left:0; right:0; top:62px; box-sizing:border-box; height:128px; padding:36px 20px 18px; border-radius:18px; background:#fff; box-shadow:0 14px 30px rgb(15 39 64 / 16%); }
+.rc-mlm-worker header { display:flex; align-items:center; gap:10px; }
+.rc-mlm-worker header img { display:block; width:26px; height:26px; }
+.rc-mlm-worker header u { flex:1; height:10px; border-radius:5px; background:#c9d6e2; }
+.rc-mlm-worker s { display:block; width:62%; height:8px; margin:12px 0 0; border-radius:4px; background:#e1e8ef; }
+.rc-mlm-worker p { height:9px; margin:13px 0 0; border-radius:5px; background:#e1e8ef; overflow:hidden; }
+.rc-mlm-worker p i { display:block; height:100%; border-radius:5px; background:color-mix(in srgb, #9aa7b3 calc(var(--mlm-stop, 0) * 100%), #1271b7); transform-origin:0 50%; }
+.rc-mlm-worker > b { position:absolute; z-index:2; right:-16px; top:40px; display:grid; place-items:center; width:54px; height:54px; border-radius:50%; background:#e0224e; color:#fff; font:800 32px/1 var(--font-montserrat),sans-serif; box-shadow:0 6px 14px rgb(224 34 78 / 35%); }
+.rc-mlm-worker > em { position:absolute; z-index:2; left:-14px; top:44px; display:grid; place-items:center; width:46px; height:46px; border-radius:50%; background:#0f2740; color:#fff; }
+.rc-mlm-worker > em svg { width:24px; height:24px; }
+.rc-mlm-clip { position:absolute; border-radius:16px; background:#1271b7; box-shadow:0 18px 36px rgb(15 39 64 / 26%); }
+.rc-mlm-clip > i { position:absolute; left:50%; top:-13px; box-sizing:border-box; width:96px; height:42px; margin-left:-48px; border:6px solid #0f2740; border-radius:11px; background:#8ea0b2; }
+.rc-mlm-clip > div { position:absolute; inset:36px 16px 16px; box-sizing:border-box; padding:18px 16px 0; border-radius:8px; background:#fff; }
+.rc-mlm-clip p { display:flex; align-items:center; gap:10px; margin:0 0 17px; }
+.rc-mlm-clip p b { box-sizing:border-box; flex:none; width:18px; height:18px; border:3px solid #0f2740; border-radius:4px; }
+.rc-mlm-clip p s { display:block; height:9px; border-radius:5px; background:#c9d3dd; }
+.rc-mlm-clip > u { position:absolute; left:-34px; right:-34px; top:50%; height:11px; margin-top:-5px; border-radius:6px; background:#e0224e; transform-origin:0 50%; }
+
+/* ---- line 12: the dashboard that writes itself (the product's own font, as its boards) ---- */
+.rc-mlm-feedwrap { position:absolute; inset:0; font-family:var(--font-poppins),sans-serif; }
+.rc-mlm-feed { position:absolute; box-sizing:border-box; overflow:hidden; border-radius:22px; background:#fff; box-shadow:0 18px 40px rgb(0 0 0 / 30%); transform-origin:50% 40%; }
+.rc-mlm-feed header { box-sizing:border-box; display:flex; align-items:center; gap:11px; padding:0 20px; border-bottom:2px solid #1271b7; }
+.rc-mlm-feed header img { display:block; width:32px; height:32px; }
+.rc-mlm-feed header strong { font:600 21px/1 var(--font-poppins),sans-serif; color:#111; }
+.rc-mlm-feed header em { margin-left:auto; display:flex; align-items:center; gap:8px; font:600 14px/1 var(--font-poppins),sans-serif; font-style:normal; color:#e0224e; }
+.rc-mlm-feed header em b { width:12px; height:12px; border-radius:50%; background:#e0224e; }
+/* a row a mission: who has it (a ring while nobody does), its type over its name, its state and who under it; at its right the Timer as the tablet's card shows it and,
+   under it, its execution time. `--mlm-lit`: a move was just written on it (1 to 0) */
+.rc-mlm-feedrow { position:absolute; left:12px; right:12px; box-sizing:border-box; display:flex; align-items:center; gap:12px; padding:0 13px; border-radius:14px;
+  background:color-mix(in srgb, #ffe45c calc(100% * var(--mlm-lit, 0)), #f1f7fc); box-shadow:0 0 0 calc(3px * var(--mlm-lit, 0)) rgb(255 220 0 / 85%); }
+.rc-mlm-feedrow u { flex:none; position:relative; width:50px; height:50px; border-radius:50%; border:2px dashed #b9c4cd; box-sizing:border-box; text-decoration:none; }
+.rc-mlm-feedrow u img { position:absolute; inset:-2px; display:block; width:50px; height:50px; border-radius:50%; object-fit:cover; background:#fff; }
+.rc-mlm-feedrow div { flex:1; min-width:0; }
+.rc-mlm-feedrow small { display:flex; align-items:center; gap:6px; font:500 13px/1 var(--font-poppins),sans-serif; color:#55606a; }
+.rc-mlm-feedrow small img { display:block; width:16px; height:16px; }
+.rc-mlm-feedrow strong { display:block; overflow:hidden; margin-top:6px; font:600 17.5px/1.2 var(--font-poppins),sans-serif; letter-spacing:-0.1px; color:#181d1f; white-space:nowrap; text-overflow:ellipsis; }
+.rc-mlm-feedrow span { display:flex; align-items:center; gap:8px; margin-top:7px; font:500 14.5px/1 var(--font-poppins),sans-serif; color:#55606a; white-space:nowrap; }
+.rc-mlm-feedrow span i { padding:4px 9px; border-radius:6px; font-style:normal; font-weight:600; font-size:13.5px; color:#1271b7; background:#fff; box-shadow:inset 0 0 0 1.5px #1271b7; transform-origin:0 50%; }
+.rc-mlm-feedrow.is-claimed span i { background:#1271b7; color:#fff; }
+.rc-mlm-feedrow.is-closed span i { background:#686f76; color:#fff; box-shadow:none; }
+.rc-mlm-feedrow.is-claimed span, .rc-mlm-feedrow.is-closed span { color:#181d1f; }
+.rc-mlm-feedrow aside { flex:none; display:flex; flex-direction:column; align-items:flex-end; gap:8px; font-variant-numeric:tabular-nums; }
+.rc-mlm-feedrow time { padding:5px 11px; border-radius:999px; font:700 15px/1 var(--font-poppins),sans-serif; color:#fff; background:#007a33; }
+.rc-mlm-feedrow time.is-gray { background:#686f76; }
+.rc-mlm-feedrow s { min-height:15px; font:500 14.5px/1 var(--font-poppins),sans-serif; color:#3c4347; text-decoration:none; }
+.rc-mlm-feeddot { position:absolute; width:16px; height:16px; margin:-8px 0 0 -8px; border-radius:50%; background:#ffec00; box-shadow:0 0 0 5px rgb(255 236 0 / 30%); }
+/* the mobile film's: the card is under the tablet, wide and lower: a row is two lines (its type is beside its state), bigger letters */
+.rc-mlm-feedwrap.is-big .rc-mlm-feed header img { width:36px; height:36px; }
+.rc-mlm-feedwrap.is-big .rc-mlm-feed header strong { font-size:24px; }
+.rc-mlm-feedwrap.is-big .rc-mlm-feed header em { font-size:17px; }
+.rc-mlm-feedwrap.is-big .rc-mlm-feedrow { gap:16px; padding:0 18px; }
+.rc-mlm-feedwrap.is-big .rc-mlm-feedrow u, .rc-mlm-feedwrap.is-big .rc-mlm-feedrow u img { width:46px; height:46px; }
+.rc-mlm-feedwrap.is-big .rc-mlm-feedrow small { display:none; }
+.rc-mlm-feedwrap.is-big .rc-mlm-feedrow strong { margin-top:0; font-size:22px; letter-spacing:0; }
+.rc-mlm-feedwrap.is-big .rc-mlm-feedrow span { margin-top:5px; font-size:16.5px; }
+.rc-mlm-feedwrap.is-big .rc-mlm-feedrow span i { font-size:15px; padding:3px 9px; }
+.rc-mlm-feedwrap.is-big .rc-mlm-feedrow aside { flex-direction:row-reverse; align-items:center; gap:14px; }
+.rc-mlm-feedwrap.is-big .rc-mlm-feedrow time { font-size:18px; padding:6px 12px; }
+.rc-mlm-feedwrap.is-big .rc-mlm-feedrow s { min-height:0; font-size:17px; }

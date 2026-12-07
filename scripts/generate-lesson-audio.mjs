@@ -12,7 +12,7 @@ import path from 'node:path';
 import {mp3Duration} from './mp3-duration.mjs';
 import {loadVoiceKey} from '../lib/remotion/cutVoiceMake.mjs';
 import {NOTICE} from '../lib/sections/automated-coaching.mjs';
-import {AUDIO_LESSON} from '../lib/remotion/microTrainingCut.mjs';
+import {AUDIO_LESSON, LIFT_AUDIO} from '../lib/remotion/microTrainingCut.mjs';
 
 const ROOT = process.cwd(), FORCE = process.argv.includes('--force');
 const VIDEOS_PUBLIC = 'D:\\Documents\\Saas\\videos\\public';
@@ -34,6 +34,9 @@ const CLIPS = [
   // "How To Use It": "Pull the pin, then aim at the base of the fire."; it was Shelving Standards)
   // (lib/remotion/microTrainingCut.mjs `AUDIO_LESSON`, `HEAR`)
   {id: AUDIO_LESSON.id, text: AUDIO_LESSON.text},
+  // Training Innovation's checklist training, its video heard in English, then in Spanish once ES is pressed (the CEO, 2026-12-02: "they should play the Spanish"): the
+  // lesson's first point in each (`LIFT_AUDIO`, `LIFT_HEAR`)
+  ...LIFT_AUDIO.map(c => ({id: c.id, text: c.text})),
 ];
 const MANIFEST = path.join(ROOT, 'lib', 'remotion', 'lessonAudio.mjs'), fileOf = id => `tts/lessons/${id}.mp3`;
 

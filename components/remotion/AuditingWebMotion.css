@@ -1,0 +1,93 @@
+/* Auditing Effectively in the motion look: the audits that time leaves behind (round the opening title), the audits done on time, the geofence on a map, the follow-up on a
+   calendar (components/remotion/AuditingWebMotion.jsx; the user, 2026-12-04: "work on Auditing Effectively now on same style ... do motion design graphics"). .rc-aem-*, a
+   prefix no other film has. In the stage's own px, placed by the clock: nothing animates by itself. The pills are the pile's (MicroTrainingMotion.css, WorkflowMotion.css):
+   the same capsules, tones and shadows. */
+.rc-aem-scene { position:absolute; inset:0; font-family:var(--font-montserrat),system-ui,sans-serif; }
+
+/* 1 · round the opening title, on the pale backdrop: an audit is a white tile with the audit's mark; `--aem-late` (0 to 1): time has passed it. Forgotten: it fades to a
+   dashed ghost. Ignored: a red bell on its corner, and it grays. The line of time under the title, a mark where each audit is due (red once passed), the yellow "now" */
+.rc-aem-tile { position:absolute; display:grid; place-items:center; box-sizing:border-box; border-radius:28px; transform-origin:50% 60%; color:#1271b7; }
+.rc-aem-tile > svg { display:block; width:56%; height:56%; }
+.rc-aem-tile.is-forgot { background:rgb(255 255 255 / calc(1 - .9 * var(--aem-late, 0))); box-shadow:0 16px 34px rgb(15 39 64 / calc(.17 * (1 - var(--aem-late, 0))));
+  border:3px dashed rgb(15 39 64 / calc(.3 * var(--aem-late, 0))); color:color-mix(in srgb, #a9b7c9 calc(var(--aem-late, 0) * 100%), #1271b7); }
+.rc-aem-tile.is-forgot > svg { opacity:calc(1 - .55 * var(--aem-late, 0)); }
+.rc-aem-tile.is-ignored { background:#fff; box-shadow:0 16px 34px rgb(15 39 64 / 17%); color:color-mix(in srgb, #8fa0b5 calc(var(--aem-late, 0) * 100%), #1271b7); }
+.rc-aem-tile > b { position:absolute; right:-14px; top:-16px; display:grid; place-items:center; width:46px; height:46px; border-radius:50%; background:#e0224e; color:#fff; box-shadow:0 0 0 4px #eef2fb, 0 8px 16px rgb(224 34 78 / 30%); transform-origin:50% 20%; }
+.rc-aem-tile > b svg { display:block; width:26px; height:26px; }
+.rc-aem-time { position:absolute; height:6px; border-radius:6px; background:rgb(15 39 64 / 16%); }
+.rc-aem-due { position:absolute; width:18px; height:18px; border-radius:50%; box-shadow:0 0 0 4px #eef2fb; background:color-mix(in srgb, #e0224e calc(var(--aem-late, 0) * 100%), #7d8da3); }
+.rc-aem-now { position:absolute; z-index:2; width:30px; height:30px; box-sizing:border-box; border:5px solid #fff; border-radius:50%; background:#ffd400; box-shadow:0 8px 18px rgb(15 39 64 / 28%); }
+
+/* 2 · an audit: a capsule at its own angle, the audit's mark in a blue disc, its name, its day; a green check on its corner once it is done on its day */
+.rc-aem-audit { position:absolute; }
+.rc-aem-pill { display:flex; align-items:center; gap:13px; height:70px; box-sizing:border-box; padding:0 12px 0 11px; border-radius:999px; font-size:27px; font-weight:700; line-height:1; letter-spacing:-.012em; white-space:nowrap;
+  box-shadow:0 16px 34px rgb(15 39 64 / 17%); }
+.rc-aem-pill.is-navy { background:#0f2740; color:#fff; }
+.rc-aem-pill.is-white { background:#fff; color:#0f2740; }
+.rc-aem-pill.is-soft { background:#d5e3f3; color:#0f2740; }
+.rc-aem-pill > em { flex:0 0 48px; display:grid; place-items:center; width:48px; height:48px; border-radius:50%; background:#1271b7; color:#fff; }
+.rc-aem-pill > em svg { display:block; width:28px; height:28px; }
+.rc-aem-pill > u { display:grid; place-items:center; height:44px; margin-left:4px; padding:0 15px; border-radius:999px; background:#0f2740; color:#fff; font-size:21px; font-weight:700; text-decoration:none; }
+.rc-aem-pill.is-navy > u { background:#fff; color:#0f2740; }
+.rc-aem-ok { position:absolute; right:-12px; top:-15px; display:grid; place-items:center; width:40px; height:40px; border-radius:50%; background:#007a33; color:#fff; box-shadow:0 0 0 3.5px #eef2fb, 0 8px 16px rgb(0 122 51 / 30%); transform-origin:50% 50%; }
+.rc-aem-ok svg { display:block; width:24px; height:24px; }
+/* the disc: a flat disc of the brand's blue (the backdrop it becomes: lib/remotion/motionCore.mjs `TONES.blue`); the ring that closes round it; the standards' stars */
+.rc-aem-hub { position:absolute; z-index:2; display:grid; place-items:center; border-radius:50%; background:#1271b7; color:#fff; box-shadow:0 22px 50px rgb(18 113 183 / 32%); transform-origin:50% 50%; }
+.rc-aem-hub > span { display:grid; place-items:center; width:100%; height:100%; }
+.rc-aem-hub > span svg { display:block; width:54%; height:54%; }
+.rc-aem-ring { position:absolute; left:0; top:0; width:1600px; height:900px; overflow:visible; fill:none; stroke:rgb(15 39 64 / 12%); stroke-width:7; }
+.rc-aem-ring circle.is-on { stroke:#007a33; stroke-linecap:round; }
+.rc-aem-star { position:absolute; z-index:1; display:block; transform-origin:50% 55%; filter:drop-shadow(0 8px 12px rgb(15 39 64 / 22%)); }
+.rc-aem-star svg { display:block; width:100%; height:100%; fill:#ffd400; stroke:#0f2740; stroke-width:1.5; stroke-linejoin:round; }
+
+/* 3 · the map at the mission's right, on the blue backdrop: a card of land, its streets white, its blocks a shade darker, a park; the two buildings white with their
+   names under them (the right one's navy, the other's gray); the fence a dashed circle, blue while he is outside, green once he is in */
+.rc-aem-map { position:absolute; z-index:2; border-radius:30px; background:#e6eef9; box-shadow:0 26px 60px rgb(6 32 56 / 34%); overflow:hidden; transform-origin:50% 55%; font-family:var(--font-montserrat),system-ui,sans-serif; }
+.rc-aem-land { position:absolute; inset:0; }
+.rc-aem-block { position:absolute; border-radius:14px; background:#d3dfef; }
+.rc-aem-block.is-park { background:#cbe7d3; }
+.rc-aem-streets, .rc-aem-fence, .rc-aem-try { position:absolute; left:0; top:0; width:100%; height:100%; overflow:visible; fill:none; }
+.rc-aem-streets path { stroke:#fff; stroke-width:30; }
+.rc-aem-streets path.is-mid { stroke:#dbe5f2; stroke-width:2.5; stroke-dasharray:14 12; }
+.rc-aem-fence circle { fill:rgb(18 113 183 / 12%); stroke:#1271b7; stroke-width:5; stroke-dasharray:15 11; stroke-linecap:round; }
+.rc-aem-fence.is-in circle { fill:rgb(0 122 51 / 14%); stroke:#007a33; }
+.rc-aem-build { position:absolute; display:grid; place-items:center; border-radius:18px; background:#fff; color:#1271b7; box-shadow:0 12px 26px rgb(15 39 64 / 16%); }
+.rc-aem-build svg { display:block; width:46%; height:46%; }
+.rc-aem-build.is-south { color:#8fa0b5; }
+.rc-aem-place { position:absolute; transform:translateX(-50%); padding:7px 16px 8px; border-radius:999px; background:#0f2740; color:#fff; font-size:19px; font-weight:700; line-height:1; white-space:nowrap; }
+.rc-aem-place.is-south { background:#fff; color:#5d6f86; }
+.rc-aem-in, .rc-aem-no { position:absolute; z-index:4; display:grid; place-items:center; width:46px; height:46px; border-radius:50%; color:#fff; transform-origin:50% 50%; }
+.rc-aem-in { background:#007a33; box-shadow:0 0 0 4px #e6eef9, 0 8px 16px rgb(0 122 51 / 30%); }
+.rc-aem-no { background:#e0224e; box-shadow:0 0 0 4px #e6eef9, 0 8px 16px rgb(224 34 78 / 30%); }
+.rc-aem-in svg, .rc-aem-no svg { display:block; width:27px; height:27px; }
+.rc-aem-try path { stroke:#e0224e; stroke-width:5; stroke-dasharray:13 10; stroke-linecap:round; }
+/* a proof: his photo or his video, a white edge round it; a play mark on the video; a green pin on its corner once it is on the building. A ghost of it on its way to the
+   wrong building */
+.rc-aem-thumb { position:absolute; z-index:3; box-sizing:border-box; border:4px solid #fff; border-radius:12px; background:#fff; box-shadow:0 12px 24px rgb(15 39 64 / 28%); transform-origin:50% 50%; }
+.rc-aem-thumb > img { display:block; width:100%; height:100%; object-fit:cover; border-radius:8px; }
+.rc-aem-thumb > em { position:absolute; left:50%; top:50%; display:grid; place-items:center; width:30px; height:30px; margin:-15px 0 0 -15px; border-radius:50%; background:rgb(15 39 64 / 72%); color:#fff; }
+.rc-aem-thumb > em svg { display:block; width:18px; height:18px; }
+.rc-aem-thumb > u { position:absolute; left:-12px; bottom:-12px; display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:#007a33; color:#fff; box-shadow:0 0 0 3px #fff; text-decoration:none; transform-origin:50% 50%; }
+.rc-aem-thumb > u svg { display:block; width:19px; height:19px; }
+.rc-aem-thumb.is-ghost { z-index:2; filter:grayscale(.6); }
+.rc-aem-radar { position:absolute; z-index:3; box-sizing:border-box; border:4px solid rgb(18 113 183 / 70%); border-radius:50%; }
+/* Ben R: a navy pin, his face in its head; its tip is where he stands */
+.rc-aem-pin { position:absolute; z-index:5; width:60px; height:76px; transform-origin:50% 100%; filter:drop-shadow(0 10px 12px rgb(15 39 64 / 34%)); }
+.rc-aem-pin > svg { display:block; width:100%; height:100%; }
+.rc-aem-pin > svg path { fill:#0f2740; stroke:#fff; stroke-width:3; }
+.rc-aem-pin > img { position:absolute; left:9px; top:8px; display:block; width:42px; height:42px; }
+
+/* 4 · the calendar at the tree's right, on the blue backdrop: a white card, two weeks; a day is a pale cell with its number. `--aem-done`: the corrective mission's day
+   (green); `--aem-lit`: the audit's day (the product's yellow); `--aem-grace`: a day of the grace period it passes (a paler yellow); `is-was`: the day it was first due */
+.rc-aem-cal { position:absolute; z-index:2; border-radius:28px; background:#fff; box-shadow:0 26px 60px rgb(6 32 56 / 34%); transform-origin:50% 55%; font-family:var(--font-montserrat),system-ui,sans-serif; }
+.rc-aem-head { position:absolute; top:28px; text-align:center; color:#8494a8; font-size:18px; font-weight:700; line-height:1; }
+.rc-aem-day { position:absolute; box-sizing:border-box; border-radius:16px; color:#0f2740; font-size:25px; font-weight:700; line-height:1;
+  background:color-mix(in srgb, #ffe14a calc(var(--aem-lit, 0) * 100%), color-mix(in srgb, #fff3b0 calc(var(--aem-grace, 0) * 100%), color-mix(in srgb, #d8f0e0 calc(var(--aem-done, 0) * 100%), #eef2f8)));
+  box-shadow:0 0 0 calc(3.5px * var(--aem-lit, 0)) #ffc400; }
+.rc-aem-day.is-was { box-shadow:none; outline:2.5px dashed #c5cfdc; outline-offset:-2.5px; }
+.rc-aem-day > span { position:absolute; left:11px; top:10px; font-size:21px; }
+.rc-aem-day > small { position:absolute; right:9px; top:13px; color:#1271b7; font-size:12.5px; font-weight:800; letter-spacing:.08em; line-height:1; text-transform:uppercase; }
+.rc-aem-day > .rc-aem-ok { right:-9px; top:-11px; width:32px; height:32px; box-shadow:0 0 0 3px #fff, 0 6px 12px rgb(0 122 51 / 30%); }
+.rc-aem-day > .rc-aem-ok svg { width:20px; height:20px; }
+.rc-aem-mark { position:absolute; z-index:3; display:grid; place-items:center; width:56px; height:56px; border-radius:50%; background:#fff; box-shadow:0 0 0 3.5px #1271b7, 0 10px 18px rgb(15 39 64 / 30%); transform-origin:50% 50%; }
+.rc-aem-mark > img { display:block; width:35px; height:35px; object-fit:contain; }

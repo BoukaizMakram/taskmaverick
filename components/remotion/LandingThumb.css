@@ -1,0 +1,21 @@
+/* THE THUMBNAIL OF A LANDING VIDEO (components/remotion/LandingThumb.jsx, made by scripts/landing-thumbs.mjs; the user, 2026-12-07): .lt-*. The films' motion look: a flat
+   tone with the look's two giant outlines, an original illustration (LandingThumbArt.jsx, `.la-*`), the section's name and the film's title in the title's own type. */
+.lt-root { overflow:hidden; }
+.lt-root.is-pale { --lt-fg:#0f2740; --lt-em:#1271b7; --lt-label:#1271b7; --lt-line:rgb(18 113 183 / 38%); --lt-deco:rgb(18 113 183 / 5.5%); }
+.lt-root.is-blue { --lt-fg:#fff; --lt-em:#fff; --lt-label:rgb(255 255 255 / 88%); --lt-line:rgb(255 255 255 / 46%); --lt-deco:rgb(255 255 255 / 6.5%); }
+.lt-fit { position:absolute; left:0; top:0; transform-origin:0 0; }
+.lt-deco { position:absolute; inset:0; width:100%; height:100%; overflow:visible; fill:none; stroke:var(--lt-deco); stroke-width:76; stroke-linejoin:round; }
+
+/* the illustration's box, 900 x 640, placed and scaled by the thumbnail */
+.lt-art { position:absolute; width:900px; height:640px; transform-origin:0 0; }
+
+/* THE INTRODUCTION. 16:9: a column at the left, in the middle of the height, its lines starting together. 9:16: under the art, centred */
+.lt-words { position:absolute; display:flex; flex-direction:column; }
+.lt-root.is-wide .lt-words { justify-content:center; align-items:flex-start; text-align:left; }
+.lt-root.is-tall .lt-words { align-items:center; text-align:center; }
+.lt-label { display:flex; align-items:center; gap:16px; height:22px; margin-bottom:26px; color:var(--lt-label); font-weight:700; font-size:21px; line-height:1; letter-spacing:.24em; text-transform:uppercase; white-space:nowrap; }
+.lt-label > i { display:block; width:46px; height:3px; border-radius:2px; background:var(--lt-line); }
+.lt-title { color:var(--lt-fg); font-weight:500; letter-spacing:-.024em; white-space:nowrap; }
+.lt-title .is-em { font-weight:800; color:var(--lt-em); }
+.lt-root.is-tall .lt-label { height:30px; margin-bottom:32px; font-size:30px; }
+.lt-root.is-tall .lt-label > i { width:54px; height:4px; }

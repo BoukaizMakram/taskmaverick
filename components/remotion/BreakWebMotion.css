@@ -1,0 +1,61 @@
+/* Break Automation in the motion look: the team's breaks in turn (round the opening title), the missed breaks and what they cost
+   (components/remotion/BreakWebMotion.jsx). .rc-bam-*, a prefix no other film has. In the stage's own px, placed by the clock: nothing animates by itself. The capsules,
+   tones and shadows are the other motion looks' (AuditingWebMotion.css, WorkflowMotion.css). Both scenes are drawn for the pale backdrop (#eef2fb). */
+.rc-bam-scene { position:absolute; inset:0; font-family:var(--font-montserrat),system-ui,sans-serif; }
+
+/* 1 · round the opening title: a face of the team in a white ring; `--bam-on` (0 to 1): it is the one on break (a blue ring, a little bigger, lifted by the scene).
+   The break's badge: a cup in a blue disc, hopping from one face to the next. Under the title: bars on a line, an arrow over them */
+.rc-bam-face { position:absolute; box-sizing:border-box; border-radius:50%; background:#fff; transform-origin:50% 60%;
+  box-shadow:0 0 0 calc(5px + 3px * var(--bam-on, 0)) color-mix(in srgb, #1271b7 calc(var(--bam-on, 0) * 100%), #fff), 0 16px 34px rgb(15 39 64 / calc(.17 + .1 * var(--bam-on, 0))); }
+.rc-bam-face img { display:block; width:100%; height:100%; border-radius:50%; object-fit:cover; }
+.rc-bam-badge { position:absolute; z-index:2; display:grid; place-items:center; width:54px; height:54px; border-radius:50%; background:#1271b7; color:#fff; transform-origin:50% 60%;
+  box-shadow:0 0 0 4px #eef2fb, 0 10px 20px rgb(18 113 183 / 34%); }
+.rc-bam-badge svg { display:block; width:32px; height:32px; }
+.rc-bam-line { position:absolute; height:6px; border-radius:6px; background:rgb(15 39 64 / 16%); }
+.rc-bam-bar { position:absolute; border-radius:12px 12px 0 0; background:color-mix(in srgb, #1271b7 calc(36% + 16% * var(--bam-n, 0)), #c3d8ee); }
+.rc-bam-arrow { position:absolute; left:0; top:0; width:1600px; height:900px; overflow:visible; fill:none; }
+.rc-bam-arrow path { stroke:#ffd400; stroke-width:9; stroke-linecap:round; }
+.rc-bam-arrow path.is-under { stroke:#0f2740; stroke-width:14; }
+.rc-bam-arrow path.is-head { fill:#ffd400; stroke:#0f2740; stroke-width:3; stroke-linejoin:round; }
+
+/* 2 · a break: a white capsule at its own angle: the face, the name, the hour of the break in a navy chip with the cup. `--bam-late` (0 to 1): it was missed: the capsule
+   grays, a red line is drawn through it, a red cross on its corner. Under it its penalty: a red capsule, a coin */
+.rc-bam-miss { position:absolute; z-index:1; transform-origin:50% 50%; }
+.rc-bam-pill { position:relative; display:flex; align-items:center; gap:13px; height:76px; box-sizing:border-box; padding:0 12px 0 10px; border-radius:999px; font-size:27px; font-weight:700; line-height:1; letter-spacing:-.012em;
+  white-space:nowrap; background:color-mix(in srgb, #edf1f7 calc(var(--bam-late, 0) * 100%), #fff); color:color-mix(in srgb, #55667d calc(var(--bam-late, 0) * 100%), #0f2740); box-shadow:0 16px 34px rgb(15 39 64 / 17%); }
+.rc-bam-pill > img { flex:0 0 56px; display:block; width:56px; height:56px; border-radius:50%; object-fit:cover; filter:grayscale(calc(var(--bam-late, 0) * .7)); }
+.rc-bam-pill > u { display:flex; align-items:center; gap:7px; height:46px; margin-left:4px; padding:0 15px 0 11px; border-radius:999px; font-size:21px; font-weight:700; text-decoration:none;
+  background:color-mix(in srgb, #6b7c93 calc(var(--bam-late, 0) * 100%), #0f2740); color:#fff; }
+.rc-bam-pill > u svg { display:block; width:24px; height:24px; }
+.rc-bam-pill > i { position:absolute; left:8px; top:50%; max-width:calc(100% - 16px); height:5px; margin-top:-2.5px; border-radius:5px; background:#e0224e; }
+.rc-bam-no { position:absolute; right:-13px; top:-16px; display:grid; place-items:center; width:42px; height:42px; border-radius:50%; background:#e0224e; color:#fff; transform-origin:50% 50%;
+  box-shadow:0 0 0 3.5px #eef2fb, 0 8px 16px rgb(224 34 78 / 30%); }
+.rc-bam-no svg { display:block; width:25px; height:25px; }
+.rc-bam-fine { position:absolute; left:50%; top:calc(100% + 12px); display:flex; align-items:center; gap:8px; height:46px; box-sizing:border-box; padding:0 18px 0 9px; border-radius:999px; background:#e0224e; color:#fff;
+  font-size:21px; font-weight:800; font-style:normal; line-height:1; white-space:nowrap; transform-origin:50% 0; box-shadow:0 12px 24px rgb(224 34 78 / 32%); }
+.rc-bam-fine svg { display:block; width:30px; height:30px; color:#fff; }
+
+/* the legal notice: a sheet of paper, the scales and its name in its head, lines of text; the red stamp that lands on it */
+.rc-bam-notice { position:absolute; z-index:1; box-sizing:border-box; padding:16px 22px 0; border-radius:16px; background:#fff; color:#0f2740; box-shadow:0 20px 44px rgb(15 39 64 / 20%); transform-origin:50% 50%; }
+.rc-bam-notice > header { display:flex; align-items:center; gap:10px; margin-bottom:14px; font-size:23px; font-weight:800; line-height:1; letter-spacing:-.012em; white-space:nowrap; }
+.rc-bam-notice > header svg { display:block; width:34px; height:34px; color:#1271b7; }
+.rc-bam-notice > i { display:block; height:9px; margin-bottom:11px; border-radius:9px; background:#d5deea; }
+.rc-bam-notice > i.is-short { width:58%; }
+.rc-bam-notice > strong { position:absolute; right:-28px; bottom:-18px; display:grid; place-items:center; width:84px; height:84px; box-sizing:border-box; border:6px solid #e0224e; border-radius:50%; background:#fff;
+  color:#e0224e; font-size:54px; font-weight:800; line-height:1; transform-origin:50% 50%; box-shadow:inset 0 0 0 4px #fff, inset 0 0 0 7px rgb(224 34 78 / 55%), 0 10px 22px rgb(224 34 78 / 28%); }
+
+/* the disc: a flat disc of the brand's blue (the backdrop it becomes: lib/remotion/motionCore.mjs `TONES.blue`), a break's cup on it */
+.rc-bam-hub { position:absolute; z-index:2; display:grid; place-items:center; border-radius:50%; background:#1271b7; color:#fff; box-shadow:0 22px 50px rgb(18 113 183 / 32%); transform-origin:50% 50%; }
+.rc-bam-hub > span { display:grid; place-items:center; width:100%; height:100%; }
+.rc-bam-hub > span svg { display:block; width:54%; height:54%; }
+
+/* 8 · under the closing title: a face of the team in a green ring while at work, blue while on break (`--bam-on`); under it the mark of its part of the staffing level:
+   green while at work, empty while on break. The break's badge is smaller here. The check at the row's end, a ring going out of it once */
+.rc-bam-face.is-level { box-shadow:0 0 0 5px color-mix(in srgb, #1271b7 calc(var(--bam-on, 0) * 100%), #18a04c), 0 14px 28px rgb(15 39 64 / 17%); }
+.rc-bam-face.is-level img { filter:saturate(calc(1 - .35 * var(--bam-on, 0))); }
+.rc-bam-mark { position:absolute; box-sizing:border-box; border-radius:999px; background:color-mix(in srgb, #dfe6f0 calc(var(--bam-on, 0) * 100%), #18a04c); box-shadow:inset 0 0 0 calc(2.5px * var(--bam-on, 0)) #b7c4d6; }
+.rc-bam-badge.is-small { width:48px; height:48px; }
+.rc-bam-badge.is-small svg { width:28px; height:28px; }
+.rc-bam-ok { position:absolute; z-index:2; display:grid; place-items:center; border-radius:50%; background:#18a04c; color:#fff; transform-origin:50% 50%; box-shadow:0 0 0 5px #eef2fb, 0 12px 24px rgb(24 160 76 / 34%); }
+.rc-bam-ok > svg { position:relative; display:block; width:58%; height:58%; }
+.rc-bam-ok > i { position:absolute; inset:-6px; border:5px solid #18a04c; border-radius:50%; }

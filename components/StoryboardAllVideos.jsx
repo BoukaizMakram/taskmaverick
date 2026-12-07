@@ -37,6 +37,7 @@ import {LOOKS, activeVariation, addVariation, looksFor, removeVariation, setActi
 import StoryboardRemotionCut from './StoryboardRemotionCut';
 import {FullscreenButton, useVideoFullscreen} from './StoryboardFullscreen';
 import StoryboardTitlesPanel from './StoryboardTitlesPanel';
+import {ScriptDocTile, ScriptDocWindow} from './StoryboardScriptDoc'; // (the selected film's script as a Word document: the user, 2026-12-02)
 import {CUT_PART, cutFor, cutPartOf, playingCutOf, renderCommandOf} from '@/lib/remotion/cuts.mjs';
 import {illustrationPart, illustrationsOf, isIllustrationPart} from '@/lib/storyboardIllustrations.mjs';
 import {voiceFor} from '@/lib/remotion/efficiencyVoice.mjs'; // (the voice that says a film: the Voices list) // (the films' illustrations, each a clip of its own at the right of the videos: the user, 2026-12-01)
@@ -325,7 +326,7 @@ const Cell = memo(function Cell({cell, live, load, stamp, data, selected, shared
         {process.env.NODE_ENV !== 'production' && live && data && !clip && (cut || parts.length > 0) && <ExportAllButton board={board} titles={cut ? [cut.title] : parts.map(p => p.title)} options={cut ? {cut: true} : undefined}/>}
         {length ? <i className="sb-ftime">{clock(length)}</i> : null}</span>
     </div>
-    {live && data && cut ? <StoryboardRemotionCut entry={entry} cut={cut} edits={data.edits} onTotal={setLength} io={io} clip={clip}/>
+    {live && data && cut ? <StoryboardRemotionCut entry={entry} cut={cut} edits={data.edits} onTotal={setLength} io={io} clip={clip} selected={selected && !clip}/>
       : live && data && parts.length ? <Stitched entry={entry} parts={parts} video={data.video} edits={data.edits} onTotal={setLength} io={io}/>
       : <>
         <div className="sb-av-screen" title={error || (data && !parts.length ? 'This board has no videos in its line “Videos” yet.' : '')}>
@@ -572,7 +573,7 @@ export default function StoryboardAllVideos({menu, load, change, page = ALL_PAGE
   useEffect(() => { // the keys the board has for moving around
     const typing = t => t instanceof Element && (t.matches('input, textarea, select, [contenteditable]'));
     const down = event => {
-      if (typing(event.target)) return;
+      if (typing(event.target) || document.body.dataset.sbwOpen) return; // (`sbwOpen`: the script's Word window is open over the page, components/StoryboardScriptDoc.jsx)
       if (event.code === 'Space') { event.preventDefault(); setSpace(true); return; }
       const mod = event.ctrlKey || event.metaKey;
       if (mod && (event.key === '+' || event.key === '=')) { event.preventDefault(); zoomStep(1); }
@@ -628,6 +629,10 @@ export default function StoryboardAllVideos({menu, load, change, page = ALL_PAGE
   };
   // The inspector of a selected video shows its comments or its variations (the user, 2026-11-03: "variations should show up on the right side inspector with dropdown between comments/the variations")
   const [side, setSide] = useState('comments');
+  // THE SCRIPT AS A WORD DOCUMENT (the user, 2026-12-02: "when I select a video, on the right side I can see a document ... a word document I can download and it will give me
+  // the whole script in video, and if I click on it should show a window that looks exactly like word"; components/StoryboardScriptDoc.jsx; written, NOT run in a browser): a
+  // selected film has its script's document under its name in the inspector, whatever the inspector shows; `docOpen`: the board whose document is open in Word's window
+  const [docOpen, setDocOpen] = useState(null);
   // (the Voices list: the samples' index, the sample playing, the voice being put to use, what each film was given here)
   const [voices, setVoices] = useState(null), [playingVoice, setPlayingVoice] = useState(null), [voiceBusy, setVoiceBusy] = useState(null), [voiceNote, setVoiceNote] = useState(''), [voiceUsed, setVoiceUsed] = useState({}), sampleEl = useRef(null);
   useEffect(() => { if (side !== 'voices' || voices) return; fetch('/voice-samples/index.json').then(r => (r.ok ? r.json() : {voices: []})).then(d => setVoices(d.voices ?? [])).catch(() => setVoices([])); }, [side, voices]);
@@ -635,10 +640,12 @@ export default function StoryboardAllVideos({menu, load, change, page = ALL_PAGE
   const pickSide = value => { setSide(value); if (value !== 'comments') setPinSel(null); try { localStorage.setItem(SIDE_KEY, value); } catch {} };
   // The titles of the cut that plays (the user, 2026-11-14): Increased Efficiency's cuts that are drawn with a voice (lib/remotion/cutTitles.mjs `titlesCut`)
   const cutNow = chosenIsCut ? playingCutOf(selected, chosenEdits) : null, titlesCutNow = !!cutNow && titlesCut(selected, cutNow.layout);
-  const sideHead = (small, shown) => <div className="sb-side-head">
+  const sideHead = (small, shown) => <><div className="sb-side-head">
     <div className="sb-av-side-row"><b>{chosen.name}</b><select className="sb-av-side-pick" value={shown} onChange={e => pickSide(e.target.value)} aria-label="What the inspector shows"><option value="comments">Comments</option><option value="variations">Variations</option>{titlesCutNow && <option value="titles">Titles</option>}{titlesCutNow && <option value="voices">Voices</option>}</select></div>
     <small>{small}</small>
-  </div>;
+  </div>
+    {cutNow && chosenData && <ScriptDocTile name={chosen.name} cut={cutNow} edits={chosenEdits} onOpen={() => setDocOpen(selected)}/>}
+  </>;
   // The variations of the video selected (lib/storyboardVariations.mjs): the one that plays is picked (it plays everywhere: here, on its board, in the video editor, in an export), one is added with a look, or deleted.
   // Kept in its board's file, as a comment is (`apply`).
   const variationsPanel = () => {
@@ -717,7 +724,7 @@ export default function StoryboardAllVideos({menu, load, change, page = ALL_PAGE
   // The Titles: every title of the cut in the order it plays, one more added at the end, the voice made for them
   const titlesPanel = () => <>
     {sideHead(!chosenData ? 'Getting ready…' : `Titles · ${activeVariation(chosenEdits).name}`, 'titles')}
-    {chosenData && <StoryboardTitlesPanel board={selected} cut={cutNow} layout={cutNow.layout} edits={chosenEdits} apply={apply} seek={t => videos.current.get(selected)?.(CUT_PART, t)}/>}
+    {chosenData && <StoryboardTitlesPanel board={selected} cut={cutNow} layout={cutNow.layout} edits={chosenEdits} apply={apply} seek={t => videos.current.get(selected)?.(CUT_PART, t)} voicing={(id, state) => videos.current.get(`${selected}@voiced`)?.(id, state)}/>}
   </>;
   const found = ctx?.pin ? commentsOf(store[ctx.pin.board]?.edits, ctx.pin.part.title).find(x => x.id === ctx.pin.c.id) ?? null : null;
 
@@ -783,6 +790,10 @@ export default function StoryboardAllVideos({menu, load, change, page = ALL_PAGE
         <button type="button" role="menuitem" onClick={() => { ops.removeIn(p.board, p.part.title, p.c.id); setPinSel(null); setCtx(null); }}>Delete the comment <kbd>Del</kbd></button>
       </>)(ctx.pin)}
     </div>}
+    {docOpen && (() => { // (the script of a film in Word's window: a layer over the whole page, drawn on <body>)
+      const data = store[docOpen], docCut = data ? playingCutOf(docOpen, data.edits) : null;
+      return docCut ? <ScriptDocWindow board={docOpen} name={all.find(e => e.board === docOpen)?.name ?? docOpen} cut={docCut} edits={data.edits} onClose={() => setDocOpen(null)} onGoTo={t => videos.current.get(docOpen)?.(CUT_PART, t)}/> : null;
+    })()}
     <div className="sb-zoom">
       <button type="button" onClick={() => setZoomMenu(m => !m)} aria-haspopup="menu" aria-expanded={zoomMenu}>{zoomPct}</button>
       {zoomMenu && <div className="sb-zoom-menu" role="menu" onClick={() => setZoomMenu(false)}>

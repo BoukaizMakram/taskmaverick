@@ -117,7 +117,7 @@ export function CertsCard({q, level = 0, live = null, focus = 0, keep = null, ro
       name={<>
         {open && <Stem at={AT.top}/>}
         <span className="mcb-name is-group">
-          {count > 0 ? <Chevron open={open} target={first ? 'toggle-cert' : undefined}/> : <i className="rc-cem-gap" aria-hidden="true"/>}
+          <Chevron open={open} target={first ? 'toggle-cert' : undefined}/>{/* (every certificate has its chevron, as on the page: the user, 2026-12-03) */}
           <Icon kind="Certificate"/><span className="mcb-label">{shortOf2(name)}</span>{count > 0 && <span className="mcb-count">{count}</span>}
         </span>
       </>}
@@ -130,7 +130,7 @@ export function CertsCard({q, level = 0, live = null, focus = 0, keep = null, ro
         name={<>
           <Elbow at={AT.top}/>{!last && <Pipe at={AT.top}/>}{inside > 0 && <Stem at={AT.nested}/>}
           <span className="mcb-name is-group" style={{paddingLeft: AT.nested - TREE.box / 2 - TREE.pad}}>
-            {course.missions.length > 0 ? <Chevron open={inside > 0} target={`toggle-course-${course.id}`}/> : <i className="rc-cem-gap" aria-hidden="true"/>}<Icon kind={course.kind ?? 'Course'}/><span className="mcb-label">{shortOf2(course.title)}</span>{course.missions.length > 0 && <span className="mcb-count">{course.missions.length}</span>}
+            {course.missions.length > 0 ? <Chevron open={inside > 0} target={`toggle-course-${course.id}`}/> : <i className="rc-cem-gap" aria-hidden="true"/>}<Icon kind={course.kind ?? 'Course'}/><span className="mcb-label" data-iq-target={named ? `name-course-${course.id}` : undefined}>{shortOf2(course.title)}</span>{/* (its name by itself, as on the page: name-course-<id>, a film's outline; `named` only) */}{course.missions.length > 0 && <span className="mcb-count">{course.missions.length}</span>}
           </span>
         </>}
         cells={[gone ? <State state={gone} target={`status-course-${course.id}`} pop={live.course.pop}/> : <Dash target={`status-course-${course.id}`}/>,

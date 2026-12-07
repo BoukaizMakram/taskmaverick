@@ -49,8 +49,8 @@ export function MotionTablet({tab, title, to, from = null, p = 1, pops = null, e
     const here = el.querySelector('[data-mt="to"]'), was = el.querySelector('[data-mt="from"]');
     if (!here) return;
     const cards = [...here.querySelectorAll('.mi-card-button')];
-    for (const c of cards) { c.style.transform = ''; c.style.opacity = ''; c.style.zIndex = ''; c.style.position = ''; c.classList.remove('is-moving'); }
-    const e = EASE(clamp(p));
+    for (const c of cards) { c.style.transform = ''; c.style.opacity = ''; c.style.zIndex = ''; c.style.position = ''; c.style.removeProperty('--rc-air'); c.classList.remove('is-moving'); }
+    const e = EASE(clamp(p)), air = Math.sin(Math.PI * e).toFixed(3); // (`air`: how far a card on its way is off the board, 0 at both ends: its lifted shadow comes and goes with it)
     for (const c of cards) {
       const id = c.dataset.missionId, popped = pops?.[id];
       if (popped != null && popped < 1) { // a mission posted: it pops in
@@ -65,7 +65,7 @@ export function MotionTablet({tab, title, to, from = null, p = 1, pops = null, e
       const a = before.getBoundingClientRect(), b = c.getBoundingClientRect(), k = b.width / (c.offsetWidth || 1) || 1; // (k: how big the board is drawn: a move in its own pixels)
       const dx = (a.left - b.left) / k * (1 - e), dy = (a.top - b.top) / k * (1 - e);
       if (Math.abs(dx) + Math.abs(dy) < 0.5) continue;
-      c.style.position = 'relative'; c.style.zIndex = '4'; c.style.transform = `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px)`; c.classList.add('is-moving'); // (the one that goes is over the others)
+      c.style.position = 'relative'; c.style.zIndex = '4'; c.style.transform = `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px)`; c.style.setProperty('--rc-air', air); c.classList.add('is-moving'); // (the one that goes is over the others)
     }
   });
   return <div ref={root} className={`rc-device rc-iq-tablet rc-mt ${className}`} style={{transform: `translate(${tab.x}px, ${tab.y}px) scale(${tab.w / 1000})`, ...(vars ?? {})}}>

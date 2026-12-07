@@ -60,6 +60,8 @@ export function ListScroll({scroll}) {
 //   {kind: 'column', col, last}  THE WHOLE COLUMN `col`, ONE outline: from its title down to the bottom of the row `last` (the opened person's last mission), as far as the
 //                                list shows it (the user, 2026-11-23: "highlight the whole thing not just three missions same for others"): what boardCore `stairsOf` gives
 //   {kind: 'cells', col, rows}   a block of cells only: the column `col` in the rows `rows` (their ids, one under the other); {kind: 'head', col}: that column's title
+//                                `upto`: the block runs from `col` on to the column `upto`: a mission's WHOLE ROW, as far as that column (Monitoring Live's durations: the
+//                                user, 2026-12-06, "highlight the whole row of mission we are highlighting not just duration"); additive: no other film says it
 //   {kind: 'union', targets}     one outline round several things together (selectors in the stage)
 //   {kind: 'col', col}           a whole column, from its title to the bottom of the list
 // `layer`: the page's name (`data-rc-layer`) ----
@@ -86,7 +88,8 @@ export function BoardMarks({cut, t, stage, layer = 'page'}) {
           } else if (m.kind === 'head') r = {left: head.left, top: head.top, right: head.right, bottom: head.bottom};
           else if (m.kind === 'cells') {
             const seen = m.rows.map(id => area.querySelector(`tr[data-sec-row="${id}"]`)).filter(Boolean).map(tr => tr.getBoundingClientRect()).filter(q => q.height > 1 && q.bottom > A.top + 1 && q.top < A.bottom - 1);
-            if (seen.length) r = {left: head.left + INSET.x * k, right: head.right - INSET.x * k, top: Math.max(A.top, Math.min(...seen.map(q => q.top))) + INSET.y * k, bottom: Math.min(A.bottom, Math.max(...seen.map(q => q.bottom))) - INSET.y * k};
+            const end = (m.upto && page.querySelector(`th[data-iq-col="${m.upto}"]`)?.getBoundingClientRect()) || head; // (`upto`: the block runs on to that column's right edge: A WHOLE ROW, or a part of one)
+            if (seen.length) r = {left: head.left + INSET.x * k, right: end.right - INSET.x * k, top: Math.max(A.top, Math.min(...seen.map(q => q.top))) + INSET.y * k, bottom: Math.min(A.bottom, Math.max(...seen.map(q => q.bottom))) - INSET.y * k};
           } else r = {left: head.left, top: head.top, right: head.right, bottom: A.bottom - (m.pad + 8) * k}; // (a whole column: its bottom edge stays over the band of the words)
         }
       }

@@ -1,0 +1,55 @@
+/* Risk Prevention, a website video (2026-12-05): its own classes, .rc-rp-* (a prefix no other film has). components/remotion/RiskWebCut.jsx; the drawn scenes of its
+   motion look are .rc-rpm-* (RiskWebMotion.css). In the stage's own px, placed by the clock: nothing animates by itself. */
+.rc-rp-sub { position:absolute; inset:0; }
+
+/* 3 · Taskmaverick's mark, scanning: a white disc with the product's mark; a thin ring round it and a soft sweep that turns on it; a dashed line out to each mission found */
+.rc-rp-scan { position:absolute; inset:0; }
+.rc-rp-scan-disc { position:absolute; z-index:3; display:grid; place-items:center; border-radius:50%; background:#fff; box-shadow:0 18px 40px rgb(0 0 0 / 34%); transform-origin:50% 50%; }
+.rc-rp-scan-disc > img { display:block; width:60%; height:60%; object-fit:contain; }
+.rc-rp-scan-ring { position:absolute; z-index:2; box-sizing:border-box; border:3px solid rgb(255 255 255 / 42%); border-radius:50%; transform-origin:50% 50%; }
+.rc-rp-scan-sweep { position:absolute; z-index:1; border-radius:50%; transform-origin:50% 50%;
+  background:conic-gradient(from 0deg, rgb(255 255 255 / 0) 0deg, rgb(255 255 255 / 0) 215deg, rgb(255 255 255 / .62) 358deg, rgb(255 255 255 / 0) 360deg);
+  -webkit-mask-image:radial-gradient(circle, transparent 0 67%, #000 68% 100%); mask-image:radial-gradient(circle, transparent 0 67%, #000 68% 100%); }
+.rc-rp-scan-lines { position:absolute; left:0; top:0; width:1600px; height:900px; overflow:visible; fill:none; stroke:rgb(255 255 255 / 70%); stroke-width:3; stroke-linecap:round; }
+
+/* 4 · the people under the survey's card (Training Innovation's `Person`: here bigger, their names with them); how often it comes back: a purple pill, then its months,
+   each lit once it has come (a check, white) */
+.rc-rp-people .rc-wm-person b { font-size:16px; padding:3px 11px; }
+.rc-rp-people.is-big .rc-wm-person b { font-size:20px; padding:4px 13px; }
+.rc-rp-months { position:absolute; left:0; width:1600px; display:flex; align-items:center; justify-content:center; gap:16px; transform-origin:50% 0; font-family:var(--font-montserrat),system-ui,sans-serif; }
+.rc-rp-months.is-stacked { flex-direction:column; gap:18px; }
+.rc-rp-every { display:flex; align-items:center; gap:10px; height:50px; box-sizing:border-box; padding:0 20px 0 15px; border-radius:999px; background:#7b3cf0; color:#fff; font-size:21px; font-weight:700; line-height:1; white-space:nowrap;
+  box-shadow:0 10px 24px rgb(0 0 0 / 30%); transform-origin:50% 50%; }
+.rc-rp-every > svg { display:block; width:25px; height:25px; }
+.rc-rp-chips { display:flex; align-items:center; gap:12px; }
+.rc-rp-month { display:flex; align-items:center; gap:8px; height:50px; box-sizing:border-box; padding:0 17px 0 11px; border:2px solid rgb(255 255 255 / 55%); border-radius:14px; background:rgb(255 255 255 / 12%); color:#fff; font-size:20px; font-weight:700;
+  line-height:1; white-space:nowrap; font-variant-numeric:tabular-nums; transform-origin:50% 50%; }
+.rc-rp-month > i { display:grid; place-items:center; width:26px; height:26px; box-sizing:border-box; border:2px solid rgb(255 255 255 / 60%); border-radius:50%; }
+.rc-rp-month > i svg { display:block; width:17px; height:17px; }
+.rc-rp-month.is-lit { border-color:#fff; background:#fff; color:#0f2740; box-shadow:0 10px 24px rgb(0 0 0 / 28%); }
+.rc-rp-month.is-lit > i { border-color:#007a33; background:#007a33; color:#fff; }
+
+/* 5 to 8 · an opened mission outside a phone (Training Innovation's .rc-wm-full: this film gives the box its own height for the survey's three questions) */
+.rc-rp-open, .rc-rp-res { will-change:transform; }
+
+/* 9 · the resolution's record under the survey's answers, in the report: the alert's own line (a red mark, its name, its type, who closed it and when), then its
+   statements, the Data Board's table at this film's own columns (the same 880 px as the survey's answers over it). The boxes the film outlines are empty and unseen */
+.rc-rp-rec { position:relative; margin:0 0 2px 44px; width:882px; }
+.rc-rp-rec-ticket { display:flex; align-items:center; gap:10px; height:30px; padding:0 2px; font-size:12.5px; color:#181d1f; white-space:nowrap; }
+.rc-rp-rec-ticket > i { flex:none; width:11px; height:11px; border-radius:3px; background:#bd1f59; }
+.rc-rp-rec-ticket > b { font-weight:600; }
+.rc-rp-rec-ticket > em { margin-left:6px; font-style:normal; color:#3c4347; }
+.rc-rp-rec-ticket > time { color:#3c4347; font-variant-numeric:tabular-nums; }
+.rc-rp-rec .iq-dr-statements.rc-rp-rec-st { margin:0; }
+.rc-rp-rec-st .iq-dr-st-head, .rc-rp-rec-st .iq-dr-st-row { grid-template-columns:330px 290px 110px 150px; }
+.rc-rp-rec-rows { position:relative; }
+.rc-rp-rec-files { gap:8px; }
+.rc-rp-rec-files > u { display:inline-flex; align-items:center; gap:4px; padding:1px 7px 1px 4px; border-radius:4px; background:#e8f1f9; color:#1271b7; font-weight:500; text-decoration:none; }
+.rc-rp-rec-files > u svg { display:block; width:14px; height:14px; }
+.rc-rp-rec-pick { position:absolute; pointer-events:none; }
+.rc-rp-rec-pick.is-times { right:8px; width:134px; top:5px; bottom:5px; }
+.rc-rp-rec-pick.is-proof { left:338px; width:274px; top:calc(60% + 5px); bottom:5px; }
+
+/* the mobile film's report (RiskWebRecordsCard.jsx): the alert's red mark before its name; its notes and files, what the film outlines */
+.rc-rp-mrec-flag { flex:none; display:block; width:18px; height:18px; margin-right:10px; border-radius:5px; background:#bd1f59; }
+.rc-rp-mrec-proof { text-decoration:none; }

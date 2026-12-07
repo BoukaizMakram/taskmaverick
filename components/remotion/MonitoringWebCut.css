@@ -1,0 +1,77 @@
+/* Monitoring Live, a website video (components/remotion/MonitoringWebCut.jsx; the plan: lib/remotion/monitoringWebCut.mjs). Classes of its own: .rc-ml-*
+   (NOT .rc-lm-*, Live Monitoring's). The drawn scenes' are in MonitoringWebMotion.css (.rc-mlm-*). */
+
+/* ---- the pages: each a layer of the art, the one that comes in OVER the one before above it (a web page is z-index 4 in the art: .iq2-report) ---- */
+.rc-ml-page { z-index:4; }
+.rc-ml-page.is-over { z-index:5; }
+/* a board that takes another's place on the same page (a tab pressed): its table comes in, the bars stay */
+/* a tab was pressed: the board before is drawn again over the page with ONLY ITS TABLE seen, on white, going (`--ml-swap`: how far): the new board's rows are under it from
+   the first frame, never an empty table */
+.rc-ml-board.is-old, .rc-ml-board.is-old * { visibility:hidden; }
+.rc-ml-board.is-old { pointer-events:none; }
+.rc-ml-board.is-old .ow-table-scroll, .rc-ml-board.is-old .ow-table-scroll * { visibility:visible; }
+.rc-ml-board.is-old .ow-table-scroll { opacity:calc(1 - var(--ml-swap, 1)); background:#fff; }
+
+/* ---- 7 · the phone at the History's right: over the page (a web page is z-index 4, the page that comes over another 5), with a shadow on the page; the Media mission
+   opened in it is CLOSED: its pill gray, as every closed mission's ---- */
+.rc-ml-board.is-narrow .ow-table { min-width:0; }   /* the History's five columns: the table at its own width (the product stretches a table to the page), the room at its right empty */
+.rc-ml-over { z-index:6; }
+/* (2026-12-06) the History's other columns go on behind the phone, DIMMED from the end of Duration on: a dark veil over THE WHOLE RIGHT SIDE of the page, its bars too ("dim the
+   whole right side even up"), soft at its left edge, over everything of the page under it; and the phone's layer is cut at the page's bottom edge: it slides up from under it */
+.rc-ml-dim { position:absolute; right:0; top:0; bottom:0; z-index:9; background:linear-gradient(90deg, rgb(13 22 32 / 0%), rgb(13 22 32 / 40%) 26px); pointer-events:none; }
+.rc-ml-phoneclip { position:absolute; left:0; top:0; overflow:hidden; }
+.rc-ml-over .rc-sp-device { filter:drop-shadow(0 18px 30px rgb(0 0 0 / 38%)); }
+.rc-ml-over .rc-lsn-top em { background:#686f76; }
+
+/* ---- the report (Live Oversight's Usage Report page): this film's rows ---- */
+.rc-ml-fold { display:grid; }
+.rc-ml-fold > div { min-height:0; overflow:hidden; }
+.rc-ml-usage .iq-ur-toggle.is-closed { box-sizing:border-box; background:#fff; color:#1976ae; border:1.5px solid #1976ae; }
+.rc-ml-lv u { display:flex; align-items:center; min-width:0; text-decoration:none; }
+.rc-ml-lv.is-run { background:#fdf1e2; }                    /* the mission that is opened: the product's orange row */
+.rc-ml-rec { background:#fff; }
+.rc-ml-rec > span b { font-weight:500; }
+/* its pictures: smaller than the page's own, so the record is whole in the window; their box hugs them (what the film outlines) */
+.rc-ml-usage .iq-ur-images { padding-top:8px; padding-bottom:10px; }
+.rc-ml-usage .iq-ur-images > div { display:inline-flex; }
+.rc-ml-usage .iq-ur-images > div > span:not(.iq-ur-video) { width:104px; height:104px; }
+.rc-ml-usage .iq-ur-images > div > span.iq-ur-video { width:185px; height:104px; }
+.rc-ml-usage .iq-ur-video i { width:44px; height:44px; }
+.rc-ml-usage .iq-ur-video svg { width:22px; height:22px; }
+/* the product's STATEMENTS table (Auditing Effectively's, measured on the user's picture of the product; its rows lower here) */
+.rc-ml-stmts { padding:8px 14px 6px 0; background:#fff; border-bottom:1px solid #e5e7e8; }
+.rc-ml-stmt-table { position:relative; border:1px solid #646464; border-radius:7px; overflow:hidden; font-weight:400; color:#2b3236; }
+.rc-ml-stmt-row { position:relative; box-sizing:border-box; display:grid; grid-template-columns:340fr 96fr 150fr 122fr 172fr 132fr 120fr; height:42px; border-top:1px solid #ebeaef; }
+.rc-ml-stmt-row.is-head { height:34px; border-top:0; font-size:11.5px; letter-spacing:.02em; text-transform:uppercase; color:#4a4f52; }
+.rc-ml-stmt-row > span { display:flex; align-items:center; justify-content:center; min-width:0; padding:0 10px; border-right:1px solid #b6babd; white-space:nowrap; }
+.rc-ml-stmt-row > span:last-child { border-right:0; }
+.rc-ml-stmt-row.is-head > span, .rc-ml-stmt-row > span:first-child { justify-content:flex-start; }
+.rc-ml-stmt-row:not(.is-head) > span:first-child { padding-left:22px; }
+.rc-ml-stmt-row b { font-weight:400; }
+.rc-ml-stmt-row i { font-style:normal; font-size:11px; padding:0 4px; border:1px solid #3c4347; border-radius:2px; }
+/* the box the film outlines: the Response column, from its title down to its last answer */
+.rc-ml-pick { position:absolute; top:3px; bottom:3px; left:calc(436 / 1132 * 100% + 8px); width:calc(150 / 1132 * 100% - 16px); pointer-events:none; }
+
+/* ---- THE MOBILE FILM'S REPORT: a card (.mcb-card), the same tree, rows made for the vertical picture ---- */
+.rc-ml-rc .mcb-top small { margin-left:auto; font:500 17px/1 var(--font-poppins),sans-serif; color:#5b6368; }
+.rc-ml-rc-row { box-sizing:border-box; display:flex; align-items:center; height:56px; padding-right:24px; border-top:1px solid #e3e7ea; font:500 20px/1 var(--font-poppins),sans-serif; color:#181d1f; }
+.rc-ml-rc-row.is-group { background:#f1f7fc; }
+.rc-ml-rc-row u { display:flex; align-items:center; gap:12px; min-width:0; text-decoration:none; }
+.rc-ml-rc-row b { font-weight:500; white-space:nowrap; }
+.rc-ml-rc-row > span { margin-left:auto; padding-left:12px; font-size:18px; color:#3c4347; white-space:nowrap; }
+.rc-ml-rc-row:not(.is-group) > span { padding:5px 10px; border-radius:7px; background:#e6f3ea; color:#0b6b33; font-weight:600; }
+.rc-ml-rc-chev { box-sizing:border-box; display:grid; place-items:center; flex:none; width:26px; height:26px; border-radius:5px; border:2px solid #1976ae; background:#fff; color:#1976ae; }
+.rc-ml-rc-chev.is-open { background:#1976ae; color:#fff; }
+.rc-ml-rc-chev svg { width:16px; height:16px; }
+.rc-ml-rc-chev.is-open svg { transform:rotate(90deg); }
+.rc-ml-rc-stmts { position:relative; margin:8px 24px 8px 0; border:1.5px solid #646464; border-radius:10px; overflow:hidden; }
+.rc-ml-rc-stmts p { display:flex; align-items:center; height:52px; margin:0; padding:0 18px; border-top:1px solid #e3e7ea; font:400 18px/1 var(--font-poppins),sans-serif; color:#2b3236; }
+.rc-ml-rc-stmts p:first-of-type { border-top:0; }
+.rc-ml-rc-stmts p b { margin-left:auto; font-weight:600; }
+.rc-ml-rc-stmts .rc-ml-pick { left:auto; right:6px; width:62px; top:5px; bottom:5px; }
+.rc-ml-rc-media { margin:0 24px 10px 0; }
+.rc-ml-rc-media > div { display:inline-flex; gap:10px; }
+.rc-ml-rc-media span { display:block; flex:none; width:118px; height:118px; border-radius:8px; background:#cfd8de center / cover no-repeat; }
+.rc-ml-rc-media span.is-video { display:grid; place-items:center; width:190px; }
+.rc-ml-rc-media span.is-video i { display:grid; place-items:center; width:48px; height:48px; border-radius:50%; background:#1b8fd6; color:#fff; box-shadow:0 2px 10px #0003; }
+.rc-ml-rc-media svg { width:24px; height:24px; margin-left:3px; }

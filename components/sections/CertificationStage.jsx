@@ -204,11 +204,11 @@ const howFar = v => (v === true ? 1 : v === false || !v ? 0 : Math.min(1, Math.m
 const RowToggle = ({open}) => <span className={`sec-pl-toggle${open ? '' : ' is-closed'}`} aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m4.2 6.2 3.8 3.8 3.8-3.8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg></span>;
 const Kebab = () => <svg className="sec-pl-kebab" viewBox="0 0 6 20" aria-hidden="true"><circle cx="3" cy="4" r="1.6"/><circle cx="3" cy="10" r="1.6"/><circle cx="3" cy="16" r="1.6"/></svg>;
 // (`press`: its toggle says its name, toggle-<id>, for the cursor to press it: the Remotion cut)
-function CertRow({kind, depth, index, name, count, open, cells, id, last, branch, press = false, extra = ''}) {
+function CertRow({kind, depth, index, name, count, open, cells, id, last, branch, press = false, extra = '', toggle = false}) { /* (`toggle`: its chevron whatever it holds: EVERY certificate of the page has one, the user, 2026-12-03, with a picture of the page: "add that blue right shevron to all not just to first one") */
   return <div className={`sec-ac-crow is-${kind.toLowerCase()}${open ? ' is-open' : ''}${extra}`} data-iq-target={id ? `row-${id}` : undefined}>
     <span className="sec-ac-cname" style={{paddingLeft: 40 + depth * 17}}>
       {branch && <i className="sec-ac-celbow" style={{left: 3 + depth * 17}}/>}{branch && !last && <i className="sec-ac-cpipe" style={{left: 3 + depth * 17}}/>}
-      {count > 0 && <span className="sec-ac-ctoggle" data-iq-target={press && id ? `toggle-${id}` : undefined} style={{left: 12 + depth * 17}}><RowToggle open={open}/></span>}<em>{index}.</em><i className="sec-ac-cicon">{ROW_ICON[kind]}</i><b data-iq-target={id ? `name-${id}` : undefined}>{name}</b>{count > 0 && <small>{count}</small>}<Kebab/>
+      {(toggle || count > 0) && <span className="sec-ac-ctoggle" data-iq-target={press && id ? `toggle-${id}` : undefined} style={{left: 12 + depth * 17}}><RowToggle open={open}/></span>}<em>{index}.</em><i className="sec-ac-cicon">{ROW_ICON[kind]}</i><b data-iq-target={id ? `name-${id}` : undefined}>{name}</b>{count > 0 && <small>{count}</small>}<Kebab/>
     </span>
     {cells.map(([text, target, style], i) => <span key={i} className={text === '-' ? 'is-dash' : undefined}><span data-iq-target={target} style={style}>{text}</span></span>)}{/* (a cell's third item: its words' own style, the film's: a state bumped by the clock) */}
   </div>;
@@ -289,9 +289,9 @@ function CertsPage({s, bare = null}) {
           <div className={`sec-ac-crow is-head${flat}`}>{['Name', 'Type', 'Status', 'Expiration Period', 'Validity', 'Notification Period', 'Active Persons', ...(wide ? ['Tag'] : [])].map(h => <span key={h}><b>{h}</b><i>⋮</i></span>)}</div>
           <div className="sec-ac-cbody">
             {rows.map(([name, count, period, persons, status = 'Active', tag = null], c) => <div key={name} className="sec-block" data-iq-target={c === 0 ? 'cert-block' : undefined}>
-              <CertRow press={!!bare} kind="Certificate" depth={0} index={c + 1} name={name} count={count} open={c === 0 && level1 > 0} id={c === 0 ? 'cert' : undefined} extra={`${flat}${wide && c === 0 ? ' is-picked' : ''}`}
+              <CertRow press={!!bare} toggle kind="Certificate" depth={0} index={c + 1} name={name} count={count} open={c === 0 && level1 > 0} id={c === 0 ? 'cert' : undefined} extra={`${flat}${wide && c === 0 ? ' is-picked' : ''}`}
                 cells={[['Certificate'], [<><i className={`sec-ac-dot is-${stateOf(c, status).toLowerCase()}`}/>{stateOf(c, status)}</>, c === 0 && bare ? 'status-cert' : undefined, c === 0 && live?.cert ? bumped(live.cert.pop) : undefined],
-                  [period, c === 0 ? 'period-cert' : undefined], ['-'], ['-'], [<u key="u">{c === 0 && live?.cert && live.cert.status !== 'Active' ? 0 : persons}</u>], ...(wide ? [[tag ? <Chip key="t" text={tag}/> : '-']] : [])]}/>
+                  [period, c === 0 ? 'period-cert' : undefined, c === 0 && live?.cert?.periodPop != null ? bumped(live.cert.periodPop) : undefined], ['-'], ['-'], /* (`live.cert.periodPop`: the Expiration Period popping once as it changes, a film's: Certification Tracking's, 2026-12-06) */ [<u key="u">{c === 0 && live?.cert && live.cert.status !== 'Active' ? 0 : persons}</u>], ...(wide ? [[tag ? <Chip key="t" text={tag}/> : '-']] : [])]}/>
               {c === 0 && <Reveal open={level1}><div className="sec-block" data-iq-target="courses-block">
                 {courses.map((course, k) => { const block = <div key={course.id} className="sec-block" data-iq-target={`course-${course.id}`}>
                   <CertRow press={!!bare} kind={course.kind ?? 'Course'} depth={1} index={k + 1} name={course.title} count={course.missions.length} open={(course.id === 'a' ? openA : openB) > 0} id={`course-${course.id}`} branch last={k === courses.length - 1} extra={flat}

@@ -3569,7 +3569,8 @@ http://localhost:3001/storyboard?video=all-videos and make sure it's same style 
   Certification and Workflow sections (lib/chapters.js, components/landingFilmLoaders.js), in place of Automated Certification's and Increased Efficiency's films.
 - **Voices made** (the same evening, the user: "I paid elevenlabs fix sound"): both layouts of `website-certification` and `website-workflow`, and Training Innovation's
   missing lines (its retyped dashboards line, the Reports line); the scenes retimed themselves: Certification 103.0 s, Workflow 196.2 s, Training Innovation 198.8 s with
-  the narrator. Auditing Effectively's are not made (it is disabled).
+  the narrator. Auditing Effectively's were not made then (it was disabled); they are since 2026-12-03, in Marie's voice, and the film is back on the page since 2026-12-04
+  ("Auditing Effectively redone, and its motion look", at the end of this file).
 - **Workflow Automation's team board is Increased Efficiency's, exactly** (the user, the same day, of its names outlined by small yellow rings: "fix highlighting here, by doing
   what we did in increased effeciency exactly!!!!! why you don't follow our old videos, pplease do the same whenever u have a change in all the three new videos, like the 4
   missions then they go inside tablet then we zoom in to what we highlight"; the plan walked as data, files parse and bundle, NOT looked at or played). Scenes 5 to 14 are drawn
@@ -3635,7 +3636,7 @@ components/remotion/AuditingWebCut.jsx (+ `.css`, `.rc-ae-*`). Its header says, 
   render project (src/aecut, Root.tsx `AE-Cut`, `AE-Cut-Narrator`, `AE-Cut-Narrator-Mobile`; `npm run render:ae-cut-narrator` ...). **The landing page's Auditing section plays
   it** (lib/chapters.js, components/landingFilmLoaders.js), in place of Dynamic Auditing's film.
 - **To do once the ElevenLabs invoice is paid:** `npm run gen:voice -- --video website-auditing --layout narrator` and `--layout plain`.
-- **DISABLED for now (the user, the same evening: "disable it for now"): not on the Website videos page (`off: true` in lib/storyboardWebsiteVideos.mjs, filtered by `websiteGroups`) and the landing's Auditing section plays Dynamic Auditing's film again (lib/chapters.js); its files, registration, variations and render scripts are kept, the command line still takes the board. Take `off` away and put `website-auditing` back in the chapter to show it again.**
+- **(Over since 2026-12-04: the film was redone and is on the Website videos page again, see "Auditing Effectively redone, and its motion look"; the landing still plays Dynamic Auditing's film.)** **DISABLED for now (the user, the same evening: "disable it for now"): not on the Website videos page (`off: true` in lib/storyboardWebsiteVideos.mjs, filtered by `websiteGroups`) and the landing's Auditing section plays Dynamic Auditing's film again (lib/chapters.js); its files, registration, variations and render scripts are kept, the command line still takes the board. Take `off` away and put `website-auditing` back in the chapter to show it again.**
 
 ### Training Innovation after the CEO's review of 2026-11-30 (the user: "do the comments the ceo said"; checked as data in node, files bundle, NOT run in a browser, looked at or played)
 
@@ -4025,6 +4026,64 @@ Every Remotion film's bar on the All videos and Website videos pages (components
   an MP4 export is not changed by it (the voice's loudness in a film is `VOICE_GAIN`, lib/remotion/efficiencyVoice.mjs, 1).
 The bar's columns: Play 1, seek bar 2, clock 3, volume 4, captions 5, fullscreen 5 or 6 (`has-vol`). The landing page's films (components/LandingFilm.jsx) have no such control.
 
+### A film's bar, the rewind after a voice, and the script as a Word document (the user, 2026-12-02; files parse, the pages answer 200, the .docx opened by Word itself, NOT run in a browser, clicked or looked at)
+
+Three asks in one message, all on the All videos / Website videos pages (`components/StoryboardAllVideos.jsx`, a film's cell `components/StoryboardRemotionCut.jsx`).
+
+**1. The bar** ("put all properties like volume caption whatever as expandable menu and the time make it also outside that place, since I need to make the timeline much more
+precise, in order for me to go over every scene slowely").
+
+- A Remotion film's bar is `sb-pl-bar is-lean`: Play, the seek bar, one button. The seek bar has all the room, about 1150 of the bar's 1600 world px (with the clock, the speaker,
+  CC and fullscreen beside it, it had under 500). A stitched video keeps its old bar (`has-full`).
+- **The menu** (`components/StoryboardVideoMenu.jsx`, `.sb-pl-menu*` in `components/Storyboard.css`): a click on the sliders button opens it over the button, over the picture's
+  bottom right corner; the button again, a press elsewhere or Esc closes it (its Esc does not reach the page, which would let the video go). Rows: **Volume** (`VolumeRow` in
+  `components/StoryboardVolume.jsx`: the speaker, a slider, the percentage; the page's one volume), **Speed** (0.25x, 0.5x, 1x, 1.5x, 2x: the Player's `playbackRate`; one for
+  every video of the page, `useSpeed` / `setSpeed`, localStorage `storyboard:speed`; a badge on the button says it while it is not 1x), **Captions** (a switch, when
+  `plan.look.captions`), **Fullscreen**. `VolumeControl` and `FullscreenButton` are still exported; no film's bar uses them.
+- **The time** is the bar's child but stands under its right end (`.sb-pl-bar.is-lean > .sb-pl-clock`; over the bar in fullscreen), `m:ss.cc / m:ss.cc` (`fine`).
+- **Going over a scene slowly:** the speed; **Shift while dragging** the seek bar: from where the video is when Shift is pressed, it moves a tenth of the pointer's way (`FINE`,
+  `dragBar`); with the video selected (the cell passes `selected`), not while a text is typed or the Word window is open: `,` and `.` a frame back and on (Shift: ten), the left
+  and right arrows a second (Shift: five). No ticks and no numbers on the bar (the user, 2026-10-29).
+
+**2. After a voice is made** ("take the timeline a little bit before where I generated the audio so that we play and I hear the whole new generated audio").
+
+- `voicing(id, state)` of the film (`'start'` when the request goes, `'done'`, `'failed'`): the script box (`StoryboardScriptBar`, its prop `voicing`; the line the box is on)
+  and the Titles tab (`StoryboardTitlesPanel`, through the page's `videos` map, key `<board>@voiced`; the title that was retyped or added, and only if its voice was really
+  made: `out.made`) call it.
+- On `'done'` the video is held `VOICE_LEAD` (1 s) before the line's start (`backTo`: the earlier of its label's second and its voice's, `voiceLinesOf`). It does NOT start by
+  itself: Play says the whole new line. The plan is made again a moment later with the new audio's length, so its seconds move: for `VOICE_AGAIN` (8 s) the video is put there
+  again when the plan changes, unless it was played or moved by hand (`again`, `letGo`).
+- While it is held there the script box stays on that line (in `paint`: the scene is the voiced line while the video is within 2.5 s before it), not on the scene before it.
+- Should the page reload itself between the request and the answer, the line is in sessionStorage (`storyboard:voiced:<board>`, a minute) and the video opens before it
+  instead of where it was.
+
+**3. The script as a Word document** ("when I select a video, on the right side I can see a document ... a word document I can download and it will give me the whole script in
+video, and if I click on it should show a window that looks exactly like word ... and if I right click a line I can have a preview from video on that specific line").
+
+- **The model**, `lib/storyboardScriptDoc.mjs`: `scriptScenes(plan)` (the opening title, then each sentence in the order the film plays them: `{id, n, at, to, label, says}`;
+  `at` / `to` in the film's real seconds; `says` is the narrator's line without its "[pause]" marks, or the words on the screen in a film told without him),
+  `scriptDocOf({name, plan, variation})`, `paragraphsOf(doc)` (title, a gray line "Video script · <variation> · 31 lines · 4:33", then for each scene its time and label and
+  what is said). The window and the file are both drawn from `paragraphsOf`.
+- **The file**, `docxOf(doc)`: a .docx written with no library: a zip of stored parts (`zipStore`, `crc32`) with the least WordprocessingML Word opens
+  (`[Content_Types].xml`, `_rels/.rels`, `word/document.xml`, `word/styles.xml`, `word/_rels/document.xml.rels`); A4, margins of 2.54 cm, Aptos 12, styles Title, Script
+  Meta, Script Label (blue, bold, capitals, kept with the next paragraph) and Script Line. Made in the browser (`downloadScript`), so the deployed site has it too. Checked:
+  Training Innovation's is 64 paragraphs, 659 words, 3 pages in Word itself.
+- **The tile**, `ScriptDocTile` (`components/StoryboardScriptDoc.jsx`, `.sb-av-doc*`): under the film's name in the inspector, in every view of it (`sideHead` of the page);
+  a click opens the window (`docOpen`), the arrow downloads.
+- **The window**, `ScriptDocWindow` (`.sbw-*`, `components/StoryboardScriptDoc.css`), from the user's picture of Word: the title bar (W, Save, undo, redo; minimize, maximize,
+  close), the tabs (File ... View, Home on), the Home ribbon (Clipboard, Font with "Aptos (Body)" 12, Paragraph), the horizontal ruler with its indent markers and a vertical
+  ruler beside each page (centimetres from the margins), A4 pages on gray, the status bar (Section: 1, Page n of N, words, Focus, the three views, the zoom). It is a fixed
+  layer on `<body>` in screen px, not in the board's world. The pages are cut by measuring each block (a scene is never cut) on a hidden copy as wide as a page's text.
+  **The ribbon is a picture of Word's**: its buttons do nothing, but the pilcrow (the paragraph marks, on by default as in the picture). What works: File (Save a Copy,
+  Close), Save, Ctrl+S, maximize, close, Esc, the zoom, selecting and copying the text. While it is open `document.body.dataset.sbwOpen` turns the page's keys off (the
+  page's `down`, the film's frame keys).
+- **A right-click on a line** (a scene's block): "Preview this line in the video" plays that line alone in a small player in the window's corner (`LinePreview`: the film's
+  composition with `inFrame` / `outFrame` over the scene's seconds, its sound, the page's volume; it takes the floor, so the film on the page stops); "Go to this line on the
+  video" closes the window and holds the film there; "Copy the line".
+- **The document is a copy.** Nothing in the window or in the downloaded file changes the film's script; that is still the script box and the Titles tab.
+
+Not done: the ribbon's formatting buttons, typing in the page, a document for a stitched (slides) video.
+
 ### Training Innovation: no press back to English, shorter pauses, two outlines on the records, and an illustration for what the records are useful for (the user, 2026-12-01; the changed line's voice made; LOOKED AT as stills in the narrator's and the motion variations; NOT played in motion, heard or rendered; `npm run build` not run)
 
 **1 · No press back to English, every variation** ("in all variations no need to press translation again to go back to english in Any training can be instantly translated,
@@ -4098,3 +4157,1162 @@ The user, 2026-12-02: "give me different voices with samples to the right side",
 - **Use** (dev only): `POST /api/storyboard/voice-use {board, voice: {id, name}, make}` (app/api/storyboard/voice-use/route.js). It sets the voice for every voice key of the film (`<cut id>`, `<cut id>-Narrator`) in `lib/remotion/filmVoices.mjs` (`FILM_VOICES`; lib/remotion/efficiencyVoice.mjs re-exports it and `voiceFor` / `voiceHash` read it), then makes every line of the film in it (`make: false` skips that). From then on every generation for that film is in that voice: the script box, the Titles tab, `npm run gen:voice`. Reload the page to hear the film in it.
 - A line's audio counts only for the voice that says it (`voiceHash(text, key)`), so a film whose voice was changed with `make: false` is silent until `npm run gen:voice -- --video <board> --layout narrator` (and `--layout plain`).
 - The render project (D:\Documents\Saas\videos) needs the new mp3s copied as after any voice generation.
+
+## Training Innovation: the CEO's script and his review of 2026-12-02
+
+The user, 2026-12-02: "in training innovation you will see that I changed the script, and I have there one comment I need u to fix ... the audio doesn't match the script
+etc.. so fix everything, the visuals to follow script, do not change the titles/script I put in website now." The CEO's notes: `docs/meetings/2026-12-02-ceo-review.md`.
+Looked at as stills (motion look, narrator's film, vertical film); NOT played in motion, listened to or rendered.
+
+- **The script is the page's.** `NARRATION` in `lib/remotion/microTrainingCut.mjs` holds the saved lines as defaults; the saved words (`content/storyboard/website-micro-training.json`,
+  `cuts['MT-Cut'].words['<id>:voice']`) are what is said. Every beat is placed at a word of its line (`saidAt(c, own, word, or, nth)`), so retyping a line moves its beats.
+- **Heard after his last word.** A lesson read aloud or a video's voice starts once the narrator has stopped; the sentence stays for it: `c.tail` (seconds after the fitted
+  scene, `lib/remotion/cutCore.mjs` `story`'s `until`). The plan's `lessonAudio` has three clips: the micro-lesson's text (`HEAR`), the checklist training's video in English
+  and in Spanish (`LIFT_HEAR.en` / `.es`, texts in `LIFT_AUDIO`, made by `node scripts/generate-lesson-audio.mjs`).
+- **The words on the screen are the words said.** `MOTION_WORDS` are excerpts of each line. A scene's words can change as the line goes on: `look.motion.steps[id]` =
+  `[{at, key: [lines], plain: true}]` (`plain`: at the words' own size, lines fitted; without it, the bigger arrow call-outs of before). `components/remotion/MotionLook.jsx` `MotionKey`.
+- **The micro-lesson (`divided`)**: `B.work` (three micro-trainings posted), `B.micro` (Fire Safety), `B.kind`, `B.open`, `B.play` ("video"), `B.page2` (swipe, "text"),
+  `B.audioOn` ("converts"), `B.readOn` ("read"), `B.hear` ("hear": play pressed), `B.hearFrom` / `B.hearEnd`.
+- **Day 1**: `DAY = 1`; `B.dayTwo` (the "2" underlined), `B.dayCells` (each lesson's cell), `pointAlong`.
+- **The tablet (`knowledge`)**: `TABLET_WORK` (two claims, one close; `B.claims`), `stateAt().tablet.work` = {step, p, at}; the component builds a board a move
+  (`running(list, {claimedAt, stoppedAt})`) and `MotionTablet` glides the card. Then `B.menu`, `B.item`, `B.company` (the item on the company: `KB.company`, a picture through
+  `KnowledgeBase`'s `item.node`), `B.lesson` (it folds, `KB_CLOSE`, and the training opens), `B.kbPlay`.
+- **The checklist's training**: two screens (`SHEET`: video, quiz). `B.vidPress` / `B.vidPlay`, `B.enFrom`; `B.es` (ES pressed, the title outlined), `B.esPlay`, `B.esFrom`;
+  `B.flip1` (swipe to the quiz), `B.ticks`, `B.submit`, `B.failed`, `B.flipBack`, `B.replay`, `B.flip2`, `B.fix`, `B.submit2`, `B.passed`, `B.step5` (step 5's Yes:
+  `LearningStage` `s.step5` / `s.pressing5`, target `yes-5`), `B.workOut`.
+- **The second title**: `planned` (`INTRO_TITLES.planned`), a closing-marked sentence between `retry` and `auditOpen`.
+- **The test**: `B.a3` (the right answer), `B.none`; `stateAt().test.none`, `link-3`; the pill is `.rc-wm-none`, target `no-training`, level with `testPlaces().none`.
+- **The line-ups**: `LINE.desk.col` / `LINE.mobile.col` say which sets are one column (`pair`, `weeks`, `critical`; the mobile pair already was) and how big; `Column` in
+  `components/remotion/MicroTrainingCut.jsx`. `days` is still a row.
+- **The records' illustration**: three cards (`USE.left` / `mid` / `right`, drawn `USE.k` their size), beats `sc.rates` (the Insurance card) and `sc.lower` (its premium).
+- **The Group by and search scenes are out** (the user, later that day: "remove the scenes after 4:23 to the conclusion at 4:53"; the CEO had said of the grouped-by line "I
+  don't need this here"): `GROUPING = false` in the plan. The sentences `groups`, `byMission`, `byPerson` are not made, their beats are `Infinity` (nothing of them is pressed
+  or drawn), `B.artOut` and the closing title follow `useful`, and in the motion look the report stays out after the illustration (`hideAt`). Their code, `SAYS`, `NARRATION`
+  and saved words are kept: `true` gives them back. 31 lines, 273.1 s with the narrator.
+- **The typos are fixed** ("quickly", "unparalleled"; "accessible to them" was already right in what is saved), in the saved words and in `NARRATION`; their voice made again.
+- **How a word is said: `SAY_AS`** (the user: "the voice says Taskmayvrick instead of Taskmaverick"). `lib/remotion/efficiencyVoice.mjs` `SAY_AS` = [[what is written, what
+  the voice is sent]] (Taskmaverick → "Task Maverick"), `saidAs(text)`; `lib/remotion/cutVoiceMake.mjs` applies it to the text it sends to ElevenLabs and to nothing else, so
+  a line's hash, captions and words on the screen do not change and lines already made still count. To make a line again with it:
+  `node scripts/generate-voice.mjs --video <board> --layout <layout> --line <id>[,<id>]` (`again` of the maker). Done for this film's closing line, both tellings; its two other
+  lines with the brand (`brief`, `divided`) were not made again: nobody said they were wrong. Every film's lines made from now on get it.
+
+## The narrator's words are measured in his audio
+
+*(the user, 2026-12-02, of Training Innovation: "fix timing in first video". Looked at as stills at the moments that changed; NOT listened to, NOT played in motion.)*
+
+**What was wrong.** Everything a film does at a word of the narrator's line is placed by a clock of that line, `voiceClock` (`lib/remotion/efficiencyVoice.mjs`): a plan's
+`saidAt(c, own, word)`, the words that turn white under the label, the captions, a title lit word by word. That clock only GUESSED where a word falls: the line's seconds
+shared out by letters. Compared with the audio (each file transcribed with word times), the guess was 0.3 to 0.7 s LATE on most words (a voice lingers on a sentence's last
+word and leaves a third of a second of silence after it), and up to 2.5 s late round a pause that was not where the manifest said: in "... on a daily, [pause] weekly,
+[pause] and monthly basis" the day, the week and the month were outlined about a second after their words. Four lines also had the length of ANOTHER TAKE in the manifest
+(`dashboards` 7.86 s for a 7.37 s file, `overtime`, `brief`, `postponed`), which put their pauses at the wrong silences.
+
+**What it is now.** A line can have its words MEASURED: `words` in `lib/remotion/cutVoiceAudio.mjs`, one `[from, to]` a word (seconds from the audio's start), packed as
+`"from,to from,to"` in hundredths. `voiceClock` takes `measured: {pauses, words}`; with as many `words` as the line has, each word is where it is heard and a pause is the
+silence between its neighbours; with none, the letters as before. Read through `cutVoiceMeasured(key, id, lines)` / `cutVoiceWords` (`lib/remotion/cutVoice.mjs`: only when
+the audio was made for exactly those words). Used by: cutCore's `saidOf` and the opening title (`titleSaid.starts`), the four website plans' `saidAt` (`foundIn`),
+`captionCuesOf`, `TypedTitle` / `ClosingTitle` (CutParts.jsx), the motion look's titles (MotionLook.jsx `timed`).
+
+**Where the words come from** (`lib/remotion/cutVoiceAlign.mjs`, pure):
+
+- **a line made from now on**: the maker (`lib/remotion/cutVoiceMake.mjs`) asks ElevenLabs for `/with-timestamps` (the audio and the time of every character);
+  `wordsFromChars` lays the line's words on those characters (the `<break>` tags and `SAY_AS` spellings passed over). If that answer cannot be used, the plain audio is asked
+  for as before and the line is placed by its letters. The maker also re-reads each kept file's real length. Seen working: the line the user made again on the page that
+  night (`records`) came with its 16 words.
+- **a line made before**: `node scripts/align-voice.mjs --video <board>` (the telling the board plays; `--layout plain` or a layout's name), `--key <voice key>`, `--all`,
+  `--line a,b`. It runs `scripts/align-voice.py` (faster-whisper large-v3 on the GPU; **each stretch of speech between two silences is transcribed BY ITSELF**: whisper's
+  word times are wrong round a pause, a word after a silence being given a start inside it), `wordsFromHeard` lays what is heard on what was written letter by letter, and
+  `keepHeardWords` writes `words` and the file's real `duration` into the manifest. Nothing is sent anywhere and no audio is changed. Needs Python with faster-whisper.
+
+**Measured so far**: `MT-Cut-Narrator` (31 lines), `MT-Cut` (31), `CT-Cut-Narrator` (19). Every other film's lines are still placed by their letters until
+`align-voice.mjs` is run for them (`--all`: about 700 lines, minutes). Training Innovation's beats now land on their words (the day at 55.29 s for "daily," said from 54.76;
+the week 56.57 / 56.53; the month 58.00 / 57.83).
+
+**Not changed, a pacing choice left to the user**: between two sentences the narrator is quiet about 2 s in every film (the file's own trailing silence, the pad after it,
+the wait a label's slide-in was given, which the motion look does not even draw).
+
+## Certification Tracking's Variation 5: the motion look
+
+*(the user, 2026-12-02: "make the second video same style as first video variation of motion"; asked which one I took as the example: Training Innovation's Variation 7.
+Looked at as stills from end to end (the narrator's film too, seen for the first time); NOT played in motion, listened to or rendered. It plays; Variations 2 to 4 are
+untouched.)*
+
+The look `remotion-narrator-motion` on `website-certification` (v5, "Motion look"): the narrator's film, the same words, voice and seconds (103.0 s), layout
+`'narrator-motion'` (`MOTION_LAYOUT`, `lib/remotion/certTrackingCut.mjs`). What it is made of is `look.motion`, returned by `motionLook()` at the end of `build`
+(`lib/remotion/motionCore.mjs` says what each part is):
+
+| | |
+|---|---|
+| **tones** | pale for the title and scene 2; BLUE from the seal on, behind the page's window; pale from the camera's move on (`B.pan`, out of his phone) and for the closing title under the logo |
+| **scenes** | scene 2, "There is no need for managers to manually track them", is **the certificates tracked by hand**, not the clipboard |
+| **cams** | a slow push through the pills; INTO the seal (x16); the page a WINDOW (`WINDOW_LOW` to `WINDOW`, a spring) pushed in to the picture's edges a second before its first outline; `ROWS` while his certificate's rows are opened and outlined, and again for each item's Validity; slow pushes after the camera's move |
+| **steps** | a line with two parts changes its words as he goes on (`page`, `issued`, `tasks`, `taskSteps`, `notified`, `renew`, `multiple`, `manualUpdate`) |
+| **enters / exits** | his phone rises each time it comes over the page (`lessons`, `drill`, `renew`); the upload, the drill and the page go up a little as they fade |
+| **em, logo** | the titles' bold words; the logo over the closing title |
+| **pageAt** | on from `B.web`; off in 0.3 s at `B.pan` |
+
+**The certificates tracked by hand** (`components/remotion/CertTrackingMotion.jsx` `MotionNotes`, `.rc-ctm-*`; the plan's `scenes.notes` {from, seal, pops, ticks, late,
+gone, push, out}, on the clipboard's own beats): a blue SEAL with the product's certificate icon pops in the middle (`SEAL`); round it a pill a certificate (the
+clipboard's rows, `SHEET`: its name, the date it expires, a box) pops one after the other at its own angle; "managers ... manually": the boxes are ticked one after the
+other (`B.ticks`); "track": the one whose date has passed turns red, "Expired" (`B.circle`); "them": all gray, are struck through and fall (`B.strike`); a green check pops
+on the seal, two rings round it. Then the camera goes into the seal: its blue IS the next backdrop (the tone flips from the seal's middle as the camera gets there), and the
+Certifications page rises out of it as a window.
+
+**What the plan does differently in this layout** (`motion` in `build`): the key words (`MOTION_WORDS`, excerpts of the narrator's own lines with the part that matters
+between two `*`; under the page one line of at most 46 letters, beside the phone lines of at most 20); as the camera moves on, the page FADES WHERE IT STANDS in 0.3 s
+(`pageOut`) and does not slide off to the left (the window's bar is drawn by the frame where the page stands); `illustrations` is the `notes` clip (`clipboard` in the
+other tellings; both are rows of `ILLUSTRATIONS['website-certification']`). In the component: `mo` / `move` (the horizontal film only), `MotionNotes` in the clipboard's
+place, `Certs`' `tight` (the three certificates at `certYOf(true)`: the key words under them are bigger than the band's sentence and stand 62 px higher with the captions
+on).
+
+**Seen on the frames and put right**: the zoom on the rows was 1.25 about y 120, which sliced the top bar's words and left a sliver of the details panel at the right; it
+is `about(1.27, 0, 42)`: the top bar whole, the table up to its widest tag (x 1258; the panel starts at 1267, measured on the picture). The late certificate's pill, wider
+once it says "Expired", stood past the picture's right edge with the camera 7 % in: moved left. The page is not pushed while a phone is over it: a push about the middle
+cuts the page's left edge (its toggles are 18 px from it), about the left it cuts the phone.
+
+**Registered** as Training Innovation's motion look is: `lib/remotion/cuts.mjs` (`layouts['narrator-motion']`), `lib/remotion/cutTitles.mjs` (`VOICED_BOARDS`),
+`lib/storyboardVariations.mjs` (the look's `boards`), `lib/storyboardIllustrations.mjs`, and the videos project (`src/ctcut/cutPlan.js` `MOTION_FRAMES`, `Root.tsx`
+`CT-Cut-Narrator-Motion` and `-Captions`, `npm run render:ct-cut-narrator-motion` / `-captions`). The variation was added with
+`node scripts/storyboard.mjs variation-add remotion-narrator-motion "Motion look" --video website-certification`.
+
+**To give another film the motion look**: (1) a drawn scene of its own for each sentence that is not the product at work (a file beside its component, its beats in
+`scenes`), with a flat blue shape in the middle for the camera to go into if a page follows; (2) `MOTION_LAYOUT`, `MOTION_WORDS`, `MOTION_EM` and `motionLook()` in its
+plan, `look: {keywords: true, captions: true, motion}`; (3) `mo` / `move` in its component; (4) the registration above; (5) shoot it
+(`node exports/mt-frames/shots.mjs --board <board> --layout narrator-motion --times ... --sheet 3x3`; `--eval <file>` runs a script on the page at each time, to measure
+where things are).
+
+## An outline of the page goes under the phone
+
+*(the user, 2026-12-03, of Certification Tracking's motion look, with a picture of "The Task Joins The Certificate": the drill's row outlined right across the opened mission at
+the page's right: "there is this issue where the highlight goes over the right side". Looked at as stills in the motion look, the narrator's film and the vertical film; NOT
+played in motion.)*
+
+**Why it happened.** The yellow outlines are one layer over ALL the art (`.rc-marks`, z-index 30 in the stage; the art is z-index 1): whatever a film puts over its page (a
+phone, an opened mission), an outline of the page is drawn over that too. A cell's outline never showed it; a WHOLE ROW's did, since the row runs under the phone.
+
+**What it is now.** A mark can say where it is drawn, `on`:
+
+- nothing: the frame's own layer, as always (`<Marks cut t stage/>` in `WideFrame` and `MotionFrame` draws only the marks that say nothing);
+- `on: 'page'`: the mark belongs to the page. The FILM draws those, in a layer of its art between the page and what stands over it:
+  `<Marks cut={cut} t={t} stage={stage} on="page"/>` (`components/remotion/CutParts.jsx`). The vertical frame draws every mark whatever it says (`all`): nothing stands over
+  the page there, and it is unchanged.
+
+A plan pushes such a mark itself: `st.marks.push({from, to, targets, pad, within: null, on: 'page'})`.
+
+**Certification Tracking** (`lib/remotion/certTrackingCut.mjs` `rowMark`; every telling): the two rows outlined while a mission is open over the page, the CPR card's
+("... the card is added to his certificate") and the drill's ("... the task joins the certificate"). In the component the layer is `.rc-ct-pagemarks` (z-index 5: the page is
+4, `.rc-ct-over` 6), so the shade and the mission's shadow fall on the outline as on the page; inside it `.rc-ct-pageclip` cuts the layer at the phone's middle
+(`OVER.x + OVER.w / 2`), or the outline's right end came out again in the 30 px strip at the phone's right, a yellow stub (seen on the first frames). The other outlines of
+that page (a cell, a column, the rows outlined before any phone) are not near the phone and are drawn as before.
+
+**For another film** with a phone or an opened mission over a page (Automated Certification, the films with `.rc-*-over` layers): if it outlines something of the page that
+reaches under the phone, push that mark `on: 'page'` and draw `<Marks ... on="page"/>` in a layer just over the page, cut at the phone's middle.
+
+## Training Innovation: the CEO's review of 2026-12-03
+
+*(the user, 2026-12-03: "before doing next video, hear this video and watch the frames, it's my ceo's notes"; an 18 minute recording of the CEO going through Variation 7,
+the motion look. Notes, his words and a table of what was done for each: `docs/meetings/2026-12-03-ceo-review.md`. Looked at as stills in the motion look, the narrator's
+telling and the vertical film; NOT played in motion, listened to or rendered. Two narrator's lines made again.)*
+
+**What changed in every telling of the film** (`lib/remotion/microTrainingCut.mjs` + `components/remotion/MicroTrainingCut.jsx`):
+
+- Three flags beside `GROUPING`: `REPETITION` (the sentence "Repetition can be essential ..." and its scene), `RETRY` ("With the right answers, the quiz is passed ..."),
+  `CLOSING` (the closing title). All false: the film goes from "over time" to the critical lessons, and ends on "... to negotiate lower insurance rates". True gives each
+  back; the saved words are kept.
+- **A press and its sound are one moment.** The micro-lesson's play, the training video's play and the Spanish video's play are each pressed after the narrator's last word
+  (`PRESS_AFTER`), and the sound starts at the press. For the translation: ES, then play.
+- **The tablet's moves are straight lines** (`TABLET_WORK`): the mission of row 1 is claimed to row 1 of Claimed, the one of row 2 (now) to row 2 under it, then row 1 is
+  closed to row 1 of Closed. A claimed mission keeps the row it landed on: `lane` on a mission, read by `demoColumnMissions` (`lib/automationState.mjs`; with no `lane` the
+  column is ordered as before, newest first).
+- **The quiz**: failed, the lesson's video again, then the quiz comes back EMPTY, is answered right, and says "Success! You passed the quiz." in green (`passed` of the
+  paged quiz; `.rc-lsn-note.is-pass`), outlined; then the checklist.
+- **The audit and the test are already open as their sentence starts** (`B.openAudit`, `B.openTest`: the card-then-open happens before; the header's type is outlined at
+  "audits" / "test"). This is the CEO's "start where the point is"; the card and its type still come first where a mission is introduced.
+- **The audit**: three Pass / Fail questions and nothing else. Fail is pressed, THEN its photo unfolds under it (`s.photo` 0..1 of ReactiveStage `AuditPanel`, additive),
+  THEN one "Clear Exit Routes" card pops level with the Fail, a straight arrow to it, and four faces come out under it one by one on a small stem (`AUDIT_TEAM`, `B.team`,
+  `.rc-wm-stem`), the card and its people outlined as one. One card, many people: never the card once per person. The page is drawn at the size that holds it WITH the
+  photo (`AUDIT_FIT` 1.14, measured), so it does not shrink as the photo comes.
+- **The test**: Yes / No questions (`TEST`, `TEST_ANSWERS`), so a wrong answer reads as wrong.
+- **The report**: his lessons are listed under him and none is opened. For "Each record shows when ... and the duration ..." the Personal Board's **History** pops out of
+  those lessons over the report (`HIST`, `HistoryPop`: the product's `OverviewBoard` in a rounded window with a deep shadow, the report dimmed a little behind), a row each
+  time a lesson was closed, newest first (`historyRows`, `HISTORY_COLUMNS`); Closed At, then Duration, are outlined as whole columns (`stairsOf`, `BoardMarks` with
+  `layer="hist"`). The vertical film draws it as a card of its own (`CompactBoard`) with the eight records the outline goes down to.
+
+**What changed in the motion look only**:
+
+- **No lull between two statements**: `TIGHT = {pad: 0.2, out: 0.3, lead: 0.15}` in `lib/remotion/cutCore.mjs`, asked for with `story(words, {tight: TIGHT})`. Between the
+  end of one line and the start of the next there were 1.5 s whatever the film (the words stay 0.3 s, take 0.58 s to go, the next blue label slides in alone for 0.74 s
+  before the voice). The motion look has no label to wait for: 0.55 s now. The other tellings keep their wait.
+- No key words while "No Training Needed" stands, and that label is level with its answer with a straight arrow (`level` of `Test`; the narrator's telling has its words
+  down right of the mission and keeps the label over them).
+- During the quiz taken again the key words go on to the end of his line ("Until The Person's Competence / Is Fully Confirmed").
+
+`ILLUSTRATIONS` rows can say `off: true` (`lib/storyboardIllustrations.mjs`): "A lesson repeated, month by month" is off with its scene. A row the plan does not list would
+play the whole film as its clip.
+
+**The CEO's rules for every film**, from this review: keep moving (no silence between two statements beyond a breath); a button is pressed when its sound starts; say a
+thing once; start where the point is; what triggers a thing comes before it; one card, many people; a wrong answer must read as wrong (Yes / No, not True / False); no
+words over what the picture already says; a detail that lives on another board is that board popped over the page with a shadow.
+
+## A mission's mark is Taskmaverick's logo
+
+*(the user, 2026-12-03, with pictures of a rainbow circle on a small lesson card and on the "Training Records" card of Training Innovation's motion look: "do not use this
+logo, use taskmaverick's logo". Looked at as stills.)*
+
+The small lesson cards of the wall and of the year (`.rc-wm-mini-top`, `components/remotion/MicroTrainingCut.jsx` and `MicroTrainingMotion.jsx`) and the record on top of
+the "Training Records" deck (`.rc-wmm-use-rec`) had a conic-gradient circle where the product's card has its logo. They now draw `/mission-logo.png`, a plain `<img>` as
+`MissionChip` does. **Rule: any card or record drawn for an illustration carries Taskmaverick's own logo, never a stand-in.**
+
+## Workflow Automation's Variation 5: the motion look
+
+*(the user, 2026-12-03: "do next video", after Training Innovation's Variation 7 and Certification Tracking's Variation 5. Looked at as stills from end to end, and at every
+changeover between two lines; NOT played in motion, listened to or rendered. It plays; Variations 2 to 4 are untouched. No voice was made: the words are the same.)*
+
+The look `remotion-narrator-motion` on `website-workflow` (v5, "Motion look"): the narrator's film, the same words and voice, layout `'narrator-motion'` (`MOTION_LAYOUT`,
+`lib/remotion/workflowCut.mjs`), 168.7 s (the narrator's telling is 196.2 s: the difference is `TIGHT`, the 0.55 s between two lines the CEO asked for the same day).
+What it is made of is `look.motion`, returned by `motionLook()` at the end of `build`; its drawn scenes are `components/remotion/WorkflowMotion.jsx` + `.css` (`.rc-wam-*`):
+
+| Scene | Narrator's line | What is drawn |
+| --- | --- | --- |
+| `nudges` (`MotionNudges`) | "There is no need for managers to constantly guide them, and remind them" | a megaphone's disc; what a manager keeps saying flies out of it as pills ("Did You Restock?", "Any Update?" ...), then reminders with a bell; all of it grays, is struck and falls; the camera goes INTO the disc, whose blue is the next backdrop |
+| `dial` (`MotionDial`) | "Taskmaverick automatically guides and reminds teams, to ensure timely executions" | the product's mark in a clock's dial, a mission a person round it with its hour, a bell on each, the hand going round once and each mission checked as it passes |
+| `day` (`MotionDay`) | "Constantly engaging teams increases efficiency, by reducing downtime between tasks" | three people's day as bars with "idle" gaps, the gaps closing and the time won lighting up yellow |
+
+The rest is the film's own art with the look round it: pale and blue backdrops that flip with a circle (`tones`), the three phones rising, the team's board as Increased
+Efficiency shows it (its own camera inside the art: no stage camera there), the planning page a WINDOW that rises tilted and is pushed in to the picture's edges a second
+before its first outline (`pageAt`, `pushIn`), the tablet tilted in space each time it comes back (`enters`), titles in the middle on the blue, the closing title under the
+logo, key words that are excerpts of the narrator's lines (`MOTION_WORDS`, `steps` where a line has two parts).
+
+Two things fixed on its frames: the three phones are seen from a little further back (`about(0.95 → 0.985, 800, 860)`: a face sits on each phone's island and a push to
+1.04 cut the faces at the picture's top edge); and the team's missions start to be posted at "work missions" (`firstPost`, the motion look only), not 1.5 s into the line
+over an empty picture.
+
+Registered as the two other motion looks are: `lib/remotion/cuts.mjs` (`layouts`), `lib/remotion/cutTitles.mjs` (`VOICED_BOARDS`), the look's `boards`
+(`lib/storyboardVariations.mjs`), `ILLUSTRATIONS['website-workflow']` (`nudges`, `dial`, `day`; `shifts` for the other tellings), the videos project
+(`WA-Cut-Narrator-Motion` and `-Captions`, `npm run render:wa-cut-narrator-motion`).
+
+Seen and left: for 0.3 s two key-word steps cross where a line has two parts (as in the two other motion looks). Certification Tracking's motion look got the same 0.55 s the same day: see "The CEO's rules of 2026-12-03 in Certification Tracking and Workflow Automation".
+
+## The CEO's rules of 2026-12-03 in Certification Tracking and Workflow Automation
+
+The user, 2026-12-03, after the review of Training Innovation: "based on these new notes fix next video, and then fix the next one too with this motion design style and
+comment of ceo". Read as: Certification Tracking (video 2), then Workflow Automation (video 3), each checked against the ten rules of
+`docs/meetings/2026-12-03-ceo-review.md`. Looked at as stills (the motion look, then the narrator's telling and the vertical film at the scenes that changed); NOT played in
+motion, listened to or rendered. No voice was made: no line's words changed.
+
+### Certification Tracking (`lib/remotion/certTrackingCut.mjs`)
+
+- **Keep moving**: its motion look has `TIGHT` (`story(words, {tight: layout === MOTION_LAYOUT ? TIGHT : null})`): 0.55 s between two lines. The other tellings keep their wait.
+- **Say a thing once**: `STEP_LINES = {active: false, added: false}`. Two of MY step lines said again what the script line before them had just said: "His certificate
+  then turns Active, on its own" (after "A person is automatically issued a Certificate, upon completing the required Courses") and "Once uploaded, the card is added to his
+  certificate" (after "Licenses and other credentials can be uploaded into a Certificate"). They are not said any more, in EVERY telling; what each showed is shown under the
+  line before it. `true` gives a line and its own scene back; its saved words and its voice are kept. 16 lines (18 before).
+- **`issued`**: his four lessons are closed from "automatically" on, the last by "completing", then the certificate's Status turns Active on the page, outlined, under the same
+  line (`B.closes`, `B.active`). The motion look's key words change at "upon" (`B.upon`), where they changed at the first lesson's close.
+- **Start where the point is, `upload`**: the Upload CPR Card mission is ALREADY OPEN as the sentence starts (no card posted, outlined and pressed first: that took most of the line). "uploaded": Add document is pressed, his card attached, outlined; "Certificate": its row comes into the certificate on
+  the page, outlined in the page's layer (`on: 'page'`). `B.upPost` / `B.openUp` are 30 s before the scene: the mission comes in open, its timer already running.
+- **One screen at a time**: his lessons' phone has gone before that opened mission comes (`B.lessonsOut = B.up - XF`); the page's shade does not blink between the two
+  (`handOver`). With the step line `added` back, the phone's board cross-fades into the next one's as it did.
+- Lengths: 79.5 s in the motion look (103.0 s before), 93.0 s with the narrator, 115.2 s plain.
+- **Left for the user**: the script's own pair "If an item is included in multiple Certificates, renewing the item updates all Certificates" / "There is no need to manually
+  update each and every Certificate with the renewed item" makes one point twice by the CEO's rule. They are the narration's lines, not mine: not cut.
+
+### Workflow Automation (`lib/remotion/workflowCut.mjs`)
+
+It already had the motion look and `TIGHT` (Variation 5). Checked against the ten rules: nothing is heard in it (no press waits for a sound), its two step lines add
+information, its checklist is open as `translate` starts, its tickets come after what raises them. ONE fault:
+
+- **Straight lines** (rule 10): the on-demand request was posted on Open's 4th row and flew up to the TOP of Claimed, a diagonal across the board, then closed from there. Now
+  every column of the tablet's second and third stays is in lanes (`lane`, lib/automationState.mjs, as Training Innovation's tablet): when the tablet comes back for the
+  request (`B.dem`: two hours later by the board's own clock) one more mission is being done (`LATER`, "Sort The Returns", Anna F), so Claimed and Closed hold three each
+  and the request lands on ITS OWN ROW in both: Open row 4 → Claimed row 4 → Closed row 4. The film's three other moves (Ben R's claim of Restock Shelves, its close, his
+  claim of Clean The Workspace) leave from row 1 and land on row 1, as they did. `lanes` is false while the tablet is seen before (the Knowledge Base scene): that board is
+  unchanged. Every telling.
+- Why a card was added and not a rule changed: under "lands under" a move is straight only when the mission's row is free in the next column; the request is on row 4 (a new
+  mission is at Open's bottom), Claimed held two. A claim alone can never even them out (each one takes a mission from Open and gives one to Claimed).
+
+### Every motion look: where the cursor comes in
+
+`spotAt` (components/remotion/CutParts.jsx): a motion look has no band, and the hand came in at a fixed (560, 790), ON the key words of Certification Tracking and Workflow
+Automation. It now comes in at the key words' left and just OVER their first line (`kr.x - 44`, `kr.y - CURSOR.h - 6`): the hand is 52 x 64 under its fingertip, and from the
+words' own height it swept over their first letters on its way up to the art. Seen on the three films' frames.
+
+### To do the same in another film
+
+Go through the ten rules one at a time against the film's lines and frames: (1) gaps between lines, (2) presses that start a sound, (3) a step line that repeats the script
+line before it (mine: cut behind a flag; the user's: flag only), (4) a sentence about what is in a mission that spends itself on opening it, (5) what stands there before its
+trigger, (6) the same card once per person, (7) True / False, (8) words over what the picture says, (9) a report that shows what the product does not, (10) EVERY claim and
+close on a board: shoot them and look for a diagonal.
+
+## A yellow outline is always clear of what it marks, and has its shape
+
+The user, 2026-12-03, of all the videos, with two pictures (a table's cell "365 Days" whose yellow lay on its "3"; Workflow's visitor's phone outlined ON its bezel, inside
+its metal edge, with corners far squarer than the phone's): "the highlight sometimes overlap with what it highlights. so it needs to always be bigger. and sometimes we
+don't highlight exactly following the border of what we are highlighting". Looked at as stills in Certification Tracking, Workflow Automation (the motion look and the
+vertical film), Training Innovation, Improved Quality, Live Oversight, Automated Coaching, Reactive Training and Requesting Maintenance; NOT played.
+
+ONE place, for every film: `MARK` (lib/remotion/cutCore.mjs) and `outlineOf` (components/remotion/CutParts.jsx), which `Marks` and the cursor's `point` stops use. A film's
+plan still says only what is outlined and a `pad`; the shared code decides where the yellow is drawn round it:
+
+- **Clear.** The line is 6 px thick INSIDE its box (`.iq2-mark`), so a `pad` under 6 put yellow on the target. The yellow's inner edge is now at least `MARK.clear` (4 px)
+  from what it marks, wherever there is room (`need` = 10 px out, or the plan's `pad` if bigger).
+- **Its shape.** The corner is the target's own (`cornerOf`: its radius, or that of the one child that fills it) plus how far out the line is, never under `MARK.soft`
+  (12 px): a pill is outlined as a pill, a card as a card, a phone as a phone. A target that fills (90 %, `MARK.fill`) a rounded thing that is painted or clips is outlined
+  as that thing.
+- **A phone** (`Device`, not `bare`): 8 px further out, round its metal edge and side buttons.
+- **Packed things.** Room is measured to the neighbours on each side (`roomAround`). A side with a small gap: the line is in the middle of the gap. A side with none (a
+  table's row, a cell, a row of a list): the line stays on the boundary, out only as far as the target's own content needs (`contentInsets`), so a row's outline does not
+  lie on the rows over and under it, and a cell's numbers are not touched.
+- **A mission card's type** (`.chip-kind`) is outlined with its logo and points (`.chip-id`): the label alone has 6 px to each.
+- **Inside a phone's screen** an outline stays `MARK.inset` (3 px) inside the screen and takes the screen's round corners where it reaches them: it never lies on the bezel.
+- **Never cut by the picture:** it is kept 2 px inside what is seen (the picture, or the vertical film's window).
+
+Left as they were: an underline (`kind: 'under'`); a dashboard's columns (`BoardMarks`, components/remotion/BoardParts.jsx: its own geometry); `.iq2-mark` itself, which the
+demos share. Two things outlined side by side with no gap still meet in one thick line.
+
+To look at the outlines of a film: `node exports/mt-frames/shots.mjs --board <board> --layout <layout> --out <folder> --range a,b,2 --eval exports/mt-frames/marks-eval.js > <folder>/marks.txt`
+(it prints each outline's box, corner and the clear px on each side), then `node exports/mt-frames/mark-crops.mjs <folder>` for close-ups; `bash exports/mt-frames/marks-batch.sh` does it for seven films.
+
+RULE: a new film does nothing for this; it says its targets and the shared code places the yellow. Do not work round it with a film's own outline.
+
+## Workflow Automation: three more drawn scenes, and a camera on the planning page
+
+The user, 2026-12-03: "there is some scenes in workflow that would need some more illustrations or some more animation". The user named none: the film was shot from end to
+end (170 frames) and the scenes with little to look at were picked. THE MOTION LOOK ONLY (layout 'narrator-motion'; `motion` in lib/remotion/workflowCut.mjs): the narrator's
+film, the plain one and the vertical one are unchanged (196.2 s / 220.7 s as before); same words, same voice, the motion look is still 168.7 s. Looked at as stills, NOT
+played, listened to or rendered.
+
+| Line | Was | Is |
+|---|---|---|
+| "Reward points can be added to missions, to increase team motivation with gamification" | the points popped on the tablet's missions, too small to see | at "to increase" the tablet glides left (`LEFT_CAM`, as for the concerns) and THE TEAM'S SCOREBOARD pops at its right: the points of the three missions done fly from their cards to who did them, the totals count up, Anna F (the best performer of the line before) goes up to first and gets a star; the tablet is back before the Knowledge Base |
+| "Complex processes can be built in Taskmaverick to address a variety of conditions" | a title alone on the blue, 5 s | A PROCESS THAT BUILDS ITSELF round the title: one mission, three at once, one, another, a condition's diamond, its two outcomes (one checked, one dimmed); the lines are drawn one after the other, then yellow dots run along them |
+| "Taskmaverick empowers bottom-up leadership, by eliminating the need for micro-management" | a title alone on the blue, 5 s | THE TEAM TAKES THE LEAD: scene 1's megaphone over the title; "bottom-up": the five faces pop under it, yellow arrows rising from each; "eliminating": the megaphone is struck in red and grays, each of them is checked |
+| the planning page (four lines) | edge to edge, never moved, its numbers small | once the location is opened the camera goes IN on its rows (`PLAN_IN` = `about(1.2, 0, 0)`: the page's top left corner stays), and back out as the page goes |
+
+- The scenes: components/remotion/WorkflowMotion.jsx `MotionScore`, `MotionFlow`, `MotionRise` (+ .css, `.rc-wam-score`, `-rank`, `-gain`, `-flow`, `-node`, `-cond`, `-boss`,
+  `-lead`); their beats are the plan's (`motionScenes()`: `score`, `flow`, `rise`; `B.gameOn`, `B.gains`, `B.gameTop`, `B.gameWin`, `B.gameEnd`, `B.gameBack`), each at the
+  narrator's word (`saidAt`, `heard`). Layers `score`, `flow`, `rise` in components/remotion/WorkflowCut.jsx.
+- The scoreboard's people and points: `SCORE` in the plan; a mission's points go to who did it (`DONE`). Anna F rises because "The best performers are always recognized"
+  was about her mission the line before; Dan K and Leo T, whose missions raised concerns, get their points but do not pass anyone.
+- No words are drawn: names and numbers on the scoreboard, nothing on the process's missions (Taskmaverick's logo and two bars) or round the team.
+- They are clips on the Website videos page too: `ILLUSTRATIONS['website-workflow']` (`score`, `flow`, `rise`) and the plan's `illustrations`.
+- The camera on the planning page is mine, not asked for by name: a row's outline that reaches past the picture is closed 2 px inside it (the outline rule above). To take
+  it out: the two keys with `PLAN_IN` in `motionLook`'s `cams`.
+- Left as it was: "The best performers are always recognized, and the worst are easily identified" (the names popping onto their strips, Increased Efficiency's way).
+## Workflow Automation: solid rows, the schedule hovered, and a section lit by zooming in and dimming the rest
+
+The user, 2026-12-03, three remarks on the film. Every telling (the motion look, the narrator's film, the plain one, the vertical one); same words and voice; the motion look
+is still 168.7 s, the narrator's film 196.2 s, the plain one 220.2 s (it was 220.7 s: hovering takes a little less than the three outlines did). Looked at as stills in the
+motion look, the narrator's film and the vertical film; NOT played in motion, listened to or rendered.
+
+**1. "sometimes some section are fade out, they should look 100% solid when expanded!"** The rows of a group that opens came in 0.12 of the way apart whatever their number,
+so with six teams the sixth row stopped at 72 % for good. `RowPop` now shares the way out among the rows it has (`gap = min(0.12, 0.4 / (rows - 1))`): every row is fully
+there once its group is open. In components/remotion/WorkflowCut.jsx and components/remotion/PlanningCut.jsx (Precision Planning's film has the same page: its stage page
+answers, its frames were not shot again). RULE: an opened group's rows are 100 % solid; a row is never left part-faded.
+
+**2. "in Scheduling can be flexible. Each mission can be planned to recur at specific times show scheduling by hovering over the different times of one mission, do not
+randomly highlight and jump between highlights."** It outlined the three missions, then one, then another. Now NOTHING IS OUTLINED under that line: at "flexible" the cursor
+opens Operations; then it stays and HOVERS THE TIMES OF ONE MISSION, the one that recurs (`RECUR`: Restroom Cleaning, 9 AM, 12 PM, 3 PM), from left to right; at each, the
+count in that hour gets a yellow chip and stays lit, so does its hour in the header, and the mission's row is tinted.
+- A new cursor stop, `hover(from, target)` (lib/remotion/cutCore.mjs `cursorPlan`): the hand goes onto a thing and stays, pressing nothing. `spotAt`
+  (components/remotion/CutParts.jsx) puts the fingertip just UNDER the middle of what is hovered, by the size of its type, so the hand never covers the number it shows.
+- The plan: `B.hovers`, `HOVER_HOLD`, `stateAt().plan.hover` ({id, row, cells: [{h, lit, on}]}). The picture: `HourHover` (WorkflowCut.jsx) sets `data-wa-lit` on the cells
+  (`[data-hour]`, components/sections/PlanningStage.jsx and the vertical film's components/remotion/PlanningCard.jsx: additive); the chip is `.rc-pl-page [data-wa-lit]::before`
+  (WorkflowCut.css), a fixed height, centered.
+- RULE: a schedule is shown by hovering the times of ONE mission, in order; never outlines that jump from one thing to another.
+
+**3. "in Everyone is informed about what was done, what is being done, and what remains due ... highlight each section by diming everything else, except for the section we
+are highlighting like the open blue button and mission and background and tablet etc..", then, of a first version with the tablet whole and still: "the highlight is good, but
+I need the zoomin + highlight!"** Both: the camera goes IN on Closed, then Claimed, then Open (`COL_CAM(c, n)`: a section's tab and its `n` missions fitted, at most 1.5 times;
+Closed has four, so about 1.38), and while it is on a section EVERYTHING ELSE IS DIMMED: the backdrop, the tablet's frame and header, the two other sections. Only that
+section's blue tab and its missions keep their light.
+- `ColumnSpot` (WorkflowCut.jsx; `SPOT`, `.rc-wa-spot`): ONE dark rectangle far wider than the stage with a mask of three soft-edged holes, one a section, measured on the
+  picture each frame (the tab and the cards of `.mi-columns > section`); the holes CROSS-FADE (`spot.col` 2 → 1 → 0), they never slide, so no mission is ever half lit. The
+  plan: `stateAt().tablet.spot` ({op, col}), `B.cols`, `B.infOut`. Its layer is over the tablet (`.rc-sp-layer[data-rc-layer="spot"] { z-index:8 }`: the device's own z-index
+  escapes its layer). A hole stops at the line where the motion look cuts the tablet (`SPOT.cut`).
+- The vertical film has the dimming without the camera (its camera never moves).
+- RULE: a section of a board is highlighted by ZOOMING IN on it AND dimming everything else; not one without the other.
+
+## Bare white UI is always on a blue backdrop
+
+The user, 2026-12-03: "new rule, if UI shown in video is white, like a mission chip or mission details with no phone border, always show a blue background, but if we have a
+tablet with borders, phone with borders, we can show a white background". It is about the motion looks, the only tellings with a pale backdrop (`TONES.pale`, #eef2fb, against
+`TONES.blue`; lib/remotion/motionCore.mjs). A white card, an opened mission outside a phone, a ticket, a QR card or a process's missions on the pale had no edge.
+
+| Film | Was on the pale | Now (`tones` in the plan's `motionLook()`) |
+|---|---|---|
+| Training Innovation | the checklist opened outside his phone, the audit, the test, their lessons' cards | pale for the title and the pile, blue from the pill on, pale for the Knowledge Base's tablet, BLUE from the first title in the middle to the end |
+| Certification Tracking | the ticket and the three certificates after the camera's move | pale for the title and the certificates tracked by hand, BLUE from the seal to the closing title, pale for the closing title under the logo |
+| Workflow Automation | the mission lifted off the board, the concerns' tickets, the triggered mission, the request, the QR card, the process | pale only while the tablet is alone in the picture (twice), for the megaphone's scene, the day of three people and the closing title; blue for everything else |
+
+- What was drawn for the pale is said again for the blue in components/remotion/MotionLook.css (`.rc-stage.is-motion.is-on-blue ...`): the arrows and lines are white (they were
+  purple), a bare section tab gets a white ring, a ticket's board name is white.
+- To check a film: shoot it every two seconds and look for anything white with no phone or tablet round it on the pale.
+- RULE for every motion look, new ones too: before a bare white piece comes, the backdrop flips to blue (a `tones` key a little before it); it can flip back to the pale only
+  when what is in the picture has a border of its own (the tablet, a phone) or is a drawn scene made for the pale.
+
+## Training Innovation: a drawing round each title in the middle
+
+The user, 2026-12-03, with a picture of "In Addition To Being Planned, Training Can Also Be Reactive" alone on the blue: "also in training innovation I would love if you can
+some more illustrations to titles like these, like what you did in workflow which was good". THE MOTION LOOK ONLY (layout 'narrator-motion'), as Workflow's `MotionFlow` and
+`MotionRise`; the other tellings are unchanged; same words, voice and 232.4 s. Looked at as stills (every 0.4 s of both titles), NOT played in motion or rendered.
+
+| Title | Drawn round it (no words: the title says it) |
+|---|---|
+| "Training Can Also Be Automated / In Reaction To Events" (96.2 to 99.7 s) | FOUR EVENTS, EACH RAISING A LESSON: two pairs over the title, two under it, the events on the outer sides. An event is a white disc with what happened (an audit's Fail, a wrong answer, an alert, a survey's answer) that lands with two yellow rings going out of it; a line with an arrow's head is drawn out of it; a lesson (Taskmaverick's logo, a blue play square) pops at its end; yellow dots then run along the line. Two pairs as the title is typed, two from "reaction" on |
+| "In Addition To Being Planned, / Training Can Also Be Reactive" (156.7 to 160.6 s) | OVER the title, PLANNED: a week of seven days (the two last off), its lessons landing day after day on a steady beat at "planned", a second one on two of the days. UNDER it, REACTIVE: at "reactive" one event lands, bigger, and two lessons are raised at once, one on each side |
+
+- components/remotion/MicroTrainingMotion.jsx `MotionEvents`, `MotionBoth` (+ `EventDisc`, `Raise`, `LessonCard`, `EVENT_PAIRS`, `PLAN_WEEK`, `REACT_AT`; `.rc-wmm-tt-*` in
+  MicroTrainingMotion.css); the layers `title-events` and `title-both` in components/remotion/MicroTrainingCut.jsx.
+- Their beats: `look.motion.titleArt` ({events: {from, pairs, out, gone}, both: {from, week, plan, each, react, out, gone}}) in `motionLook()`; `wordAt(c, word, or)` is the
+  plan second the narrator gets to a word of a title he reads (Workflow's `heard`). A drawing fades with its title's words (`out` = `st.until(c)`).
+- Where they stand: the title's two lines are about y 355 to 500, x 280 to 1320, and the captions are under y 830; the drawings keep to y 100 to 290 and y 640 to 800.
+- Clips on the Website videos page: `ILLUSTRATIONS['website-micro-training']` (`events`, `both`) and the plan's `illustrations`.
+- RULE (it was Workflow's, now said for every motion look): a title alone in the middle gets a drawing of what it says round it, with no words, in the room over and under it.
+## The films' voice is Marie
+
+The user, 2026-12-03: "use Marie as the voice for all the videos for now on". Marie is ElevenLabs' "Marie - Young and Optimistic" (a young American woman,
+`ijbjxuucMt4vnA0kA9IO`); the user had chosen her for Training Innovation on the page's Voices list the day before. She now says EVERY film. NOT listened to (Claude cannot
+hear), nothing rendered; every plan was built again in node with the new audio.
+
+- **ONE place: `FILMS_VOICE` in lib/remotion/filmVoices.mjs** ({id, name, model, settings}: stability 0.4, similarity 0.75, style 0.35, speaker boost: the settings her sample
+  and Training Innovation's lines were made with, so every film sounds as that one did). `voiceFor(key)` (lib/remotion/efficiencyVoice.mjs) is: the film's own narrator
+  (`FILM_VOICES[key]`, empty now), else `FILMS_VOICE`, else the demos' voice (`VOICE_ID`, a fallback only).
+- **Every line generated from now on is hers:** `npm run gen:voice`, the script box, the Titles tab. The page's Voices list still gives ONE film another narrator (Use writes
+  an entry in `FILM_VOICES`; the route rewrites the file from `export const FILM_VOICES` on and keeps `FILMS_VOICE`, which stands over it on purpose), and marks Marie as
+  the voice in use on every film.
+- **Every film's lines were made again.** A line's audio counts only for the voice that says it (`voiceHash`), so a film is silent until its lines are made in the new voice:
+  every board's narrator telling and its telling without the narrator, Improved Quality's 'ie', Increased Efficiency's six layouts, the introduction, and Auditing Effectively
+  (which had no voice until now). Training Innovation's 56 lines were hers already. 800 lines in all (about 42,000 characters), none refused; every line's words and every pause asked of the voice were found in her audio. With her the website videos are: Certification Tracking 87.6 s in the motion look (it was 79.5 s), 101.1 s with the narrator, 115.2 s plain; Workflow Automation 179.7 s (168.7 s), 207.3 s, 221.0 s; Training Innovation as it was, 232.4 s.
+- **Each line made has its words measured** (the maker asks ElevenLabs for the time of every character), so what a film does at a word of its line is now placed in the audio
+  in every film; it was an estimate in all but three.
+- **The films' lengths changed** with her pace: the voice sets the pace of a film (`story`), and a narrator's scene is played in the time his line takes (`FIT`).
+- Not changed: the demos' narration (lib/demoScript.mjs `TTS_VOICE_ID`), the AI demo call's voice, the lessons heard inside a scene (scripts/generate-lesson-audio.mjs).
+- **The audio as it was is kept:** exports/voice-backups/2026-12-03-before-marie/ (git-ignored): `public-tts/cuts`, `public-tts/ie`, the two lists of what was made
+  (`cutVoiceAudio.mjs`, `efficiencyVoiceAudio.mjs`) and `filmVoices.mjs` / `efficiencyVoice.mjs` as they were. Putting those back gives the old voice back.
+- To change the voice of all the films another time: `FILMS_VOICE`, a backup, then `node scripts/generate-voice.mjs` with nothing, with `--layout narrator`, with
+  `--layout plain`, with `--video improved-quality-v2 --layout ie`, and with `--video increased-efficiency-v3 --layout <each of story, narrator, flow, straight, storyboard,
+  soft>` (about 800 lines, 42,000 characters, 40 minutes). The key cannot read the account's allowance (no `user_read`): a refusal stops the maker, which can be run again.
+- The deployed site says what is committed: public/tts/ and the two lists.
+## The darkened Open column starts at the board's edge
+
+The user, 2026-12-03, with a picture of Workflow Automation's "Can Indicate Incompetence, Or Inefficiency" (the tablet whole at the left, its Open column darkened, a white
+strip left bright between the screen's edge and the column): "dim the part on the left it looks weird". The shade over the Open column (`.rc-colshade`, drawn by `Board` in
+components/remotion/EfficiencyRedo.jsx while the plan's `dimAt` is on) began 9 units before the column's cards and so left the board's own left margin bright. It now starts
+at the board's left edge (`left: 0`, as wide as the margin and the column). The board is shared with Increased Efficiency's films (Variation 6 on): there the camera is on
+Claimed and Closed and the board's left edge is out of the picture, so nothing changes (looked at on stills at 27 s and 32 s). Looked at as stills, NOT played.
+## Certification Tracking redone, and both films at Training Innovation's speed
+
+The user, 2026-12-03, with a picture of Certification Tracking's motion look ("Upon Completing The Required Courses": his phone's tab "Open - 0" selected, four closed lessons
+listed under it): "redo this, it should show in closed not in open. please redo the whole video to be mooore showing everything good way. also speed in both videos should be like
+training innovation". The film was shot second by second before and at every changed moment after, in the motion look, the narrator's telling and the vertical film. Looked at as
+stills; NOT played in motion, listened to or rendered. One voice line made (both tellings).
+
+**What was wrong, seen on the frames, and what it is now** (lib/remotion/certTrackingCut.mjs + components/remotion/CertTrackingCut.jsx; every telling):
+
+- **The lessons are completed and end under Closed.** His board comes on Open with the four lessons, running. From "upon completing" each one in turn LEAVES the Open list (it
+  slides towards Closed and fades, the list closes up: `LEAVE`, `PostCard`'s `c.leave`), the two counts change, and once Open is empty the Closed tab is the one selected and
+  the four are listed there, gray, his, the last one completed on top (`B.closes`, `B.closedTab`). Before, they turned gray where they stood, under "Open - 0".
+- **The certificate he is issued is SHOWN** (the film is about certificates and showed one only in its last scenes, small). A STEP line of mine after the script's "A person is
+  automatically issued a Certificate ...": **"The Certificate shows who it was issued to, [pause] and when it expires"** (id `card`; it takes the place of the cut step line
+  `active`, which only said again that it turns Active). The Status turns Active on the page, outlined, and the product's own certificate card pops over the page at the left
+  of his phone, 1.25 times its size (`ISSUED`, `IssuedCard`, `.rc-ct-issued`, the page a little darker under it, `.rc-ct-dim`); "issued to": his name on it, outlined;
+  "expires": its Expires. The vertical film: over his phone, in the middle of the stage.
+- **His phone is never empty.** In "The Certificate holder is automatically notified ..." it stood empty for six seconds, its tab saying "Open - 1". The renewal IS the
+  notification: the phone comes at "automatically" and the Renew CPR Card mission pops on it at "notified"; the next line ("The renewal is posted as a mission on his board")
+  outlines its type. A phone drawn by `Swap` can say its own counts (`tabs`, additive: "Open - 0" until the renewal is posted).
+- **The three certificates of the last scenes are bigger in the motion look**: 0.7 of the card's size, where they were 0.6 (`CERT_TIGHT.k`, `certBoxOf`); the room over the
+  words allows no more.
+
+**The speed.** Measured (`node exports/mt-frames/pace.mjs --lines`): the voice (15.7 letters a second) and the silence between two lines (0.55 s) were already the same in the
+three website films. What differed is HOW FAST EACH SCENE'S ACTION IS PLAYED: Training Innovation plays every scene at its own speed (1.00, at most 1.15), Certification Tracking
+played seven scenes 1.14 to 1.41 times their speed and Workflow Automation two at 1.23 and 1.26. So "speed like Training Innovation" was read as: **every scene's action at its
+own speed, never fast-forwarded.** The cause was the same in both plans: `paceOf(c, min)` floors written for a slower voice (a scene was planned 3.8 s long under a line said in
+3.0 s, and a narrator's film plays a scene in the time its line takes, cutCore `FIT`). The floors are now under the lines' lengths, a few waits after an action are shorter, the
+renewal's timer runs to red in a second (`RATE` 3600), the upload's Add document is pressed at "credentials", and the renewal is opened as its line starts. Now: Certification
+Tracking 1.00 to 1.02, Workflow Automation 1.00 to 1.06. `node exports/mt-frames/own.mjs <board> <cut id> <plan file> <make function> [ids]` prints, for each line, the room its
+voice gives, how long its action is in the plan and the beats inside it: **a scene over 1.15 is rushed: shorten its floor, start its action earlier, or give it a step line.**
+
+Lengths: Certification Tracking 92.8 s in the motion look (it was 87.6), 107.3 s with the narrator, 112.2 s plain; Workflow Automation 179.7 s, unchanged.
+
+**RULES from it, every film:** a mission that is completed on a phone's board is shown under CLOSED (it leaves Open, the counts change, the Closed tab is selected): never a
+closed card listed under Open; a phone's tabs say what its list shows; a phone is not left empty; what a film is about is shown big as the product's own card when it is named.
+## Every certificate of the Certifications page has its chevron
+
+The user, 2026-12-03, with a picture of the page (the blue right chevron on the first row only, dots drawn where the others should be): "add that blue right shevron to all not
+just to first one". A row drew its chevron only when it held something (`count > 0`), and the films' rows say a count for the first certificate alone. Every CERTIFICATE row now
+has it whatever its count (`CertRow`'s `toggle`, components/sections/CertificationStage.jsx `CertsPage`; the vertical films' card too, components/remotion/CertificationCompact.jsx
+`CertsCard`). The count beside a name is still shown only when there is one. It is the page itself, so Certification Tracking, Automated Certification and the section's stage
+all have it; a course or an item with nothing in it still has no chevron. Looked at as stills in Certification Tracking (horizontal and vertical) and Automated Certification.
+
+## Certification Tracking: what stands over the page is in the middle
+
+The user, 2026-12-03, with a picture of the film at 0:38 (the opened "Upload CPR Card" mission at the right of the Certifications page): "put this UI in middle for all phones
+over dashboard in certification, put them center". Looked at as stills in the motion look, the narrator's telling and the vertical film; not played in motion, listened to or
+rendered.
+
+- **`OVER` is the film's own** (lib/remotion/certTrackingCut.mjs): Automated Certification's `OVER` (the same size, 0.84 of the product's phone) with its middle at the picture's,
+  `x = (CUT_W - OVER.w) / 2`. His phone, every mission opened from it (`Swap`) and the certificate he is issued (`ISSUED`, cx 800) stand there. Automated Certification's own film
+  keeps its phone at the page's right: nobody asked.
+- **What a phone in the middle would hide is told another way.** The certificate he is issued pops where his phone stood, the phone going as it comes (`B.lessonsOut`). "The
+  Certificate holder is automatically notified to renew the item, prior to its expiration" is told ON THE PAGE: the CPR card's name outlined at "notified", its Notification
+  Period at "prior" (`B.itemOn`, `B.notify`, `P.nameCpr`); a phone there would stand on that very cell. His phone comes with the next line, "The renewal is posted as a mission on
+  his board" (`B.phone3`), empty for a moment ("Open - 0"), then the Renew CPR Card mission pops on it.
+- **A row's outline passes under the phone** and comes out at its other side, up to the page's details panel, which covers the row (`.rc-ct-pageclip`, 1266 px wide; it was cut
+  at the phone's middle while the phone stood at the right). The page is darker behind the phone and lighter towards its two sides (`.rc-ct-shade`).
+- The arrow from the Notification Period cell to the phone is the vertical film's only (down from its card to the phone under it): in the horizontal film the phone is over the
+  page, not beside the cell. The vertical card names an item by itself too (`name-course-<id>`, components/remotion/CertificationCompact.jsx, `named` only).
+- A trap met on the way: `st.mark(from, c.until, ...)` written BEFORE `acted(c, ...)` has no end (`c.until` is not known yet) and is never drawn, without an error. A sentence's
+  marks go after its `acted`.
+
+## Certification Tracking: a certificate expires with the closest of what it holds
+
+The user, 2026-12-06, a comment at 22.6 s of the motion look, on Ben R's certificate's Expiration Period (it read 365 Days while Course A, open under it, held a 180-day
+lesson): "expiration date should show always the lowest number of closest mission in this case 180". Written, NOT played or looked at; the comment is marked done.
+
+- **What holds items shows the LOWEST of their numbers, always**: a course's Validity is the lowest of its lessons', a certificate's Expiration Period the lowest of the items
+  it holds at that moment. `lowestOf`, `course` in `lib/remotion/certTrackingCut.mjs` (the days are read from the words, "180 Days"); `stateAt`'s `holds`.
+- The film: the certificate reads **180 Days** (Course A's Evacuation Routes) from the start, and **90 Days** once the fire drill's row joins it, the number popping once
+  (`live.cert.periodPop`, drawn by `CertsPage` in `components/sections/CertificationStage.jsx`, additive). Course A reads 180 Days (it read 365).
+- Course B's lesson is **270 Days** (it was 180), so the four items still read four different dates under "Each item ... a different expiration date": 180, 270, 730, 90.
+- The certificate he is issued (scene 7) has the page's number then: Term 180 Days, Expires 03-22-27, 180 days left. In the renewal scene, his Workplace Safety certificate's
+  Term is 90 Days. Its Expires still goes from the CPR card's old date to its new one (10-05-26 to 10-05-28), as the script says; by the rule, after the renewal the closest
+  item would be the drill (12-22-26): left as it was, to ask.
+- Only this film: Automated Certification's page (`COURSES`, Course A 365 Days with a 90-day lesson) is unchanged.
+
+## A mission always has its drop shadow, on every tablet and phone
+
+The user, 2026-12-03, with a picture of Workflow Automation's tablet (Open's missions flat, the two other sections' with a shadow): "when moving missions the drop shadow is
+visible but otherwise it's not, I need the dropshadow to always be visible behind missions wether moving or not for all tablets and phones (add it as a rule)". Looked at as
+stills on Training Innovation, Certification Tracking, Workflow Automation, Increased Efficiency and Requesting Maintenance; the shadows' values read from the page.
+
+**RULE, every film: a mission has a visible drop shadow at rest, on every tablet board and every phone board; a mission that moves has a deeper one.**
+
+- ONE place for the resting shadow: the end of `components/remotion/CutParts.css` (`.rc-stage .mi-reference.mi-interactive--tablet .mi-tablet-board .chip` and
+  `.rc-stage .ph-phone .ph-cards .chip`). `.rc-stage` is the films only: the website's own boards, the demos and the slides are as they were.
+- What was wrong: on the product's board drawn by `MotionTablet` only a card with `is-moving` had a real shadow; at rest it was 11 % of one.
+- The moving card (`components/remotion/MotionBoard.css` + `.jsx`): the lifted shadow comes and goes with the move (`--rc-air`, a half sine of the move), on top of the resting
+  one, so nothing snaps when a mission sets off or lands.
+- Increased Efficiency's own cards (`.rc-card`, `components/remotion/EfficiencyCut.css`) rest on the same shadow.
+- A new film gets it for free if its board is the product's (`InteractiveMissionBoard`, `PhoneShell`). A film that draws mission cards of its own gives them the same shadow.
+
+## A team at a tablet's left takes the missions, and the board's timers run fast
+
+The user, 2026-12-03, of Training Innovation's "As teams are guided to perform missions on their team boards ..." and Workflow Automation's "The requesting party can monitor
+the response time, and track progress until completion": "show timers speeding up for better simulation of missions, also add avatars for both, where the avatar has to grab
+mission from the right and move it to next section, and for As teams are guided ... show a team on the left of tablet that keeps going back for next person to move next
+mission, each person moving the mission on his right like we had before in: Each person uses their code to claim, and to close missions" in Increased Efficiency. Then, of a
+first version where everyone went back to the left after each move while the card kept a small avatar of its own: **"when someone claims a mission he shouldn't appear back
+to the left until closed"** and **"the same avatar in name placement should be the one going out of mission chip to move to the right to close it"**. Then, with a picture of
+Workflow's request: **"in this scene no need to show the avatar getting back to left side same for the As teams are guided ... scene"**. Looked at as stills in the motion
+look, the narrator's telling and the vertical film of both; not played in motion, listened to or rendered.
+
+**RULES, every film with a team on a board:**
+
+1. A person stands at the tablet's LEFT, in front of a row of its board, and takes the mission ON THEIR RIGHT: straight to its right edge, holding it there while the board
+   moves it to the next section. Never a diagonal.
+2. **Who claims a mission stays on it.** The mission landed, the SAME face goes to the name's place on it and sits there, small. He is not at the left any more.
+3. **That same face closes it**: it comes out of the name's place to the mission's right edge, goes with it to Closed, and lets go as it lands: it fades out there. **It is
+   not shown getting back to the left** in these two scenes; a scene that needs the person again says `home` on that turn, and he fades in at his seat (never a flight back:
+   the user, 2026-11-03). The closed mission says who did it by NAME.
+4. **One avatar a person, never two.** While the film's face is with a mission, what the card itself shows of its performer is not seen.
+5. While a team works, the board's timers may run fast (a minute a second), so a mission is SEEN being done. It is the one exception to "timers tick in real time", asked
+   for these two scenes; everywhere else timers are real.
+
+How it is made:
+
+- `lib/remotion/sectionCore.mjs`: `CREW` (sizes, seats measured on the product's board at 1000 wide: row centre 220 + 116 a row under the frame's top; `go` 0.4 s to the edge,
+  `sit` / `out` 0.32 s to and from the name's place, `back` 0.3 s to let go, `rate` 60), `crewAt(t, team, turns, popAt)` (a turn with no `back` is a CLAIM: he stays; the same
+  person's next turn is the close and starts from the name's place; `home` on a close: he is seen at his seat again) and `fastClock(real, from, to)` (the board's seconds: real, but `rate` times over a stretch).
+- `components/remotion/SectionParts.jsx`: `Crew` (`people`, `board`, `inside` for the vertical film: the column stands on the tablet's left bezel, `op` the team going, `on`
+  the faces that are with a mission giving their place to the card's own performer, when a menu is about to dim the board). It measures the tablet's frame and the card each
+  frame, so it follows a camera and a gliding card. It hides the card's own avatar (`.chip-performer-avatar`) or name (`.chip-who`) while the film's face is there, and gives
+  them back when it goes.
+- Nothing in `Crew` moves a mission: the board does (`MotionTablet`), by the plan's clock.
+- **Training Innovation** (`lib/remotion/microTrainingCut.mjs`: `TABLET_TEAM`, `TABLET_WORK`, `TABLET_POST`, `B.goes`, `B.claims`, `B.backs`, `B.fast`, `B.teamIn`,
+  `B.teamOut`): Anna F, Leo T and Carla M in front of rows 1 to 3, a person a second, Increased Efficiency's Variation 7 turn for turn: Anna F claims the mission on her row, a
+  new one is posted on the last row, Leo T claims the one now on his row, Carla M the one now on hers, then Anna F comes out of her mission, takes it to Closed and lets go.
+  The closed mission says "Anna F" (`showPerformerName` once closed). The sitting faces give their place to the cards' own as Menu is pressed (`on`).
+- **Workflow Automation** (`lib/remotion/workflowCut.mjs`: `REQ_TEAM`, `B.reqFace`, `B.reqGo`, `B.reqClaim`, `B.reqOut`, `B.reqClose`, `B.reqBack`, `B.reqFast`): the camera
+  on the request stays a little less (its response time is seen growing fast); Leo T's face pops at the tablet's left in front of the request's row as the camera comes back,
+  takes the request to Claimed, sits on it while its execution time runs, comes out, takes it to Closed and lets go. The line's action is at 1.09 of its own speed.
+- To look again: `node exports/mt-frames/shots.mjs --board website-micro-training --layout narrator-motion --out exports/mt-frames/<folder> --range 80.3,85.4,0.3 --sheet 6x3`
+  and `--board website-workflow ... --range 127.6,131.5,0.3`.
+
+## Training Innovation: the Knowledge Base opens "Company Information"
+
+The user, 2026-12-03, with a picture of the Knowledge Base opened on "Company Culture" ("Our Values, And How We Work Together", a photo of people round a table): "change
+company culture to a better mission that show company information in a better way, use gpt chrome for also generating an image that can match the mission u will generate".
+The CEO had stopped on the same item the day before ("When you talk about company information ... let's maybe put some kind of ...", left open). Looked at as stills in the
+motion look and the vertical film; not played.
+
+- The item is **Company Information**, the narrator's own words ("they can quickly access company information"), and what anyone looks up at work: its title is "Opening
+  Hours, Contacts And Policies" (`KB.items[1]`, `KB.companyTitle`, lib/remotion/microTrainingCut.mjs).
+- Its picture is a photograph made with ChatGPT in the user's Chrome: that very notice, framed on a wall, a man reading it from the left. The words are the poster's own
+  ("COMPANY INFORMATION"; Opening Hours, Who To Contact, Our Policies, each with its lines); nothing is drawn over it. `public/storyboard-art/mt-company-info.jpg`,
+  1536 x 1024, copied to the videos project's public/storyboard-art/. The prompt asked for the exact words, "a real photo of a real place: no logos, no brand names, no
+  drawn overlays, no user interface, no watermark".
+- **The cursor presses a Knowledge Base card near its right end** (`KB_PRESS` {x 0.86, y 0.5}; `clickAt` takes an `anchor`): the hand stays where it pressed while the item
+  is open, and in the card's middle it stood on the item's title (it did on "Our Values, And How We Work Together" too). Both cards, the company item and the training.
+- A single still of the training's video can come out black (the video is not loaded yet on the first frame shot); shoot a range to see it.
+
+## Auditing Effectively redone, and its motion look
+
+The user, 2026-12-04, with "Website Narration (November 25, 2026) (3).docx": "work on Auditing Effectively now on same style, following same rules, do motion design graphics,
+and also follow ceo's notes". The fourth website video (`website-auditing`, `AE-Cut`, lib/remotion/auditingWebCut.mjs + components/remotion/AuditingWebCut.jsx) had been
+written on 2026-11-30, never looked at, and disabled the same evening. It was brought to the standard of the three others: shot as stills and fixed scene by scene, the CEO's
+rules of 2026-12-02 and 2026-12-03 carried into it, and given a motion look of its own (Variation 5, it plays). **Looked at as stills** in the narrator's telling, the
+vertical film and the motion look (whole film on contact sheets, every changeover between two lines at 0.5 s steps, every yellow outline up close); **not played in motion,
+listened to or rendered.** The top of the plan says, scene by scene, whose way each scene is.
+
+### The script, and the step lines that went
+
+- The docx's section "Auditing Effectively" is the plan's `NARRATION`, word for word (checked again against the new file): no script line was changed.
+- **Three of my four step lines are out of every telling** (`STEP_LINES = {reopen: false, eastOpen: false, southOpen: false}`): each said again what `openAudit` had said
+  ("an audit can be sent to a phone, as a mission") only to open one more audit (the CEO: "say a thing once"). The audit concerned is **already open as the script's next
+  line starts, its type outlined on its header** ("start where the point is"). `true` gives a line and its scene back; its voice is kept. `openAudit` stays: it is where a
+  mission is introduced (card on the board, type outlined, pressed).
+- 26 lines are said. Voices: every line exists in Marie's voice with its words measured; nothing was made for this job.
+
+### The scenes, to the rules (every telling)
+
+- **Geofencing** (no old film has it): the badge on the mission's header says "Locating…", then turns green, "On site"; the proofs get their location stamps.
+- **A proof's video is the film's own** (`proof.node`, components/sections/parts.jsx, additive: a `CutVideo` played by the film's clock, a poster picture under it), so a
+  render shows the right frame and a still is never a black box.
+- **The East Building Audit never scrolls** (`EAST_FIT`, `PanelScroll`'s `{fit: true}`): the whole audit is on one page, and its three steps done **fold away** as its
+  training opens (`fold`, LearningStage `Work`), Training Innovation's checklist.
+- **The CEO's order at the failure**: Fail, then its photograph, then what it raises. **One card, many people**: ONE "Clear Exit Routes" lesson level with the Fail, a
+  straight arrow, the three responsible coming out under it (Carla M, Leo T, Anna F: `SOUTH_TEAM`); the written warning the same.
+- **No words over what the picture already says**: the follow-up audit's date is outlined and the "Scheduled" tag over it is gone; the grace period keeps its tag.
+- **The camera gets there with the thing it goes to**: it went down the tree with the first word of "A failed Audit can also send written warnings ..." and the picture
+  stood empty for a second, until "written"; now `B.camDown = B.warn - M * 0.7` (the warning pops as the camera arrives; the tree stays while "a failed audit" is said).
+- **Each scene's action at its own speed**: `node exports/mt-frames/pace.mjs --lines` (the film is in its list now) said 1.16 for `trainings` (the faces); the last face
+  comes 0.2 s earlier: fastest 1.07.
+
+### The motion look (Variation 5, look `remotion-narrator-motion`, layout 'narrator-motion')
+
+The narrator's film, the same words and voice, told the way Training Innovation's Variation 7 and Workflow Automation's Variation 5 are (`MOTION_LAYOUT`, `MOTION_WORDS`,
+`MOTION_EM`, `motionScenes()`, `motionLook()` in the plan; `TIGHT`): **146.3 s** (163.9 s with the narrator's band). Variations 2 to 4 are untouched.
+
+- **Four drawn scenes of its own**, components/remotion/AuditingWebMotion.jsx + `.css` (`.rc-aem-*`), each a clip in `ILLUSTRATIONS['website-auditing']`:
+  - `MotionMissed` (round the opening title, **no words**): five audits over the title, a line of time under it with a due mark each, "now" going along it; some are
+    FORGOTTEN (they fade to a dashed ghost), the others IGNORED (a red bell rings on them);
+  - `MotionOnTime` (line 2, which every other telling types as a title): audits fly out of a blue disc, each checked green on its day, a ring closes round the disc, the
+    standards' five stars; the camera goes INTO the disc (`HUB`), whose blue is the next backdrop;
+  - `MotionGeofence` (the two geofencing lines): **a map at the opened mission's right**: the North Building's fence, Ben R's pin walking in (the fence turns green as the
+    badge says "On site"), his photo and video flying to the right building and getting a green pin, the wrong building tried and refused (a red cross);
+  - `MotionCalendar` (the follow-up and its grace period): a two-week calendar at the tree's right: the corrective mission's day checked, the follow-up audit's mark
+    (Taskmaverick's logo) on the 30th, then gliding to Oct 3, the grace days lit.
+- **The camera** (`cams`): a slow push through every scene; in on the Usage Report's Group-by menu, then on its date range; in on the ticket alone after the pan; in on
+  the History's opened rows. The two web pages (Usage Report, History) are **windows** that rise tilted and are pushed in to the picture's edges before their first outline.
+- **Backdrops** (`tones`): pale for the title and the drawn on-time scene, **blue from the disc on** (every bare white card and opened mission is on blue), pale behind the
+  Knowledge Base's bordered tablet, blue again, pale for the closing title under the logo.
+- **Key words** are excerpts of the narrator's own line, the part that matters bold; a line with two parts shows the second as he gets to it (`steps`). Beside a phone or
+  a mission they are at its right; while the map or the tree's cards are at the right they stand **down right** (`downRight()`).
+- **Words wait under what is still there** (new, components/remotion/MotionLook.jsx `MotionKey`): a film's `besideAt` can answer `{bottom, y, p}` and the key words go up
+  from down right to the middle (Reactive Training's `riseAt`, now in the motion look too). "The Ticket recipient can review ..." is typed down right while the camera pans
+  and the ticket is still at the right, then goes up to the middle once the pan has cleared the room (`review.beside.riseAt`). They were typed across the ticket.
+- Registered as the two others: lib/remotion/cuts.mjs `layouts`, cutTitles `VOICED_BOARDS`, the look's `boards` (lib/storyboardVariations.mjs), `ILLUSTRATIONS`, `v5` in
+  content/storyboard/website-auditing.json (it plays), the videos project (`AE-Cut-Narrator-Motion`, `-Captions`; `npm run render:ae-cut-narrator-motion`,
+  `render:ae-cut-narrator-motion-captions`).
+
+### On the page, and what is left
+
+- **The film is on the Website videos page again** (`off: true` taken out of lib/storyboardWebsiteVideos.mjs).
+- **The landing page's Auditing section still plays Dynamic Auditing's film** (lib/chapters.js, not changed): put `website-auditing` there once the film has been watched.
+- Accepted as they are, seen on the stills: for about 0.4 s the typed words overlap a window that is still rising (Workflow Automation's does the same); the vertical
+  film shows the Usage Report on a small desktop monitor (as written on 2026-11-30, no card of its own).
+
+### To look again
+
+- `node exports/mt-frames/shots.mjs --board website-auditing --layout narrator-motion --out exports/mt-frames/<folder> --range 0,146,2.5 --sheet 4x3` (`--layout narrator`,
+  `--mobile`); the changeovers: `--times 14.5,15,15.5,16,28.7,29.2,39.5,40,40.5,57,57.5,58,73.9,74.3,74.7,75.5,88,88.5,89,93.3,93.8,100,100.5,112.5,113,123.2,124.3,124.8,141.5,142`.
+- The outlines up close: `--eval exports/mt-frames/marks-eval.js > <folder>/marks.txt`, then `node exports/mt-frames/mark-crops.mjs <folder>`.
+- With no site running, `exports/mt-frames/rshots.mjs` (the render project's renderer) draws stills too, **without** outlines, tags, column marks or the cursor (what a
+  film measures on the picture): layout only.
+- A patch script must never match on a Windows path typed with backslashes (the count comes back 0): match on a part without them.
+
+## Auditing Effectively: the cursor's glitches and the six comments of 2026-12-04
+
+The user, 2026-12-04, with three pictures of the product (the report's STATEMENTS table, the date picker twice): "there is a lot of times where I see that the cursor is
+glitching out, like here: *Photos And Videos* Can Be Collected it was going then it glitches weirdly for like 2 frames. also ... the video started glitching out. I wrote
+out some comments on all times I felt a glitch. read comments and fix accordangly." Six pins on the motion look (Variation 5), all marked done. Looked at as stills in the
+motion look, the narrator's telling and the vertical film, and the cursor read FRAME BY FRAME (below); not played in motion, listened to or rendered. No script line, no
+voice and no length changed (146.3 s; fastest action x1.07).
+
+### The cursor, every film (lib/remotion/cutCore.mjs `cursorPlan`, components/remotion/CutParts.jsx `Cursor`)
+
+Four faults, found by drawing every frame once and in order and reading where the hand is on each (`cursor-scan.mjs`, `cursor-read.mjs`):
+
+- **Where the hand comes in from is the PLAN's, never measured** (motion looks). It came in from the key words that are on the screen, and those change while it is on
+  its way (a sentence's words go, nothing for a few frames, the next ones come word by word): its starting point jumped, and the hand with it, for two or three frames.
+  An entry spot now says when the hand gets to what it goes to (`{entry: true, at}`) and `keyWordsAt(cut, at, captions)` (components/remotion/MotionLook.jsx) gives where
+  that sentence's key words stand from the plan alone; `Cursor` puts it in the stage's px through the camera.
+- **The hand never vanishes because what it pressed is gone.** A button replaced by what it asked for ("Add photo" by the photo) was no longer found 0.3 s after its
+  click: the hand was hidden at once, in the middle of its rest, and its next move began ON its target with no trip. `Cursor` keeps where each spot was last measured
+  (`seen`, by `kind|target`, with the film's second) and a spot that is not found is where it was for `HAND_REST` (3 s of the film, never from another moment of it).
+- **A stop can have its own move length**: `click(from, target, anchor, go)`, `hover(from, target, anchor, go)` (`go`: default `CURSOR.go`). A 30 px hop inside one
+  small thing (a calendar's days, a menu's lines) at the one speed looked held back, and three of them did not fit a sentence. In a plan: `hopAt(at, target)` (a click
+  after a hop of `HOP`, 0.45 s) and `overAt(at, target, go)` (the fingertip ON something at `at`, nothing pressed).
+- **A click is never under a window or off the picture.** A mission's page is scrolled by keys (`scrollMix`), and the scroll is CLAMPED to the page's end
+  (`y = min(content - window, place)`): a place past the end is not held, and the page jumps the moment its end moves (something is added). Two clicks landed under the
+  mission's window (Add video, the hazard's Yes). `MissionPanel`'s places can now be NUMBERS (px down the page, components/sections/parts.jsx `place`), and this film
+  says the places that are valid at each moment (`NORTH_Y`, `NORTH_SCROLL`): **the page goes up WITH what is added, the hand goes after.** `north-eval.js` prints the
+  page's heights and scroll on a still.
+
+RULE: when the user says the cursor glitches, do not look at stills: scan every frame (`cursor-scan.mjs`) and read it (`cursor-read.mjs`: turn-backs, spikes, stretches
+off the picture, the stretches the hand is seen); a hand that is seen and whose target is not in the picture is a fault of the scene, not of the cursor.
+
+### The six comments
+
+1. *27.97 s, "glitched video, like zoom in and stop video in last frame with a blue play button"* and 6. *67.03 s, "weirdly glitches, do not play it, just show a red
+   record button, then it becomes a play button as a vidoe"*: **a video proof is a PICTURE, never a playing clip.** `Shot({src, push, play})` (AuditingWebCut.jsx,
+   `.rc-ae-shot*`): Remotion's `<Img>`, pushed in slowly while it records (scale `1 + 0.16 * push`) in a camera's VIEWFINDER (see "The viewfinder" below; it was a round record button at first); attached, the
+   picture is held and the button is the blue play button (`.is-play`). It is given to the product's `Proof` as its `node`; no REC badge over a film's own picture.
+2. *45.53 s, "weird outline, outline the whole thing vertically"*: one outline round the WHOLE first run, its row, its statements and its pictures
+   (`P.web('run-0')`; the run is one `<div className="rc-ae-run" data-iq-target="run-<i>">`). It was a row's outline starting three quarters across.
+3. *50.13 s, "hover with cursor over, person, mission then checkpoint ... checkpoint is not part of group by ... show mission, person, unit, team"*: the report is
+   **grouped by MISSION** (`REPORT`: groups Mission, Person, Unit, Team); the film's own rows are under Live Oversight's page (`ReportRuns`: the mission, each time it
+   was performed, the first opened on the product's **STATEMENTS table**, `Statements`, drawn from the user's picture: Statement, Divider, Response, Question Type,
+   Responded At, Ticket Title, Ticket Status). Nothing is outlined: the cursor HOVERS Person at "performer", Mission at "mission", leaves the menu, which closes, and is
+   on a statement at "checkpoint"; what it is on is lit as a hovered thing is (the state's `lit`, the component's `Lit`, `[data-ae-lit]`).
+4. *53.3 s, "show the date open up, I attached the date ui"*: **the product's calendar** opens under the dates (`CALENDAR`, `Calendar`, `.rc-ae-cal*`; `UsageReport`'s
+   new `picker` prop): a first day, a last day, Apply pressed; the dates and every row's dates become that week's (`weekOf`).
+5. *63.93 s, "do not show this image, just the blue title is enough"*: in the audit opened again, the two proofs attached before are only their blue file lines
+   (`Proof`'s `bare`, `.iq2-m-proof.is-bare`).
+
+Measured on the pictures, not eyeballed: the statements table (a tree row is 36 px there and 42 here, x1.167: header 49 px, rows 62, the line #646464, the opened row
+#fee3c5, the columns in the picture's proportions) and the calendar (its dates are 251 px wide there and 218 here, x0.87: the card 274 x 325, cells 32 x 24.5, the range
+#caeeff, its ends #1271b7, Apply and Close 66 x 32).
+
+### The viewfinder (the user, 2026-12-05)
+
+Of the red record button in the middle of the picture, with a picture of what was meant: "when I said record red circle I meant like this, but of course 16:9 not
+rectangle", then "but of course improve it". The picture: red corner brackets, a red cross in the middle, a red disc at the bottom in the middle.
+
+- `Shot({src, push, play, rec})` (components/remotion/AuditingWebCut.jsx; `VF` = {disc 34, play 50, discY 80}): `.rc-ae-vf` holds four brackets (24 px, a 4 px line, a
+  round corner, 10 px in from the edge) and the cross (30 px, 3.5 px), all `#ff2323` with one soft shadow; `.rc-ae-shotbtn` is ONE 50 px thing drawn 0.68 of its size
+  while it is the record disc.
+- Improved: the brackets come in a little wide and settle in 0.3 s, as a camera that focuses (`rec`: REAL seconds since it began, the plan's `filmShot.rec` /
+  `issueShot.rec`); a soft ring beats out of the disc once a second; attached (`play`, `SHOT_PLAY` 0.45 s), the brackets and the cross go and THE DISC GLIDES UP TO THE
+  MIDDLE AND BECOMES THE BLUE PLAY BUTTON.
+- "Improve it" was read as: the user's elements and proportions, with polish; no new element (no REC text, no timecode: a recording lasts 1.5 s).
+
+### Timers run fast where a time is captured (RULE, every film; the user, 2026-12-05)
+
+Of "Response times and resolution durations are constantly tracked and measured": "here speed up the timer to show better resolution times, add it to vault and memory
+to always speed up the timers when we show that the time is captured". The ticket was claimed and closed in real seconds: a resolution of "00:00:02".
+
+- **RULE: where a scene shows that a time is CAPTURED (a response time, a resolution duration, an execution time that is tracked or measured), its timers run fast**,
+  from the moment the time is pointed at until the mission closes, so the time captured reads as a real duration, in minutes. Everywhere else a timer is a real second a
+  second (CLAUDE.md, "Timer names & rules").
+- Here: `TRACK_RATE` 240 (lib/remotion/auditingWebCut.mjs), `fastClock((a, b) => told.since(a, b), B.respOn, B.closeT, TRACK_RATE)` of lib/remotion/sectionCore.mjs in
+  `chainAt`: the ticket's Timer reads 00:04:28 when Dan K claims it, its execution time 00:07:53 when he closes it (motion look; 00:05:41 and 00:07:53 with the
+  narrator's wait). The seconds are still REAL seconds counted more times: a scene played faster or slower by `FIT` changes nothing.
+- The rate is chosen for the stretch on screen (1 to 3 s): minutes that make sense for the mission. Training Innovation's and Workflow Automation's team scenes keep
+  their minute a second (`CREW.rate`).
+- NOT changed that day: the other films' scenes about a measured time (Increased Efficiency's execution duration, Dynamic Auditing's and Requesting Maintenance's
+  response times, Workflow Automation's short and long executions).
+
+### The hazard's pictures (the user, 2026-12-05)
+
+"can you please generate new images for the missions evidences like are they any safety hazards to be more specific, and general to all industries, and generate the new
+pictures using chatgpt in chrome". The hazard's proof was Dynamic Auditing's kitchen fridge with a damaged hinge.
+
+- **RULE: a mission's evidence picture shows exactly what its question asks, and fits any industry** (an office corridor, a wall, a stairway; never a kitchen or one
+  trade's equipment); a realistic photograph, nothing drawn on it.
+- The hazard: a damaged wall outlet in an office corridor, its cover cracked and hanging, bare copper wires, a burn on the wall. Three photographs of it made in ONE
+  ChatGPT chat in the user's Chrome (the corridor, the outlet, its wires): public/storyboard-art/ae-hazard-wide.jpg, -medium.jpg, -close.jpg (1672 x 941).
+  `NORTH.issue.poster` = ae-hazard.jpg (the middle one, 1280 x 720); `NORTH.issue.src` = ae-hazard.mp4, 6.2 s, the three pushed in and cross-faded
+  (`node scripts/make-hazard-clip.mjs <ffmpeg>`: frames by sharp, the file by ffmpeg; the corridor is only 1.4 s since the recipient watches about two seconds); both
+  copied to the render project's public/storyboard-art/. The ticket's evidence is "Exposed wiring" (`ALERT.evidence`, `.poster`, `.clip`); `TicketPanel`
+  (components/sections/MaintenanceStage.jsx) takes `d.poster` / `d.clip` (additive: the hinge for every other film).
+- The close-up came with another country's socket: it is cropped to the wires and the burn (`box` in the script).
+- To get a ChatGPT picture at full size with no download: an overlay holding it at naturalWidth / devicePixelRatio CSS px, `zoom` its two halves with `save_to_disk`
+  and NO `scale`, stitch them where the overlap matches.
+- NOT redone: the Usage Report's gallery (Live Oversight's photographs of a storage room in a warehouse) and the phone's Business Proofs (extinguisher, alarm, exit
+  sign, shelves).
+
+### What is shared, and additive
+
+- components/sections/parts.jsx: `Proof`'s `bare`; no REC badge when the proof has a `node`; `MissionPanel`'s places as numbers.
+- components/UsageReport.jsx: `Icon`, `Toggle` (`closed`), `Media` exported; `picker` (what opens under the dates).
+- lib/remotion/cutCore.mjs: a stop's own `go`; an entry spot's `at`. components/remotion/CutParts.jsx: `HAND_REST`, `seen`. components/remotion/MotionLook.jsx:
+  `keyWordsAt`.
+
+### The tools (exports/mt-frames/, the site running)
+
+- `node exports/mt-frames/cursor-scan.mjs --board <board> --layout <layout> --out <folder> [--from s --to s]`: every frame drawn once, in order, as the Player draws
+  them; where the hand is on each, in `<folder>/cursor.json`. A whole film takes minutes: run it in the background.
+- `node exports/mt-frames/cursor-read.mjs <folder> [--trips] [--dump from,to]`: the turn-backs (the two-frame wobble), the spikes, the stretches off the picture; with
+  `--trips` each stretch the hand is seen, from where to where; `--dump` every frame of a stretch.
+- `node exports/mt-frames/beats.mjs <board> <layout> [names]`: a film's beats in REAL seconds, in any telling.
+- `--eval exports/mt-frames/north-eval.js` with `shots.mjs`: the audit page's heights and its scroll on each still.
+
+## Workflow Automation ends on "... by reducing downtime between tasks"
+
+The user, 2026-12-05: "stop at Constantly engaging teams increases efficiency, by reducing downtime between tasks in workflow vidoe". Looked at as stills at the film's
+end in the motion look, the narrator's telling and the vertical film; not played in motion, listened to or rendered. No voice made.
+
+- `CLOSING = false` (lib/remotion/workflowCut.mjs, exported, beside `END_HOLD` 1.2): the closing title, "Quality also improves, when teams are trained and guided to
+  perform with precision" (`conclusion`), is not said or typed. The film ends on scene 33: the day of three people stays to the last frame, its words on it, `END_HOLD`
+  s after its action has ended (`engaging.stays`, `engaging.tail`, `B.total = st.until(engaging) - 0.05`, `B.artOut` out of reach). True gives the title back: its
+  words, its saved retypings, its voice and its code are kept.
+- Every telling: 175.1 s in the motion look (it was about 180 s), 202.1 s with the narrator; 32 lines.
+- The same way as Training Innovation, which ends on "... to negotiate lower insurance rates" since the CEO's review of 2026-12-03.
+- The drawn scenes' clips on the page end with the film (`illustrations`: `Math.min(B.artOut + TR, B.total)`).
+
+Also that day, Auditing Effectively: "The Ticket recipient can review the recorded issue, to prepare an informed response" was retyped on the page without its two pauses
+and its voice made again (4.94 s, it was 6.95 s; the film is 144.3 s). Its scene was then played 1.16 times faster: the recording is watched 1.9 s (it was 2.2 s) and
+the scene is at x1.09.
+
+## The cursor scanned on the four website films, and Training Innovation's swipe before the quiz is retaken (2026-12-05)
+
+After Auditing Effectively's cursor was fixed (the section above), the same scan was run on every frame of the three other website films in their motion look
+(`cursor-scan.mjs` + `cursor-read.mjs`): **Auditing Effectively, Certification Tracking and Workflow Automation scan clean; Training Innovation had ONE jump**, at about
+151.5 s: the hand went from the swipe's start to its end in one frame, then on to the quiz's first statement.
+
+- The cause was the plan's timing, not the shared cursor: after the second swipe up to the quiz (`swipeOn(B.flip2, ...)`), the retake's first tick landed at
+  `B.flip2 + TURN + 0.1`, so its trip (0.88 s before the click) set off 0.08 s BEFORE the swipe's drag began: the swipe was never played.
+- Fixed in lib/remotion/microTrainingCut.mjs: the first tick after a swipe sets off once the swipe is done (`B.flip2 + M + ...`; the first quiz too:
+  `Math.max(quizIn, M)`), and the retake's moves inside the quiz are SHORT (`SHORT_GO` 0.45 s, `nearAt`: a stop's own `go`), so the scene keeps its seconds
+  (its action x1.09, it was x1.11; the film is still 232.4 s in the motion look, 253.0 s with the narrator).
+- **RULE, every film: a click that follows a swipe is planned no earlier than the swipe's start + `M` (its drag) + the click's own trip.** A plan that says
+  `swipe(...)` then `clickAt(...)` checks it; `cur-at.mjs` (the plan's cursor as data) shows "from swipe ... to click" only once the swipe's press has been seen.
+- Checked as data (`cur-at.mjs`: the swipe's press is played from 151.6 to 152.2 s, then the trip), then SEEN ON STILLS WITH THE CURSOR DRAWN (`mshots.mjs`, below; twelve
+  stills from 151.2 to 154.3 s: the hand swipes up from the middle of the screen while the lesson slides to the quiz, ticks statement 1 at 152.8, statement 3 at 153.4,
+  presses Submit & Close at 153.9 to 154.3). Not scanned again on every frame (the dev server had stopped answering), not played.
+
+## Website videos: Risk Prevention, Break Automation, Monitoring Live, Knowledge Continuity (2026-12-05)
+
+The user, with `Website Narration (November 25, 2026) (4).docx`: "do all the videos from Risk Prevention to Knowledge Continuity, and put them in website". Then, while
+the four were being built in every telling (motion look, narrator's band film, plain film, vertical film) and I reported on the vertical ones:
+**"u know that I need only one style (the motion design style we did lately only!!)"**.
+
+**RULE from it, every website film from now on: ONE STYLE, THE MOTION LOOK.** A new film is built, shot, fixed and reported in its motion look only (layout
+'narrator-motion'). Its board has ONE variation, "Motion look", which plays. No narrator / plain / vertical variation is added, no plain voice is made (the motion look
+says the narrator's lines: `--layout narrator`), no builder is briefed to lay out the vertical film, and no status note talks about another telling. What the other
+tellings need may stay in the code when it comes for free, but it must cost no time. (My reading: this is for films made from now on; the older films' variations,
+which carry the user's comments, stay unless the user says otherwise.)
+
+### The four films
+
+| film | board | cut id | plan (lib/remotion/) | component (components/remotion/) | classes | sentences | motion look |
+|---|---|---|---|---|---|---|---|
+| Risk Prevention | `website-risk` | `RP-Cut` | riskWebCut.mjs (`makeRiskWebCut`) | RiskWebCut.jsx, RiskWebMotion.jsx, RiskWebRecordsCard.jsx | `.rc-rp-*`, `.rc-rpm-*` | 14 | 86.5 s |
+| Break Automation | `website-break` | `BA-Cut` | breakWebCut.mjs (`makeBreakWebCut`) | BreakWebCut.jsx, BreakWebMotion.jsx | `.rc-ba-*`, `.rc-bam-*` | 8 | 44.5 s |
+| Monitoring Live | `website-monitoring` | `ML-Cut` | monitoringWebCut.mjs (`makeMonitoringWebCut`) | MonitoringWebCut.jsx, MonitoringWebMotion.jsx | `.rc-ml-*`, `.rc-mlm-*` | 13 | 98.2 s |
+| Knowledge Continuity | `website-knowledge` | `KC-Cut` | knowledgeWebCut.mjs (`makeKnowledgeWebCut`) | KnowledgeWebCut.jsx, KnowledgeWebMotion.jsx | `.rc-kc-*`, `.rc-kcm-*` | 13 | 84.6 s |
+
+- **The words are the narration's sections, word for word** (`NARRATION` in each plan; the first line is the opening title, the last the closing title). No STEP line was
+  needed in any of the four. Monitoring Live's long list ("They can retrieve extensive reports ... and resolution provided") is two sentences, `reports` and `records`, cut
+  where the document's own sentence ends. The key words on the screen are excerpts of the lines being said (`MOTION_WORDS`).
+- **Every scene is an old film's way, with its pieces**; the head of each plan says whose (the team board and its straight-line claims: Increased Efficiency / Workflow
+  Automation; a section lit by zooming in and dimming the rest: `ColumnSpot`; a survey whose answer raises a ticket, the ticket's escalation, its resolution step by step:
+  Risk & Liability and Exception Management; the Overview's boards as whole columns in steps, History, the Usage Report's levels: Live Oversight and Auditing
+  Effectively; the library, the mission builder, the marketplace, the Knowledge Base on the tablet: Standardizing Enterprise, Powering Franchising, Improved Quality).
+- **Built by four parallel builders, one a film**, each owning only its film's files, from one brief (the rules of CLAUDE.md that apply, the registration left to me), then
+  a second pass each from my look at their stills. Shared files they touched: `export` before `function Shot` in components/remotion/AuditingWebCut.jsx (Risk Prevention
+  uses the viewfinder), `{s.after ?? null}` after the survey's `<Statements/>` in components/sections/RiskStage.jsx `Report` (additive).
+
+### Each film
+
+- **Risk Prevention.** One thread: Ben R's Discrimination Survey. The title's HR risks, then the risks detected early (pills round a clock); Taskmaverick scanning (a survey,
+  then surveys, an audit and a checklist round the logo); the survey assigned to four people every month; his "Yes" raising a Discrimination Alert under Human Resources;
+  the ticket's timer running into an Escalation Alert under Senior Management (its timer runs fast: a time is being captured); the ticket opened and resolved step by step
+  by Dan K, interview notes typed, a photo and a video statement collected (the viewfinder, then the blue play button); the HR Survey Records report, the record opened;
+  the records month after month with Liability and Insurance Costs going down; a false accusation struck by the records; each person's HR training history in the report;
+  HR Training and HR Risk Detection joined by a shield, the team under it; the closing title. The two evidence photographs were made with ChatGPT in the user's Chrome
+  (the image API has no credits): public/storyboard-art/rp-statement.jpg, rp-evidence-note.jpg (jobs `rp-statement`, `rp-evidence-note` in scripts/generate-images.mjs;
+  copies in the render project).
+- **Break Automation.** The team's board on the tablet. Break missions ("Lunch Break - <person>": mine) are posted by themselves from a WORK SCHEDULE card beside the
+  tablet (each person's shift, break time and state; "On break 1 / 2"; the staffing level); a second person takes a break, a third is held ("Limit reached"); "who is on
+  break / returning / going next" is Claimed, Closed, Open, each lit by zooming in and dimming the rest; the schedule's states change as people come back. **The Work
+  Schedule card and the "Limit reached" pill are drawn for the film: they are not screens of the product** (the narration says breaks are posted "based on their work
+  schedule" and that "a limited number of people can take breaks simultaneously"; how the product shows it was not given).
+- **Monitoring Live.** The web app's Overview, edge to edge as a window: the Team Board (actions: what, who, how long), the Personal Board (trainings), the HR Survey
+  Records report (risks, by who), the Break Board (taken, pending, completed), History (durations, the camera in), the Usage Report opened level by level (location, team,
+  person, mission, then a record: its answers, its photos and video, its training, its ticket and resolution). Then three drawn scenes: what the detail is valuable for
+  (six cards ticked as they are said), the old way (people interrupted for a report), and the tablet's board with a live dashboard beside it that writes itself as the team
+  claims and closes; the closing title. Columns are outlined whole, **in the order the words say them** (taken, pending, completed = Claimed, Open, Closed), not strictly
+  left to right. "Ai models" (as the document writes it) is sent to the voice as "AI" (`SAY_AS`, lib/remotion/efficiencyVoice.mjs).
+- **Knowledge Continuity.** One piece of knowledge all the way, the store's Opening Checklist. Tribal knowledge round the title; heads, binders and loose notes going into
+  Taskmaverick and out to the team; the Organization Library; "strategy built, experience learned, knowledge acquired" becoming missions of every kind; the Knowledge Base
+  on the tablet; the mission assigned from the library to people and teams; edited once in the library, every copy updated; a marketplace (Summit Ops Consulting) whose
+  clients import the checklist; edited in the marketplace, every client updated; the marketplace made public, monthly revenue counting up; the mechanism's title; the
+  closing title. **The names (Summit Ops Consulting, Harbor Hardware, Northside Books, Main Street Store) and the revenue's numbers are mine.**
+
+### Where they are registered (I did it once, for the four: scratchpad `register_web4.py`)
+
+lib/remotion/cuts.mjs (`layouts`: the narrator's, 'narrator-motion'), components/remotion/index.js, components/Storyboard.jsx (the stylesheets),
+lib/remotion/cutTitles.mjs `VOICED_BOARDS`, lib/storyboardVariations.mjs (the looks' `boards`), lib/storyboardWebsiteVideos.mjs `GROUPS`, components/landingFilmLoaders.js,
+lib/storyboardIllustrations.mjs (their drawn scenes as clips: four, four, five and five), the render project (`src/rpcut`, `bacut`, `mlcut`, `kccut`, Root.tsx,
+package.json: `npm run render:rp-cut-narrator-motion`, `render:ba-cut-narrator-motion`, `render:ml-cut-narrator-motion`, `render:kc-cut-narrator-motion`, `-captions`).
+
+- **On the Website videos page** each board has ONE variation, "Motion look" (v5, it plays). The Remotion cut, Narrator and Mobile variations I had added first were
+  deleted at the user's word (no comment was on them). The narrator's, plain and vertical tellings are still in the code and in the render project, built before that
+  word: they were not finished or checked to the end, and are not to be worked on.
+- **On the landing page** (lib/chapters.js) the sections Risk, Break, Monitoring and Knowledge play these films (they played Risk & Liability's, Meal & Rest Breaks',
+  Live Oversight's and Standardizing Enterprise's); `heroTitle` is each film's own title. Seven sections now play their own film; Auditing still plays Dynamic
+  Auditing's (its own film is made; the user has not said to put it there).
+- **Voices**: Marie's, every narrator line of the four made and measured (and the plain telling's lines, made before the user's word; nothing reads them now).
+
+### Looking at a film with no site running: `exports/mt-frames/mshots.mjs`
+
+The user's dev server was down the whole time (later another program answered on port 3000), and no dev server is ever started by Claude. `rshots.mjs` draws a still
+once, before the picture is laid out, so what a film places after measuring is missing: yellow outlines, tags, dashboard column marks, the cursor. **`mshots.mjs` draws
+them**: it bundles ONE film alone through an entry written for it whose compositions draw the film again four times before the still is taken (`Again`: `delayRender`,
+four renders 60 ms apart, `continueRender`; the idea is Knowledge Continuity's builder's).
+
+```
+cd D:/Documents/Saas/videos
+node "D:/Documents/Saas/Taskmaverick/Website 2/exports/mt-frames/mshots.mjs" --film kccut --comp KC-Cut-Narrator-Motion --out exports/mt-frames/kc-x --range 0,84,2 --sheet 4x3 --scale 0.5
+```
+
+`--film`: the film's folder in the render project's src/ (cutPlan.js + its component); `--comp`: `<ID>`, `<ID>-Narrator`, `<ID>-Narrator-Mobile`, `<ID>-Narrator-Motion`;
+`--times a,b,c`. The stills land in the site's exports/mt-frames/<folder>. **It is not a frame scan**: each still is drawn alone, so what a film remembers from the frame
+before (where the hand rests, the vertical film's camera) starts fresh; a cursor "glitch" still needs `cursor-scan.mjs` and the site. A builder working beside others
+bundles its own film alone for the same reason (a shared bundle fails while a neighbour's file is half-written).
+
+### What was looked at, and what was not
+
+- Each film's motion look from end to end as stills WITH outlines, column marks and the cursor (`mshots.mjs`, every 1.8 to 2.5 s), and one changeover of the key words
+  every tenth of a second (the old words and the new overlap for about 0.2 s: the motion look's own tight pace). The four read right from end to end. Bare white UI is
+  on the blue in all four (Risk Prevention's record cards and its shield scene were moved from the pale to the blue for it); the pale is behind the titles, each film's
+  scene 2 and Monitoring Live's "old way", drawn for it.
+- NOT played in motion, NOT listened to, NOT rendered. The cursor was NOT scanned on every frame (that needs the site). `npm run build` was not run. Nothing is committed.
+- Known, left as they are: Break Automation: Leo T's face at a mission's right edge covers the first letter of the name beside it for a moment, and two changeovers have
+  0.2 to 0.4 s with little on the picture. Monitoring Live: about 0.4 s of plain blue with only the key words at 8 s (between the push into the disc and the window);
+  while a board's tab changes the two tables show through each other for about 0.2 s; in the Usage Report the hand presses a row's name and covers the first letters of
+  the row under it; the filter line still says "Proof: Photo or Video" over a row that has none. Risk Prevention: two changeovers dip to bare blue for about 0.15 s (20.6
+  and 46.25 s); in the shield scene the two claims are red for about 0.8 s each before they turn gray.
+
+## Monitoring Live: the user's remarks of 2026-12-06
+
+### "When" outlines the report's Triggered column
+
+The user, of the line "What risks were identified, when, and by who", with a picture of the product's column (a header "Triggered" with its menu, a date on every row,
+`06/22/2026 12:49 PM`): "here when we say when highlight (u need to add the column triggered for dates) the triggered column".
+
+- The report of that scene (Risk & Liability's HR Survey Records, components/sections/RiskStage.jsx `Report`) has a **Triggered** column when asked for: `state.triggered`
+  (opt-in: the section's slides and Risk Prevention's film draw as they did). A date on every row: a person's row says when their latest mission was triggered (`LAST`),
+  each of the opened person's missions its own (`TAKEN_AT`: the surveys on the 23rd of each month at 9, as the survey's card says), in the product's format.
+- **It stands after Position** (`.sec-rk-trig`, components/sections/risk-liability.css: 170 px, x 1040 to 1210 of the table): an opened survey's answers end at x 924, so
+  the column's outline runs past them over empty page. As the second column it would have run through the answers' Response column.
+- At "when" the WHOLE column is outlined, from its title down to the opened person's last row: one box, `triggered-col` (`TRIG_PICK`; the people down to the opened one
+  are in one block that holds it), `P.triggered` and `mark(B.rWhen, ...)` in lib/remotion/monitoringWebCut.mjs. It was the survey's name. "Risks" is still the answers'
+  Response column, "who" his name.
+- Looked at as stills with the outlines drawn (`mshots.mjs`, 21.4 to 23.8 s of the motion look), and Risk Prevention's report shot again (unchanged). Not played.
+
+### The durations: Name, Type, Open, Claimed, Duration, and a phone that opens each mission
+
+The user, of the line "They can assess the duration of every Training, Task, Checklist, Audit, Survey, and Ticket": "here show column called Type for the type of mission,
+so better if we have name, type, open, claimed and duration and nothing else, and on the right of the board in empty space show a phone with each mission opens up when
+mentioning it with content".
+
+- The History of that scene has FIVE columns and nothing else: Name 330, **Type** 130, Open 135, Claimed 135, Duration 135 (`HIST_FIVE`, `BOARDS.durations.columns`,
+  lib/remotion/monitoringWebCut.mjs; the old eleven are kept as `wide`). The table stands at its own width (865 px) at the page's left (`.is-narrow .ow-table { min-width:0 }`).
+- **A phone at the board's right** (`HIST_PHONE`: x 1012, y 96, 0.79 of the product's phone, 317 x 632; `.rc-ml-over`, z 6, over the page): it rises in as the History comes,
+  its Team Board on "Closed - 6" with the six missions of the day; **at each word of the line that mission opens in it with its content** (`OPENED`, `OPEN_CONTENT`;
+  `HistoryPhone`, `Opened` in components/remotion/MonitoringWebCut.jsx): the training as the product's `LessonMission`, the task, checklist, audit, survey and ticket as the
+  sections' `Panel` + `Question`; its header says the TYPE; every mission is closed (gray pill, "Closed" footer). On the board the mission's row is tinted and its Duration
+  cell outlined (`board.picked`); the phone's gray pill is that Duration, the plain time at its left the row's Claimed.
+- No camera on the page in this scene any more (`HIST_IN` is gone). Beats `B.phoneIn`, `B.phoneOut`. In real seconds: History pressed 30.50, phone in 30.90, the Duration
+  column outlined 31.78, Training 32.98, Task 33.89, Checklist 34.93, Audit 35.97, Survey 36.91, Ticket 38.20, phone out 39.03. Same length, 98.1 s.
+- Looked at as stills with outlines and cursor (30.3 to 39.9 s every 0.3 s, `exports/mt-frames/ml-15`, and at 0.75 of the size). Not played.
+- To know: each mission is open 0.6 to 1 s, the time the line's own pauses ("[pause 0.3]") give it: it is recognised by its header and layout, not read; longer pauses in the
+  line would give each more. The Type column says "Media" for the training (the product's type) where the narrator says "Training". The cursor passes the phone's top left
+  corner on its way to Reports as the phone fades.
+
+### The durations, the same day: the other columns behind the phone, the right side dimmed, the phone slides in, the whole row outlined
+
+Three remarks of the user on the scene above, with pictures of it: "add the other columns behind the phone just dim down what's next to phone, and also animate phone
+in"; then, of a veil that started at the table's header, "dim the whole right side even up"; then "highlight the whole row of mission we are highlighting not just
+duration". This REPLACES "five columns and nothing else", "the table at its own width" and "its Duration cell outlined" of the subsection above.
+
+- **The History goes on behind the phone.** After the five columns the table has its own other columns to the page's right edge: Opened At 180, Closed At 180, Closed By
+  160, Activity 110, Position 105 (`HIST_REST`, `HIST_ALL`: 1600 px, the page's width; lib/remotion/monitoringWebCut.mjs). The five are still first, in the same order.
+- **The whole right side of the page is dimmed** from the end of Duration (x 865, `HIST_DIM.x`, `BOARDS.durations.dim`) to the page's right edge, FROM THE PAGE'S TOP, its
+  bars too, to its bottom: a dark veil (`.rc-ml-dim`, 40 %, its left edge soft over 26 px; `SideDim` in components/remotion/MonitoringWebCut.jsx; `board.dim`). It comes
+  with the phone (0.45 s) and has gone as Reports is pressed (the cursor's next click is in that side).
+- **The phone slides up into its place** (`PHONE_RISE`: 0.8 s, fast then slowing, 1 % past its place, about 7 px, then settling; `phone.rise`): from under the page's
+  bottom edge, where its layer is cut (`.rc-ml-phoneclip`: it comes out of the band's straight edge, never over the key words). It only faded in before, a little lower
+  (the motion look's `enters.phone` is gone: the film moves it itself).
+- **The opened mission's WHOLE ROW is outlined**, from its name to its Duration (the five columns that are looked at; the dimmed side keeps the product's picked-row
+  tint): a board mark `{kind: 'cells', col: 'name', upto: 'duration', rows: [id]}`. `upto` is new in components/remotion/BoardParts.jsx `BoardMarks` (a block of cells
+  that runs on to another column's right edge; additive, no other film says it). The Duration column is still outlined whole before the first type is named.
+- Looked at as stills with outlines and cursor (30.6 to 39.35 s; the entrance every 0.08 s). Not played. Same length, 98.1 s.
+
+## Risk Prevention: the key words down and centred (2026-12-06)
+
+The user, with a picture of the survey, its arrow and the alert ticket, the words "Alert Tickets / Are Triggered / To Management" in three lines down right, under the
+ticket: "in scenes like this, I would prefer if text is down and centered".
+
+- **RULE, every motion look: where the art is a group in the upper part of the picture (a mission and what it raises, cards, an arrow), the key words are DOWN AND
+  CENTRED under it, on one line, as every other scene's are; never tucked beside or under one piece of the art.** Words stay beside only next to a tall opened mission
+  or a phone that fills the picture's height (there is no room under it).
+- Risk Prevention's motion look (lib/remotion/riskWebCut.mjs): `detect` and `delays` no longer say `beside` (`downRight()` gives nothing in the motion look; the other
+  tellings keep it), and their key words are one line each: "Survey Answers Detect *HR Violations*", "*Alert Tickets* Are Triggered To Management", "*Unacceptable
+  Delays*", "Can Trigger *Escalation Alerts*".
+- With the words under the art the survey stood at the left of an empty picture for three seconds, so **the opened survey is alone in the middle while it is answered and
+  glides left to its place once the Yes is pressed, the ticket popping at its right as it lands** (`MID_X`, `TO_LEFT`, `B.toLeft`; Requesting Maintenance's way: a panel
+  that stays open glides left as what it raises pops). The ticket waits for the survey to land (its arrow starts at the survey's place).
+- NOT changed: `guided` and `evidence` (the ticket opened as tall as the picture, its words in the middle at its right).
+- Looked at as stills with outlines and cursor drawn (20.9 to 32.4 s). Not played. Same length, 86.5 s.
+
+## Certification Tracking: a check on each lesson done (2026-12-06)
+
+The user, of "A person is automatically issued a Certificate, upon completing the required Courses": "once person completes a mission show a checkmark in same style of
+video on each mission done".
+
+- As each of his four lessons is completed on his phone's board, **a check pops on its card**: the film's own check, the one of its first scene's seal (a green disc
+  `#007a33`, a white check, a white rim), 32 px, at the card's right in the room between its timer's pill and its date (41 px down the card: clear of both), a green ring
+  beating out of it once. `DoneCheck`, `.rc-ct-done` (components/remotion/CertTrackingCut.jsx / .css); a card says `check` and `ring` (0 to 1).
+- The completed lesson's pill snaps gray (a closed mission's) at the same moment, the card keeps still 0.3 s with its check (`CHECKED.hold`), THEN leaves the Open list with
+  it; its count changes as it leaves. **The four listed under Closed keep their check.**
+- The lessons are completed 0.3 s earlier so the scene keeps its own speed: the last is checked just before his last word and leaves on it (`B.closes`, `CHECKED` in
+  lib/remotion/certTrackingCut.mjs). Real seconds: checks at 25.84, 26.28, 26.71, 27.15; Closed tab 27.94. Action x1.03; same length, 92.8 s.
+- Looked at as stills (25.7 to 28.7 s, and the phone up close at six moments). Not played.
+- RULE (my reading: wherever a person completes several missions one after the other on a phone's board): each mission gets the film's check as it is completed, before it
+  goes under Closed, and keeps it there.
+
+## The landing page and the Website videos page, 2026-12-07: the last frame held, Cases by Industry under Knowledge, a thumbnail for each video
+
+The user: "when video is done playing in storyboard?video=website-videos, stop at last frame do not reset. also in website fix the following: move cases by industry under
+knowledge, generate a thumbnail for each video using same style of video and give somesort of conclusion/introduction with unique illustration to the video and following
+same style."
+
+What was looked at: the sixteen thumbnails, as pictures (the two contact sheets, and six at full size). What was NOT: the Website videos page and the landing page in a
+browser (nothing was run), so the held last frame, the outline's new row and the posters on the page are written, not seen.
+
+### A film that has played to its end stays on its last frame
+
+`components/StoryboardRemotionCut.jsx`: the Player has `moveToBeginningWhenEnded={false}` (Remotion's default takes a film back to its first picture when it ends, so the
+page showed the opening title again). The film now holds its last picture; Play there starts it again from the beginning (the Player's own behaviour at the last frame).
+The same component draws the films of All videos, so they hold their last frame too. The illustration clips still loop.
+
+### Cases by Industry is under Knowledge
+
+The blue "Cases by Industry" link stood under every video of the reel. It is now the LAST ROW OF THE OUTLINE, right under Knowledge (`components/LandingToc.jsx`,
+`.lp-cases`): where a section has its play button, a blue round button with a down arrow; then the words in the link's blue; one button, the whole row; a press takes you
+down to the Use Cases section, as the link did (`onIndustries`). The phone's menu has the same row as its last entry, always (it was shown only in the full-video reel,
+F4: the rule `html:not(.reel-full) .lp-menu-industries` is gone). The link under the videos is out of `components/DesktopReel.jsx` and `components/MobileReel.jsx`, and
+its room went to the frame: `--dreel-frame-h` leaves 140 px (was 200), the phone's `--lf-tall` 50 px (was 100). `.stage-uc` / `.reel-uc` are still in the stylesheet
+(`HeroVideo` uses the first). The home page of the reel is still the industries: not touched.
+
+### A thumbnail for each video: an illustration of its own, NEVER a frame of the video
+
+How I read the request: the THUMBNAIL gives the introduction, with a unique illustration, in the films' style. No scene was added to any film.
+
+**A first set was refused.** It put one drawn scene of each film (the film drawn at a picked second, its backdrop and words hidden) over the title. The user: "u took a
+screen from the videos, I want you to recreate them, look artistic and clean and perfect and not childish and unique not just in video".
+
+**RULE: a thumbnail's illustration is drawn FOR the thumbnail and is found in no film. Never a frame, a crop or a scene of a video. It has to look like a designer's
+piece: one idea, few parts, set in space with soft shadows and hairlines, the brand's blue, white and one yellow accent, the product's own small parts (Taskmaverick's
+logo, the timer pills, the avatars) where a card is shown. Nothing childish: no slanted pills, stars, cartoon marks, emoji, bouncy shapes, thick outlines.**
+
+A thumbnail (`components/remotion/LandingThumb.jsx` + `.css`, `.lt-*`) is a picture in the films' MOTION LOOK: the pale or the blue backdrop with the look's two giant
+outlines (`TONES`, `DECO` of `lib/remotion/motionCore.mjs`), the illustration, and the words: the section's two words as a small label, then the title of the film the
+section PLAYS in the title's type (Montserrat 500, the words that matter 800 in the brand's blue; white on the blue).
+
+- 1920 x 1080: the words at the left, in the middle of the height, left-aligned, a short line before the label; the illustration at the right.
+- 1080 x 1920 (a phone held upright, where the page's frame is 9:16): the illustration on top, the words under it, centred, the label between two short lines; the title
+  is wrapped again there in lines of at most 17 letters. The two are one group in the middle of the height, a little room left under it for the page's play pill.
+
+The eight illustrations are `ARTS` in `components/remotion/LandingThumbArt.jsx` + `.css` (`.la-*`), each drawn in a box of 900 x 640 (`ART`), the blue and the pale ones
+alternating:
+
+| Section | Tone | The illustration | Title |
+|---|---|---|---|
+| Training | blue | a yellow line rising, four small lessons (text, audio, video, text) growing along it up to one big lesson, Fire Safety, its video ready to play | Constant Training Is Essential To Business Success |
+| Certification | pale | a certificate (Workplace Safety, Ben R, its seal, Term / Issued / Expires) in a dial: a blue arc for the time it is valid, a dotted yellow one for its renewal | Certifications Can Be Automatically Tracked And Updated In Taskmaverick |
+| Workflow | blue | a board of three glass lanes seen in space; one mission lifted out of Open by a person, level with the place it takes in Claimed (a straight line, as on the product) | Success Is Optimized When Teams Take Initiatives On Their Own |
+| Auditing | pale | a month lying in space, its past audits checked, today's day lit; a dotted line from that day up to the audit that is due | Audits Are Automatically Assigned Exactly When Due |
+| Risk | blue | a radar round the scales of justice on an octagon plate; four risks found on it, each with its label on a plumb line | HR Risks Can Cause Significant Legal Liability, And Increase Insurance Costs |
+| Break | pale | a team's shift as five bars, the breaks in yellow one after the other, the line of now; a chip "On Break 1 / 2" | Effective Break Management Is Key To Business Efficiency |
+| Monitoring | blue | a globe with its places, a pulse line across the picture, a phone with the live overview | From Anywhere, Managers Can Keep A Finger On The Pulse Of Their Business |
+| Knowledge | pale | the company's knowledge as a stack of sheets in space, dotted lines from it to three people of the team | Successful Business Cannot Be Dependent On Tribal Knowledge |
+
+How they are built, for the next one:
+
+- Shared small parts at the top of the file: `Logo` (Taskmaverick's own, `/mission-logo.png`), `Face` (`/avatars/<n>.png`), `Pill` (the product's timer colours), `Bar`
+  (a line of text not written), `Halo` (thin rings, ticks), `Lines` (an SVG over the whole box), `Check`.
+- Things are set in space with CSS 3D (`.la-space`, a perspective of 2000 px) and two shadows (`--la-shadow`, `--la-shadow-far`), not drawn flat.
+- **A hairline that ties two things set in space is MEASURED on the picture** (`useSpots(n)`: `mark(i)` on each thing, `spots[i]` its box in the art's px), never
+  placed by eye: the calendar's due day and the audit, the stack's corner and each face. A first try by eye missed the day by 40 px.
+- The illustration must fit BOTH shapes: nothing may reach outside x 30 to 870 of its box (the tall picture is only 20 px wider than the art), labels included.
+- Workflow's taken mission has NO name on it and one face at its right edge (one avatar a person, an Open mission has no performer).
+
+Auditing: the landing's section still plays Dynamic Auditing's film, so the title is that film's. The day the section plays Auditing Effectively, run the script again:
+the title follows by itself.
+
+**Made by `scripts/landing-thumbs.mjs`** (`npm run gen:thumbs`; no site needs to run, about 17 s; it uses the render project's bundler and renderer, D:/Documents/Saas/videos,
+whose `public/` serves the logo and the avatars): for each section it reads the title of the film the section plays (`lib/chapters.js`; the film's plan, its words that
+matter from `look.motion.em.title`, or `EM` in the script for a film with no motion look), draws the two shapes (`Thumb`, `Thumb-Tall`) and writes
+`public/landing/thumbs/<section>.webp` and `<section>-tall.webp` (55 to 100 KB each), the PNGs and two contact sheets in `exports/mt-frames/thumbs/` (`sheet-wide.jpg`,
+`sheet-tall.jpg`) to look at. `--only training,risk`; `--art`: the illustrations alone, no words; `--no-sheet`. **Run it again after a film's title changes, a section
+gets another film or an illustration is changed; look at both sheets; raise `LANDING_THUMBS.v` in `lib/chapters.js`** (the pictures are asked with `?v=`; it is 3);
+commit `public/landing/thumbs/`.
+
+**On the page** (`components/LandingFilm.jsx`, `thumbOf(chapter)` in `lib/chapters.js`, by the chapter's SECTION so that landing content saved from /admin keeps it): the
+poster is a `<picture>` (the 9:16 one on the frame's own media query, `PHONE`), never cut (`object-fit: contain`), the frame in the picture's tone (`.has-thumb.is-pale`
+/ `.is-blue`, app/globals.css); the poster's own label, title and yellow line are not shown (the words are in the picture; the `alt` says the title); the play pill
+with the film's length is at the bottom, blue on the pale, white on the blue, and holds the spinner while the film loads. A section with no thumbnail keeps the poster
+made of text. The thumbnails' words are English, as the films are: they are not translated with the page.
+
+### The missions and the timers in a thumbnail are the product's own (the same day)
+
+The user, with a picture of the Workflow thumbnail's board: "this looks good, but I would love to see realistic UI to us when we make something, so keep it same just
+change the missions UI to be same as ours and accurate, like timers, fonts etc.."; then, with a picture of the Monitoring thumbnail's phone: "here also make sure the
+timers looks like ours".
+
+**RULE: whatever of the product is shown in something we draw (a thumbnail, an illustration, a drawn scene) is the product's own UI: its own component, its fonts, its
+timers and its states. Never a look-alike card or pill.** The composition stays ours; the product's pieces in it are real.
+
+- A mission in a thumbnail is `Chip` (`components/remotion/LandingThumbArt.jsx`): the product's `MissionChip` inside the wrappers the films use to draw a chip out of
+  its board (`FlowPart`'s: `.iq2-iso-layer` > `.mi-interactive--tablet.mi-reference.iq2-iso.sec-chip` > `.mi-tablet-board.iq2-iso-board` > `.iq2-iso-stack`), 334 x 129
+  board units, scaled by `k`. The file imports `ReferenceBoard.css`, `ImprovedQualityV2Demo.css` and `sections/sections.css` for it. Workflow's board (six chips, 0.72)
+  and Auditing's audit (1.1) are chips; the card I had drawn (`Mission`, `.la-mission*`, `.la-audit-*`) is gone.
+- Their states follow the timers' rules: Open = the Timer pill alone, the longest on top; Claimed = the execution timer and the performer (an avatar at the name's
+  place); Closed = both stopped, the pill gray, the performer's name. The mission being taken is still an Open one: no execution timer, no name, one face at its edge.
+- A timer anywhere else in an illustration (`Pill`, `.la-pill`: Monitoring's phone, Break's chip) is the product's pill at any size: Poppins 600, tabular numbers,
+  1.75 em tall, ends of 0.5625 em, a radius of 1 em; green #007a33, orange #ed7f04, red #bd1f59, gray #686f76 (`.chip-pill` in `app/globals.css` is the reference).
+- The chip holds plain `<img>`s (the logo, an avatar): the render waits for every `document.images` before the still (`scripts/landing-thumbs.mjs`).
+- Still drawn by hand, not product components: Certification's certificate, Training's lesson cards, Monitoring's phone list, Break's bars, Knowledge's sheets.
+- `LANDING_THUMBS.v` is 3.
+
+Looked at as pictures after the change: Workflow in both shapes, Auditing, Monitoring.
+
+## Workflow Automation: the team's circle at "No time is wasted on wondering what to do next" (2026-12-07)
+
+The user: "in workflow when we say "No time is wasted on wondering what to do next" show the avatars on left that they go claim close go back etc. like a circle we did
+before". Looked at as stills in the motion look (every 0.2 to 0.25 s of the scene, and both changeovers); NOT played in motion, listened to or rendered. No line and
+no voice changed.
+
+When the line starts the board has three missions being done (Restock Shelves, Ben R; Check The Storage Room, Carla M; Sort The Returns, Anna F). The scene is their
+circle, by the team's rules (who claims sits on the mission, the same face closes it, straight lines only):
+
+1. Their faces come on the three missions, at the name's place.
+2. Ben R takes his to Closed, lets go, and is **back at the tablet's left**, in front of Open's first row. Carla M the same, in front of the second row.
+3. Anna F closes hers while Ben R takes the mission in front of him to Claimed. She is back in front of the third row.
+4. Carla M takes the mission in front of her, then Anna F hers. At every claim the missions under it go up and a new one is posted on Open's last row (Refill The
+   Supplies, Tidy The Entrance, Empty The Bins), so nobody ever faces an empty row.
+
+It ends on three other missions being done by the same three, each face at the name's place, and three more waiting in Open.
+
+- `lib/remotion/workflowCut.mjs`: `CIRCLE_TEAM` (ben row 0, carla row 1, anna row 2), `NEXT_UP`, `CIRCLE` {gap, deploy, in, early}; the beats `B.circ` (five changes of
+  the board, `M + CIRCLE.gap` apart, the first as the key words are written), `B.circIn`, `B.circPosts`, `B.circEnd`; the board's steps 5 to 9 (`STEPS`, `TAKEN`,
+  `takenOf`, `doing`); the turns `circleTurns` given to `crewAt` (`sat`: already on the mission; `closes`: `home: true`, he is seen at his seat again; `claims`);
+  `stateAt().circle`.
+- `components/remotion/WorkflowCut.jsx`: the layer `circle`, the shared `Crew` (SectionParts.jsx) over the tablet.
+- **Why this order.** The film's tablet (`MotionTablet`) glides every card with ONE progress: one change of the board at a time. A mission that is still popping is
+  not glided. Claimed and Closed close up by `lane`. Three closes from row 1, then the claims landing under one another, is the only order in which every move is a
+  straight line; the third close and the first claim are one change (Claimed is empty as his mission lands, so it lands on row 1). A new mission is posted
+  `CIRCLE.deploy` (0.34 s) after a claim starts, so its pop is over before the next change takes it.
+- A close's `back` is `CIRCLE.early` (0.16 s) before the mission has landed: each person is seen at the left about 0.4 s before setting off again. In the first
+  shoot they were there for a blink.
+- **The circle is longer than the line.** The narrator says it in 2.9 s; the circle ends 4.9 s after the scene starts. The words and the tablet stay
+  (`nextUp.tail`), and the next line starts 2.7 s after his last word, the board moving all that time. The film is 177.3 s in the motion look (175.1 s before).
+- This scene is the exception to "he is not shown getting back to the left" (the user, 2026-12-03, of two other scenes): here the way back is what was asked.
+- The plan is every telling's; only the motion look was looked at. `node exports/mt-frames/wa-board.mjs <layout> t1,t2,...` prints the board's columns and the crew
+  at real seconds.

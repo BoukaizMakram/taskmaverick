@@ -10,7 +10,7 @@ import {Audio, Img, Sequence, staticFile, useVideoConfig} from 'remotion';
 import {IconPlus} from '../PhoneShell';
 import {DemandPanel, FlowPart} from '../sections/parts';
 import {CUT_W, POP, clamp, mix} from '@/lib/remotion/cutCore.mjs';
-import {DEVICE, MEDIA} from '@/lib/remotion/sectionCore.mjs';
+import {CREW, DEVICE, MEDIA} from '@/lib/remotion/sectionCore.mjs';
 import {CutVideo} from './CutParts';
 import {MotionTablet} from './MotionBoard';
 import './MotionBoard.css';  // .rc-mt-flow: a card on its own, its shadow on the dark, its timer's pill popped by the clock (--rc-pop)
@@ -175,6 +175,58 @@ export function Rider({face, seat, src, on}) {
   return <div ref={me} className="rc-sp-face" aria-hidden="true" data-cut-part="Face"><Img src={src} alt=""/></div>;
 }
 
+// ---- A TEAM AT THE LEFT OF A TABLET, EACH PERSON TAKING THE MISSION ON THEIR RIGHT (the user, 2026-12-03, of Training Innovation's Knowledge Base line and Workflow Automation's
+// request: "add avatars for both, where the avatar has to grab mission from the right and move it to next section ... show a team on the left of tablet that keeps going back for
+// next person to move next mission, each person moving the mission on his right like we had before in: Each person uses their code to claim, and to close missions" in Increased
+// Efficiency). A column of faces at the tablet's left, one in front of each row of its board; a person goes STRAIGHT to the right edge of the mission on their row and holds it
+// there while the board moves it to the next section (it is measured on the card each frame, so it goes with it).
+// WHO CLAIMS A MISSION STAYS ON IT (the user, the same day, of a first version where everyone went back to the left after each move, the card keeping a small avatar of its
+// own: "when someone claims a mission he shouldn't appear back to the left until closed", "the same avatar in name placement should be the one going out of mission chip to
+// move to the right to close it"): the mission landed, the SAME face glides to the name's place on it and sits there, small, as in Increased Efficiency; to close it, that face
+// comes out to the right edge again, goes with the mission to Closed, and lets go as it lands: it fades out there. IT IS NOT SHOWN GETTING BACK TO THE LEFT (the user, later
+// the same day, of both scenes: "no need to show the avatar getting back to left side"); a turn that says `home` brings it back to its seat with a fade ("back with a fade":
+// the user, 2026-11-03, "just fade in in left side don't go back with an animation"). ONE avatar a person, never two: while the film's face is with a mission, what the card itself
+// shows of its performer (its own small avatar, or the name) is not seen; the name is seen again as the face leaves its place to close the mission.
+// Nothing here moves a mission: the board does, by the plan's clock; the plan says when each person sets off and lets go (lib/remotion/sectionCore.mjs `crewAt`).
+//   people   [{who, name, src, row, pop (0 to 1), ride: null | {card (the card's `.chip`, a selector in the stage), from ('seat' | 'name': where he sets off from), closes,
+//             go (0 to 1: to the mission's edge), sit (0 to 1: from the edge to the name's place), back (0 to 1: let go), home (seen at the seat again after that)}}]
+//   board    the tablet (a selector in the stage: its `.tbl-tablet` frame is what the seats are measured on, so they go with it if a camera moves it)
+//   inside   the mobile film: no room at the tablet's left, the column stands on its left bezel, smaller
+//   op       the team going (1 to 0, on top of its layer's own): the cards' own performers come back as the faces go, so a claimed mission is never left with nobody on it
+//   on       1 to 0: the faces that are WITH a mission give their place to the card's own performer (the board is about to be dimmed or covered, a menu over it: a face of
+//            the film's, drawn over the tablet, would stay bright on a dimmed board); the ones at the tablet's left stay ----
+export function Crew({people, board, inside = false, op = 1, on = 1}) {
+  return people.map(p => <CrewFace key={p.who} p={p} board={board} inside={inside} op={op} on={on}/>);
+}
+function CrewFace({p, board, inside, op, on}) {
+  const me = useRef(null);
+  useLayoutEffect(() => {
+    const el = me.current, stage = el?.closest('.rc-stage'), frame = stage?.querySelector(`${board} .tbl-tablet`);
+    if (!el || !frame) { if (el) el.style.opacity = '0'; return undefined; }
+    const S = stage.getBoundingClientRect(), k = S.width / CUT_W || 1, box = n => { const b = n.getBoundingClientRect(); return {x: (b.left - S.left) / k, y: (b.top - S.top) / k, w: b.width / k, h: b.height / k}; };
+    const f = box(frame), u = f.w / 1000, size = (inside ? CREW.inside : CREW.s) * u;
+    const seat = {x: inside ? f.x + CREW.bezel * u : f.x - size - CREW.gap * u, y: f.y + (CREW.row0 + CREW.pitch * p.row) * u - size / 2, s: size};
+    const ride = p.ride, card = ride && (ride.go > 0 || ride.from === 'name') ? stage.querySelector(ride.card) : null, back = clamp(ride?.back ?? 0), kept = [];
+    let r = seat, vis = clamp(p.pop / 0.6), scale = mix(0.4, 1, POP(clamp(p.pop)));
+    if (card && (back < 0.5 || !ride.home)) { // on its way to the mission, holding it by its right edge, sitting on it where the name is, or letting go of it
+      const c = box(card), big = CREW.face * c.w, small = CREW.sits * c.w, edge = {x: c.x + c.w - CREW.hold * c.w, y: c.y + (c.h - big) / 2, s: big};
+      const own = card.querySelector('.chip-performer-avatar'), who = card.querySelector('.chip-who'), o = own ? box(own) : who ? box(who) : null;
+      const name = {x: own ? o.x + (o.w - small) / 2 : o ? o.x : c.x + 0.045 * c.w, y: Math.min(o ? o.y + (o.h - small) / 2 : Infinity, c.y + c.h - small - 0.02 * c.w), s: small}; // (where the performer is on the card, inside the card)
+      const at = (a, z, q) => ({x: mix(a.x, z.x, q), y: mix(a.y, z.y, q), s: mix(a.s, z.s, q)});
+      r = at(at(ride.from === 'name' ? name : seat, edge, ride.go), name, ride.sit);
+      vis *= (ride.home ? 1 - back * 2 : 1 - back) * clamp(on);
+      const gone = 1 - Math.min(clamp(op), clamp(on)); // (the team going, or the board about to be covered: the card's own performer comes back)
+      if (own) { own.style.opacity = gone.toFixed(3); kept.push(own); }
+      if (who) { who.style.opacity = Math.max(gone, ride.closes ? ride.go : 0).toFixed(3); kept.push(who); } // (the name: seen again as the face leaves its place to close the mission)
+    } else if (ride && back >= 0.5) { vis *= back * 2 - 1; scale *= mix(0.86, 1, back * 2 - 1); } // (home again, fading in)
+    el.style.opacity = vis.toFixed(3);
+    el.style.width = el.style.height = `${r.s.toFixed(2)}px`;
+    el.style.transform = `translate(${r.x.toFixed(2)}px, ${r.y.toFixed(2)}px) scale(${scale.toFixed(4)})`;
+    return () => kept.forEach(n => { n.style.opacity = ''; }); // (set again a frame later if he is still there; given back when the team is gone)
+  });
+  return <div ref={me} className="rc-sp-face" aria-hidden="true" data-cut-part={`Face ${p.name ?? p.who}`}><Img src={p.src} alt=""/></div>;
+}
+
 // ---- a lesson of a Media mission as the product shows it (the user, 2026-11-18, with a picture of it: "for all media missions show the actual media UI not just a check mark, maybe show
 // it on the right side, once u click on it then show next one as I sent it"): the viewer the mission opens on a lesson: its header (the count "1/3", the kind, the two arrows), then the
 // text that is read aloud, the picture or the video, and the play bar (a quiz: its statements and Submit & Close). Placed and scaled by the clock (lib/remotion/sectionCore.mjs
@@ -320,7 +372,7 @@ function LessonScreen({l, n, of}) {
         <ul>{(l.options ?? []).map((q, i) => <li key={i} className={q.on ? 'is-on' : undefined} data-iq-target={`lesson-${l.id}-s${i}`}><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><span>{q.text}</span></li>)}</ul>
         {/* (`note`: what the product says under a quiz that was failed, "The lesson will repeat until you pass." (components/sim/SimLayers.jsx); `noteOp`: how much of it is seen,
             by the clock. Learning Efficiency's film, 2026-11-23; what an outline goes round is lesson-<id>-note) */}
-        {l.note ? <p className="rc-lsn-note" data-iq-target={`lesson-${l.id}-note`} style={{opacity: (l.noteOp ?? 1).toFixed(3)}}>{l.note}</p> : null}
+        {l.note ? <p className={`rc-lsn-note${l.passed ? ' is-pass' : ''}`} data-iq-target={`lesson-${l.id}-note`} style={{opacity: (l.noteOp ?? 1).toFixed(3)}}>{l.note}</p> : null}
       </div>
       <span className={`rc-lsn-submit${l.ready ? ' is-ready' : ''}${l.pressed ? ' is-pressed' : ''}`} data-iq-target={`lesson-${l.id}-submit`}>{l.submit ?? 'Submit & Close'}</span>
     </> : <>

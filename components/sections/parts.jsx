@@ -100,10 +100,12 @@ function Proof({id, proof}) {
   if (!proof) return null;
   if (proof.state === 'ask') return <Request kind={proof.kind} target={`add-${proof.kind}-${id}`}/>;
   const video = proof.kind === 'video';
+  // (`proof.bare`: only its blue file line, no picture: a proof already attached, in a mission opened again. The user, 2026-12-04, a comment on Auditing Effectively's film: "do not show this image, just the blue title is enough")
+  if (proof.bare) return <div className="iq2-m-proof is-bare" data-iq-target={`${proof.kind}-proof-${id}`}><div className="iq2-m-file">{video ? <VideoIcon/> : <PhotoIcon/>}<span>{proof.file}</span></div></div>;
   return <div className="iq2-m-proof" data-iq-target={`${proof.kind}-proof-${id}`}>
     <div className={`iq2-m-frame${video ? '' : ' iq2-m-shot'}`} style={video ? undefined : {backgroundImage: `url('${proof.poster}')`}}>
-      {video && <DemoVideo src={proof.src} poster={proof.poster} time={proof.time ?? 0}/>}
-      {proof.state === 'rec' && <span className="iq2-rec"><i/>REC 00:0{proof.rec ?? 3}</span>}
+      {video && (proof.node ?? <DemoVideo src={proof.src} poster={proof.poster} time={proof.time ?? 0}/>)}{/* (`proof.node`: a film's own video, played by its clock: Remotion's, so a render shows the right frame; Auditing Effectively's film) */}
+      {proof.state === 'rec' && !proof.node && <span className="iq2-rec"><i/>REC 00:0{proof.rec ?? 3}</span>}{/* (a film's own picture says it is recording its own way: no badge over it) */}
     </div>
     {proof.state === 'done' && <div className="iq2-m-file">{video ? <VideoIcon/> : <PhotoIcon/>}<span>{proof.file ?? (video ? 'Video 9/23/2026 at 4:07:12 PM.mp4' : 'Photo 9/23/2026 at 4:07:12 PM.jpg')}</span></div>}
   </div>;
@@ -117,7 +119,8 @@ function Item({item, n}) {
   }
   if (item.type === 'text') return <section className="iq2-m-cp" data-iq-target={`cp-${item.id}`}>{head}<div className={`sec-field${item.value ? ' has-value' : ''}`} data-iq-target={`field-${item.id}`}>{item.value || item.placeholder || 'Type here'}</div><Proof id={item.id} proof={item.proof}/></section>;
   if (item.type === 'number') return <section className="iq2-m-cp" data-iq-target={`cp-${item.id}`}>{head}<div className="sec-number"><span className={`sec-field sec-field--n${item.value != null ? ' has-value' : ''}${item.flag ? ' is-flag' : ''}${item.trigger && item.value != null ? ' is-trigger' : ''}`} data-iq-target={`field-${item.id}`}>{item.value ?? '#'}</span>{item.unit && <em>{item.unit}</em>}</div><Proof id={item.id} proof={item.proof}/></section>;
-  if (item.type === 'photo') return <section className="iq2-m-cp" data-iq-target={`cp-${item.id}`}>{head}<Proof id={item.id} proof={{kind: 'photo', state: item.state ?? 'ask', poster: item.poster}}/></section>;
+  if (item.type === 'photo') return <section className="iq2-m-cp" data-iq-target={`cp-${item.id}`}>{head}<Proof id={item.id} proof={{kind: 'photo', state: item.state ?? 'ask', poster: item.poster, file: item.file, bare: item.bare}}/></section>;
+  if (item.type === 'video') return <section className="iq2-m-cp" data-iq-target={`cp-${item.id}`}>{head}<Proof id={item.id} proof={item.proof ?? {kind: 'video', state: 'ask'}}/></section>; // (a checkpoint that asks for a video, as `photo` asks for a picture: Auditing Effectively's film; `proof`: {kind: 'video', state, src, poster, rec, file, time})
   if (item.type === 'training') return <section className="iq2-m-cp" data-iq-target={`cp-${item.id}`}>{head}
     <div className={`iq2-m-tile${item.done ? ' is-done' : ''}`} data-iq-target={`training-${item.id}`}>
       <span className="iq2-m-thumb" data-iq-target={`play-${item.id}`} style={{backgroundImage: `url('${item.poster}')`}}><i>{item.done ? <Check/> : <Play/>}</i></span>
@@ -138,14 +141,14 @@ function Quiz({id, quiz}) {
     <span className={`iq2-m-submit${done === quiz.questions.length ? ' is-ready' : ''}`} data-iq-target={`quiz-submit-${id}`}>Submit</span>
   </div>;
 }
-export function MissionPanel({kind = 'Checklist', points = 25, title, location, who = 'Anna F', date = '09-23-26 04:03 PM', timer = '00:07:42', tone = 'green', status = 'claimed', brief = null, items = [], groupTitle = null, scrollTo = 'top', translate = false, name = 'Mission', scale = 1.5, closed = false, expand = 1, left = 341, top = 163, scrollMix = null, height = 573}) { // (`height`: the panel's own height: taller INSIDE THE PRODUCT'S PHONE, lib/remotion/sectionCore.mjs `IN_PHONE`, with `left`, `top` and `scale`: the Operations films, 2026-11-23)
+export function MissionPanel({kind = 'Checklist', points = 25, title, location, who = 'Anna F', date = '09-23-26 04:03 PM', timer = '00:07:42', tone = 'green', status = 'claimed', brief = null, items = [], groupTitle = null, scrollTo = 'top', translate = false, name = 'Mission', scale = 1.5, closed = false, expand = 1, left = 341, top = 163, scrollMix = null, height = 573, heading = 'Mission Details'}) { // (`heading`: what its header says: a film's opened mission says its TYPE there, Auditing Effectively's "Audit") // (`height`: the panel's own height: taller INSIDE THE PRODUCT'S PHONE, lib/remotion/sectionCore.mjs `IN_PHONE`, with `left`, `top` and `scale`: the Operations films, 2026-11-23)
   // (`scrollMix` {from, to, p}: the window between two scroll places, by a clock: a Remotion cut, components/remotion/AuditingCut.jsx; `scrollTo` is where it stands otherwise)
   const panel = useRef(null);
   useLayoutEffect(() => {
     const box = panel.current, content = box.querySelector('.iq2-m-content'), win = box.querySelector('.iq2-m-window'), chip = box.querySelector('.iq2-m-summary');
     const at = key => { if (key === 'top') return 0; const el = content.querySelector(`[data-iq-target="${key}"]`); return el ? el.getBoundingClientRect().top - content.getBoundingClientRect().top : 0; };
     const k = content.getBoundingClientRect().height / content.offsetHeight || 1, max = Math.max(0, content.offsetHeight - win.clientHeight);
-    const place = key => Math.max(0, at(key) / k - chip.offsetHeight - 8);
+    const place = key => (typeof key === 'number' ? key : Math.max(0, at(key) / k - chip.offsetHeight - 8)); // (a number: that many px down the page, as it is: a film whose page grows while it is open says its places so; Auditing Effectively's, 2026-12-04)
     const y = Math.min(max, scrollMix ? place(scrollMix.from) + (place(scrollMix.to) - place(scrollMix.from)) * scrollMix.p : place(scrollTo));
     content.style.transform = `translateY(${-y}px)`; chip.style.transform = `translateY(${y}px)`;
     chip.style.boxShadow = y > 2 ? '0 10px 14px -10px rgb(21 39 54 / 30%)' : 'none';
@@ -156,7 +159,7 @@ export function MissionPanel({kind = 'Checklist', points = 25, title, location, 
   });
   return <div ref={panel} className="iq2-mission" data-sec-part={name} style={{left, top, width: 360, height, transform: `scale(${scale})`}}>
     <div className="iq2-m">
-      <header className="iq2-m-head"><span className="iq2-m-back"><IconBack/></span><b>Mission Details</b>{translate && <span className="iq2-m-translate" data-iq-target="translate">ES</span>}</header>
+      <header className="iq2-m-head"><span className="iq2-m-back"><IconBack/></span><b>{heading}</b>{translate && <span className="iq2-m-translate" data-iq-target="translate">ES</span>}</header>
       <div className="iq2-m-window" data-sec-window><div className="iq2-m-content">
         <section className="iq2-m-summary" data-iq-target="mission-chip">
           <div className="iq2-m-kind"><img src="/mission-logo.png" alt=""/><span>{kind}</span>{points != null && <b>{points}</b>}<em className={`sec-timer sec-timer--${tone}`} data-iq-target="mission-timer">{timer}</em></div>

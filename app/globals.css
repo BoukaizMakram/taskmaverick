@@ -739,15 +739,16 @@ html.uc-arrow-left .nav-industries .uc-chev-left {
   /* HOW TALL THE FRAME IS ON THE PHONE REEL (`--lf-tall`). A reel page there is exactly one screen (its height is fixed: the screen less the nav and the pinned selector).
      Since 2026-11-25 there are no badges under the frame (the user: "remove badges ... and use the space by making the video bigger"): under it is only the "Cases by
      Industry" link (39), one gap (14) and the page's padding (36): 89 px, 100 with a little air. So the frame is what the page has left, never less than 220 px nor more
-     than 80% of the screen. The heading over the frame is not shown there (the pinned selector already names the section and the film): its 36 px go to the film.
+     than 80% of the screen. SINCE 2026-12-07 THE LINK IS NOT UNDER THE FILM (it is the menu's last row, under Knowledge): only the page's padding (36) and a little air
+     are left, 50 px. The heading over the frame is not shown there (the pinned selector already names the section and the film): its 36 px go to the film.
      (With `vh` for a browser that has no `dvh`: a custom property takes any words, so the newer unit is given only where it is known.) Anywhere else a film's frame is 58%
      of the screen tall. */
   .reel-page {
-    --lf-tall: clamp(220px, calc(100vh - var(--nav-h) - var(--reel-bar-h) - 100px - env(safe-area-inset-bottom, 0px)), 80vh);
+    --lf-tall: clamp(220px, calc(100vh - var(--nav-h) - var(--reel-bar-h) - 50px - env(safe-area-inset-bottom, 0px)), 80vh);
   }
   @supports (height: 100dvh) {
     .reel-page {
-      --lf-tall: clamp(220px, calc(100dvh - var(--nav-h) - var(--reel-bar-h) - 100px - env(safe-area-inset-bottom, 0px)), 80vh);
+      --lf-tall: clamp(220px, calc(100dvh - var(--nav-h) - var(--reel-bar-h) - 50px - env(safe-area-inset-bottom, 0px)), 80vh);
     }
   }
   .reel-page .lf-head { display: none; }
@@ -834,6 +835,69 @@ html.uc-arrow-left .nav-industries .uc-chev-left {
 @media (prefers-reduced-motion: reduce) {
   .lf-spinner { animation-duration: 2.4s; }
 }
+/* ---- THE THUMBNAIL IS THE POSTER (the user, 2026-12-07: "generate a thumbnail for each video using same style of video and give somesort of
+   conclusion/introduction with unique illustration"; components/LandingFilm.jsx `.has-thumb`, `thumbOf` in lib/chapters.js; the pictures are made by
+   scripts/landing-thumbs.mjs and were looked at, this page was NOT). The picture has the section's name and the film's title in it, so the poster's own label,
+   title and yellow line are not shown; the frame is the picture's tone (`.is-pale` / `.is-blue`, motionCore's `TONES`), so a frame that is not exactly the
+   picture's shape shows the same flat color round it (the picture is never cut: `contain`). The play pill is at the bottom, in the room the picture leaves
+   under its title: blue on the pale, white on the blue; while the film loads it holds the spinner. ---- */
+.lf-film.has-thumb.is-pale { --lf-tone: #eef2fb; --lf-pill: #1271b7; --lf-pill-ink: #fff; --lf-focus: #0f2740; }
+.lf-film.has-thumb.is-blue { --lf-tone: #1271b7; --lf-pill: #fff; --lf-pill-ink: #1271b7; --lf-focus: #fff; }
+.lf-film.has-thumb:not(.is-started),
+.lf-film.has-thumb .lf-poster {
+  background: var(--lf-tone);
+}
+.lf-film.has-thumb .lf-poster { padding: 0; }
+.lf-thumb,
+.lf-thumb img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.lf-thumb img {
+  object-fit: contain;
+  user-select: none;
+}
+.lf-film.has-thumb .lf-label,
+.lf-film.has-thumb .lf-title,
+.lf-film.has-thumb .lf-rule {
+  display: none;
+}
+.lf-film.has-thumb .lf-play {
+  position: absolute;
+  left: 50%;
+  bottom: 4.6%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 0.5em 1.15em 0.5em 0.95em;
+  border-radius: 999px;
+  background: var(--lf-pill);
+  color: var(--lf-pill-ink);
+  font-size: clamp(11px, 1.3cqw, 19px);
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgb(6 32 56 / 22%);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.lf-film.has-thumb .lf-poster:hover .lf-play {
+  transform: translateX(-50%) scale(1.06);
+  box-shadow: 0 9px 24px rgb(6 32 56 / 30%);
+}
+.lf-film.has-thumb .lf-spinner {
+  border-color: color-mix(in srgb, var(--lf-pill-ink) 35%, transparent);
+  border-top-color: var(--lf-pill-ink);
+}
+.lf-film.has-thumb .lf-poster:focus-visible { outline-color: var(--lf-focus); }
+@media (max-width: 640px) and (orientation: portrait) {
+  /* (the 9:16 picture: the pill a little bigger, in the room under its title) */
+  .lf-film.has-thumb .lf-play { bottom: 3.4%; margin: 0; font-size: clamp(12px, 4cqw, 20px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lf-film.has-thumb .lf-play { transition: none; }
+}
+
 /* Once the film is there it has its own controls, so drop the corner Play. */
 .video-frame-wrap:has(.lf-film.is-started) .corner-play {
   display: none;
@@ -1642,10 +1706,11 @@ html.cover-mask .cover-play:hover {
 /* HOW BIG THE FILM IS ON THE DESKTOP REEL (the user, 2026-11-25: "remove badges ... and use the space by
    making the video bigger"). A page is one screen under the nav; it holds the heading (~28 px), the frame, the
    "Cases by Industry" link (~45), two gaps (36), the page's padding (72) and the corner Play button's hang (15):
-   about 200 px that are not the frame. So the frame is as tall as the rest, never under 300 px, and as wide as
+   about 200 px that are not the frame. SINCE 2026-12-07 THE LINK IS NOT UNDER THE VIDEO (it is the outline's last row,
+   under Knowledge): its 45 px and one gap go to the frame, 140 px are not the frame. So the frame is as tall as the rest, never under 300 px, and as wide as
    that height allows at 16:9, never wider than its column (the outline sidebar keeps its strip). */
 .dreel {
-  --dreel-frame-h: max(300px, calc(100vh - var(--nav-h) - 200px));
+  --dreel-frame-h: max(300px, calc(100vh - var(--nav-h) - 140px));
 }
 .dreel .video-frame-wrap {
   width: 100%;
@@ -10225,10 +10290,37 @@ html:has(.ppt-page) body {
   }
 }
 
-/* F4 (the full-video reel): the mobile menu has the blue "Cases by Industry" entry (LandingToc),
-   since the link under the films is hidden then; it takes you down to the Use Cases section. */
-html:not(.reel-full) .lp-menu-industries {
-  display: none;
+/* ---- CASES BY INDUSTRY, UNDER KNOWLEDGE (the user, 2026-12-07: "move cases by industry under knowledge";
+   components/LandingToc.jsx `.lp-cases`; written, NOT looked at). The blue link that stood under every video is
+   the LAST ROW of the outline (and of the phone's menu), right under the last section: where a section has its
+   play button, a blue round button with a down arrow; then the words, in the link's blue. One button, the whole
+   row. (It was shown in the menu only in the full-video reel, F4.) ---- */
+.lp-cases-row {
+  width: 100%;
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.lp-toc .lp-cases-row {
+  width: calc(100% - 14px);
+  padding: 0 0 0 4px;
+  border-bottom: 0;
+}
+.lp-cases .lp-cases-go svg { width: 14px; height: 14px; }
+.lp-toc .lp-cases .lp-cases-name,
+.lp-menu .lp-cases .ch-menu-title {
+  color: var(--blue);
+}
+.lp-cases .lp-cases-name { cursor: pointer; }
+.lp-cases .uc-by { font-size: inherit; }
+.lp-cases-row:hover .lp-cases-go { background: #0f5f9c; transform: scale(1.1); }
+.lp-toc .lp-cases-row:hover .lp-cases-name,
+.lp-menu .lp-cases-row:hover .ch-menu-title {
+  color: var(--blue-dark);
 }
 
 /* ============================================================

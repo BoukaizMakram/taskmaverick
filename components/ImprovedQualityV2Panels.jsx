@@ -35,7 +35,8 @@ const KNOWLEDGE_ITEMS=[['Punctuality','08-28-26','09:13 PM'],['Company Culture',
 const OPENED=2;// the card that opens: Onboarding
 // `Video`: what plays a clip (DemoVideo; a Remotion cut gives its own, played by its clock: components/remotion/CutParts.jsx CutVideo)
 // `item` (a film's own, 2026-11-30: Workflow Automation's "a better image and better knowledge every industry will relate to"): {items (the list's cards), opened (which one opens),
-// title (what it shows), src, poster, clip (its seconds)}; none: Onboarding and its badging video, as every other film has it
+// title (what it shows), src, poster, clip (its seconds)}; none: Onboarding and its badging video, as every other film has it. `item.node` (Training Innovation, 2026-12-02):
+// what the opened card shows in the video's place, an item that is not a video (a picture about the company)
 export function KnowledgeBase({frame,playing,speed,Video=DemoVideo,item=null}){
  const list=item?.items??KNOWLEDGE_ITEMS,opened=item?.opened??OPENED,clip=item?.clip??KNOWLEDGE.clip,src=item?.src??ONBOARDING;
  const {reveal,since,viewer,video}=frame.kb,running=video>0&&video<clip;
@@ -48,7 +49,7 @@ export function KnowledgeBase({frame,playing,speed,Video=DemoVideo,item=null}){
    <div className="iq2-kb-top" data-iq-target={`kb-type-${i}`}><MediaBadge/><h3>{title}</h3><time>{date} {time}</time></div>
    <Reveal open={viewer}>
     <p className="iq2-kb-title">{item?.title??'Badging In On Your First Day'}</p>
-    <div className="iq2-kb-film" data-iq-target="kb-video"><Video src={src} poster={item?.poster??null} time={video} playing={playing&&running} speed={speed}/>{video===0&&<span className="iq2-bigplay"><BigPlay/></span>}</div>
+    <div className="iq2-kb-film" data-iq-target="kb-video">{item?.node??<><Video src={src} poster={item?.poster??null} time={video} playing={playing&&running} speed={speed}/>{video===0&&<span className="iq2-bigplay"><BigPlay/></span>}</>}</div>
    </Reveal>
   </article>;
  };

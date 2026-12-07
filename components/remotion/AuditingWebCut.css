@@ -18,6 +18,7 @@
   background:#fff; color:#181d1f; font:600 10px/1.2 var(--font-montserrat),sans-serif; white-space:nowrap; transform-origin:0 0; box-shadow:0 2px 6px rgb(21 39 54 / 14%); }
 .rc-ae-geo svg { flex:none; width:12px; height:12px; color:#1271b7; }
 .rc-ae-geo b { font-weight:700; }
+.rc-ae-geo { padding:3px 4px 3px 6px; }
 .rc-ae-geo em { display:inline-flex; align-items:center; gap:3px; padding:1px 6px; border-radius:999px; background:#eef1f4; color:#686f76; font-style:normal; font-weight:600; }
 .rc-ae-geo.is-ok em { background:#e3f2e9; color:#007a33; }
 .rc-ae-geo em svg { width:9px; height:9px; color:currentColor; }
@@ -30,3 +31,78 @@
 
 /* ---- the mobile film's monitor for the web pages (CompactBoard.css's .mcb-desk, .mcb-screen, .mcb-page, .mcb-stand) ---- */
 .rc-ae-desk { z-index:2; }
+
+/* ---- the North Building Audit's page: the product leaves 280 px under a page to scroll in; here the page is scrolled by the clock to places chosen so that its window is
+   full, and that room showed as half a window of nothing when the last checkpoints were up (the frames of 2026-12-04). A little room only ---- */
+[data-rc-layer="north"] .iq2-m-content { padding-bottom:60px; }
+/* the motion look: no band there, so the team's board, which the film's own camera goes in on, is cut where the band's edge is in every other telling (Workflow
+   Automation's `.rc-wa-cut`): the key words are under it */
+.rc-stage.is-motion .rc-ae-cut { clip-path:inset(-300px -300px 156px -300px); }
+
+/* ---- 6, 14 · A VIDEO PROOF IS A PICTURE (the user, 2026-12-04: "zoom in and stop video in last frame with a blue play button", "do not play it, just show a red record
+   button, then it becomes a play button"; AuditingWebCut.jsx `Shot`): its picture fills the proof's frame; the button in its middle, a white ring round a red disc while it
+   records, the product's blue play button (`.iq2-m-thumb i`'s blue) once attached ---- */
+.rc-ae-shot { position:absolute; inset:0; overflow:hidden; }
+.rc-ae-shot > img { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; }
+/* THE VIEWFINDER while a video proof records (the user's picture, 2026-12-05: red corner brackets, a red cross in the middle, the red record disc at the bottom in the
+   middle; at 16:9). The brackets are 24 px with a 4 px line and a round corner, 10 px in from the picture's edge; the cross 30 px with a 3.5 px line (the picture's own proportions). One shadow for all
+   of it, so the red reads on a bright picture. The component sets what moves (opacity, scale, the disc's place) */
+.rc-ae-vf { position:absolute; inset:0; --vf:#ff2323; transform-origin:50% 50%; filter:drop-shadow(0 1px 2px rgb(0 0 0 / 50%)); }
+.rc-ae-vf > i { position:absolute; width:24px; height:24px; border:4px solid var(--vf); }
+.rc-ae-vf > i:nth-child(1) { left:10px; top:10px; border-right:0; border-bottom:0; border-top-left-radius:9px; }
+.rc-ae-vf > i:nth-child(2) { right:10px; top:10px; border-left:0; border-bottom:0; border-top-right-radius:9px; }
+.rc-ae-vf > i:nth-child(3) { left:10px; bottom:10px; border-right:0; border-top:0; border-bottom-left-radius:9px; }
+.rc-ae-vf > i:nth-child(4) { right:10px; bottom:10px; border-left:0; border-top:0; border-bottom-right-radius:9px; }
+.rc-ae-vf > b { position:absolute; left:50%; top:50%; width:30px; height:30px; margin:-15px 0 0 -15px; }
+.rc-ae-vf > b::before, .rc-ae-vf > b::after { content:''; position:absolute; background:var(--vf); border-radius:2px; }
+.rc-ae-vf > b::before { left:0; right:0; top:50%; height:3.5px; margin-top:-1.75px; }
+.rc-ae-vf > b::after { top:0; bottom:0; left:50%; width:3.5px; margin-left:-1.75px; }
+/* the record disc, and the play button it becomes: one 50 px thing, drawn smaller while it is the disc */
+.rc-ae-shotbtn { position:absolute; left:50%; width:50px; height:50px; transform-origin:50% 50%; filter:drop-shadow(0 3px 7px rgb(0 0 0 / 42%)); }
+.rc-ae-shotbtn > i { position:absolute; inset:0; display:grid; place-items:center; border-radius:50%; }
+.rc-ae-shotbtn > .is-rec { background:#ff2323; }
+.rc-ae-shotbtn > .is-beat { background:#ff2323; }
+.rc-ae-shotbtn > .is-play { background:#1271b7; color:#fff; }
+.rc-ae-shotbtn svg { display:block; width:24px; height:24px; margin-left:3px; }
+
+/* ---- 9 to 11 · THE REPORT'S OWN ROWS (the user's picture of the product, 2026-12-04; AuditingWebCut.jsx `ReportRuns`). A row that is open is the product's orange (#fee3c5,
+   sampled on the picture); a closed row's square is white with the blue line (the Data Board's, LiveOversightDemo.css). The pictures are the page's own size, 132 px ---- */
+.rc-ae-run.is-open > .iq-ur-person { background:#fee3c5; }
+.rc-ae-run .iq-ur-toggle.is-closed { background:#fff; color:#1976ae; border:1.5px solid #1976ae; box-sizing:border-box; }
+.rc-ae-usage .iq-ur-range { position:relative; }
+/* THE STATEMENTS: the product's table of a mission's checkpoints, measured on the picture where a row of the tree is 36 px (42 here: every size x 1.167). Its left edge under
+   the row's blue square; 10 px over it, 5 under; a dark gray line round it (#646464), 7 px corners; a header of 49 px in small capitals, left; rows of 62 px, the statement
+   left, the rest in the middle of their columns, a gray line between two columns, a pale line between two rows. The columns' widths are the picture's, shared out over
+   this page's width, the first seven */
+.rc-ae-stmts { padding:10px 14px 5px 50px; background:#fff; border-bottom:1px solid #e5e7e8; }
+.rc-ae-stmt-table { border:1px solid #646464; border-radius:7px; overflow:hidden; font-weight:400; color:#2b3236; }
+.rc-ae-stmt-row { position:relative; box-sizing:border-box; display:grid; grid-template-columns:340fr 112fr 226fr 122fr 172fr 118fr 134fr; height:62px; border-top:1px solid #ebeaef; }
+.rc-ae-stmt-row.is-head { height:49px; border-top:0; font-size:11.5px; letter-spacing:.02em; text-transform:uppercase; color:#4a4f52; }
+.rc-ae-stmt-row > span { display:flex; align-items:center; justify-content:center; min-width:0; padding:0 10px; border-right:1px solid #b6babd; white-space:nowrap; }
+.rc-ae-stmt-row > span:last-child { border-right:0; }
+.rc-ae-stmt-row.is-head > span, .rc-ae-stmt-row > span:first-child { justify-content:flex-start; }
+.rc-ae-stmt-row:not(.is-head) > span:first-child { padding-left:30px; }
+.rc-ae-stmt-row b { font-weight:400; }
+.rc-ae-stmt-row i { font-style:normal; font-size:11px; padding:0 4px; border:1px solid #3c4347; border-radius:2px; }
+/* WHAT THE CURSOR IS ON (`Lit`, `--ae-lit` 0 to 1): a line of the Group by menu, a statement's row: the pale blue of a thing hovered */
+.rc-ae-usage .iq-ur-menu > div > span[data-ae-lit] { background:rgb(18 113 183 / calc(var(--ae-lit, 0) * 13%)); }
+.rc-ae-stmt-row[data-ae-lit] { background:rgb(18 113 183 / calc(var(--ae-lit, 0) * 11%)); }
+/* THE DATES' CALENDAR (the user's two pictures of the product's, 2026-12-04; `Calendar`). Measured on the first picture (its dates 251 px wide; this page's 218: x 0.87): a
+   white card 274 x 325 under the dates, its right edge on theirs; the month at 24 px from its left, 40 px down; the names of the days 82 px down; a day 32 x 24.5, 3.5 px
+   apart, 27.8 px from one row to the next (in the picture 37 x 28, 4 apart, 32); the first and last day of the range #1271b7 in white, the days between #caeeff (sampled);
+   Apply 67 x 32 (#1271b7, white, bold) and Close (white, a pale line) 12 px from the card's bottom and right ---- */
+.rc-ae-cal { position:absolute; z-index:40; right:-1px; top:calc(100% + 2px); box-sizing:border-box; width:274px; height:325px; padding:0 14px 0 14px; display:block; background:#fff; border-radius:6px; box-shadow:0 2px 14px rgb(20 40 60 / 26%), 0 0 0 1px rgb(20 40 60 / 6%); transform-origin:100% 0; cursor:default; font-weight:400; color:#2b3236; }
+.rc-ae-cal > span { display:block; }
+.rc-ae-cal-head { display:flex !important; align-items:center; height:30px; margin-top:25px; padding:0 4px 0 10px; }
+.rc-ae-cal-head b { display:flex; align-items:center; gap:7px; margin-right:auto; font-weight:400; font-size:13px; letter-spacing:.01em; }
+.rc-ae-cal-head b svg { width:9px; height:6px; }
+.rc-ae-cal-head > svg { width:17px; height:17px; margin-left:22px; color:#111; }
+.rc-ae-cal-grid { display:grid !important; grid-template-columns:repeat(7, 32px); column-gap:3.5px; row-gap:3.3px; justify-content:center; margin-top:0; }
+.rc-ae-cal-grid.is-names { margin:14px 0 13px; color:#2b3236; }
+.rc-ae-cal-grid > i { display:grid; place-items:center; height:24.5px; border-radius:5px; font-style:normal; font-size:13px; }
+.rc-ae-cal-day.is-in { background:#caeeff; }
+.rc-ae-cal-day.is-end { background:#1271b7; color:#fff; }
+.rc-ae-cal-foot { position:absolute; right:12px; bottom:12px; display:flex !important; gap:11px; }
+.rc-ae-cal-foot em { box-sizing:border-box; display:grid; place-items:center; width:66px; height:32px; border:1px solid #dfe3e6; border-radius:7px; background:#fff; color:#111; font-style:normal; font-size:13.5px; font-weight:500; }
+.rc-ae-cal-foot em.is-apply { border-color:#1271b7; background:#1271b7; color:#fff; font-weight:600; }
+.rc-ae-cal-foot em.is-pressed { background:#0e5c97; border-color:#0e5c97; transform:scale(.95); }

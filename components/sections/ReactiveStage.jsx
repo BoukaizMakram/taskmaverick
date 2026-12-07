@@ -26,10 +26,14 @@ const LESSONS = {hinges: lesson('Workplace Safety', 'Ben R', AVATAR.ben), exting
 export function AuditPanel({s}) {
   // (`s.copy` {title, location, q1, q2, q3, photo}: a film's own words and picture for it, the ids unchanged: Training Innovation's Workplace Safety Audit, its Fail a blocked exit)
   const failed = id => (s.failed.includes(id) ? 1 : null), run = s.run ?? 0, C = s.copy ?? {};
+  // (`s.photo` 0 to 1, a film's: the photo of what failed COMES IN under its Fail once it is pressed, its room opening for it; none given: the photo is there, as always.
+  // Training Innovation's audit, the CEO, 2026-12-03: "not opened like this: the photo is waiting for the button to be pressed on top of it ... Fail, photo, trigger")
+  const shot = <Photo id="hinges" src={C.photo ?? HINGE} file="Photo 9/23/2026 at 9:03:12 AM.jpg"/>, pv = s.photo == null ? null : Math.min(1, Math.max(0, s.photo)), pe = pv == null ? 1 : pv * pv * (3 - 2 * pv);
+  const photo = pv == null ? shot : pv <= 0 ? null : <div style={{display: 'grid', gridTemplateRows: `${pe.toFixed(4)}fr`, opacity: Math.min(1, pv * 1.6).toFixed(3)}}><div style={{overflow: 'hidden', minHeight: 0}}>{shot}</div></div>;
   return <Panel heading={s.heading} kind="Audit" points={25} title={C.title ?? 'Kitchen Safety Audit'} location={C.location ?? 'Kitchen / Safety'} who={s.who ?? 'Anna F'} date="09-23-26 09:00 AM" exec={clock(288 + run)} timer={clock(302 + run)} tone="green"
     footer={{label: 'Close', target: 'close', tone: 'primary'}} expand={s.expand} scrollTo={s.scrollTo} scale={s.place?.scale ?? AUDIT.scale} left={s.place?.left ?? (s.triggered.length ? AUDIT.aside : AUDIT.left)} top={s.place?.top} height={s.place?.height}>
     <Question id="walkways" n={1} q={C.q1 ?? 'Walkways are clear of obstacles.'} options={['Pass', 'Fail']} answer={0}/>
-    <Question id="hinges" n={2} q={C.q2 ?? 'Door hinges are in safe condition.'} options={['Pass', 'Fail']} answer={failed('hinges')}><Photo id="hinges" src={C.photo ?? HINGE} file="Photo 9/23/2026 at 9:03:12 AM.jpg"/></Question>
+    <Question id="hinges" n={2} q={C.q2 ?? 'Door hinges are in safe condition.'} options={['Pass', 'Fail']} answer={failed('hinges')}>{photo}</Question>
     <Question id="extinguishers" n={3} q={C.q3 ?? 'Fire extinguishers are in place.'} options={['Pass', 'Fail']} answer={failed('extinguishers')}/>
   </Panel>;
 }
