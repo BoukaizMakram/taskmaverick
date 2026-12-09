@@ -623,7 +623,7 @@ export default function MicroTrainingCut({words = null, hide = null, layout = nu
     return gone ? Math.max(1, (cut.since ? cut.since(gone, cut.B.openReport) : gone - cut.B.openReport) + 0.03) : undefined;
   }, [cut]);
   // (over the art: the tags of the Timeline; the report's Name column's menu, put under that column's dots)
-  return <CutFrame cut={cut} t={t} hide={hide} stage={stage} captions={captions} only={only} over={<>{s.tags.length ? <Tags tags={s.tags} stage={stage} mobile={mobile}/> : null}{rp.report?.menu ? <ReportMenu m={rp.report.menu} stage={stage} big={mobile ? 1.7 : 1} min={mobile ? MOBILE.frame.x + 14 : null}/> : null}<BoardMarks cut={cut} t={t} stage={stage} layer="hist"/></>}>
+  return <CutFrame cut={cut} t={t} hide={hide} stage={stage} words={words} captions={captions} only={only} over={<>{s.tags.length ? <Tags tags={s.tags} stage={stage} mobile={mobile}/> : null}{rp.report?.menu ? <ReportMenu m={rp.report.menu} stage={stage} big={mobile ? 1.7 : 1} min={mobile ? MOBILE.frame.x + 14 : null}/> : null}<BoardMarks cut={cut} t={t} stage={stage} layer="hist"/></>}>
     {mobile && <MobileBox/>}
     {/* (the micro-lesson's audio lesson, HEARD once the cursor has pressed its play: the plan's `lessonAudio`; the user, 2026-11-27, "play audio and play video") */}
     <LessonAudio clips={cut.lessonAudio}/>

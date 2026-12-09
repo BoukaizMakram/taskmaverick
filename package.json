@@ -10,6 +10,8 @@
     "gen:ie-voice": "node scripts/generate-ie-voice.mjs",
     "gen:voice": "node scripts/generate-voice.mjs",
     "gen:thumbs": "node scripts/landing-thumbs.mjs",
+    "gen:landing-videos": "node scripts/landing-videos.mjs",
+    "setup:airtable": "node scripts/airtable-contact.mjs",
     "fetch:proofs": "node scripts/fetch-proof-images.mjs",
     "gen:posters": "node scripts/generate-asset-posters.mjs",
     "gen:images": "node scripts/generate-images.mjs",
@@ -21,7 +23,7 @@
     "@gsap/react": "^2.1.2",
     "@remotion/player": "4.0.539",
     "gsap": "^3.13.0",
-    "next": "^16.3.1",
+    "next": "^16.5.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "remotion": "4.0.539"

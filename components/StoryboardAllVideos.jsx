@@ -287,7 +287,7 @@ function Stitched({entry, parts, video, edits, onTotal, io}) {
 // gives every video: {setBoardData, apply (a change to a board's edits: shown at once, kept in its file a moment later), dirty (is a change of a board not kept yet), ops, onEditing, editing, commentTool,
 // pinSel, onPin, onMenu, onPinMenu, onSelect (a press on the video, anywhere but on a pin: the Hand tool and a drag of the canvas never reach it), videos, onTiming}.
 const Cell = memo(function Cell({cell, live, load, stamp, data, selected, shared}) {
-  const {entry} = cell, board = entry.board, {setBoardData, apply, dirty, ops, onEditing, editing, commentTool, pinSel, onPin, onMenu, onPinMenu, onSelect, videos, onTiming} = shared;
+  const {entry} = cell, board = entry.board, {setBoardData, apply, dirty, ops, onEditing, editing, commentTool, pinSel, onPin, onMenu, onPinMenu, onSelect, videos, onTiming, reveal} = shared;
   const [error, setError] = useState(''), [length, setLength] = useState(0), asked = useRef(false);
   useEffect(() => {
     if (!live || asked.current || (entry.clip && data)) return undefined; // (an illustration: its film's data, when the page has it already)
@@ -313,7 +313,7 @@ const Cell = memo(function Cell({cell, live, load, stamp, data, selected, shared
   const onCutText = useCallback((id, key, text, original) => apply(board, e => setCutText(e, id, key, text, original.join('\n'))), [apply, board]); // (words retyped in the board's Remotion cut: lib/remotion/cutWords.mjs)
   const pick = useCallback((part, id, fresh) => onPin(part, id, fresh, board, entry.name), [onPin, board, entry.name]);
   const pinMenu = useCallback((event, part, c) => onPinMenu(event, {board, name: entry.name, part, c}), [onPinMenu, board, entry.name]);
-  const io = useMemo(() => ({onText, onVideoText, onCaption, onCutText, onEditing, editing, commentTool, pinSel, ops, onPin: pick, onMenu, onPinMenu: pinMenu, videos, onTiming}), [onText, onVideoText, onCaption, onCutText, onEditing, editing, commentTool, pinSel, ops, pick, onMenu, pinMenu, videos, onTiming]);
+  const io = useMemo(() => ({onText, onVideoText, onCaption, onCutText, onEditing, editing, commentTool, pinSel, ops, onPin: pick, onMenu, onPinMenu: pinMenu, videos, onTiming, reveal}), [onText, onVideoText, onCaption, onCutText, onEditing, editing, commentTool, pinSel, ops, pick, onMenu, pinMenu, videos, onTiming, reveal]);
   const clip = entry.clip ?? null; // (AN ILLUSTRATION of the film, lib/storyboardIllustrations.mjs: the film's composition in the telling it is drawn in, played over its own seconds)
   const cut = clip ? cutFor(board, clip.layout) : playingCutOf(board, edits); // (the variation that plays is the board's Remotion cut, either layout: lib/remotion/cuts.mjs)
   return <div className={`sb-pl sb-av-cell${selected && !clip ? ' is-selected' : ''}${clip ? ' is-clip' : ''}`} data-sb-ui="" data-board={entry.board} data-clip={clip?.id} data-status={entry.status.id} style={{left: cell.x, top: cell.y, width: cell.w}} onPointerDown={event => { if (!event.target.closest?.('.sb-pl-pin')) onSelect(board); }}>
@@ -610,7 +610,13 @@ export default function StoryboardAllVideos({menu, load, change, page = ALL_PAGE
     if (id) onPin(m.part, id, true, m.board, m.name);
   };
   const onEditing = useCallback(ed => { setTextEd(ed); if (ed) setPinSel(null); }, []); // (a text being retyped: its fields are the sidebar's, not a comment's)
-  const shared = useMemo(() => ({setBoardData, apply, dirty, ops, onEditing, editing: !!textEd, commentTool: tool === 'comment', pinSel, onPin, onMenu, onPinMenu, onSelect: select, videos: videos.current, onTiming}), [setBoardData, apply, dirty, ops, onEditing, textEd, tool, pinSel, onPin, onMenu, onPinMenu, select, onTiming]);
+  // something of a video's block is brought into view (the editable still that opens ABOVE a film: components/StoryboardCutStill.jsx; the user, 2026-12-07)
+  const reveal = useCallback(el => {
+    if (!el || !viewport.current) return;
+    const r = el.getBoundingClientRect(), zoom = viewRef.current.zoom || 1, at = worldAt(r.left, r.top);
+    goTo(fitRect({x: at.x, y: at.y, w: r.width / zoom, h: r.height / zoom}, sizeRef.current, {padding: 50, maxZoom: 0.9}));
+  }, [worldAt, goTo]);
+  const shared = useMemo(() => ({setBoardData, apply, dirty, ops, onEditing, editing: !!textEd, commentTool: tool === 'comment', pinSel, onPin, onMenu, onPinMenu, onSelect: select, videos: videos.current, onTiming, reveal}), [setBoardData, apply, dirty, ops, onEditing, textEd, tool, pinSel, onPin, onMenu, onPinMenu, select, onTiming, reveal]);
 
   // Which videos are made ready: the ones in the window (and just round it), once the zoom is big enough to see them.
   const liveBoards = useMemo(() => {

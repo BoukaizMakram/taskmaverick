@@ -3,16 +3,14 @@ import Contact from '@/components/Contact';
 
 export const metadata = {
   title: 'Contact · Taskmaverick',
-  description: 'Get in touch with the Taskmaverick team — talk to sales, book a demo, or send a message.',
+  description: 'Questions, pricing, or a demo for your team. Get in touch with Taskmaverick.',
 };
 
 export default function ContactPage() {
   return (
     <div className="page">
       <Navbar returnHome />
-      <div className="lp">
-        <Contact />
-      </div>
+      <Contact />
     </div>
   );
 }

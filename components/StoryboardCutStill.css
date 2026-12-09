@@ -1,0 +1,154 @@
+/* THE EDITABLE VERSION OF A FILM, ABOVE ITS VIDEO (components/StoryboardCutStill.jsx; the user, 2026-12-07; written, NOT looked at). It is in the board's world,
+   so its sizes are the world's (a video is 1600 px wide and is seen at a third to a half of that): big type, big buttons. It stands over the top of the video's
+   block (its title), the video and its script box staying as they are. */
+.sb-st {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 90px);
+  width: 1600px;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  color: #fff;
+}
+.sb-av-fs.is-full > .sb-st { display: none; }
+
+.sb-st-bar {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  min-height: 132px;
+  padding: 0 34px;
+  border-radius: 30px;
+  background: #101a26;
+  box-shadow: 0 18px 50px rgb(8 20 40 / 28%);
+  font-size: 38px;
+  line-height: 1.2;
+}
+.sb-st-bar > b { font-family: var(--font-poppins), sans-serif; font-weight: 700; font-size: 44px; white-space: nowrap; }
+.sb-st-time { font-variant-numeric: tabular-nums; color: #9fb4cc; white-space: nowrap; }
+.sb-st-hint { flex: 1 1 auto; min-width: 0; color: #c6d4e3; font-size: 34px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sb-st-bar > button {
+  flex: none;
+  height: 88px;
+  padding: 0 32px;
+  border: 0;
+  border-radius: 20px;
+  background: #1271b7;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.sb-st-bar > button:hover { background: #0e5e99; }
+.sb-st-bar > button:disabled { opacity: 0.35; cursor: default; }
+.sb-st-bar > button.is-quiet { background: #24364a; font-size: 32px; }
+.sb-st-bar > button.is-quiet:hover { background: #2f465f; }
+.sb-st-bar > button.is-close { background: #fff; color: #101a26; }
+.sb-st-bar > button.is-close:hover { background: #e3ebf4; }
+
+.sb-st-screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #0b1420;
+  box-shadow: 0 0 0 8px #1e88ff, 0 30px 80px rgb(8 20 40 / 30%);
+}
+/* every piece of the film answers the pointer in the still (a film switches that off on some of its layers), so that what is under the pointer can be asked;
+   the layer over the film is what takes the pointer itself */
+.sb-st-screen .rc-root, .sb-st-screen .rc-root * { pointer-events: auto !important; }
+.sb-st-hit { position: absolute; inset: 0; z-index: 3; cursor: default; }
+.sb-st-hit.is-on { cursor: pointer; }
+
+.sb-st-lit {
+  position: absolute;
+  z-index: 4;
+  box-sizing: content-box;
+  margin: -6px;
+  padding: 6px;
+  border-radius: 8px;
+  outline: 4px solid #1e88ff;
+  background: rgb(30 136 255 / 14%);
+  pointer-events: none;
+}
+.sb-st-lit.is-image { outline-color: #ff9f1a; background: rgb(255 159 26 / 16%); }
+.sb-st-lit.is-word { outline-color: #19b36b; background: rgb(25 179 107 / 14%); }
+.sb-st-lit.is-picked { background: rgb(255 159 26 / 22%); }
+.sb-st-lit > em {
+  position: absolute;
+  left: -4px;
+  bottom: 100%;
+  margin-bottom: 8px;
+  padding: 6px 14px;
+  border-radius: 10px;
+  background: #101a26;
+  color: #fff;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.sb-st-edit {
+  position: absolute;
+  z-index: 5;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 6px 12px;
+  border: 4px solid #1e88ff;
+  border-radius: 10px;
+  background: #fff;
+  color: #111;
+  font-family: var(--font-poppins), sans-serif;
+  font-weight: 600;
+  line-height: 1.25;
+  resize: none;
+  overflow: hidden;
+  outline: none;
+  box-shadow: 0 14px 40px rgb(8 20 40 / 35%);
+}
+.sb-st-edit.is-word { border-color: #19b36b; }
+.sb-st-tip {
+  position: absolute;
+  z-index: 5;
+  transform: translateY(calc(-100% - 10px));
+  padding: 6px 14px;
+  border-radius: 10px;
+  background: #101a26;
+  color: #fff;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.sb-st-menu {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 22px;
+  background: #101a26;
+  box-shadow: 0 18px 50px rgb(8 20 40 / 40%);
+}
+.sb-st-menu > button {
+  height: 76px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 16px;
+  background: #ff9f1a;
+  color: #101a26;
+  font: 700 32px/1 var(--font-poppins), sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.sb-st-menu > button:hover { background: #ffb347; }
+.sb-st-menu > button.is-quiet { background: #24364a; color: #fff; font-weight: 600; }
+.sb-st-menu > button.is-quiet:hover { background: #2f465f; }
+.sb-st-menu > button:disabled { opacity: 0.5; cursor: default; }

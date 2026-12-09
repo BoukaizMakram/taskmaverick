@@ -4,12 +4,13 @@
 //   node scripts/generate-industry-packs.mjs hotel gym  # (re)generate these
 //   node scripts/generate-industry-packs.mjs --force    # regenerate everything
 //
-// Reads GEMINI_API_KEY (and GEMINI_MODEL) from the environment or .env.local
+// Reads GEMINI_API_KEY (and GEMINI_MODEL) from the environment or ~/.secrets/taskmaverick.env
 // (gitignored). Writes lib/sim/industryPacks.mjs — review and edit it freely:
 // premade packs load instantly in the call and always win over generating one
 // live. The restaurant and the factory are the recorded demo's own data
 // (lib/sim/data.mjs) and are not generated. Format: lib/sim/packs.mjs.
 
+import '../lib/secretEnv.mjs'; // the keys, from ~/.secrets/taskmaverick.env (outside the project)
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { generatePack, isComplete } from '../lib/sim/packs.mjs';
@@ -72,7 +73,7 @@ const format = p => [
 
 async function main() {
   const key = await loadEnv('GEMINI_API_KEY');
-  if (!key) { console.error('Missing GEMINI_API_KEY (set it in the environment or .env.local).'); process.exit(1); }
+  if (!key) { console.error('Missing GEMINI_API_KEY (set it in the environment or in ~/.secrets/taskmaverick.env).'); process.exit(1); }
   const model = (await loadEnv('GEMINI_MODEL')) || 'gemini-3.5-flash';
   const have = await existing();
   const todo = INDUSTRIES.filter(([id]) => (ONLY.length ? ONLY.includes(id) : FORCE || !have.some(p => p.id === id)));

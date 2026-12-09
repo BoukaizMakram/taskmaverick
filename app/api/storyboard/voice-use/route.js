@@ -44,7 +44,7 @@ export async function POST(request) {
         done.add(p.plan.voiceKey);
         const out = await makeVoice({ root, layout: p.layout, cut: p.plan });
         made += out.made.length; sent += out.sent;
-        if (out.missing.length) return Response.json({ error: 'No ElevenLabs key on this machine (ELEVENLABS_API_KEY in .env.local): the voice is chosen but its lines are not made.' }, { status: 502 });
+        if (out.missing.length) return Response.json({ error: 'No ElevenLabs key on this machine (ELEVENLABS_API_KEY in ~/.secrets/taskmaverick.env): the voice is chosen but its lines are not made.' }, { status: 502 });
       }
       const narrator = plans.find(p => p.layout === 'narrator') ?? plans[0];
       seconds = narrator ? cutFor(board, narrator.layout).make(cutWordsOf(saved, cutFor(board, narrator.layout).id), { layout: narrator.layout }).seconds : 0;

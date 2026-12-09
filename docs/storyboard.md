@@ -5316,3 +5316,53 @@ It ends on three other missions being done by the same three, each face at the n
 - This scene is the exception to "he is not shown getting back to the left" (the user, 2026-12-03, of two other scenes): here the way back is what was asked.
 - The plan is every telling's; only the motion look was looked at. `node exports/mt-frames/wa-board.mjs <layout> t1,t2,...` prints the board's columns and the crew
   at real seconds.
+
+## The editable version of a film, above its video (2026-12-07; Training Innovation only)
+
+The user, on Website videos: "add a way in storyboard, where when I double click the video it opens up an editable version of the video above, where it
+doesn't have the motion but every assets used in video", "I should be able to edit everything, replace images, and change text", then "do it just for
+training innovation". **Written and checked as data in node; NOT opened in a browser, clicked or looked at.**
+
+**What it does.** On `/storyboard?video=website-videos`, a double-click on the Training Innovation video holds it and opens, ABOVE the video's block on the
+canvas, the frame it is on as a STILL (no motion): the film's own composition at that frame (Remotion's `Thumbnail`), so every text and picture of it is there.
+The page glides to it.
+
+- The pointer lights up what is under it (a blue box and a label).
+- **A click on a text retypes it in place.** Enter keeps, Esc leaves, emptied (or the film's own text typed again): the film's own text back.
+- **A click on a picture** opens "Replace picture…" (a file from the computer) and, once replaced, "Put the original back". A picture file can also be
+  DROPPED on a picture.
+- The still follows the video while it is held: move the video's bar, or use "‹ Scene" / "Scene ›" in the still's bar (each scene a little before its end,
+  where all of it is on the picture).
+- "N replaced · put all back" in the bar takes every replaced text and picture of the film away at once. Close, or Esc, closes it.
+
+**What is changed is THE FILM'S**, not a copy: the video under the still, the landing page and a render all show it.
+
+**How it is kept** (`lib/remotion/cutReplaced.mjs`). With the film's saved words, `edits.cuts['MT-Cut'].words`, under hashed keys:
+`text:<hash of the film's own text>` = `"<the film's text>\n<the new text>"` and `image:<hash of the file's path>` = `"<the film's path>\n<the new path>"`
+(`textKey`, `imageKey`, `replacedValue`, `replacedOf`). They are kept as typed (no Title Case: `UI_TEXT` in `lib/remotion/cutWords.mjs`; `MAX_KEYS` 400).
+The film's OWN words (title, key words, labels, the narrator's lines: `[data-rc-text]`) keep their own keys, retyped as a double-click on a video always did.
+
+**How it is drawn** (`useReplaced` in `components/remotion/CutParts.jsx`, called by `CutFrame` for a film that passes its `words`: Training Innovation's
+component does). No film is written for it: what the film has drawn is changed ON THE PICTURE under `.rc-root` each time it draws. A text node that says
+exactly a replaced text says the new one; an `<img>` (or an inline `background-image`) showing a replaced file shows the new one. A MutationObserver puts
+them again when the film mounts or rewrites something; each changed node keeps what the film had (`__rc`, `__rcBg`), put back when the replacement goes. A
+render waits for a replaced picture (`delayRender`).
+
+**So:** a replaced text is replaced EVERYWHERE the film writes exactly that text (a lesson's name on its card, in its opened mission, in the report), a
+replaced picture everywhere that file is shown. That is on purpose: one name, one picture.
+
+**The pictures.** `POST /api/storyboard/asset` (local site only, 404 in production; png / jpg / webp / gif / avif, 20 MB at most) keeps the file in
+`public/storyboard-art/replaced/<board>/` and copies it to the render project (`D:/Documents/Saas/videos/public/...`) when it is there. **Commit that folder
+with `content/storyboard/website-micro-training.json` for the deployed site to show a replaced picture.**
+
+**The files.** `components/StoryboardCutStill.jsx` + `.css` (`.sb-st-*`: the still, its bar, the hover box, the text box, the picture's menu; `assetAt` says
+what is under the pointer), `components/StoryboardRemotionCut.jsx` (`editable`, `openStill`, `closeStill`, `stops`; the still follows the held frame in
+`paint`), `components/StoryboardAllVideos.jsx` (`reveal`: the page glides to the still), `lib/remotion/cutReplaced.mjs` (`EDITABLE_FILMS`),
+`app/api/storyboard/asset/route.js`.
+
+**Limits, as written.**
+- Timers, counts and dates' digits follow the film: not retyped. Videos inside the film are not replaced. A picture that comes from a stylesheet's class
+  (not an `<img>` nor an inline style) cannot be replaced.
+- A longer text is not laid out again by the film: it can wrap or run out of its card. An outline measured on a retyped text can be one draw late on a still.
+- Only the horizontal film, and only Training Innovation (`EDITABLE_FILMS`). Another film: add its board there and pass `words` to its `CutFrame`.
+- On every other film a double-click retypes the film's words in the video, as before.

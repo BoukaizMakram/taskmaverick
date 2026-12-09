@@ -68,7 +68,7 @@ export default function StoryboardScriptBar({board, cut, plan, layout, edits, ro
       if (!res.ok) throw new Error(out.error || `The voice could not be made (${res.status}).`);
       if (run.current === mine) {
         setMade(m => ({...m, ...Object.fromEntries((out.lines ?? []).filter(l => l.ready).map(l => [l.id, {hash: voiceHash(l.text, plan.voiceKey)}]))}));
-        if (out.missing?.length) setError('No ElevenLabs key on this machine (ELEVENLABS_API_KEY in .env.local): the voice is not made.'); else ok = true;
+        if (out.missing?.length) setError('No ElevenLabs key on this machine (ELEVENLABS_API_KEY in ~/.secrets/taskmaverick.env): the voice is not made.'); else ok = true;
       }
     } catch (e) { if (run.current === mine) setError(e.message); }
     finally { if (run.current === mine) { setBusy(false); voicing?.(id, ok ? 'done' : 'failed'); } }

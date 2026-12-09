@@ -3,11 +3,12 @@
 //   node scripts/generate-tts.mjs          # missing or changed voice/script lines
 //   node scripts/generate-tts.mjs --force  # regenerate everything
 //
-// Reads ELEVENLABS_API_KEY from the environment or .env.local (gitignored).
+// Reads ELEVENLABS_API_KEY from the environment or ~/.secrets/taskmaverick.env (gitignored).
 // Writes one mp3 per spoken line and measured durations into lib/demoAudio.mjs.
 // Silent title cards are never submitted to ElevenLabs. The key is used
 // ONLY here — it never ships to the browser (the client just plays the mp3s).
 
+import '../lib/secretEnv.mjs'; // the keys, from ~/.secrets/taskmaverick.env (outside the project)
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -38,7 +39,7 @@ async function loadKey() {
 async function main() {
   const key = await loadKey();
   if (!key) {
-    console.error('Missing ELEVENLABS_API_KEY (set it in the environment or .env.local).');
+    console.error('Missing ELEVENLABS_API_KEY (set it in the environment or in ~/.secrets/taskmaverick.env).');
     process.exit(1);
   }
   await fs.mkdir(OUT, { recursive: true });

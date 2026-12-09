@@ -1,0 +1,49 @@
+# Kept in git, left out of what is uploaded to Vercel (the user, 2026-12-08: "make sure our next push doesn't include the admin dashboard, the storyboards etc..",
+# and the industry pages). The live site is the public pages only: proxy.js answers "not found" for anything else in production, whatever this file does.
+# Do NOT list content/storyboard, components/ or lib/: the landing's films are built from them.
+
+# the admin dashboard and the storyboards
+/app/admin
+/app/book
+/app/storyboard
+/app/storyboard-ui
+/app/cut-stage
+/app/section-stage
+/app/figma-ui-capture
+/app/api/storyboard
+/app/api/landing-content
+/app/api/landing-upload
+/app/api/industry-decks
+/public/storyboard
+/public/voice-samples
+
+# the libraries
+/app/video-library
+/app/assets-library
+/app/api/video-library
+/public/video-library
+
+# the demos, the AI demo call and the product previews
+/app/demo
+/app/demo-ai
+/app/automation-demo
+/app/improved-quality-demo
+/app/improved-quality-v2
+/app/improving-quality
+/app/increased-efficiency
+/app/increased-efficiency-demo
+/app/increased-efficiency-v2
+/app/live-oversight-demo
+/app/missions
+/app/overview
+/app/phone
+/app/tablet
+/app/running
+/app/quality
+/app/quality-assets
+/app/api/demo-ai
+/app/api/demo-text
+
+# the industry pages (the chips on the home page are not links for now)
+/app/industries
+/public/industries/decks

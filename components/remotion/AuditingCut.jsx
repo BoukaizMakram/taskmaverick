@@ -350,11 +350,11 @@ function Layer({id, s, cut, t, mobile = false}) {
   }
 }
 
-export default function AuditingCut({words = null, hide = null, layout = null}) { // (`layout`: the variation's; 'narrator': the same film with the narrator's voice)
+export default function AuditingCut({words = null, hide = null, layout = null, captions = false}) { // (`layout`: the variation's; 'narrator': the same film with the narrator's voice; `captions`: what the voice says, at the bottom, when the player's CC is on)
   const frame = useCurrentFrame(), config = useVideoConfig(), {fps} = config, stage = useRef(null), mobile = isMobile(config); // (a portrait picture: the mobile film, lib/remotion/mobileCore.mjs)
   const cut = useMemo(() => makeAuditingCut(words ?? undefined, {layout}), [words, layout]), t = cut.planAt ? cut.planAt(frame / fps) : frame / fps;
   const s = cut.stateAt(t);
-  return <CutFrame cut={cut} t={t} hide={hide} stage={stage}>
+  return <CutFrame cut={cut} t={t} hide={hide} stage={stage} captions={captions}>
     {/* THE MOBILE FILM: laid out in the mobile stage, which the camera looks at and never leaves (the user, 2026-11-23: "a view that doesn't zoom in and zoom out whatsoever";
         "THE MOBILE FILM" above says where everything stands; written, NOT looked at) */}
     {mobile && <MobileBox/>}

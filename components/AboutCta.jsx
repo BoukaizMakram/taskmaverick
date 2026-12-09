@@ -41,6 +41,8 @@ export default function AboutCta() {
             <a href="/about#about">{t('About')}</a>
             <a href="/#use-cases">{t('Use cases')}</a>
             <a href="/about#book">{t('Contact')}</a>
+            <a href="/terms">{t('Terms')}</a>
+            <a href="/privacy-policy">{t('Privacy Policy')}</a>
           </nav>
         </div>
       </footer>

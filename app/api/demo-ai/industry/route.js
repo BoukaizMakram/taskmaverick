@@ -37,6 +37,7 @@ function race(industry, key, signal) {
 }
 
 export async function POST(request) {
+  if (process.env.NODE_ENV === 'production') return new Response(null, { status: 404 }); // OFF THE LIVE SITE (the user, 2026-12-08: "remove the demo-ai too"; security audit H1/H2: these routes spent the site's paid Gemini / ElevenLabs keys for anyone). Local development only, as the other tool routes
   if (!sameOrigin(request)) return jsonError('Forbidden', 403);
   if (rateLimited(request, 'industry', 10)) return jsonError('Too many requests — please wait a moment.', 429);
   const key = process.env.GEMINI_API_KEY;

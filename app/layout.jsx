@@ -2,6 +2,7 @@ import { Poppins, Inter, Montserrat, Cairo, Caveat, Kalam, Playfair_Display, Fra
 import './globals.css';
 import { LanguageProvider } from '@/lib/i18n/LanguageProvider';
 import RestoreLoader from '@/components/RestoreLoader';
+import StartNowDialog from '@/components/StartNowDialog';
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -99,7 +100,11 @@ export default function RootLayout({ children }) {
           }}
         />
         <RestoreLoader />
-        <LanguageProvider>{children}</LanguageProvider>
+        <LanguageProvider>
+          {children}
+          {/* the popup every "Start Now" opens (lib/startNow.js) */}
+          <StartNowDialog />
+        </LanguageProvider>
       </body>
     </html>
   );

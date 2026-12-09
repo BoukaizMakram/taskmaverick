@@ -27,14 +27,16 @@ function toContents(messages) {
 
 // GET — which services are configured (booleans only), for the join screen.
 export function GET() {
+  if (process.env.NODE_ENV === 'production') return new Response(null, { status: 404 }); // OFF THE LIVE SITE (the user, 2026-12-08: "remove the demo-ai too"; security audit H1/H2: these routes spent the site's paid Gemini / ElevenLabs keys for anyone). Local development only, as the other tool routes
   return Response.json({ ai: !!process.env.GEMINI_API_KEY, voice: !!process.env.ELEVENLABS_API_KEY, model: MODEL }, { headers: { 'Cache-Control': 'no-store' } });
 }
 
 export async function POST(request) {
+  if (process.env.NODE_ENV === 'production') return new Response(null, { status: 404 }); // OFF THE LIVE SITE (the user, 2026-12-08: "remove the demo-ai too"; security audit H1/H2: these routes spent the site's paid Gemini / ElevenLabs keys for anyone). Local development only, as the other tool routes
   if (!sameOrigin(request)) return jsonError('Forbidden', 403);
   if (rateLimited(request, 'chat', 60)) return jsonError('Too many requests — please wait a moment.', 429);
   const key = process.env.GEMINI_API_KEY;
-  if (!key) return jsonError('GEMINI_API_KEY is not set on the server. Add it to .env.local and restart the server.', 503);
+  if (!key) return jsonError('GEMINI_API_KEY is not set on the server. Add it to the server environment and restart the server.', 503);
 
   let body;
   try { body = await request.json(); } catch { return jsonError('Invalid JSON body.', 400); }

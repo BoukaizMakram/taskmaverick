@@ -6,7 +6,8 @@
 //
 // The clips are listed here (`CLIPS`: id, text). ElevenLabs makes each one (`LESSON_VOICE_ID`, a multilingual model: the same voice says the Spanish), the mp3 is written under
 // public/tts/lessons/ (and copied to the Remotion project's public/, where the MP4 render finds it) and lib/remotion/lessonAudio.mjs is written again: {id: {file, duration, text}}.
-// A film plays a clip by the clock (components/remotion/SectionParts.jsx `LessonAudio`). Reads ELEVENLABS_API_KEY from the environment or .env.local; the key is never printed.
+// A film plays a clip by the clock (components/remotion/SectionParts.jsx `LessonAudio`). Reads ELEVENLABS_API_KEY from the environment or ~/.secrets/taskmaverick.env; the key is never printed.
+import '../lib/secretEnv.mjs'; // the keys, from ~/.secrets/taskmaverick.env (outside the project)
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {mp3Duration} from './mp3-duration.mjs';
@@ -43,7 +44,7 @@ const MANIFEST = path.join(ROOT, 'lib', 'remotion', 'lessonAudio.mjs'), fileOf =
 let was = {};
 try { const m = (await fs.readFile(MANIFEST, 'utf8')).match(/export const LESSON_AUDIO = (\{[\s\S]*\});?\s*$/); if (m) was = JSON.parse(m[1]); } catch { /* none yet */ }
 const key = await loadVoiceKey(ROOT);
-if (!key) { console.error('Missing ELEVENLABS_API_KEY (set it in the environment or .env.local).'); process.exit(1); }
+if (!key) { console.error('Missing ELEVENLABS_API_KEY (set it in the environment or in ~/.secrets/taskmaverick.env).'); process.exit(1); }
 
 const out = {};
 for (const clip of CLIPS) {

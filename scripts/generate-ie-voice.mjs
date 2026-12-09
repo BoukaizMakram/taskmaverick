@@ -6,8 +6,9 @@
 //   node scripts/generate-ie-voice.mjs --dry            # list what would be said and when, call nothing
 //
 // The lines are the cut's own (lib/remotion/efficiencyVoice.mjs: the title and each sentence, with the words retyped on the All videos page: content/storyboard/increased-efficiency-v3.json).
-// Reads ELEVENLABS_API_KEY from the environment or .env.local (gitignored); the key never leaves this script and is never printed.
+// Reads ELEVENLABS_API_KEY from the environment or ~/.secrets/taskmaverick.env (gitignored); the key never leaves this script and is never printed.
 // Writes public/tts/ie/<layout>/<id>.mp3 (and a copy in D:\Documents\Saas\videos\public, where the MP4 render finds them) and lib/remotion/efficiencyVoiceAudio.mjs.
+import '../lib/secretEnv.mjs'; // the keys, from ~/.secrets/taskmaverick.env (outside the project)
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {mp3Duration} from './mp3-duration.mjs';
@@ -42,7 +43,7 @@ const lines = voiceLinesOf(cut);
 console.log(`${LAYOUT}: ${lines.length} lines, the film is ${cut.seconds.toFixed(2)} s`);
 
 const key = DRY ? null : await loadKey();
-if (!DRY && !key) { console.error('Missing ELEVENLABS_API_KEY (set it in the environment or .env.local).'); process.exit(1); }
+if (!DRY && !key) { console.error('Missing ELEVENLABS_API_KEY (set it in the environment or in ~/.secrets/taskmaverick.env).'); process.exit(1); }
 
 const audio = {...VOICE_AUDIO, [LAYOUT]: {}};
 let spent = 0;

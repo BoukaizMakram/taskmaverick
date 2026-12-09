@@ -14,6 +14,7 @@ import {useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState} from
 import {Player} from '@remotion/player';
 import StoryboardPins from './StoryboardPins';
 import StoryboardScriptBar from './StoryboardScriptBar';
+import StoryboardCutStill from './StoryboardCutStill'; // (the editable version of a film, above its video: the user, 2026-12-07)
 import {useVideoFullscreen} from './StoryboardFullscreen';
 import {usePlayerVolume} from './StoryboardVolume'; // (the sound's volume, one for every video of the page: the user, 2026-12-01)
 import VideoMenu, {useSpeed} from './StoryboardVideoMenu'; // (volume, speed, captions and fullscreen in ONE menu on the bar: the user, 2026-12-02)
@@ -23,6 +24,7 @@ import {ALL_LAYOUT, placeKeyOf, stitchedComments} from '@/lib/storyboardAllVideo
 import {STAGE_H, STAGE_W} from '@/lib/storyboardLayers.mjs';
 import {cutAudioTagsOf, cutLayoutOf, cutPartOf, cutSizeOf} from '@/lib/remotion/cuts.mjs';
 import {cutWordsOf} from '@/lib/remotion/cutWords.mjs';
+import {EDITABLE_FILMS} from '@/lib/remotion/cutReplaced.mjs';
 import {linesOfWords} from '@/lib/remotion/cutCore.mjs';
 import {MOBILE} from '@/lib/remotion/mobileCore.mjs';
 import {wrapVoice} from '@/lib/remotion/cutTitles.mjs';
@@ -75,7 +77,7 @@ const FINE = 0.1;
 // there instead of where it was. While it is held there the script box stays on the line just made, not on the scene before it.
 const VOICE_LEAD = 1, VOICE_AGAIN = 8000, VOICED_KEY = board => `storyboard:voiced:${board}`;
 export default function StoryboardRemotionCut({entry, cut, edits, onTotal, io, clip = null, selected = false}) {
-  const board = entry.board, {commentTool, pinSel, ops, onPin, onMenu, onPinMenu, videos, onTiming, onCutText} = io;
+  const board = entry.board, {commentTool, pinSel, ops, onPin, onMenu, onPinMenu, videos, onTiming, onCutText, reveal} = io;
   const part = useMemo(() => (clip ? illustrationPart(entry.of ?? entry.name, clip) : cutPartOf(board)), [board, clip, entry.of, entry.name]), Comp = CUT_COMPONENTS[board];
   const player = useRef(null), trackEl = useRef(null), fillEl = useRef(null), knobEl = useRef(null), clockEl = useRef(null), screenEl = useRef(null), pinsEl = useRef(null), scrub = useRef(null), editEl = useRef(null);
   const again = useRef(null), rate = useSpeed(); // (`again`: the line whose voice was just made {id, till}; `rate`: the page's playback speed, the menu's)
@@ -95,6 +97,9 @@ export default function StoryboardRemotionCut({entry, cut, edits, onTotal, io, c
   const total = span.to - span.from, inFrame = clip ? Math.max(0, Math.round(span.from * cut.fps)) : null, outFrame = clip ? Math.min(plan.frames - 1, Math.max((inFrame ?? 0) + 1, Math.round(span.to * cut.fps))) : null;
   // the text being retyped: {key, kind, lines, original, box}
   const [editing, setEditing] = useState(null), editingRef = useRef(null); editingRef.current = editing;
+  // THE EDITABLE VERSION (components/StoryboardCutStill.jsx; a film of `EDITABLE_FILMS`, the horizontal film): {frame} while it is open above the video. It shows the
+  // frame the video is HELD on: it follows the bar and the keys, not a video that plays
+  const [still, setStill] = useState(null), stillRef = useRef(null); stillRef.current = still;
   // THE CAPTIONS' CONTROL (the user, 2026-11-27: "just a caption control ... like how videos of real softwares do it"; written, NOT tested): a film whose telling has captions
   // (`plan.look.captions`: the key-words variation, lib/remotion/cutCaptions.mjs) has a CC button on its bar; on (the default), the film draws what the voice says at the bottom
   // of the picture (`captions`, an input prop). Remembered by board
@@ -127,6 +132,7 @@ export default function StoryboardRemotionCut({entry, cut, edits, onTotal, io, c
       if (ar && t < ar.at - 0.05 && t >= ar.at - VOICE_LEAD - 1.5) on = ar.id; else if (ar && rolling && t >= ar.at + 0.5) again.current = null;
       if (on !== sceneRef.current) { sceneRef.current = on; setScene(on); }
     }
+    if (stillRef.current && !rolling) { const f = player.current?.getCurrentFrame() ?? 0; if (f !== stillRef.current.frame) { stillRef.current = {frame: f}; setStill({frame: f}); } } // (the editable still shows the frame the video is held on)
     if (root) for (const el of root.children) { const c = list.find(x => x.id === el.dataset.id); el.hidden = rolling || !(c && !c.done && (c.id === id || p.sceneAt(planOf(c.at)) === scene)); }
     const all = sp.to - sp.from, at = all > 0 ? Math.min(1, Math.max(0, (t - sp.from) / all)) : 0;
     if (fillEl.current) fillEl.current.style.transform = `scaleX(${at})`;
@@ -252,6 +258,20 @@ export default function StoryboardRemotionCut({entry, cut, edits, onTotal, io, c
     // (the narrator's line, the white words of a narrator's film: one long sentence, shown in the box on lines as the film cuts it; kept as the script box keeps it)
     setEditing({key: hit.key, kind, lines: text.voice ? linesOfWords(text.lines.join(' ')) : text.lines, original: text.original, voice: !!text.voice, box: tall ? tallBox(kind, hit.box) : editBox(kind, hit.box), size: tall ? tallSize(kind) : null});
   };
+  // a double-click on a film that has it opens the editable version above the video, on the frame the video is on (it is held); any other film: its words are retyped
+  const editable = EDITABLE_FILMS.includes(board) && !clip && !tall && !!Comp;
+  const openStill = event => {
+    event.preventDefault();
+    if (commentTool) return;
+    stop();
+    const f = player.current?.getCurrentFrame() ?? 0;
+    setStarted(true);
+    if (stillRef.current) { reveal?.(screenEl.current?.parentElement?.querySelector('.sb-st')); return; } // (it is open: back to it)
+    stillRef.current = {frame: f}; setStill({frame: f});
+  };
+  const closeStill = useCallback(() => { stillRef.current = null; setStill(null); }, []);
+  // where the still's two scene buttons go: each scene a little before its end, where all of it is on the picture
+  const stops = useMemo(() => { const real = s => (plan.realAt ? plan.realAt(s) : s), at = [0, ...[...(plan.captions ?? [])].map(c => real(c.at)).sort((a, b) => a - b)]; return at.map((a, i) => a + ((at[i + 1] ?? plan.seconds) - a) * 0.85); }, [plan]);
   useLayoutEffect(() => { // (the box takes the keyboard, its words picked, as tall as they are)
     const el = editEl.current;
     if (!editing || !el) return;
@@ -270,13 +290,15 @@ export default function StoryboardRemotionCut({entry, cut, edits, onTotal, io, c
   // (NO HINT WHEN THE POINTER IS OVER A VIDEO, the user, 2026-12-01: "when I hover over video don't show that play. double click ...": the picture has no `title`; only the comment tool still says what a click does)
   const hint = commentTool ? 'Click to put a comment here' : clip ? `${playing ? 'Pause' : 'Play'} this illustration · C, then a click: a comment on it · right-click: a comment here` : undefined;
   return <div ref={fs.box} className="sb-av-fs">{/* (what goes fullscreen: the picture and its bar; a plain block on the page) */}
+    {still && editable ? <StoryboardCutStill board={board} cut={cut} Comp={Comp} plan={plan} size={size} words={words} layout={layout} captions={hasCc && cc} frame={still.frame} stops={stops}
+      onCutText={onCutText} onSeek={seconds => { stop(); seekTo(seconds); }} onClose={closeStill} onReveal={reveal}/> : null}
     <div ref={screenEl} className={`sb-av-screen sb-av-cut${tall ? ' is-tall' : ''}`} data-sb-ui="">
       {rows && <StoryboardScriptBar board={board} cut={cut} plan={plan} layout={layout} edits={edits} rows={rows} scene={scene} onCutText={onCutText} stop={stop} voicing={voicing}/>}
       {/* (A FILM THAT HAS PLAYED TO ITS END STAYS ON ITS LAST FRAME, `moveToBeginningWhenEnded` false: the user, 2026-12-07, of the Website videos page: "when video is done
           playing ... stop at last frame do not reset". Play pressed there starts it again from the beginning, as the Player does by itself; an illustration's clip loops) */}
       {Comp ? <Player ref={player} component={Comp} inputProps={inputProps} durationInFrames={plan.frames} fps={cut.fps} compositionWidth={size.width} compositionHeight={size.height} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}}
         controls={false} clickToPlay={false} doubleClickToFullscreen={false} spaceKeyToPlayOrPause={false} numberOfSharedAudioTags={cutAudioTagsOf(board)} inFrame={inFrame} outFrame={outFrame} loop={!!clip} moveToBeginningWhenEnded={false} playbackRate={rate}/> : <span className="sb-av-wait">This board has no Remotion cut</span>}
-      <div className={`sb-av-hit${commentTool ? ' is-comment' : ''}`} onClick={click} onDoubleClick={retype} onContextMenu={menu} title={hint}/>
+      <div className={`sb-av-hit${commentTool ? ' is-comment' : ''}`} onClick={click} onDoubleClick={editable ? openStill : retype} onContextMenu={menu} title={hint}/>
       <StoryboardPins rootRef={pinsEl} className="sb-av-pins" screen={() => screenEl.current} list={comments} picked={picked} number={c => numbered.find(r => r.comment.id === c.id)?.number}
         pick={pickPin} move={(c, xy) => ops.changeIn(board, part.title, c.id, xy)} menu={(event, c) => onPinMenu(event, part, c)}/>
       {editing && <>

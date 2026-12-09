@@ -11,8 +11,9 @@
 // The lines are the cut's own (lib/remotion/efficiencyVoice.mjs `voiceLinesOf`: the title, each sentence, the titles added on the All videos page), with the words as retyped there
 // (content/storyboard/<board>.json). One maker for all (lib/remotion/cutVoiceMake.mjs): public/tts/cuts/<cut id>/<line>.mp3 + lib/remotion/cutVoiceAudio.mjs (Increased Efficiency's:
 // public/tts/ie/<layout>/ + lib/remotion/efficiencyVoiceAudio.mjs), and a copy in D:\Documents\Saas\videos\public, where the MP4 render finds them.
-// Reads ELEVENLABS_API_KEY from the environment or .env.local (gitignored); the key never leaves this machine's request to ElevenLabs and is never printed.
+// Reads ELEVENLABS_API_KEY from the environment or ~/.secrets/taskmaverick.env (gitignored); the key never leaves this machine's request to ElevenLabs and is never printed.
 // THE VOICE SETS THE PACE (lib/remotion/cutCore.mjs `story`): once a line's audio is made the film takes its real length, so the times printed by --dry after a run are the film's own.
+import '../lib/secretEnv.mjs'; // the keys, from ~/.secrets/taskmaverick.env (outside the project)
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
@@ -31,7 +32,7 @@ const AGAIN = args.includes('--line') ? String(args[args.indexOf('--line') + 1] 
 const asked = args.includes('--layout') ? args[args.indexOf('--layout') + 1] : null; // (a layout by name; none: the one each board plays)
 if (only && !CUTS[only]) { console.error(`No Remotion cut for "${only}". Boards: ${Object.keys(CUTS).join(', ')}`); process.exit(1); }
 
-if (!DRY && !(await loadVoiceKey(ROOT))) { console.error('Missing ELEVENLABS_API_KEY (set it in the environment or .env.local).'); process.exit(1); }
+if (!DRY && !(await loadVoiceKey(ROOT))) { console.error('Missing ELEVENLABS_API_KEY (set it in the environment or in ~/.secrets/taskmaverick.env).'); process.exit(1); }
 
 let sent = 0, made = 0, films = 0;
 for (const board of only ? [only] : Object.keys(CUTS)) {

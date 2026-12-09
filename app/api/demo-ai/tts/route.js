@@ -9,6 +9,7 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 export async function GET(request) {
+  if (process.env.NODE_ENV === 'production') return new Response(null, { status: 404 }); // OFF THE LIVE SITE (the user, 2026-12-08: "remove the demo-ai too"; security audit H1/H2: these routes spent the site's paid Gemini / ElevenLabs keys for anyone). Local development only, as the other tool routes
   if (!sameOrigin(request)) return jsonError('Forbidden', 403);
   if (rateLimited(request, 'tts', 400)) return jsonError('Too many requests.', 429);
   const key = process.env.ELEVENLABS_API_KEY;

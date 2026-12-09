@@ -1,0 +1,74 @@
+{
+  "website-micro-training": {
+    "section": "training",
+    "file": "training.mp4",
+    "captions": "training.vtt",
+    "seconds": 231.1,
+    "v": "56806148a0",
+    "words": "49dcac79",
+    "made": "2026-12-09T00:57:59.748Z"
+  },
+  "website-certification": {
+    "section": "certification",
+    "file": "certification.mp4",
+    "captions": "certification.vtt",
+    "seconds": 92.8,
+    "v": "776a0fc534",
+    "words": "284be50e",
+    "made": "2026-12-09T01:04:05.395Z"
+  },
+  "website-workflow": {
+    "section": "workflow",
+    "file": "workflow.mp4",
+    "captions": "workflow.vtt",
+    "seconds": 177.3,
+    "v": "c78076dbe2",
+    "words": "f14c5c7f",
+    "made": "2026-12-09T01:14:36.414Z"
+  },
+  "website-auditing": {
+    "section": "auditing",
+    "file": "auditing.mp4",
+    "captions": "auditing.vtt",
+    "seconds": 144.6,
+    "v": "10eb5d28d7",
+    "words": "38cd7547",
+    "made": "2026-12-09T01:24:03.517Z"
+  },
+  "website-risk": {
+    "section": "risk",
+    "file": "risk.mp4",
+    "captions": "risk.vtt",
+    "seconds": 86.5,
+    "v": "dc38b6d254",
+    "words": "b85d1268",
+    "made": "2026-12-09T01:29:56.091Z"
+  },
+  "website-break": {
+    "section": "break",
+    "file": "break.mp4",
+    "captions": "break.vtt",
+    "seconds": 44.5,
+    "v": "10cc2f9902",
+    "words": "c4d096ba",
+    "made": "2026-12-09T01:32:53.912Z"
+  },
+  "website-monitoring": {
+    "section": "monitoring",
+    "file": "monitoring.mp4",
+    "captions": "monitoring.vtt",
+    "seconds": 98.1,
+    "v": "da2df112a4",
+    "words": "0ab11305",
+    "made": "2026-12-09T01:40:07.807Z"
+  },
+  "website-knowledge": {
+    "section": "knowledge",
+    "file": "knowledge.mp4",
+    "captions": "knowledge.vtt",
+    "seconds": 84.6,
+    "v": "65da9c731a",
+    "words": "4fe2a4cd",
+    "made": "2026-12-09T01:45:44.599Z"
+  }
+}

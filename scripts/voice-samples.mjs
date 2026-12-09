@@ -4,6 +4,7 @@
 // public/voice-samples/index.json ([{id, name, about, voice, file}]). The inspector's Voices list (components/StoryboardAllVideos.jsx) reads that index and plays them.
 // ElevenLabs' public library voices can be used for speech as they are (no need to add them to the account). Already made ones are kept (--force: all again).
 //   node scripts/voice-samples.mjs            the site need not run; reads ELEVENLABS_API_KEY as the other voice scripts do (never printed)
+import '../lib/secretEnv.mjs'; // the keys, from ~/.secrets/taskmaverick.env (outside the project)
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {loadVoiceKey} from '../lib/remotion/cutVoiceMake.mjs';
@@ -35,7 +36,7 @@ export const VOICES = [
   ['sarah', 'Sarah', 'Reassuring, confident · young', 'EXAVITQu4vr4xnSDxMaL'],
 ];
 const key = await loadVoiceKey(ROOT);
-if (!key) { console.error('Missing ELEVENLABS_API_KEY (set it in the environment or .env.local).'); process.exit(1); }
+if (!key) { console.error('Missing ELEVENLABS_API_KEY (set it in the environment or in ~/.secrets/taskmaverick.env).'); process.exit(1); }
 await fs.mkdir(OUT, {recursive: true});
 const index = [];
 await Promise.all(VOICES.map(async ([id, name, about, voice]) => {

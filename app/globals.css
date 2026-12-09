@@ -164,8 +164,36 @@ code {
 .nav-link--signin { color: var(--ink); font-size: 16px; }
 .nav-link--signin:hover { color: var(--ink); }
 
+/* The main page's "Start Now": the Sign in link as a blue button, in the middle of the
+   navbar whatever the widths of its two sides (so at the left of Industries). */
+.nav-start {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 24px;
+  border-radius: 8px;
+  background: var(--blue);
+  color: #fff;
+  font-family: var(--font-poppins), sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background 0.18s ease;
+}
+.nav-start:hover { background: var(--blue-dark); color: #fff; }
+/* Every other page's "Start Now" (the user, 2026-12-08): the same button where "Sign in" was,
+   at the right of the navbar among its links, not in its middle. */
+.nav-start.nav-start--inline { position: static; transform: none; }
+
 @media (max-width: 900px) {
   .nav-link { display: none; }
+  .nav-start { display: none; }
 }
 
 .btn-demo {
@@ -513,6 +541,20 @@ html.uc-arrow-left .nav-industries .uc-chev-left {
 .burger-nav-link.is-featured .burger-nav-icon {
   color: #fff;
 }
+/* "Start Now" in the menu: a blue row (the user, 2026-12-08, "start now instead with blue button");
+   its icon white on a light tile (the icon's colors are inline styles, Navbar.jsx MenuIcon) */
+.burger-nav-link.is-start {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+.burger-nav-link.is-start:hover {
+  background: var(--blue-dark);
+  border-color: var(--blue-dark);
+}
+.burger-nav-link.is-start .burger-chevron { color: #fff; }
+.burger-nav-link.is-start .burger-nav-icon { background: rgb(255 255 255 / 18%) !important; }
+.burger-nav-link.is-start .burger-nav-icon-mask { background: #fff !important; }
 
 .burger-overlay {
   position: fixed;
@@ -730,43 +772,25 @@ html.uc-arrow-left .nav-industries .uc-chev-left {
   font-family: var(--font-montserrat), system-ui, sans-serif;
   text-align: center;
 }
-/* ON A PHONE HELD UPRIGHT THE FILM IS ITS VERTICAL VERSION (the user, 2026-11-24: "add mobile vertical video variation version to work on website on mobiles"; written, NOT
-   looked at): the frame is a 9:16 box, as tall as its reel page has left once the badges under it have their room (`--lf-tall`, below: at most 58% of the screen), in the
-   middle of its column; components/LandingFilm.jsx gives the Player
-   a 1080 x 1920 picture on the SAME media query (`PHONE` there: change both together). It is in the stylesheet, not the script, so the frame does not jump when the page
-   comes alive. The poster's words are bigger there (they are in cqw of a narrow frame) and the title wraps. */
+/* THE FILM ON A PHONE (the user, 2026-12-09: "for mobile version just use the widescreen version centered"; it was the vertical film in a 9:16 frame): held upright, a
+   phone plays the WIDESCREEN film (components/LandingFilm.jsx, a Remotion film; components/LandingVideo.jsx, its MP4) in a 16:9 frame as wide as its column, in the
+   MIDDLE of its reel page (a page there is exactly one screen: the screen less the nav and the pinned selector). The heading over the frame is not shown there (the
+   pinned selector already names the section). The poster's words are bigger in a narrow frame (they are in cqw). */
 @media (max-width: 640px) and (orientation: portrait) {
-  /* HOW TALL THE FRAME IS ON THE PHONE REEL (`--lf-tall`). A reel page there is exactly one screen (its height is fixed: the screen less the nav and the pinned selector).
-     Since 2026-11-25 there are no badges under the frame (the user: "remove badges ... and use the space by making the video bigger"): under it is only the "Cases by
-     Industry" link (39), one gap (14) and the page's padding (36): 89 px, 100 with a little air. So the frame is what the page has left, never less than 220 px nor more
-     than 80% of the screen. SINCE 2026-12-07 THE LINK IS NOT UNDER THE FILM (it is the menu's last row, under Knowledge): only the page's padding (36) and a little air
-     are left, 50 px. The heading over the frame is not shown there (the pinned selector already names the section and the film): its 36 px go to the film.
-     (With `vh` for a browser that has no `dvh`: a custom property takes any words, so the newer unit is given only where it is known.) Anywhere else a film's frame is 58%
-     of the screen tall. */
-  .reel-page {
-    --lf-tall: clamp(220px, calc(100vh - var(--nav-h) - var(--reel-bar-h) - 50px - env(safe-area-inset-bottom, 0px)), 80vh);
-  }
-  @supports (height: 100dvh) {
-    .reel-page {
-      --lf-tall: clamp(220px, calc(100dvh - var(--nav-h) - var(--reel-bar-h) - 50px - env(safe-area-inset-bottom, 0px)), 80vh);
-    }
-  }
+  .reel-page:has(.lf-film) { justify-content: center; }
   .reel-page .lf-head { display: none; }
-  /* (the wrapper is what is sized and centered: the corner Play button hangs on it, so it stays at the frame's corner; a frame with no wrapper is sized itself) */
+  /* (the wrapper is what is sized: the corner Play button hangs on it, so it stays at the frame's corner; a frame with no wrapper is sized itself) */
   .video-frame-wrap.video-frame-wrap:has(.lf-film) {
     width: 100%;
-    max-width: min(100%, calc(var(--lf-tall, 58vh) * 9 / 16));
+    max-width: 100%;
     margin-inline: auto;
   }
   .video-frame:has(.lf-film),
   .reel-media > .video-frame:has(.lf-film) {
-    aspect-ratio: 9 / 16;
+    aspect-ratio: 16 / 9;
     width: 100%;
-    max-width: min(100%, calc(var(--lf-tall, 58vh) * 9 / 16));
-    margin-inline: auto;
-  }
-  .video-frame-wrap > .video-frame:has(.lf-film) {
     max-width: 100%;
+    margin-inline: auto;
   }
   .lf-film .lf-poster { gap: 4.2cqw; padding: 0 7%; }
   .lf-film .lf-label { font-size: clamp(9px, 3.6cqw, 20px); line-height: 1.4; letter-spacing: 0.14em; }
@@ -5078,6 +5102,13 @@ html.tm-boot-restore-out .tm-loader {
   transform: translateX(4px);
 }
 
+/* A card that is not a link (IndustryGrid `linked` false: the industry pages are off the live
+   site, the user, 2026-12-08) keeps its look but does not lift or move on hover. */
+div.ind-card { cursor: default; }
+div.ind-card:hover { transform: none; border-color: var(--divider); box-shadow: var(--shadow-sm); }
+div.ind-card:hover .ind-card-media img,
+div.ind-card:hover .ind-card-meta svg { transform: none; }
+
 /* Mobile: show the industries as a compact 3-column grid. */
 @media (max-width: 900px) {
   /* Drop the extra heading + lead; make the kicker the (bigger) section title. */
@@ -6616,6 +6647,13 @@ html:has(.ireel) {
   transition: background 0.18s ease;
 }
 .auth-submit:hover { background: var(--blue-dark); }
+/* the sign-in page's button is a link to the app (components/forms/SignInForm.jsx) */
+.auth-submit-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
 .auth-note {
   margin: 0;
   padding: 16px;
@@ -6761,6 +6799,58 @@ html:has(.ireel) {
   .legal-contact {
     margin-left: 0;
   }
+}
+
+/* The privacy policies (components/LegalDocument.jsx): the Terms' look, with the
+   policy's own paragraphs, lists and links; "About this website" in a soft box */
+.legal-doc .legal-section > h2 { margin-top: 36px; }
+.legal-doc .legal-section > h2:first-child { margin-top: 0; }
+.legal-doc .legal-section p,
+.legal-note p {
+  margin: 0 0 14px;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.legal-doc .legal-section ul,
+.legal-doc .legal-section ol {
+  margin: -4px 0 18px;
+  padding-left: 24px;
+}
+.legal-doc .legal-section li {
+  margin: 0 0 8px;
+  font-size: 15px;
+  line-height: 1.65;
+}
+.legal-doc b { color: var(--ink); }
+.legal-doc a {
+  color: var(--blue);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.legal-note {
+  margin: 0 0 8px;
+  padding: 22px 24px 10px;
+  border: 1px solid var(--divider);
+  border-radius: 12px;
+  background: #f6f9fc;
+}
+.legal-note h2 {
+  margin: 0 0 4px;
+  font-family: var(--font-poppins), sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+.legal-note .legal-updated { margin-bottom: 14px; }
+.legal-related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin-top: 44px;
+  padding-top: 22px;
+  border-top: 1px solid var(--divider);
+  font-family: var(--font-poppins), sans-serif;
+  font-size: 14px;
 }
 
 /* ============================================================
@@ -10410,14 +10500,59 @@ html.lp-title-3 .lp-sec-rest { display: inline; font-weight: inherit; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(10px, 1.6vh, 18px);
 }
+/* (room for more industries: the user, 2026-12-08, "give me more space to add more industries".
+   A card is a quarter of the page's width and a third of the grid's height whatever the count;
+   IndustryGrid `layoutOf` says how many stand in a row (`--ind-per`, at most four, the rows as
+   even as possible) and how many rows share the height (`--ind-rows`, at least three). The grid is
+   as wide as one row, centred, its rows wrapping and centred: 9 → three rows of three, room for
+   three more at this size.) */
 .dreel .home-ind .ind-grid {
-  height: calc(var(--dreel-frame-h) + 20px);
-  grid-template-rows: repeat(3, minmax(0, 1fr));
+  --ind-gap: clamp(10px, 1.6vh, 18px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  align-self: center;
+  gap: var(--ind-gap);
+  width: calc(var(--ind-per, 3) * (100% - 3 * var(--ind-gap)) / 4 + (var(--ind-per, 3) - 1) * var(--ind-gap));
+  /* the room under the title, whatever it is (the page is one screen: see below) */
+  flex: 1 1 0;
+  min-height: 0;
+  /* zoomed out about its middle, everything in it at the same scale (cards, pictures, names,
+     arrows, gaps): the user, 2026-12-08, "zoom them out so that there is space under them (scale
+     down everything relatively)", then "center the grid of industries, keep title where it is":
+     as much room over it as under it. Change --ind-zoom to zoom more or less. */
+  --ind-zoom: 0.8;
+  transform: scale(var(--ind-zoom));
+  transform-origin: 50% 50%;
 }
-.dreel .home-ind .ind-card { min-height: 0; }
-.dreel .home-ind .ind-card-media { flex: 1 1 auto; min-height: 0; aspect-ratio: auto; }
-.dreel .home-ind .ind-card-body { flex: none; padding: 9px 14px; }
-.dreel .home-ind .ind-card-name { font-size: clamp(0.88rem, 1vw, 1.05rem); }
+.dreel .home-ind .ind-card {
+  flex: none;
+  min-height: 0;
+  width: calc((100% - (var(--ind-per, 3) - 1) * var(--ind-gap)) / var(--ind-per, 3));
+  height: calc((100% - (var(--ind-rows, 3) - 1) * var(--ind-gap)) / var(--ind-rows, 3));
+}
+/* (a big name under a smaller picture: the user, 2026-12-07, "make the industry title big and the
+   images smaller", and again 2026-12-08, "show image with big title like I had before": the card's
+   height about two thirds to the picture, a third to the name's row) */
+.dreel .home-ind .ind-card-media { flex: 66 1 0; min-height: 0; aspect-ratio: auto; }
+.dreel .home-ind .ind-card-body { flex: 34 1 0; min-height: 0; padding: 0 16px; }
+/* (the name 20% smaller than the big one of 2026-12-07, clamp(1.25rem, 1.8vw, 1.875rem): the user,
+   2026-12-08, "make text just like 20% smaller of titles of industries"; a long name that does not
+   fit a narrow card is hyphenated, never spilled) */
+.dreel .home-ind .ind-card-name { min-width: 0; font-weight: 700; font-size: clamp(1rem, 1.44vw, 1.5rem); line-height: 1.1; hyphens: auto; }
+.dreel .home-ind .ind-card-meta svg { width: 24px; height: 24px; }
+/* THE HOME PAGE IS ONE SCREEN (the user, 2026-12-08: "the home page is like I have to scroll twice,
+   it's like the size of the left side is big vertically, fix that"): its title, line and the grid
+   were taller than the screen (the grid had the film's height plus 20 px, and the title came on
+   top of it), so the page grew past the screen. Now the page is exactly the screen under the
+   navbar (never under 520 px), the title stays at its top where it was, and the grid takes the
+   room left under it (`flex: 1` above), its cards sharing that room. */
+@media (min-width: 901px) {
+  .dreel .dreel-page--home { height: max(520px, calc(100vh - var(--nav-h))); min-height: 0; }
+  .dreel .dreel-page--home .stage-inner { align-self: stretch; min-height: 0; }
+  .dreel .home-ind { flex: 1 1 0; min-height: 0; }
+}
 @media (max-width: 900px) {
   .reel-page--home { justify-content: center; }
   .home-ind { max-width: 560px; }
@@ -10562,3 +10697,240 @@ html.lp-title-3 .lp-sec-rest { display: inline; font-weight: inherit; }
 .lf-cc:hover { background: rgb(14 16 19 / 90%); }
 .lf-cc.is-on { background: #fff; color: #111; }
 .lf-cc.is-on:hover { background: #e9e9e9; }
+
+/* A SECTION'S FILM AS A PLAIN VIDEO FILE (components/LandingVideo.jsx, lib/landingVideos.mjs; the user, 2026-12-08: "is there a way to hide remotion ...", "Yes, set it
+   up"): the browser's own <video> fills the frame, its captions (a WebVTT track) in the films' face on a dark band. (On a phone: "The film on a phone" above.) */
+.lf-film .lf-video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--film-ink);
+}
+.lf-film .lf-video::cue {
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+  font-weight: 500;
+  color: #fff;
+  background: rgb(14 16 19 / 78%);
+}
+/* ---------------- Contact page (/contact; components/Contact.jsx + ContactArt.jsx) ----------------
+   The user, 2026-12-08: "a contact form that looks like the website with a very good design just like the videos we have with good illustrations and doesn't look
+   childish nor messy, beautiful and clean". The landing videos' MOTION LOOK, as their thumbnails are (components/remotion/LandingThumb*.css): the pale backdrop and its two
+   giant outlines, the label with its hairline, Montserrat with the words that matter bold in the brand's blue, an illustration in the thumbnails' hand (hairlines, one
+   crafted object with a long soft shadow, the product's own mission chip, one yellow accent), the form a white card on the backdrop (on a phone: right under the title, a plain
+   white band, no illustration: the 900 px query below). .cf-* */
+.cf-page { position:relative; flex:1; overflow:hidden; background:#eef2fb; color:#0f2740; font-family:var(--font-montserrat), system-ui, sans-serif; padding:clamp(36px, 5vw, 72px) max(24px, calc((100% - 1240px) / 2)) clamp(48px, 6vw, 88px); }
+.cf-deco { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; fill:none; stroke:rgb(18 113 183 / 5.5%); stroke-width:76; stroke-linejoin:round; }
+.cf-layout { position:relative; display:grid; grid-template-columns:minmax(0, 1.05fr) minmax(400px, .95fr); gap:clamp(40px, 5vw, 80px); align-items:center; }
+
+/* the words */
+.cf-label { display:flex; align-items:center; gap:14px; margin:0 0 22px; color:#1271b7; font-weight:700; font-size:13px; line-height:1; letter-spacing:.24em; text-transform:uppercase; }
+.cf-label > i { display:block; flex:none; width:40px; height:2px; border-radius:2px; background:rgb(18 113 183 / 38%); }
+.cf-title { margin:0; font-weight:500; font-size:clamp(38px, 3.9vw, 56px); line-height:1.1; letter-spacing:-.024em; color:#0f2740; }
+.cf-title span, .cf-title em { display:block; }
+.cf-title em { font-style:normal; font-weight:800; color:#1271b7; }
+.cf-lede { margin:22px 0 0; max-width:480px; font-size:16.5px; font-weight:500; line-height:1.7; color:#4c5e74; }
+
+/* THE ILLUSTRATION: a box of 900 x 640 px scaled to its column (components/ContactArt.jsx) */
+.cf-art-fit { container-type:inline-size; position:relative; width:min(100%, 620px); aspect-ratio:900 / 640; margin-top:clamp(12px, 2vw, 26px); }
+.cf-art { position:absolute; left:0; top:0; width:900px; height:640px; transform-origin:0 0; transform:scale(calc(100cqw / 900px)); color:#0f2740; --cf-line:rgb(18 113 183 / 20%); --cf-line-2:rgb(15 39 64 / 30%); --cf-shadow:0 36px 66px rgb(15 39 64 / 17%), 0 8px 18px rgb(15 39 64 / 8%); --cf-shadow-far:0 16px 30px rgb(15 39 64 / 12%), 0 3px 8px rgb(15 39 64 / 6%); --cf-yellow:#ffc928; --cf-ease:cubic-bezier(.7, 0, .3, 1); }
+.cf-lines { position:absolute; left:0; top:0; width:900px; height:640px; overflow:visible; fill:none; }
+.cf-halo circle { stroke:var(--cf-line); stroke-width:1.5; }
+.cf-halo circle.is-dash { stroke-width:2; stroke-dasharray:1 10; stroke-linecap:round; }
+.cf-halo line { stroke:var(--cf-line); stroke-width:1.5; stroke-linecap:round; }
+.cf-halo line.is-big { stroke:var(--cf-line-2); stroke-width:2; }
+.cf-ties g { transition:opacity .45s ease; }
+.cf-ties path { stroke:#1271b7; stroke-width:2.2; stroke-dasharray:1 8; stroke-linecap:round; opacity:.6; }
+.cf-ties .cf-tie-end { fill:#1271b7; }
+.cf-art.is-claiming .cf-ties .is-answers, .cf-art.is-claimed .cf-ties .is-answers { opacity:0; }
+.cf-dot { fill:var(--cf-yellow); filter:drop-shadow(0 0 6px rgb(255 201 40 / 65%)); }
+.cf-space { position:absolute; inset:0; perspective:2000px; perspective-origin:50% 42%; }
+
+/* the message: a white card tilted in space, two earlier ones behind it */
+.cf-paper { position:absolute; box-sizing:border-box; background:#fff; border-radius:22px; box-shadow:var(--cf-shadow); }
+.cf-message { padding:26px 28px; transform-origin:50% 50%; transform:rotateY(-12deg) rotateX(6deg); transition:transform .5s var(--cf-ease), opacity .45s ease; }
+.cf-message.is-ghost { box-shadow:var(--cf-shadow-far); transition:opacity .45s ease; }
+.cf-art:not(.is-draft) .cf-message:not(.is-ghost) { transform:scale(.72); opacity:0; }
+.cf-art:not(.is-draft) .cf-message.is-ghost { opacity:0 !important; }
+.cf-msg-top { display:flex; align-items:center; gap:10px; }
+.cf-msg-top img { display:block; flex:none; }
+.cf-caps { font-size:11.5px; font-weight:700; line-height:1; letter-spacing:.24em; text-transform:uppercase; color:#1271b7; }
+.cf-msg-state { display:inline-flex; align-items:center; gap:6px; height:24px; margin-left:auto; padding:0 11px; border-radius:99px; background:#eef2f7; color:#5d6f84; font-size:11.5px; font-weight:700; }
+.cf-msg-state i { display:block; width:7px; height:7px; border-radius:50%; background:currentColor; }
+.cf-msg-from { display:flex; align-items:center; gap:12px; margin-top:24px; }
+.cf-initial { display:grid; place-items:center; flex:none; width:46px; height:46px; border-radius:50%; background:#1271b7; color:#fff; font-size:20px; font-weight:700; box-shadow:0 6px 14px rgb(18 113 183 / 30%); }
+.cf-initial svg { width:24px; height:24px; fill:none; stroke:#fff; stroke-width:1.8; stroke-linecap:round; }
+.cf-msg-who { display:flex; flex-direction:column; gap:5px; min-width:0; font-size:18px; font-weight:800; line-height:1.15; letter-spacing:-.01em; }
+.cf-msg-who small { font-size:10.5px; font-weight:600; letter-spacing:0; color:#8494a8; }
+.cf-msg-who b { max-width:180px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-weight:800; }
+.cf-msg-topic { flex:none; height:28px; margin-left:auto; padding:0 12px; border-radius:99px; background:#e8f2fb; color:#1271b7; font-size:12.5px; font-weight:700; line-height:28px; white-space:nowrap; }
+.cf-msg-body { display:flex; flex-direction:column; gap:14px; margin-top:24px; }
+.cf-bar { display:block; flex:none; height:10px; border-radius:99px; background:#e3eaf3; }
+.cf-send { position:absolute; right:24px; bottom:22px; display:grid; place-items:center; width:46px; height:46px; border-radius:50%; background:#1271b7; box-shadow:0 10px 22px rgb(18 113 183 / 34%); }
+.cf-send svg { width:22px; height:22px; fill:none; stroke:#fff; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+
+/* the team: a face and a small tag each */
+.cf-member { position:absolute; display:flex; align-items:center; gap:10px; }
+.cf-face { display:block; flex:none; object-fit:contain; filter:drop-shadow(0 4px 8px rgb(15 39 64 / 24%)); }
+.cf-tag { position:relative; display:flex; flex-direction:column; justify-content:center; gap:7px; box-sizing:border-box; width:112px; height:46px; padding:0 14px 0 40px; border-radius:12px; background:#fff; box-shadow:var(--cf-shadow-far); }
+.cf-tag img { position:absolute; left:13px; top:50%; width:18px; height:18px; margin-top:-9px; }
+.cf-tag i { display:block; height:7px; border-radius:99px; background:#dfe7f1; }
+.cf-tag i + i { width:62%; }
+.cf-tag-answers { position:absolute; transition:opacity .4s ease; }
+.cf-art.is-claiming .cf-tag-answers, .cf-art.is-claimed .cf-tag-answers { opacity:0; }
+.cf-helper { position:absolute; z-index:3; transition:left .95s var(--cf-ease), top .95s var(--cf-ease), width .95s var(--cf-ease), height .95s var(--cf-ease), opacity .25s ease; }
+
+/* THE MISSION it becomes: the product's chip (components/MissionChip.jsx), only its place and its shadow said here */
+.cf-chip { position:absolute; z-index:2; transform-origin:50% 50%; animation:cf-pop .62s cubic-bezier(.34, 1.4, .5, 1) both; }
+.cf-chip > .iq2-iso-layer { transform-origin:0 0; z-index:auto; }
+.cf-art .cf-chip .mi-reference.mi-interactive--tablet .mi-tablet-board .chip { border:0; box-shadow:0 26px 54px rgb(15 39 64 / 20%), 0 6px 14px rgb(15 39 64 / 9%); transition:box-shadow .45s ease; }
+.cf-art .cf-chip.is-taken .mi-reference.mi-interactive--tablet .mi-tablet-board .chip { box-shadow:0 0 0 4.5px var(--cf-yellow), 0 30px 60px rgb(15 39 64 / 24%); }
+@keyframes cf-pop { from { opacity:0; transform:scale(.82); } to { opacity:1; transform:scale(1); } }
+
+/* THE FORM: a white card on the backdrop */
+.cf-card { position:relative; box-sizing:border-box; padding:28px clamp(24px, 3vw, 40px) 0; border-radius:24px; background:#fff; box-shadow:0 36px 72px rgb(15 39 64 / 12%), 0 8px 20px rgb(15 39 64 / 6%); animation:cf-rise .7s cubic-bezier(.2, .8, .2, 1) .12s both; }
+.cf-card-head { display:flex; align-items:center; gap:10px; padding-bottom:20px; border-bottom:1.5px solid #e8eef5; }
+.cf-card-head img { display:block; flex:none; }
+.cf-state { display:inline-flex; align-items:center; gap:7px; height:28px; margin-inline-start:auto; padding:0 13px; border-radius:99px; background:#eef2f7; color:#5d6f84; font-size:12px; font-weight:700; transition:background .3s, color .3s; }
+.cf-state i { display:block; width:7px; height:7px; border-radius:50%; background:currentColor; }
+.cf-state.is-done { background:#e4f3ea; color:#007a33; }
+.cf-state.is-ready { background:#fff4d6; color:#946400; }
+.cf-form { display:flex; flex-direction:column; gap:18px; padding:24px 0 28px; }
+.cf-form-title { margin:0 0 2px; font-size:clamp(22px, 1.9vw, 26px); font-weight:700; line-height:1.25; letter-spacing:-.02em; color:#0f2740; }
+.cf-sr { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+.cf-topics { display:flex; flex-wrap:wrap; gap:8px; min-width:0; margin:0; padding:0; border:0; }
+.cf-topic { position:relative; display:inline-flex; align-items:center; height:38px; padding:0 16px; border-radius:99px; background:#fff; box-shadow:inset 0 0 0 1.5px #d6e1ed; color:#33475d; font-size:13.5px; font-weight:600; cursor:pointer; user-select:none; transition:background .18s, color .18s, box-shadow .18s; }
+.cf-topic input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
+.cf-topic:hover { color:#1271b7; box-shadow:inset 0 0 0 1.5px #1271b7; }
+.cf-topic.is-on { background:#1271b7; color:#fff; box-shadow:0 8px 18px rgb(18 113 183 / 26%); }
+.cf-topic:has(input:focus-visible) { outline:3px solid rgb(18 113 183 / 35%); outline-offset:2px; }
+.cf-row { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:16px; }
+.cf-field { display:flex; flex-direction:column; gap:8px; min-width:0; }
+.cf-field label { font-size:13px; font-weight:700; color:#22384f; }
+.cf-optional { font-weight:500; color:#8494a8; }
+.cf-field input, .cf-field textarea, .cf-field select { box-sizing:border-box; width:100%; min-width:0; padding:0 16px; border:0; border-radius:12px; background:#f5f8fc; box-shadow:inset 0 0 0 1.5px #dde6f0; color:#0f2740; font:inherit; font-size:15px; font-weight:500; transition:box-shadow .16s, background .16s; }
+.cf-field input, .cf-field select { height:50px; }
+.cf-field textarea { display:block; min-height:132px; padding:14px 16px; line-height:1.6; resize:vertical; }
+.cf-field input::placeholder, .cf-field textarea::placeholder { color:#8d9bad; opacity:1; }
+.cf-field input:hover, .cf-field textarea:hover, .cf-field select:hover { box-shadow:inset 0 0 0 1.5px #c3d2e2; }
+.cf-field input:focus, .cf-field textarea:focus, .cf-field select:focus { outline:none; background:#fff; box-shadow:inset 0 0 0 1.5px #1271b7, 0 0 0 4px rgb(18 113 183 / 12%); }
+.cf-field.has-error input, .cf-field.has-error textarea { background:#fff; box-shadow:inset 0 0 0 1.5px #bd1f59; }
+.cf-field.has-error input:focus, .cf-field.has-error textarea:focus { box-shadow:inset 0 0 0 1.5px #bd1f59, 0 0 0 4px rgb(189 31 89 / 12%); }
+.cf-error { margin:0; color:#bd1f59; font-size:12.5px; font-weight:600; }
+.cf-select { position:relative; display:block; }
+.cf-select select { appearance:none; -webkit-appearance:none; padding-inline-end:42px; cursor:pointer; }
+.cf-select select.is-empty { color:#8d9bad; }
+.cf-select option { color:#0f2740; }
+.cf-select svg { position:absolute; inset-inline-end:14px; top:50%; width:20px; height:20px; margin-top:-10px; fill:none; stroke:#5d6f84; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; pointer-events:none; }
+.cf-trap { position:absolute; left:-10000px; top:auto; width:1px; height:1px; overflow:hidden; }
+.cf-submit { display:flex; align-items:center; justify-content:center; gap:12px; height:56px; margin-top:4px; border:0; border-radius:14px; background:#1271b7; color:#fff; font:inherit; font-size:16px; font-weight:700; letter-spacing:.01em; cursor:pointer; box-shadow:0 14px 28px rgb(18 113 183 / 28%); transition:background .18s, box-shadow .18s, transform .18s; }
+.cf-submit svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; transition:transform .18s; }
+.cf-submit:hover { background:var(--blue-dark); box-shadow:0 18px 34px rgb(18 113 183 / 32%); }
+.cf-submit:hover svg { transform:translateX(3px); }
+.cf-submit:active { transform:translateY(1px); }
+.cf-submit:focus-visible { outline:3px solid rgb(18 113 183 / 40%); outline-offset:3px; }
+.cf-submit.is-busy { background:#3a8ac6; cursor:progress; }
+.cf-spin { display:block; width:18px; height:18px; box-sizing:border-box; border:2.5px solid rgb(255 255 255 / 35%); border-top-color:#fff; border-radius:50%; animation:cf-spin .8s linear infinite; }
+@keyframes cf-spin { to { transform:rotate(360deg); } }
+.cf-failed { margin:0; padding:12px 14px; border-radius:12px; background:#fdecf2; color:#8f1742; font-size:13px; font-weight:500; line-height:1.6; overflow-wrap:anywhere; }
+.cf-failed a { color:inherit; font-weight:700; text-decoration:underline; }
+.cf-note { margin:-4px 0 0; text-align:center; color:#8494a8; font-size:12.5px; font-weight:500; }
+.cf-card-foot { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 16px; margin:0 calc(-1 * clamp(24px, 3vw, 40px)); padding:18px clamp(24px, 3vw, 40px); border-top:1.5px solid #e8eef5; border-radius:0 0 24px 24px; background:#f8fafd; color:#5d6f84; font-size:13px; font-weight:500; }
+.cf-card-foot a { display:inline-flex; align-items:center; gap:8px; color:#1271b7; font-weight:700; overflow-wrap:anywhere; }
+.cf-card-foot a:hover { color:var(--blue-dark); }
+.cf-card-foot svg { flex:none; width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+
+/* sent (or ready in the email app) */
+.cf-done { display:flex; flex-direction:column; align-items:flex-start; padding:40px 0 44px; animation:cf-rise .5s cubic-bezier(.2, .8, .2, 1) both; }
+.cf-check { position:relative; display:grid; place-items:center; width:64px; height:64px; border-radius:50%; background:#007a33; box-shadow:0 12px 26px rgb(0 122 51 / 30%); }
+.cf-check::after { content:''; position:absolute; inset:0; border-radius:50%; animation:cf-ring 1.4s ease-out .2s 1 both; }
+.cf-check svg { width:32px; height:32px; fill:none; stroke:#fff; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
+.cf-check.is-mail { background:#1271b7; box-shadow:0 12px 26px rgb(18 113 183 / 30%); }
+.cf-check.is-mail::after { animation:none; }
+.cf-check.is-mail svg { stroke-width:1.8; }
+.cf-done h2 { margin:22px 0 0; color:#0f2740; font-size:28px; font-weight:800; line-height:1.2; letter-spacing:-.02em; }
+.cf-done p { max-width:400px; margin:10px 0 0; color:#4c5e74; font-size:15px; font-weight:500; line-height:1.7; overflow-wrap:anywhere; }
+.cf-done p b { color:#0f2740; }
+.cf-done .cf-small { color:#6b7c90; font-size:13px; }
+.cf-done .cf-small a { color:#1271b7; font-weight:700; }
+.cf-done-row { display:flex; flex-wrap:wrap; align-items:center; gap:4px 22px; }
+.cf-link { display:inline-flex; align-items:center; gap:8px; margin-top:26px; padding:0; border:0; background:none; color:#1271b7; font:inherit; font-size:14.5px; font-weight:700; cursor:pointer; }
+.cf-done-row .cf-link { margin-top:22px; }
+.cf-link svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; transition:transform .18s; }
+.cf-link:hover svg { transform:translateX(3px); }
+.cf-link.is-quiet { color:#5d6f84; font-weight:600; }
+.cf-link:focus-visible, .cf-card-foot a:focus-visible, .cf-done a:focus-visible { outline:3px solid rgb(18 113 183 / 35%); outline-offset:4px; border-radius:4px; }
+@keyframes cf-ring { from { box-shadow:0 0 0 0 rgb(0 122 51 / 40%); } to { box-shadow:0 0 0 18px rgb(0 122 51 / 0%); } }
+
+/* the page comes in: the words rise one after the other, the illustration and the card after them */
+.cf-intro > * { animation:cf-rise .7s cubic-bezier(.2, .8, .2, 1) both; }
+.cf-intro > :nth-child(2) { animation-delay:.06s; }
+.cf-intro > :nth-child(3) { animation-delay:.12s; }
+.cf-intro > :nth-child(4) { animation-delay:.2s; }
+@keyframes cf-rise { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+
+/* right to left: the arrows point the other way (the illustration stays left to right) */
+[dir="rtl"] .cf-submit svg, [dir="rtl"] .cf-link svg { transform:scaleX(-1); }
+[dir="rtl"] .cf-submit:hover svg, [dir="rtl"] .cf-link:hover svg { transform:scaleX(-1) translateX(3px); }
+
+@media (max-width: 1080px) {
+  .cf-layout { grid-template-columns:minmax(0, 1fr) minmax(380px, 1fr); gap:40px; }
+}
+@media (max-width: 900px) {
+  .cf-layout { grid-template-columns:minmax(0, 1fr); max-width:620px; margin-inline:auto; gap:30px; }
+  .cf-title { font-size:clamp(34px, 7vw, 48px); }
+  /* ON A PHONE THE FORM COMES RIGHT UNDER THE TITLE, ON A PLAIN WHITE BAND (the user, 2026-12-09: "in mobile contact page fix it to show the form under [Contact Us,
+     Talk To Our Team] directly no illustration needed and would be better if it's not in cf-card more like having a white background no shadow and no corner radius"):
+     no illustration, no line under the title; the form is white from one edge of the screen to the other and down to the footer, no shadow, no rounded corners, its
+     content in the title's column (`--cf-in`: the room at each side) */
+  .cf-page { padding-bottom:0; --cf-in:max(24px, calc(50vw - 310px)); }
+  .cf-lede, .cf-art-fit { display:none; }
+  .cf-layout { gap:26px; }
+  .cf-card { margin-inline:calc(50% - 50vw); padding:26px var(--cf-in) 0; border-radius:0; box-shadow:none; }
+  .cf-card-foot { margin-inline:calc(-1 * var(--cf-in)); padding-inline:var(--cf-in); border-radius:0; }
+}
+@media (max-width: 520px) {
+  .cf-page { padding-inline:18px; }
+  .cf-label { margin-bottom:16px; font-size:12px; }
+  .cf-lede { font-size:15.5px; }
+  .cf-row { grid-template-columns:minmax(0, 1fr); }
+  .cf-page { --cf-in:18px; }
+  .cf-card { padding-top:22px; }
+  .cf-topic { height:36px; padding:0 14px; font-size:13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cf-page *, .cf-page *::before, .cf-page *::after { animation:none !important; transition:none !important; }
+}
+
+/* THE START NOW POPUP (components/StartNowDialog.jsx, lib/startNow.js; the user, 2026-12-09: "when I hit start now show a pop up saying start now at a low price of 9$"):
+   the browser's own modal <dialog>, in the contact page's look: a white card over the page dimmed and softly blurred, the brand's label between two hairlines, the
+   title, the price big in the brand's blue, the contact form's blue button. .sn-* */
+.sn-dialog { box-sizing:border-box; width:min(440px, calc(100vw - 32px)); max-width:none; max-height:none; margin:auto; padding:0; border:0; background:transparent; color:#0f2740; font-family:var(--font-montserrat), system-ui, sans-serif; overflow:visible; }
+.sn-dialog::backdrop { background:rgb(15 39 64 / 46%); backdrop-filter:blur(4px); }
+.sn-dialog[open] { animation:sn-in .32s cubic-bezier(.2, .8, .2, 1) both; }
+.sn-dialog[open]::backdrop { animation:sn-fade .32s ease both; }
+.sn-card { position:relative; display:flex; flex-direction:column; align-items:center; padding:44px clamp(24px, 6vw, 40px) 34px; border-radius:24px; background:#fff; text-align:center; box-shadow:0 36px 72px rgb(15 39 64 / 22%), 0 8px 20px rgb(15 39 64 / 10%); }
+.sn-close { position:absolute; top:14px; right:14px; display:grid; place-items:center; width:38px; height:38px; padding:0; border:0; border-radius:50%; background:transparent; color:#6b7c90; cursor:pointer; transition:background .18s, color .18s; }
+.sn-close:hover { background:#eef2fb; color:#0f2740; }
+.sn-close svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; }
+.sn-label { display:flex; align-items:center; gap:14px; margin:0 0 18px; color:#1271b7; font-weight:700; font-size:13px; line-height:1; letter-spacing:.24em; text-transform:uppercase; }
+.sn-label > i, .sn-label::after { content:''; display:block; flex:none; width:32px; height:2px; border-radius:2px; background:rgb(18 113 183 / 38%); }
+.sn-title { margin:0; max-width:300px; font-weight:500; font-size:clamp(24px, 5.4vw, 28px); line-height:1.25; letter-spacing:-.02em; color:#0f2740; }
+.sn-price { margin:8px 0 28px; font-weight:800; font-size:clamp(64px, 16vw, 84px); line-height:1; letter-spacing:-.04em; color:#1271b7; }
+.sn-per { display:block; margin-top:10px; font-weight:600; font-size:16px; line-height:1; letter-spacing:.01em; color:#4c5e74; }
+.sn-go { display:flex; align-items:center; justify-content:center; gap:12px; width:100%; height:56px; border-radius:14px; background:#1271b7; color:#fff; font-size:16px; font-weight:700; letter-spacing:.01em; text-decoration:none; box-shadow:0 14px 28px rgb(18 113 183 / 28%); transition:background .18s, box-shadow .18s, transform .18s; }
+.sn-go svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; transition:transform .18s; }
+.sn-go:hover { background:var(--blue-dark); box-shadow:0 18px 34px rgb(18 113 183 / 32%); }
+.sn-go:hover svg { transform:translateX(3px); }
+.sn-go:active { transform:translateY(1px); }
+.sn-go:focus-visible, .sn-close:focus-visible { outline:3px solid rgb(18 113 183 / 35%); outline-offset:3px; }
+[dir="rtl"] .sn-close { right:auto; left:14px; }
+[dir="rtl"] .sn-go svg { transform:scaleX(-1); }
+[dir="rtl"] .sn-go:hover svg { transform:scaleX(-1) translateX(3px); }
+@keyframes sn-in { from { opacity:0; transform:translateY(14px) scale(.97); } to { opacity:1; transform:none; } }
+@keyframes sn-fade { from { opacity:0; } to { opacity:1; } }
+@media (prefers-reduced-motion: reduce) {
+  .sn-dialog[open], .sn-dialog[open]::backdrop { animation:none; }
+}

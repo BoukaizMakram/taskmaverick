@@ -3,14 +3,15 @@
 // the video), its background, the title, the art as one layer (at a new scene it goes and comes as one, pulled down with the words: `artAt`), the yellow outlines (measured on the picture each frame,
 // so they follow what moves), the band of words (the sentence centered and left-aligned, a thin line at its left and the chapter's label at the left of the line; a new scene's words first in the middle)
 // and a video played by the cut's clock. Classes: .rc-* (components/remotion/CutParts.css). The texts that can be retyped say so: `data-rc-text` (a sentence's id, '<id>:kicker', 'title').
-import {Fragment, useEffect, useLayoutEffect, useMemo, useRef} from 'react';
-import {AbsoluteFill, Audio, Freeze, Img, OffthreadVideo, Sequence, getRemotionEnvironment, prefetch, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {Fragment, useEffect, useLayoutEffect, useMemo, useRef, createContext, useContext, useCallback} from 'react';
+import {AbsoluteFill, Audio, Freeze, Img, OffthreadVideo, Sequence, continueRender, delayRender, getRemotionEnvironment, prefetch, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {BAND, CURSOR, CUT_H, CUT_W, GENTLE, MARK, OUT, SAID, SMOOTH, TITLE, WORDS, clamp, mix, prog, wordsOf} from '@/lib/remotion/cutCore.mjs';
 import {MOBILE, REST, contentOf, follow, inPicture, isMobile, placeOf, union, viewOf, wrapEven} from '@/lib/remotion/mobileCore.mjs';
 import {VOICE_GAIN, voiceHash, voiceLinesOf} from '@/lib/remotion/efficiencyVoice.mjs';
 import {cutVoiceFile} from '@/lib/remotion/cutVoice.mjs';
 import {CUT_VOICE_AUDIO} from '@/lib/remotion/cutVoiceAudio.mjs';
 import {captionCuesOf} from '@/lib/remotion/cutCaptions.mjs';
+import {baseOf, isPicturePath, kindOfText, pathOfSrc, placeOf as whereOf, replacedOf, secondsOf, swapPath, timeLike, urlIn} from '@/lib/remotion/cutReplaced.mjs';
 import '../DemoHand.css'; // .iq2-mark
 import {CompactBoardContext} from './CompactBoard';
 import {MotionBackdrop, MotionTitle, MotionWords, keyWordsAt} from './MotionLook'; // (the motion look, a cut that says `look.motion`: `MotionFrame` below)
@@ -572,8 +573,14 @@ export function Cursor({cut, t, stage, captions = false}) {
 // ---- a video played by the cut's clock: `time` (seconds into the clip) goes on with the picture while it plays (a Sequence started that long ago), else it holds that frame (Freeze); the same props as the
 // demos' DemoVideo (components/ImprovedQualityV2Panels.jsx), so their panels take it as their `Video` ----
 const FILL = {position: 'absolute', inset: 0, display: 'block', width: '100%', height: '100%', objectFit: 'cover'};
-export function CutVideo({time = 0, src, playing = false}) {
-  const frame = useCurrentFrame(), {fps} = useVideoConfig(), at = Math.max(0, Math.round(time * fps));
+// (A REPLACED VIDEO, the user, 2026-12-08, of the lesson's video in the editable still: "some things can't be edited, like this picture here": the film's replaced
+// pictures, `Replaced` below, say what takes this file's place: a PICTURE, shown where the video played, or another video, played by the same clock)
+const Replaced = createContext(null);
+function HeldPicture({src}) { const ref = useCallback(el => { if (el && !el.complete) holdFor(el); }, []); return <img ref={ref} src={src} alt="" style={FILL}/>; }
+export function CutVideo({time = 0, src: own, playing = false}) {
+  const frame = useCurrentFrame(), {fps} = useVideoConfig(), at = Math.max(0, Math.round(time * fps)), rep = useContext(Replaced);
+  const to = rep?.images.size ? swapPath(pathOfSrc(own, typeof document === 'undefined' ? undefined : document.baseURI), rep.images) : null, src = to ?? own;
+  if (to && isPicturePath(to)) return <HeldPicture src={to}/>;
   const video = <OffthreadVideo src={src} muted style={FILL}/>;
   if (playing) return <Sequence from={frame - at} layout="none">{video}</Sequence>; // (while it plays, `frame - at` stays the same: the video runs on its own)
   return <Freeze frame={at}>{video}</Freeze>;
@@ -601,7 +608,90 @@ export function CutVoice({cut, only = null}) {
 
 // (a portrait picture is the film's MOBILE variation: the same film seen through a window, `MobileFrame` below; nothing is passed down for it, the composition's size says so)
 export function CutFrame(props) {
-  return isMobile(useVideoConfig()) ? <MobileFrame {...props}/> : props.cut.look?.motion ? <MotionFrame {...props}/> : <WideFrame {...props}/>;
+  const rep = useReplaced(props.stage, props.words); // (the film's replaced texts and pictures, for a film that passes its `words`: below)
+  const frame = isMobile(useVideoConfig()) ? <MobileFrame {...props}/> : props.cut.look?.motion ? <MotionFrame {...props}/> : <WideFrame {...props}/>;
+  return <Replaced.Provider value={rep}>{frame}</Replaced.Provider>;
+}
+// ---- EVERY TEXT AND PICTURE OF A FILM CAN BE REPLACED (the user, 2026-12-07, of Training Innovation: "an editable version of the video ... I should be able to edit
+// everything, replace images, and change text"; lib/remotion/cutReplaced.mjs says what is kept and where; written, NOT tested). No film is written for it: what the film
+// has drawn is changed ON THE PICTURE, under its root, each time the film draws: a text node that says exactly a replaced text says the new one, an <img> (or an inline
+// background-image) that shows a replaced file shows the new one. React does not write a text or a src again unless the film changes it, so a replacement stays; what
+// the film mounts or changes later is seen by a MutationObserver and replaced before the picture is painted. Each changed node keeps what the film had (`__rc`,
+// `__rcBg`): it is put back when the replacement goes, and the editable still reads it to know what a thing is in the film. A render waits for a replaced picture. ----
+const holdFor = img => {
+  if (!getRemotionEnvironment().isRendering) return;
+  const handle = delayRender('A replaced picture is loading'), go = () => continueRender(handle);
+  img.addEventListener('load', go, {once: true}); img.addEventListener('error', go, {once: true});
+};
+function putReplaced(root, rep) {
+  const base = document.baseURI;
+  if (rep.texts.size || rep.places.size) {
+    // what a text node says: the film's own (`rec.orig`) or what takes its place; the node keeps the film's own while it is replaced
+    const write = (n, rec, to) => {
+      const out = to == null ? rec.orig : rec.orig.match(/^\s*/)[0] + to + rec.orig.match(/\s*$/)[0];
+      if (n.data !== out) n.data = out;
+      rec.out = out;
+      if (out === rec.orig) { if (n.__rc) delete n.__rc; } else n.__rc = rec;
+    };
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), held = [];
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      let rec = n.__rc;
+      if (!rec || n.data !== rec.out) rec = {orig: n.data, out: n.data}; // (new, or the film wrote it since)
+      const said = rec.orig.replace(/\s+/g, ' ').trim(), to = said ? rep.texts.get(said) : undefined;
+      // (a timer or a number that may be changed WHERE IT IS: looked at once every text has its film's words, since a place is named by the texts round it)
+      if (to == null && said && rep.places.size && rep.leafs.has(baseOf(n.parentElement)) && kindOfText(said) !== 'text') held.push({n, rec, said});
+      else write(n, rec, to);
+    }
+    if (held.length) {
+      const at = new Map();
+      for (const h of held) { const place = whereOf(h.n, root); if (rep.places.has(place)) (at.get(place) ?? at.set(place, []).get(place)).push(h); else write(h.n, h.rec, undefined); }
+      for (const [place, nodes] of at) {
+        const list = rep.places.get(place);
+        let exact = false;
+        for (const h of nodes) { const e = list.find(x => x.from === h.said); if (e) { exact = true; h.to = e.delta != null ? timeLike(secondsOf(e.to), h.said) : e.to; } }
+        // (none of them says what was changed: it is a timer that has gone on since, shifted by as much)
+        if (!exact) { const e = [...list].reverse().find(x => x.delta != null); if (e) for (const h of nodes) { const sec = secondsOf(h.said); if (sec != null) h.to = timeLike(sec + e.delta, h.said); } }
+        for (const h of nodes) write(h.n, h.rec, h.to);
+      }
+    }
+  }
+  if (rep.images.size) {
+    for (const img of root.querySelectorAll('img')) {
+      const now = img.getAttribute('src') ?? '';
+      let rec = img.__rc;
+      if (!rec || now !== rec.out) rec = {orig: now, out: now};
+      const to = swapPath(pathOfSrc(rec.orig, base), rep.images), out = to ?? rec.orig;
+      if (now !== out) { holdFor(img); img.setAttribute('src', out); }
+      rec.out = out;
+      if (out === rec.orig) { if (img.__rc) delete img.__rc; } else img.__rc = rec;
+    }
+    for (const el of root.querySelectorAll('[style*="url("]')) {
+      const now = el.style.backgroundImage;
+      let rec = el.__rcBg;
+      if (!rec || now !== rec.out) rec = {orig: now, out: now};
+      const url = urlIn(rec.orig), to = url ? swapPath(pathOfSrc(url, base), rep.images) : null;
+      if (to) { const out = rec.orig.replace(url, to); if (now !== out) el.style.backgroundImage = out; rec.out = el.style.backgroundImage; el.__rcBg = rec; } // (read back: as the browser writes it)
+      else if (el.__rcBg) delete el.__rcBg;
+    }
+  }
+}
+function takeReplaced(root) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) { const rec = n.__rc; if (!rec) continue; if (n.data === rec.out) n.data = rec.orig; delete n.__rc; }
+  for (const img of root.querySelectorAll('img')) { const rec = img.__rc; if (!rec) continue; if (img.getAttribute('src') === rec.out) img.setAttribute('src', rec.orig); delete img.__rc; }
+  for (const el of root.querySelectorAll('[style*="url("]')) { const rec = el.__rcBg; if (!rec) continue; if (el.style.backgroundImage === rec.out) el.style.backgroundImage = rec.orig; delete el.__rcBg; }
+}
+function useReplaced(stage, words) {
+  const rep = useMemo(() => replacedOf(words), [words]);
+  useLayoutEffect(() => {
+    const root = stage?.current?.closest?.('.rc-root') ?? stage?.current ?? null;
+    if (!root || !rep.n) return undefined;
+    putReplaced(root, rep);
+    const seen = new MutationObserver(() => putReplaced(root, rep));
+    seen.observe(root, {subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['src']});
+    return () => { seen.disconnect(); takeReplaced(root); };
+  }, [stage, rep]);
+  return rep;
 }
 // ---- THE MOTION LOOK's frame (a cut that says `look.motion`: lib/remotion/motionCore.mjs; the user, 2026-12-01, of Training Innovation: "closely match the motion, the
 // morphing the beauty of [a product explainer] while keeping our elements"; the horizontal film only). The same layers as `WideFrame`, in the same order: the art, the

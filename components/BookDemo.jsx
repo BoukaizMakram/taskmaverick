@@ -132,7 +132,7 @@ export default function BookDemo() {
               <textarea id="b-msg" name="message" rows={3} placeholder={t('Locations, shifts, the tools you use today…')} value={form.message} onChange={set('message')} />
             </div>
             <button type="submit" className={styles.submit}>{t('Request demo')}<Icon /></button>
-            <p className={styles.note}>{t('Opens your email app with your request ready to send.')}</p>
+            <p className={styles.note}>{t('Opens your email app with your request ready to send.')} {t('See our')} <a href="/privacy-policy">{t('Privacy Policy')}</a>.</p>
             {opened && <p className={styles.status} role="status">{t('Your email app should have opened. Send the email there to complete your request. If it didn’t open, email us directly at')} <a href={`mailto:${MAIL}`}>{MAIL}</a>.</p>}
           </form>
         </section>

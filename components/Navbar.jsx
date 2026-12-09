@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { openStartNow } from '@/lib/startNow';
 
 import { smoothScrollTo } from '@/lib/smoothScroll';
 import { useLang, useT } from '@/lib/i18n/LanguageProvider';
@@ -131,6 +132,14 @@ function BurgerLink({ link, onNavigate }) {
       <Chevron />
     </>
   );
+  if (link.start) {
+    // "Start Now": the menu closes and the Start Now popup opens (components/StartNowDialog.jsx)
+    return (
+      <a href={link.href} className="burger-nav-link is-start" onClick={(e) => { openStartNow(e); onNavigate?.(); }}>
+        {inner}
+      </a>
+    );
+  }
   if (link.disabled) {
     // Clickable (hover/cursor like the others) but goes nowhere for now.
     return (
@@ -142,7 +151,7 @@ function BurgerLink({ link, onNavigate }) {
   return (
     <a
       href={link.href}
-      className={`burger-nav-link ${link.featured ? 'is-featured' : ''}`}
+      className={`burger-nav-link ${link.featured ? 'is-featured' : ''}${link.start ? ' is-start' : ''}`}
       onClick={onNavigate}
     >
       {inner}
@@ -150,21 +159,24 @@ function BurgerLink({ link, onNavigate }) {
   );
 }
 
-// `disabled` items are inert for now (they don't navigate anywhere). Only Terms
-// of Service is live.
+// `disabled` items are inert for now (they don't navigate anywhere). Home,
+// Contact (the contact page, 2026-12-08) and Terms of Service are live.
 const NAV_LINKS = [
   { label: 'Home', href: '/', icon: 'home' },
   { label: 'About', href: '/about', icon: 'about', disabled: true },
-  { label: 'Contact', href: '/contact', icon: 'contact', disabled: true },
-  { label: 'Book Demo', href: '/book', icon: 'calendar', disabled: true },
-  { label: 'Sign in', href: '/signin', icon: 'signin', disabled: true },
+  { label: 'Contact', href: '/contact', icon: 'contact' },
+  // (no "Book Demo" row: the user, 2026-12-09, "remove book demo")
 ];
+
+// (every page: "Start Now", a blue row; it was "Sign in": the user, 2026-12-08, "change all sign in in all forms to start now instead with blue button")
+// It is the LAST row of the menu, after the legal rows (the user, 2026-12-08: "put this start now last in the menu on the right").
+const START_LINK = { label: 'Start Now', href: '/signin', icon: 'signin', disabled: true, start: true };
 
 // The legal rows. They come right after the rows above, in the same list (they
 // used to sit by themselves at the bottom of the panel).
 const LEGAL_LINKS = [
   { label: 'Terms of Service', href: '/terms', icon: 'terms' },
-  { label: 'Privacy Policy', href: '#privacy', icon: 'privacy', disabled: true },
+  { label: 'Privacy Policy', href: '/privacy-policy', icon: 'privacy' }, // (live since the audit of 2026-12-08: app/privacy-policy)
 ];
 
 export default function Navbar({
@@ -179,6 +191,7 @@ export default function Navbar({
   onPhilosophy,
   backTo,
   returnHome = false,
+  startNow = false,
 }) {
   const t = useT();
   const [open, setOpen] = useState(false);
@@ -348,6 +361,16 @@ export default function Navbar({
           </div>
         )}
 
+        {/* The main page (the user, 2026-12-07: "make sign in in main page called Start Now as a blue
+            button to the left of the industries in navbar", "and center it"): "Sign in" is a blue
+            button, Start Now, in the middle of the navbar, so at the left of Industries. It is
+            It opens the Start Now popup (components/StartNowDialog.jsx; the user, 2026-12-09). Hidden on phones, where the menu has its row. */}
+        {startNow && (
+          <a href="/signin" className="nav-start" onClick={openStartNow}>
+            {t('Start Now')}
+          </a>
+        )}
+
         <div className="nav-right">
           {/* Industry pages: a back link in the same slot as "Industries". */}
           {returnHome ? (
@@ -433,13 +456,14 @@ export default function Navbar({
             </a>
           )}
 
-          <a
-            href="/signin"
-            className="nav-link nav-link--signin"
-            onClick={(e) => e.preventDefault()}
-          >
-            {t('Sign in')}
-          </a>
+          {/* Every other page: "Start Now", the same blue button, where "Sign in" was (the user,
+              2026-12-08: "change all sign in in all forms to start now instead with blue button").
+              It opens the Start Now popup, as the main page's does. Hidden on phones, where the menu has its row. */}
+          {!startNow && (
+            <a href="/signin" className="nav-start nav-start--inline" onClick={openStartNow}>
+              {t('Start Now')}
+            </a>
+          )}
 
           <LanguageSwitcher />
 
@@ -505,9 +529,10 @@ export default function Navbar({
         </div>
 
         <div className="burger-nav-menu">
-          {[...NAV_LINKS, ...LEGAL_LINKS].map((link) => (
-            <BurgerLink key={link.label} link={link} onNavigate={close} />
-          ))}
+          {[...NAV_LINKS, ...LEGAL_LINKS, START_LINK]
+            .map((link) => (
+              <BurgerLink key={link.label} link={link} onNavigate={close} />
+            ))}
         </div>
       </div>
 

@@ -8,18 +8,28 @@
 //     poster, never a playing video, so the chapter's text is edited in place;
 //   • a video file set on the chapter itself (`src`, the editor's video button):
 //     it wins, so a rendered MP4 can stand in for a film;
-//   • the chapter's Remotion film (`film`, lib/chapters.js): LandingFilm;
+//   • the section's film RENDERED AS A FILE (`film.video`, lib/landingVideos.mjs,
+//     made by `npm run gen:landing-videos`): LandingVideo, a plain <video> with
+//     the same poster, play buttons, "Up next" and captions;
+//   • else the chapter's Remotion film (`film`, lib/chapters.js): LandingFilm.
+//     It is loaded ON DEMAND (next/dynamic): when every section has its file, no
+//     Remotion code is ever asked for by the page (the user, 2026-12-08: "is
+//     there a way to hide remotion ...", "Yes, set it up");
 //   • the reel's shared video, if the page was given one;
 //   • else the headline poster.
 
+import dynamic from 'next/dynamic';
+
 import CoverPlayer from '@/components/CoverPlayer';
 import CtaPoster from '@/components/CtaPoster';
-import LandingFilm from '@/components/LandingFilm';
+import LandingVideo from '@/components/LandingVideo';
 import { groupName, groupRest } from '@/lib/chapters';
 import { useT } from '@/lib/i18n/LanguageProvider';
 import { useEdit } from '@/components/InlineEdit';
 
-// `next`: the video after this one on the reel ({id, title}): a film that ends goes on to it (LandingFilm).
+const LandingFilm = dynamic(() => import('@/components/LandingFilm'));
+
+// `next`: the video after this one on the reel ({id, title}): a film that ends goes on to it (LandingFilm, LandingVideo).
 export default function ReelMedia({ chapter, film, next, src, poster, editPath, bgPath }) {
   const edit = useEdit();
   const headline = chapter.heroTitle || chapter.title;
@@ -27,6 +37,7 @@ export default function ReelMedia({ chapter, film, next, src, poster, editPath, 
 
   if (edit && editPath) return cta;
   if (chapter.src) return <CoverPlayer cover={chapter.cover} video={chapter.src} poster={poster} alt={headline} />;
+  if (film?.video?.src) return <LandingVideo chapter={chapter} film={film} next={next} />;
   if (chapter.film) return <LandingFilm chapter={chapter} film={film} next={next} />;
   if (src) return <CoverPlayer cover={chapter.cover} video={src} poster={poster} alt={headline} />;
   return cta;

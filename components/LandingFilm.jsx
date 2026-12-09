@@ -31,50 +31,30 @@
 // (components/CornerPlay.jsx) clicks this element; once the film is there it has
 // its own controls and the corner button is hidden (globals.css).
 //
-// On a phone held upright the film is its VERTICAL version, in a 9:16 frame
-// (`PHONE`, `TALL` below; the frame's shape and the poster's sizes there:
-// app/globals.css, "The vertical film on a phone").
+// On a phone too the film is the WIDESCREEN one, in a 16:9 frame in the middle of
+// its page (the user, 2026-12-09: "for mobile version just use the widescreen
+// version centered"; it was the vertical film in a 9:16 frame: app/globals.css,
+// "The film on a phone").
 // ---------------------------------------------------------------------------
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { useT } from '@/lib/i18n/LanguageProvider';
-import { groupName, thumbOf } from '@/lib/chapters';
 import { leaveFloor, takeFloor } from '@/lib/storyboardOnePlays.mjs';
+// (the poster, the "Up next" card and the CC button are shared with the plain video player, components/LandingVideo.jsx)
+import { CcButton, NEXT_MS, PosterButton, UpNextCard, posterClassOf, useCaptionsSetting } from '@/components/LandingFilmParts';
 import { register, requestPlay, setPlaying } from '@/lib/landingPlayback';
 import { FILM_LOADERS, loadPlayer } from '@/components/landingFilmLoaders';
 import { warmVoice } from '@/components/remotion/warmVoice';
 
 // Every film is drawn 1600 x 900 at 30 pictures a second (lib/remotion/cutCore.mjs).
 const FILM = { width: 1600, height: 900, fps: 30 };
-// ON A PHONE HELD UPRIGHT THE FILM IS ITS VERTICAL VERSION (the user, 2026-11-24: "add mobile vertical video variation version to work on website on mobiles"; written, NOT
-// tested): every film draws its mobile layout by itself when its picture is taller than wide (components/remotion/CutParts.jsx MobileFrame; the picture it is made for is
-// 1080 x 1920: lib/remotion/mobileCore.mjs `MOBILE.video`, written here so that no film code is in the page's first load). `PHONE` is the same media query as the stylesheet's,
-// which makes the frame a 9:16 box there (app/globals.css, `.lf-film`): change both together.
-const TALL = { width: 1080, height: 1920 };
-const PHONE = '(max-width: 640px) and (orientation: portrait)';
-function usePhone() {
-  const [phone, setPhone] = useState(false); // (false on the server and on the first picture: the stylesheet has the frame's shape, this only picks the film's)
-  useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return undefined;
-    const mq = window.matchMedia(PHONE);
-    const on = () => setPhone(mq.matches);
-    on();
-    mq.addEventListener?.('change', on);
-    return () => mq.removeEventListener?.('change', on);
-  }, []);
-  return phone;
-}
 const NARRATOR = 'narrator';
-const clock = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
 // WHEN A FILM ENDS THE REEL GOES ON BY ITSELF (the user, 2026-11-27: "when video ends scroll to next automatically, maybe a small 1 second countdown to play next or user
 // clicks on it"; written, NOT tested): a small card comes over the film's corner, "Up next" and the next video's name, its ring filling for `NEXT_MS`; then the page goes to
-// the next video and plays it. A click on the card goes at once; its cross keeps the reader here.
-const NEXT_MS = 1000;
+// the next video and plays it. A click on the card goes at once; its cross keeps the reader here. (`UpNextCard`, components/LandingFilmParts.jsx)
 
 // `next`: the video after this one on the reel ({id, title}; none after the last one)
 export default function LandingFilm({ chapter, film, next = null }) {
-  const t = useT();
   const root = useRef(null);
   const player = useRef(null);
   const alive = useRef(true);
@@ -83,7 +63,7 @@ export default function LandingFilm({ chapter, film, next = null }) {
   const [loaded, setLoaded] = useState(null); // { Player, Film, make }
   const [upNext, setUpNext] = useState(false); // the film has ended: the "Up next" card is on
 
-  const size = usePhone() ? TALL : FILM; // (the picture's size: the vertical film on a phone held upright)
+  const size = FILM; // (the widescreen film everywhere, phones too: the user, 2026-12-09)
   const layout = film?.layout || NARRATOR;
   const words = film?.words;
   const plan = useMemo(() => (loaded ? loaded.make(words, { layout }) : null), [loaded, words, layout]);
@@ -91,20 +71,7 @@ export default function LandingFilm({ chapter, film, next = null }) {
   // the key-words telling, Training's; lib/remotion/cutCaptions.mjs) gets a CC button over its picture's top right corner. On (the default), the film draws what the voice
   // says at the bottom of the picture (`captions`, an input prop: components/remotion/CutParts.jsx `CutCaptions`). Remembered across reloads, one setting for the page.
   const hasCc = !!plan?.look?.captions;
-  const [cc, setCc] = useState(true);
-  useEffect(() => {
-    try {
-      const kept = window.localStorage.getItem('tm:captions');
-      if (kept != null) setCc(kept !== '0');
-    } catch {}
-  }, []);
-  const flipCc = () =>
-    setCc((on) => {
-      try {
-        window.localStorage.setItem('tm:captions', on ? '0' : '1');
-      } catch {}
-      return !on;
-    });
+  const [cc, flipCc] = useCaptionsSetting();
   const inputProps = useMemo(() => ({ words, layout, hide: null, captions: hasCc && cc }), [words, layout, hasCc, cc]);
 
   useEffect(() => {
@@ -229,23 +196,6 @@ export default function LandingFilm({ chapter, film, next = null }) {
     return () => io.disconnect();
   }, [loaded, stop]);
 
-  // The poster's words: the section's name as the films' blue label (its second word in the title modes of F2 and F3, `.lp-sec-rest`), the film's own title under it.
-  // (A chapter that is not its whole section, should sections get several videos again: the section and the video's name.)
-  const section = groupName(chapter.group);
-  const label =
-    !section || chapter.title === section ? (
-      <>
-        {t(chapter.title)}
-        {chapter.rest ? <span className="lp-sec-rest"> {t(chapter.rest)}</span> : null}
-      </>
-    ) : (
-      [section, chapter.title].filter(Boolean).map((s) => t(s)).join(' · ')
-    );
-  const source = film?.title?.length ? film.title.join('\n') : chapter.heroTitle || chapter.title || '';
-  const lines = t(source).split('\n');
-  // the thumbnail: a picture with the section's name and the title in it (16:9; 9:16 on a phone held upright, the same media query as the frame's shape)
-  const thumb = thumbOf(chapter);
-
   if (loaded && plan) {
     const { Player, Film } = loaded;
     return (
@@ -265,70 +215,16 @@ export default function LandingFilm({ chapter, film, next = null }) {
           doubleClickToFullscreen
           spaceKeyToPlayOrPause={false}
         />
-        {hasCc ? (
-          <button type="button" className={`lf-cc${cc ? ' is-on' : ''}`} onClick={flipCc} aria-pressed={cc} aria-label={cc ? t('Turn the captions off') : t('Turn the captions on')} title={cc ? t('Captions: on') : t('Captions: off')}>
-            CC
-          </button>
-        ) : null}
-        {upNext && next ? (
-          <div className="lf-next" role="status">
-            <button type="button" className="lf-next-go" onClick={goNext} aria-label={`${t('Play next')}: ${t(next.title)}`}>
-              <span className="lf-next-ring" aria-hidden="true">
-                <svg viewBox="0 0 36 36">
-                  <circle className="lf-next-track" cx="18" cy="18" r="15" />
-                  <circle className="lf-next-fill" cx="18" cy="18" r="15" pathLength="1" style={{ animationDuration: `${NEXT_MS}ms` }} />
-                </svg>
-                <svg className="lf-next-play" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M8 5.14v13.72c0 .9 1 1.45 1.75.95l10.29-6.86a1.14 1.14 0 000-1.9L9.75 4.19A1.14 1.14 0 008 5.14z" />
-                </svg>
-              </span>
-              <span className="lf-next-text">
-                <small>{t('Up next')}</small>
-                <b>{t(next.title)}</b>
-              </span>
-            </button>
-            <button type="button" className="lf-next-stay" onClick={() => setUpNext(false)} aria-label={t('Stay on this video')}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
-                <path d="M6 6l12 12M18 6 6 18" />
-              </svg>
-            </button>
-          </div>
-        ) : null}
+        {hasCc ? <CcButton on={cc} onClick={flipCc} /> : null}
+        {upNext && next ? <UpNextCard next={next} onGo={goNext} onStay={() => setUpNext(false)} /> : null}
       </div>
     );
   }
 
+  // the poster: the thumbnail, a picture with the section's name and the title in it (16:9; 9:16 on a phone held upright, the same media query as the frame's shape)
   return (
-    <div ref={root} className={`lf-film${thumb ? ` has-thumb is-${thumb.tone}` : ''}${state === 'loading' ? ' is-loading' : ''}`} onClick={start}>
-      <button type="button" className="lf-poster" aria-label={`${t('Play')}: ${t(chapter.title)}`} aria-busy={state === 'loading'}>
-        {thumb ? (
-          <picture className="lf-thumb">
-            <source media={PHONE} srcSet={thumb.tall} />
-            <img src={thumb.wide} alt={source.replace(/\n/g, ' ')} decoding="async" draggable={false} />
-          </picture>
-        ) : null}
-        {/* (with a thumbnail the words are in the picture: the label, the title and the yellow line are not shown, app/globals.css `.has-thumb`) */}
-        <span className="lf-label">{label}</span>
-        <span className="lf-title">
-          {lines.map((line, i) => (
-            <span className="lf-title-line" key={i}>
-              {line}
-            </span>
-          ))}
-        </span>
-        <span className="lf-rule" aria-hidden="true" />
-        {/* under the title: how long the film is (the reel's corner button is the Play button); while it loads, a spinner */}
-        <span className="lf-play">
-          {state === 'loading' ? (
-            <span className="lf-spinner" aria-hidden="true" />
-          ) : (
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M8 5.14v13.72c0 .9 1 1.45 1.75.95l10.29-6.86a1.14 1.14 0 000-1.9L9.75 4.19A1.14 1.14 0 008 5.14z" />
-            </svg>
-          )}
-          {state === 'loading' ? t('Loading the video') : state === 'failed' ? t('Could not load the video. Press to try again.') : film?.seconds ? clock(film.seconds) : t('Play')}
-        </span>
-      </button>
+    <div ref={root} className={`lf-film${posterClassOf(chapter)}${state === 'loading' ? ' is-loading' : ''}`} onClick={start}>
+      <PosterButton chapter={chapter} film={film} state={state} />
     </div>
   );
 }

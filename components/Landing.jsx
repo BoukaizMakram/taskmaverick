@@ -318,6 +318,7 @@ export default function Landing({ content: contentProp, films }) {
         onIndustries={enterUseCases}
         onExitUseCases={exitUseCases}
         onPhilosophy={goToPhilosophy}
+        startNow
       />
 
       {/* Right-hand outline sidebar (replaces the navbar chapter dropdown on
@@ -363,7 +364,7 @@ export default function Landing({ content: contentProp, films }) {
       {/* ---------------- Horizontal divider ---------------------------- */}
       <hr className="lp-divider" />
 
-      {/* ---------------- Use cases + final CTA (About sections live on /about) --- */}
+      {/* ---------------- Use cases (About sections live on /about; the final "See it for yourself" call to action was taken out, the user, 2026-12-08) --- */}
       <div className="lp">
         <section className="lp-section" id="use-cases">
           <div className="lp-container">
@@ -375,26 +376,6 @@ export default function Landing({ content: contentProp, films }) {
           </div>
         </section>
 
-        {/* ---------------- Final CTA ---------------- */}
-        <section className="lp-cta" id="book">
-          <div className="lp-container">
-            <EditText as="h2" path={['cta', 'h2']} value={editCtx ? content.cta?.h2 : t(content.cta?.h2 || '')} />
-            <EditText as="p" multiline path={['cta', 'p']} value={editCtx ? content.cta?.p : t(content.cta?.p || '')} />
-            <div className="lp-cta-actions">
-              <a href="#overview" className="btn-primary btn-lg">
-                <Icon name="play" size={18} />{' '}
-                <EditText path={['cta', 'primary']} value={editCtx ? content.cta?.primary : t(content.cta?.primary || '')} />
-              </a>
-              <a
-                href="mailto:hello@taskmaverick.com?subject=Taskmaverick%20demo"
-                className="btn-secondary btn-lg"
-              >
-                <EditText path={['cta', 'secondary']} value={editCtx ? content.cta?.secondary : t(content.cta?.secondary || '')} />
-              </a>
-            </div>
-          </div>
-        </section>
-
         {/* ---------------- Footer ---------------- */}
         <footer className="lp-footer">
           <div className="lp-container lp-footer-inner">
@@ -403,7 +384,9 @@ export default function Landing({ content: contentProp, films }) {
               <a href="#overview">{t('Demo')}</a>
               <a href="/about">{t('About')}</a>
               <a href="#use-cases">{t('Use cases')}</a>
-              <a href="#book">{t('Contact')}</a>
+              <a href="/contact">{t('Contact')}</a>
+              <a href="/terms">{t('Terms')}</a>
+              <a href="/privacy-policy">{t('Privacy Policy')}</a>
             </nav>
           </div>
         </footer>
