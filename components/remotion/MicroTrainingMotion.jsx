@@ -14,7 +14,9 @@
 //   5 · THE DRAWINGS ROUND THE TWO TITLES IN THE MIDDLE (`MotionEvents`, `MotionBoth`, at the end of this file): events raising lessons round "Training Can Also Be Automated In
 //       Reaction To Events"; a week filling with lessons over "In Addition To Being Planned, Training Can Also Be Reactive" and one event raising two lessons under it
 // 1 and 2 are placed by the clock from the plan's beats (`look.motion.scenes`: lib/remotion/microTrainingCut.mjs `motionLook`). Classes: .rc-wmm-* (MicroTrainingMotion.css).
+import {Fragment} from 'react';
 import {Img} from 'remotion';
+import {AVATAR} from '../sections/parts';
 import {clamp, mix} from '@/lib/remotion/cutCore.mjs';
 import {inOut, spring} from '@/lib/remotion/motionCore.mjs';
 import './MicroTrainingMotion.css';
@@ -259,11 +261,11 @@ function Raise({from, to, t, at, big = 1}) {
   </>;
 }
 // a lesson popping at `at`, out of the side its event is on: Taskmaverick's logo, what stands for its type and its name, a play square
-function LessonCard({x, y, from, turn = 0, t, at}) {
+function LessonCard({x, y, from, turn = 0, t, at, k = 1}) { // (`k`: its size, 1 the card's own)
   const since = t - at;
   if (since <= 0) return null;
   const p = spring(since / 0.55), back = (1 - p) * 0.28;
-  return <div className="rc-wmm-tt-card" style={{left: x, top: y, opacity: clamp(since / 0.12), transform: `translate(-50%, -50%) translate(${((from.x - x) * back).toFixed(2)}px, ${((from.y - y) * back).toFixed(2)}px) rotate(${(turn * p).toFixed(2)}deg) scale(${mix(0.5, 1, p).toFixed(4)})`}}>
+  return <div className="rc-wmm-tt-card" style={{left: x, top: y, opacity: clamp(since / 0.12), transform: `translate(-50%, -50%) translate(${((from.x - x) * back).toFixed(2)}px, ${((from.y - y) * back).toFixed(2)}px) rotate(${(turn * p).toFixed(2)}deg) scale(${(mix(0.5, 1, p) * k).toFixed(4)})`}}>
     <div><span><Img src="/mission-logo.png" alt=""/><i/></span><b/><s/></div>
     <u>{ICONS.video}</u>
   </div>;
@@ -303,5 +305,95 @@ export function MotionBoth({sc, t}) {
     <svg className="rc-wmm-tt-lines" viewBox="0 0 1600 900" aria-hidden="true">{R.cards.map((c, i) => <Raise key={i} from={R.disc} to={c} t={t} at={sc.react + 0.14} big={R.big}/>)}</svg>
     <EventDisc x={R.disc.x} y={R.disc.y} icon="fail" t={t} at={sc.react} big={R.big}/>
     {R.cards.map((c, i) => <LessonCard key={i} x={c.x} y={c.y} from={R.disc} turn={c.turn} t={t} at={sc.react + 0.36}/>)}
+  </div>;
+}
+// THE THIRD SHORTER VIDEO'S OPENING (the user, 2026-12-09, a comment on it: "change voice to say, and change illustrations: So, we talked about how training can be planned.
+// But what if training can also be reactive? Wouldn't be nice if people can be assigned training automatically based on their actions, without a need for management
+// interference?"). FOUR PARTS, each at its words (lib/remotion/microTrainingCut.mjs `askArt`; the words in the middle change with them, `titleSteps`), no words in the drawing:
+//   PLANNED      over the words the week, its lessons landing day after day; under them one steady line, a lesson at each of its marks
+//   REACTIVE     those go; the four events land round the words, each raising a lesson (`EVENT_PAIRS`)
+//   ASSIGNED     those go; three people under the words, a lesson landing beside each, a line drawn from the person to it
+//   BY ITSELF    what each of them did pops on them (the action that raised it); over the words a manager's megaphone lands, is struck and grays; each lesson is checked
+export const ASK = {row: {y: 706, x0: 300, x1: 1300, n: 5}, people: {y: 706, xs: [330, 800, 1270], face: -190, card: 70, s: 100, who: ['ben', 'carla', 'leo'], did: ['fail', 'wrong', 'alert']}, boss: {x: 800, y: 190, d: 132}};
+const part = (t, from, to) => clamp((t - from) / 0.3) * (1 - clamp((t - (to - 0.32)) / 0.28)); // (a part of the drawing: in at `from`, gone just before `to`)
+export function MotionAsk({sc, t}) {
+  if (t < sc.from || t > sc.gone + 0.05) return null;
+  const W = PLAN_WEEK, A = ASK, dayX = d => W.x + d * (W.w + W.gap);
+  const p1 = 1 - clamp((t - (sc.s2 - 0.32)) / 0.28), p2 = part(t, sc.s2 - 0.05, sc.s3), on3 = t >= sc.s3 - 0.02;
+  const rowX = i => mix(A.row.x0, A.row.x1, i / (A.row.n - 1)), drawn = inOut(clamp((t - sc.row) / 0.7));
+  const struck = clamp((t - sc.struck) / 0.3), bossIn = spring((t - sc.manager) / 0.55);
+  return <div className="rc-wmm-tt" data-cut-part="Planned, reactive, assigned by itself" style={titleScene(sc, t)}>
+    {/* 1 · PLANNED */}
+    {p1 > 0.001 && <div style={{opacity: p1}}>
+      {Array.from({length: W.days}, (_, d) => { const p = clamp((t - sc.week - d * 0.05) / 0.3);
+        return <div key={d} className={`rc-wmm-tt-day${d >= W.work ? ' is-off' : ''}`} style={{left: dayX(d), top: W.y, width: W.w, height: W.h, opacity: p, transform: `translateY(${((1 - inOut(p)) * 18).toFixed(2)}px)`}}><i/></div>; })}
+      {W.chips.map(([d, r], i) => { const since = t - sc.lessons - i * sc.each; if (since <= 0) return null; const p = spring(since / 0.5);
+        return <div key={i} className="rc-wmm-tt-chip" style={{left: dayX(d) + W.w / 2, top: W.y + W.rows[r], opacity: clamp(since / 0.1), transform: `translate(-50%, -50%) translateY(${((1 - p) * -36).toFixed(2)}px) scale(${mix(0.6, 1, p).toFixed(4)})`}}><Img src="/mission-logo.png" alt=""/><i/></div>; })}
+      <svg className="rc-wmm-tt-lines" viewBox="0 0 1600 900" aria-hidden="true">
+        <path d={`M${A.row.x0 - 70} ${A.row.y + 62}H${A.row.x1 + 70}`} pathLength="1" strokeDasharray="1" strokeDashoffset={(1 - drawn).toFixed(4)}/>
+        {Array.from({length: A.row.n}, (_, i) => <path key={i} d={`M${rowX(i)} ${A.row.y + 50}V${A.row.y + 74}`} opacity={clamp((t - sc.row - 0.15 - i * 0.1) / 0.15).toFixed(3)}/>)}
+      </svg>
+      {Array.from({length: A.row.n}, (_, i) => { const since = t - sc.row - 0.25 - i * 0.14; if (since <= 0) return null; const p = spring(since / 0.5);
+        return <div key={i} className="rc-wmm-tt-chip is-big" style={{left: rowX(i), top: A.row.y, opacity: clamp(since / 0.1), transform: `translate(-50%, -50%) translateY(${((1 - p) * 26).toFixed(2)}px) scale(${mix(0.6, 1, p).toFixed(4)})`}}><Img src="/mission-logo.png" alt=""/><i/></div>; })}
+    </div>}
+    {/* 2 · REACTIVE */}
+    {p2 > 0.001 && t >= sc.s2 - 0.05 && <div style={{opacity: p2}}>
+      <svg className="rc-wmm-tt-lines" viewBox="0 0 1600 900" aria-hidden="true">{EVENT_PAIRS.map((e, i) => <Raise key={i} from={e.disc} to={e.card} t={t} at={sc.pairs[i] + 0.16}/>)}</svg>
+      {EVENT_PAIRS.map((e, i) => <EventDisc key={`d${i}`} x={e.disc.x} y={e.disc.y} icon={e.icon} t={t} at={sc.pairs[i]}/>)}
+      {EVENT_PAIRS.map((e, i) => <LessonCard key={`c${i}`} x={e.card.x} y={e.card.y} from={e.disc} turn={e.turn} t={t} at={sc.pairs[i] + 0.4}/>)}
+    </div>}
+    {/* 3 and 4 · ASSIGNED, BY ITSELF */}
+    {on3 && <div style={{opacity: clamp((t - sc.s3) / 0.25)}}>
+      <svg className="rc-wmm-tt-lines" viewBox="0 0 1600 900" aria-hidden="true">
+        {A.people.xs.map((x, i) => <Raise key={i} from={{x: x + A.people.face, y: A.people.y}} to={{x: x + A.people.card, y: A.people.y}} t={t} at={sc.assigned + i * 0.16} big={A.people.s / TT.disc}/>)}
+        {struck > 0 && <path className="is-strike" d={`M${A.boss.x - A.boss.d * 0.46} ${A.boss.y + A.boss.d * 0.46}L${A.boss.x + A.boss.d * 0.46} ${A.boss.y - A.boss.d * 0.46}`} pathLength="1" strokeDasharray="1" strokeDashoffset={(1 - inOut(struck)).toFixed(4)}/>}
+      </svg>
+      {A.people.xs.map((x, i) => { const since = t - sc.people - i * 0.12; if (since <= 0) return null; const p = spring(since / 0.55), did = t - sc.actions - i * 0.16, dp = spring(did / 0.5);
+        return <Fragment key={`f${i}`}>
+          <Img className="rc-wmm-tt-face" src={AVATAR[A.people.who[i]]} alt="" style={{left: x + A.people.face, top: A.people.y, width: A.people.s, height: A.people.s, opacity: clamp(since / 0.12), transform: `translate(-50%, -50%) scale(${mix(0.4, 1, p).toFixed(4)})`}}/>
+          {did > 0 && [0].map(() => { const u = clamp(did / 0.7); return u < 1 ? <i key="r" className="rc-wmm-tt-ping" style={{left: x + A.people.face + 40, top: A.people.y - 40, width: 52, height: 52, opacity: (0.95 * (1 - u)).toFixed(3), transform: `translate(-50%, -50%) scale(${mix(0.9, 2.2, easeOut(u)).toFixed(4)})`}}/> : null; })}
+          {did > 0 && <div className="rc-wmm-tt-disc is-did" style={{left: x + A.people.face + 40, top: A.people.y - 40, width: 52, height: 52, opacity: clamp(did / 0.1), transform: `translate(-50%, -50%) scale(${mix(0.3, 1, dp).toFixed(4)})`}}>{EVENT_ICONS[A.people.did[i]]}</div>}
+        </Fragment>; })}
+      {A.people.xs.map((x, i) => <LessonCard key={`l${i}`} x={x + A.people.card} y={A.people.y} from={{x: x + A.people.face, y: A.people.y}} t={t} at={sc.assigned + 0.3 + i * 0.16}/>)}
+      {A.people.xs.map((x, i) => { const since = t - sc.checks - i * 0.14; if (since <= 0) return null;
+        return <i key={`k${i}`} className="rc-wmm-tt-check" style={{left: x + A.people.card + TT.card.w / 2 - 8, top: A.people.y - TT.card.h / 2 + 6, transform: `translate(-50%, -50%) scale(${mix(0.3, 1, spring(since / 0.5)).toFixed(4)})`}}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5.5 12.5 4.3 4.3 8.7-9.4" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"/></svg></i>; })}
+      {t > sc.manager && <div className="rc-wmm-tt-disc is-boss" style={{left: A.boss.x, top: A.boss.y, width: A.boss.d, height: A.boss.d, opacity: clamp((t - sc.manager) / 0.12) * mix(1, 0.5, struck), transform: `translate(-50%, -50%) scale(${(mix(0.3, 1, bossIn) * mix(1, 0.9, inOut(struck))).toFixed(4)})`}}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 9.9v4.2h2.7l1.5 5h2.5l-1.3-4.9 8.6 3.6V6.2L8.4 9.9z" fill="currentColor"/><path d="M19.6 9.4a3.6 3.6 0 0 1 0 5.2" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/></svg>
+      </div>}
+    </div>}
+  </div>;
+}
+// "TRAINING AND WORKING SHOULD NOT BE PERFORMED IN SILOS" (the title the second of the film's three shorter videos opens on: the user, 2026-12-09, "split training into 3
+// videos ... you can [add] other illustration/motion graphics to explain more"; lib/remotion/microTrainingCut.mjs `SPLIT_LAYOUT`, `silosArt`). SILOS, over the title: the
+// work's steps in one dashed enclosure, the training's lessons in another, apart; at "not" the enclosures go and what was in them dims. TOGETHER, under the title: one line
+// drawn from left to right, the work's steps on it, and a lesson that drops INTO it between two steps; the steps before it are checked, yellow dots run along the line.
+// A STEP is a white pill with a ring (a green check once done) and a bar; a lesson is the other drawings' card (stage px: the middles)
+export const SILOS = {y: 84, h: 214, work: {x: 230, w: 500, pills: [[362, 150], [598, 150], [480, 236]]}, train: {x: 870, w: 500, cards: [[994, 191], [1246, 191]], k: 0.86},
+  flow: {y: 694, x0: 196, x1: 1404, pills: [330, 540, 1060, 1270], card: 800}};
+function StepPill({x, y, t, at, done = Infinity}) {
+  const since = t - at;
+  if (since <= 0) return null;
+  const p = spring(since / 0.5), c = clamp((t - done) / 0.3);
+  return <div className={`rc-wmm-tt-step${c > 0 ? ' is-done' : ''}`} style={{left: x, top: y, opacity: clamp(since / 0.1), transform: `translate(-50%, -50%) scale(${mix(0.6, 1, p).toFixed(4)})`}}>
+    <i style={c > 0 ? {transform: `scale(${mix(0.6, 1, spring(c)).toFixed(3)})`} : undefined}>{c > 0 ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 12.5 3.6 3.6 7.4-8" fill="none" stroke="#fff" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round"/></svg> : null}</i><b/>
+  </div>;
+}
+export function MotionSilos({sc, t}) {
+  if (t < sc.from || t > sc.gone + 0.05) return null;
+  const S = SILOS, F = S.flow, apart = clamp((t - sc.apart) / 0.45), dim = 1 - 0.6 * apart;
+  const silo = (box, at) => { const p = clamp((t - at) / 0.35); return <div className="rc-wmm-tt-silo" style={{left: box.x, top: S.y, width: box.w, height: S.h, opacity: p * (1 - apart), transform: `scale(${mix(0.95, 1, inOut(p)).toFixed(4)})`}}/>; };
+  const line = inOut(clamp((t - sc.flow) / 0.6)), run = t - sc.flow - 0.6, d = `M${F.x0} ${F.y}H${F.x1}`, drop = t - sc.drop;
+  return <div className="rc-wmm-tt" data-cut-part="Work and training, out of their silos" style={titleScene(sc, t)}>
+    {silo(S.work, sc.from + 0.05)}{silo(S.train, sc.from + 0.2)}
+    <div style={{opacity: dim}}>
+      {S.work.pills.map(([x, y], i) => <StepPill key={i} x={x} y={y} t={t} at={sc.work + i * sc.each}/>)}
+      {S.train.cards.map(([x, y], i) => <LessonCard key={i} x={x} y={y} from={{x, y: y + 50}} k={S.train.k} t={t} at={sc.train + i * sc.each}/>)}
+    </div>
+    <svg className="rc-wmm-tt-lines" viewBox="0 0 1600 900" aria-hidden="true">
+      {line > 0 && <path d={d} pathLength="1" strokeDasharray="1" strokeDashoffset={(1 - line).toFixed(4)}/>}
+      {run > 0 && <path className="is-dots" d={d} pathLength="1" strokeDasharray="0.001 0.125" strokeDashoffset={(-run * 0.2).toFixed(4)} opacity={clamp(run / 0.25).toFixed(3)}/>}
+    </svg>
+    {F.pills.map((x, i) => <StepPill key={`f${i}`} x={x} y={F.y} t={t} at={sc.flow + 0.15 + i * 0.12} done={i < 2 ? sc.checks + i * 0.2 : Infinity}/>)}
+    {drop > 0 && <div style={{transform: `translateY(${((1 - spring(drop / 0.6)) * -90).toFixed(2)}px)`}}><LessonCard x={F.card} y={F.y} from={{x: F.card, y: F.y}} t={t} at={sc.drop}/></div>}
   </div>;
 }

@@ -39,7 +39,7 @@ import {FullscreenButton, useVideoFullscreen} from './StoryboardFullscreen';
 import StoryboardTitlesPanel from './StoryboardTitlesPanel';
 import {ScriptDocTile, ScriptDocWindow} from './StoryboardScriptDoc'; // (the selected film's script as a Word document: the user, 2026-12-02)
 import {CUT_PART, cutFor, cutPartOf, playingCutOf, renderCommandOf} from '@/lib/remotion/cuts.mjs';
-import {illustrationPart, illustrationsOf, isIllustrationPart} from '@/lib/storyboardIllustrations.mjs';
+import {clipNameOf, illustrationPart, illustrationsOf, isIllustrationPart, splitsOf} from '@/lib/storyboardIllustrations.mjs';
 import {voiceFor} from '@/lib/remotion/efficiencyVoice.mjs'; // (the voice that says a film: the Voices list) // (the films' illustrations, each a clip of its own at the right of the videos: the user, 2026-12-01)
 import {titlesCut} from '@/lib/remotion/cutTitles.mjs';
 import {cutWordsOf, setCutText} from '@/lib/remotion/cutWords.mjs';
@@ -322,7 +322,7 @@ const Cell = memo(function Cell({cell, live, load, stamp, data, selected, shared
           in progress/export and put them to the right") */}
       {/* (the Export button: the user, 2026-11-11, "add a way to export videos from the storyboard videos": the board's Remotion cut when it plays one, else every part of its video; dev only) */}
       <span className="sb-fvtitle">{entry.name}</span>
-      <span className="sb-av-right">{clip ? <span className="sb-av-status is-clip" title={`An illustration of ${entry.of}: comment on it here; its comments stay with it whatever variation plays`}>Illustration · {entry.of}</span> : <span className={`sb-av-status is-${entry.status.id}`}>{entry.status.label}</span>}
+      <span className="sb-av-right">{clip?.split ? null /* (no pill on a split: its name is read whole, the user, 2026-12-09; its line's label says the film) */ : clip ? <span className="sb-av-status is-clip" title={`An illustration of ${entry.of}: comment on it here; its comments stay with it whatever variation plays`}>Illustration · {entry.of}</span> : <span className={`sb-av-status is-${entry.status.id}`}>{entry.status.label}</span>}
         {process.env.NODE_ENV !== 'production' && live && data && !clip && (cut || parts.length > 0) && <ExportAllButton board={board} titles={cut ? [cut.title] : parts.map(p => p.title)} options={cut ? {cut: true} : undefined}/>}
         {length ? <i className="sb-ftime">{clock(length)}</i> : null}</span>
     </div>
@@ -406,7 +406,7 @@ export default function StoryboardAllVideos({menu, load, change, page = ALL_PAGE
   // The video selected and all its comments, for the sidebar
   const chosen = all.find(e => e.board === selected) ?? null, chosenData = selected ? store[selected] ?? null : null, chosenEdits = chosenData?.edits;
   const chosenIsCut = !!playingCutOf(selected, chosenEdits); // (its Remotion cut plays: one part, the cut, with its own comments)
-  const chosenParts = useMemo(() => (chosenIsCut ? [cutPartOf(selected), ...illustrationsOf(selected).map(c => illustrationPart(chosen?.name ?? selected, c))] : chosenData && !chosen?.film ? partsOf(selected, chosenData.video, chosenEdits) : []), [chosenIsCut, chosen?.film, selected, chosenData?.video, chosenEdits?.lines, chosenEdits?.copies, chosenEdits?.rows, chosenEdits?.deleted]); // eslint-disable-line react-hooks/exhaustive-deps
+  const chosenParts = useMemo(() => (chosenIsCut ? [cutPartOf(selected), ...[...illustrationsOf(selected), ...splitsOf(selected)].map(c => illustrationPart(chosen?.name ?? selected, c))] : chosenData && !chosen?.film ? partsOf(selected, chosenData.video, chosenEdits) : []), [chosenIsCut, chosen?.film, selected, chosenData?.video, chosenEdits?.lines, chosenEdits?.copies, chosenEdits?.rows, chosenEdits?.deleted]); // eslint-disable-line react-hooks/exhaustive-deps
   // (an illustration's comments are numbered by themselves, as its own pins are: 1, 2 ... on each illustration; the film's run through the film)
   const rows = useMemo(() => { const seen = {}; return stitchedComments(chosenParts, chosenEdits).map(r => (isIllustrationPart(r.part.id) ? {...r, number: (seen[r.part.id] = (seen[r.part.id] ?? 0) + 1)} : r)); }, [chosenParts, chosenEdits?.comments, chosenEdits?.variations]); // (the comments of the variation that plays) // eslint-disable-line react-hooks/exhaustive-deps
   const [timing, setTiming] = useState({}), videos = useRef(new Map());                               // board -> {a part's id: the second of the whole video it begins at}; board -> what stops it on a comment
@@ -681,7 +681,7 @@ export default function StoryboardAllVideos({menu, load, change, page = ALL_PAGE
         {rows.map(r => { const {part, comment: c, number} = r, on = pinSel?.part === part.id && pinSel?.id === c.id, begins = starts?.[part.id]; return <button key={`${part.id}:${c.id}`} type="button" className={`sb-av-cm${on ? ' is-on' : ''}${c.done ? ' is-done' : ''}`} onClick={() => goToComment(r)} title="Go to this comment on the video" aria-pressed={on}>
           <i className="sb-av-cm-pin">{number}</i>
           <span className="sb-av-cm-text">{c.text.trim() || 'No words yet'}</span>
-          <time>{begins == null ? (isIllustrationPart(part.id) ? part.title.split(' · Illustration · ')[1] ?? '' : '') : clock(begins + c.at)}</time>{/* (an illustration's comment: which illustration, in place of the film's second) */}
+          <time>{begins == null ? (isIllustrationPart(part.id) ? clipNameOf(part.title) : '') : clock(begins + c.at)}</time>{/* (an illustration's comment: which illustration, in place of the film's second) */}
         </button>; })}
       </div>}
       {chosenData && !rows.length && <p className="sb-side-note sb-av-empty">Press C, then click on the video to put a comment there.</p>}

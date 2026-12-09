@@ -71,6 +71,23 @@ export function MotionClosing({cut, c, t, hide}) {
   </div>;
 }
 
+// A TITLE IN THE MIDDLE WHOSE WORDS CHANGE AS THE NARRATOR GOES ON (`look.motion.titleSteps[id]`: [{at, lines, em}], plan seconds; opt-in, Training Innovation's third
+// shorter video, 2026-12-09): a long line he says is shown part by part, each part his own words, typed in the middle as a title is, the part before going as the next
+// comes. The last part goes with the sentence
+function MotionTitleSteps({cut, c, t, hide, steps}) {
+  const parts = useMemo(() => steps.map(s => ({at: s.at, lines: timed(s.lines, s.em ?? [], 0, null)})), [steps]);
+  const out = c.stays ? 0 : prog(t, c.until, WORDS.out, GENTLE), T = MOTION.typed;
+  return parts.map((p, i) => { const next = parts[i + 1]?.at ?? Infinity;
+    if (t < p.at - 0.02 || t > next) return null;
+    const gone = next < Infinity ? clamp((t - (next - 0.3)) / 0.26) : out;
+    return <div key={i} className="rc-title rc-mo-title" data-cut-part="Title" style={{opacity: 1 - gone, transform: `translateY(calc(-50% - ${(16 * gone).toFixed(2)}px)) scale(${(1 - 0.04 * gone).toFixed(4)})`, visibility: hide === c.id ? 'hidden' : undefined}}>
+      {p.lines.map((line, k) => <div key={k} className="rc-title-line">{line.map(({w, em: on, s}, j) => {
+        const up = spring((t - p.at - s) / T.spring);
+        return <Fragment key={j}>{j ? ' ' : ''}<span className={`rc-word rc-mo-w${on ? ' is-em' : ''}`} style={{opacity: clamp((t - p.at - s) / T.fade), transform: `translateY(${((1 - up) * T.rise).toFixed(4)}em)`}}>{w}</span></Fragment>;
+      })}</div>)}
+    </div>; });
+}
+
 // ---- A SENTENCE'S KEY WORDS (`c.key`, '<id>:key'), where the key-words telling has them (beside the art: their left edge at `c.beside.x`, their middle at its `y`, or their
 // bottom where the cut says, `besideAt`; under an edge-to-edge page: one centered line in the band's room). Each word rises into its place with a spring, one after the other;
 // what is between two `*` is bold, in the brand's color on the pale backdrop. They go with their sentence (its fade), up a little ----
@@ -120,5 +137,5 @@ export function keyWordsAt(cut, at, captions = false) {
   return {x: b.x, y: (down?.y ?? b.y) - h / 2};
 }
 export function MotionWords({cut, t, hide, captions}) {
-  return cut.captionsAt(t).map(c => (c.closing ? <MotionClosing key={c.id} cut={cut} c={c} t={t} hide={hide}/> : <MotionKey key={c.id} cut={cut} c={c} t={t} hide={hide} captions={captions}/>));
+  return cut.captionsAt(t).map(c => (c.closing ? (cut.look.motion.titleSteps?.[c.id] ? <MotionTitleSteps key={c.id} cut={cut} c={c} t={t} hide={hide} steps={cut.look.motion.titleSteps[c.id]}/> : <MotionClosing key={c.id} cut={cut} c={c} t={t} hide={hide}/>) : <MotionKey key={c.id} cut={cut} c={c} t={t} hide={hide} captions={captions}/>));
 }

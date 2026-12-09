@@ -24,7 +24,7 @@ import {MotionTablet} from './MotionBoard';
 import {BoardCard, FULL, Swap} from './MicroTrainingCut'; // (Training Innovation's: a mission's card in the phone, then the mission outside it; the panel's place in it)
 import {Card as IeCard, Tablet as IeTablet} from './EfficiencyRedo'; // (Increased Efficiency's board and missions, its css with them: scenes 5 to 14)
 import {PlanningCard} from './PlanningCard';
-import {MotionDay, MotionDial, MotionFlow, MotionNudges, MotionRise, MotionScore} from './WorkflowMotion'; // (the motion look's own drawn scenes: lines 2, 3 and 33)
+import {MotionDay, MotionDial, MotionFlow, MotionInitiative, MotionMeasure, MotionNudges, MotionPost, MotionRise, MotionScore} from './WorkflowMotion'; // (the motion look's own drawn scenes: lines 2, 3 and 33)
 import PlanningStage from '../sections/PlanningStage';
 import LearningStage from '../sections/LearningStage';
 import {SUPPORT_BASE, QrCard, ScanScreens} from '../sections/SupportStage';
@@ -396,7 +396,7 @@ function ShiftArt({sh, mobile}) {
   </div>;
 }
 
-export default function WorkflowCut({words = null, hide = null, layout = null, captions = false}) {
+export default function WorkflowCut({words = null, hide = null, layout = null, captions = false, only = null}) { // (`only`: [from, to] real seconds, the film shown as a clip or as a stretch of one of its shorter videos: only that part's voice, CutParts `CutVoice`)
   const frame = useCurrentFrame(), config = useVideoConfig(), {fps} = config, stage = useRef(null), mobile = isMobile(config); // (a portrait picture: the mobile film, lib/remotion/mobileCore.mjs)
   const cut = useMemo(() => makeWorkflowCut(words ?? undefined, {layout}), [words, layout]), t = cut.planAt ? cut.planAt(frame / fps) : frame / fps;
   const s = cut.stateAt(t), k = s.tablet;
@@ -406,7 +406,7 @@ export default function WorkflowCut({words = null, hide = null, layout = null, c
   const mo = mobile ? null : cut.look?.motion, move = id => layerMotion(mo, id, t), cutAt = mo ? 'rc-wa-cut' : '';
   const tabKey = !mo || t < cut.B.dem - 0.2 ? 'tablet' : t < cut.B.inf - 0.2 ? 'tablet2' : 'tablet3';
   const workAt = mobile ? {...MOB.tall, op: 1} : {x: PHONE_AT.x, y: PHONE_AT.y, k: PHONE_AT.k, op: 1};
-  return <CutFrame cut={cut} t={t} hide={hide} stage={stage} captions={captions}>
+  return <CutFrame cut={cut} t={t} hide={hide} stage={stage} captions={captions} only={only}>
     {mobile && <MobileBox/>}
     {/* 2, 3 · the motion look: the manager's reminders round his megaphone, then Taskmaverick's dial (titles in the middle in every other telling) */}
     {mo?.scenes && <Layer id="nudges"><MotionNudges sc={mo.scenes.nudges} t={t}/></Layer>}
@@ -414,6 +414,10 @@ export default function WorkflowCut({words = null, hide = null, layout = null, c
     {/* 27, 30 · the motion look: a drawing round each of the two titles in the middle (a process that builds itself; the team taking the lead) */}
     {mo?.scenes?.flow && <Layer id="flow"><MotionFlow sc={mo.scenes.flow} t={t}/></Layer>}
     {mo?.scenes?.rise && <Layer id="rise"><MotionRise sc={mo.scenes.rise} t={t}/></Layer>}
+    {/* (the three shorter videos, the layout 'narrator-motion-split': the drawings round the titles the second and the third open on) */}
+    {mo?.scenes?.initiative && <Layer id="title-initiative"><MotionInitiative sc={mo.scenes.initiative} t={t}/></Layer>}
+    {mo?.scenes?.measure && <Layer id="title-measure"><MotionMeasure sc={mo.scenes.measure} t={t}/></Layer>}
+    {mo?.scenes?.post && <Layer id="title-post"><MotionPost sc={mo.scenes.post} t={t}/></Layer>}
     {/* 4 · the three phones, their Personal Boards getting their missions */}
     {s.phones && <Layer id="phones" op={s.phones.op} group="Phones" move={move('phones')}><Phones ph={s.phones} mobile={mobile}/></Layer>}
     {/* 5 to 14 · THE TEAM'S BOARD AS INCREASED EFFICIENCY SHOWS IT (the user, 2026-11-30: "by doing what we did in increased effeciency exactly"): its own tablet and missions,

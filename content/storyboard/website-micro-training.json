@@ -137,6 +137,43 @@
         }
       ],
       "updated": "2026-12-03T18:44:45.985Z"
+    },
+    "Training Innovation · Split · 1 of 3 · Micro-Training": {
+      "items": [
+        {
+          "id": "comment-1",
+          "x": 704.9,
+          "y": 134.7,
+          "at": 38.73,
+          "text": "add translation scene here",
+          "done": true,
+          "created": "2026-12-09T21:50:12.953Z"
+        },
+        {
+          "id": "comment-2",
+          "x": 340.1,
+          "y": 354.2,
+          "at": 34,
+          "text": "add this to text\nthe following is the proper way to use a fire extinguisher. Please follow the steps carefully.\n\nchange the voiceover of the phone's voice over to a male",
+          "done": true,
+          "created": "2026-12-09T21:50:58.560Z"
+        }
+      ],
+      "updated": "2026-12-09T22:23:58.522Z"
+    },
+    "Training Innovation · Split · 3 of 3 · Reactive Training": {
+      "items": [
+        {
+          "id": "comment-1",
+          "x": 60.7,
+          "y": 284.9,
+          "at": 3.33,
+          "text": "change voice to say, and change illustrations:\nSo, we talked about how training can be planned. But what if training can also be reactive? Wouldn't be nice if people can be assigned training automatically based on their actions, without a need for management interference?",
+          "done": true,
+          "created": "2026-12-09T21:53:11.182Z"
+        }
+      ],
+      "updated": "2026-12-09T22:23:58.798Z"
     }
   },
   "variations": {
@@ -198,5 +235,5 @@
       "at": "2026-12-07T22:04:36.440Z"
     }
   },
-  "rev": 258
+  "rev": 357
 }

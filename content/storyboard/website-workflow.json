@@ -24,6 +24,69 @@
         }
       ],
       "updated": "2026-12-04T00:24:36.085Z"
+    },
+    "Workflow Automation · Split · 3 of 3 · Planning And Processes": {
+      "items": [
+        {
+          "id": "comment-1",
+          "x": 24,
+          "y": 109.6,
+          "at": 29.9,
+          "text": "split:\nmaking request\nprocess automation\nmonitoring and reports",
+          "created": "2026-12-09T22:06:53.976Z"
+        }
+      ],
+      "updated": "2026-12-09T22:07:13.049Z"
+    },
+    "Workflow Automation · Split · 1 of 3 · Self-Guided Teams": {
+      "items": [
+        {
+          "id": "comment-1",
+          "x": 1285.9,
+          "y": 398.1,
+          "at": 41.93,
+          "text": "",
+          "created": "2026-12-09T22:22:18.282Z"
+        },
+        {
+          "id": "comment-2",
+          "x": 1293.3,
+          "y": 809.6,
+          "at": 42.53,
+          "text": "stop here",
+          "created": "2026-12-09T22:22:36.044Z"
+        },
+        {
+          "id": "comment-3",
+          "x": 1392.9,
+          "y": 587.7,
+          "at": 53.7,
+          "text": "move this before knowledge base",
+          "created": "2026-12-09T22:22:47.634Z"
+        }
+      ],
+      "updated": "2026-12-09T22:22:55.100Z"
+    },
+    "Workflow Automation · Split · 2 of 3 · Measured Performance": {
+      "items": [
+        {
+          "id": "comment-1",
+          "x": 817.8,
+          "y": 637.8,
+          "at": 8.63,
+          "text": "",
+          "created": "2026-12-09T22:22:59.190Z"
+        },
+        {
+          "id": "comment-2",
+          "x": 985.3,
+          "y": 526.6,
+          "at": 5.03,
+          "text": "include this in previous video not here, assigements is in first video",
+          "created": "2026-12-09T22:23:25.925Z"
+        }
+      ],
+      "updated": "2026-12-09T22:23:26.706Z"
     }
   },
   "variations": {
@@ -52,5 +115,5 @@
     "active": "v5",
     "at": "2026-12-03T18:35:55.923Z"
   },
-  "rev": 7
+  "rev": 33
 }

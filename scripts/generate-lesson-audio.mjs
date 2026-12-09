@@ -13,11 +13,14 @@ import path from 'node:path';
 import {mp3Duration} from './mp3-duration.mjs';
 import {loadVoiceKey} from '../lib/remotion/cutVoiceMake.mjs';
 import {NOTICE} from '../lib/sections/automated-coaching.mjs';
-import {AUDIO_LESSON, LIFT_AUDIO} from '../lib/remotion/microTrainingCut.mjs';
+import {AUDIO_LESSON, LIFT_AUDIO, MALE_AUDIO} from '../lib/remotion/microTrainingCut.mjs';
 
 const ROOT = process.cwd(), FORCE = process.argv.includes('--force');
 const VIDEOS_PUBLIC = 'D:\\Documents\\Saas\\videos\\public';
 export const LESSON_VOICE_ID = 'EXAVITQu4vr4xnSDxMaL'; // ElevenLabs' "Sarah" (a woman's voice every account has)
+// A MAN'S VOICE for the lessons heard in Training Innovation's three shorter videos (the user, 2026-12-09, a comment on the first: "change the voiceover of the phone's voice
+// over to a male"): a clip that says `voice` is read by it, with the same steady settings; the multilingual model, so the same man says the Spanish
+export const LESSON_VOICE_MALE = 'nPczCjzI2devNBz1zQrb'; // ElevenLabs' "Brian" (a man's voice every account has)
 // HOW IT READS (the user, 2026-11-19, of the first clips, made at ElevenLabs' middle settings, stability 0.5: "change the ai female voice to being more serious less creative ...
 // when reading both languages"): the same voice, read STEADILY. `stability` high (ElevenLabs' own scale runs from "creative" to "robust": the higher, the less it varies and plays
 // with the line), no `style` exaggeration, close to the voice (`similarity_boost`). A clip is made again when these change (`settings` in the manifest).
@@ -38,6 +41,9 @@ const CLIPS = [
   // Training Innovation's checklist training, its video heard in English, then in Spanish once ES is pressed (the CEO, 2026-12-02: "they should play the Spanish"): the
   // lesson's first point in each (`LIFT_AUDIO`, `LIFT_HEAR`)
   ...LIFT_AUDIO.map(c => ({id: c.id, text: c.text})),
+  // Training Innovation's three shorter videos: the micro-lesson heard from its new first words, then in Spanish; the checklist's training in English and in Spanish; a man's
+  // voice (lib/remotion/microTrainingCut.mjs `MALE_AUDIO`, `HEAR_M`, `LIFT_HEAR_M`)
+  ...MALE_AUDIO.map(c => ({id: c.id, text: c.text, voice: LESSON_VOICE_MALE})),
 ];
 const MANIFEST = path.join(ROOT, 'lib', 'remotion', 'lessonAudio.mjs'), fileOf = id => `tts/lessons/${id}.mp3`;
 
@@ -48,12 +54,12 @@ if (!key) { console.error('Missing ELEVENLABS_API_KEY (set it in the environment
 
 const out = {};
 for (const clip of CLIPS) {
-  const rel = fileOf(clip.id), file = path.join(ROOT, 'public', rel), had = was[clip.id];
+  const rel = fileOf(clip.id), file = path.join(ROOT, 'public', rel), had = was[clip.id], voice = clip.voice ?? LESSON_VOICE_ID;
   let ok = false;
-  if (!FORCE && had?.text === clip.text && had?.voice === LESSON_VOICE_ID && had?.settings === SETTINGS_KEY) { try { await fs.access(file); ok = true; } catch { /* make it again */ } }
+  if (!FORCE && had?.text === clip.text && had?.voice === voice && had?.settings === SETTINGS_KEY) { try { await fs.access(file); ok = true; } catch { /* make it again */ } }
   if (ok) { out[clip.id] = had; console.log(`kept  ${rel} (${had.duration} s)`); }
   else {
-    const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${LESSON_VOICE_ID}`, {
+    const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voice}`, {
       method: 'POST', headers: {'xi-api-key': key, 'content-type': 'application/json', accept: 'audio/mpeg'},
       body: JSON.stringify({text: clip.text, model_id: MODEL, voice_settings: SETTINGS}),
     });
@@ -61,7 +67,7 @@ for (const clip of CLIPS) {
     const buf = Buffer.from(await res.arrayBuffer());
     await fs.mkdir(path.dirname(file), {recursive: true});
     await fs.writeFile(file, buf);
-    out[clip.id] = {file: rel, duration: Math.round(mp3Duration(buf) * 1000) / 1000, text: clip.text, voice: LESSON_VOICE_ID, settings: SETTINGS_KEY};
+    out[clip.id] = {file: rel, duration: Math.round(mp3Duration(buf) * 1000) / 1000, text: clip.text, voice, settings: SETTINGS_KEY};
     console.log(`wrote ${rel} (${out[clip.id].duration} s)`);
   }
   try { const copy = path.join(VIDEOS_PUBLIC, rel); await fs.mkdir(path.dirname(copy), {recursive: true}); await fs.copyFile(file, copy); } catch { /* no render project on this machine */ }

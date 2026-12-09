@@ -5366,3 +5366,157 @@ what is under the pointer), `components/StoryboardRemotionCut.jsx` (`editable`, 
 - A longer text is not laid out again by the film: it can wrap or run out of its card. An outline measured on a retyped text can be one draw late on a still.
 - Only the horizontal film, and only Training Innovation (`EDITABLE_FILMS`). Another film: add its board there and pass `words` to its `CutFrame`.
 - On every other film a double-click retypes the film's words in the video, as before.
+
+## Training Innovation in three shorter videos (2026-12-09)
+
+The user: "split training into 3 videos that are talking each about one specific idea, like integrated training etc.. so we can have less time per video,
+more engaging ... the split doesn't have to be like the video's sequencing ... it should 100% make sense to consultants. you can [add] other
+illustration/motion graphics ... make the split in /storyboard but keep the main video same so I can compare it to the splits under it."
+Looked at as stills (each split's start, every cut, its end, frames through its middle; the page itself in a muted headless Chrome). NOT played in motion,
+listened to or rendered. The two new voice lines are made (Marie).
+
+**Where:** `/storyboard?video=website-videos`, a line of its own right under the films, "Training Innovation · in three shorter videos". The main video is
+untouched: its plan is the same as the committed one in every telling (checked key by key and state by state in node).
+
+| Video | What it says | Made of (the film's own seconds) | Length |
+| --- | --- | --- | --- |
+| 1 of 3 · Micro-Training | training is postponed; short lessons, a few seconds each, spread over the days, repeated when critical | the film from its start to the end of "Critical lessons can be repeated more often ..." | 79.8 s |
+| 2 of 3 · Integrated Training | training belongs inside the work | a NEW title, "Training And Working Should Not / Be Performed In Silos", with its drawing → the checklist block ("For example, a training can be injected into a checklist ..." to "Failing the Quiz ...") → the Knowledge Base scene, which the film shows EARLIER → a NEW closing title under the logo, "Taskmaverick Optimizes Outcomes By / Incorporating Training Into The Workflow" | 80.6 s |
+| 3 of 3 · Reactive Training | training assigned by what happens, and the records that prove it | "In addition to being planned, training can also be reactive" → the audit → the test → the reports → the records' illustration | 75.8 s |
+
+The title "Training Can Also Be Automated In Reaction To Events" is in none of the three (the third opens on the title that follows it in the film).
+The two new titles are THE USER'S OWN CLOSING WORDS cut in two (the film's `conclusion` line, "Training and working should not be performed in silos.
+Taskmaverick optimizes outcomes by incorporating training into the workflow."): no words of mine.
+
+**How it is made: a split is not another film, it is the film's own stretches played in another order.**
+
+- `lib/remotion/microTrainingCut.mjs`: the layout `'narrator-motion-split'` (`SPLIT_LAYOUT`) is the motion look (`motionLike`) plus the two titles
+  (`SPLIT_TITLES`, the sentences `silos` and `incorporate`, their lines in `NARRATION`), the drawing's beats (`silosArt`, `look.motion.titleArt.silos`) and
+  `plan.splits` = {micro, integrated, reactive}: each `{parts: [{from, to}], hold}` in PLAN seconds. A plan is cached by its words and its layout, which is why
+  this is a layout and not a flag. No variation, no look, no render command: nothing on the page plays this layout as a film.
+- `lib/remotion/cutSplit.mjs` `splitOf(plan, id)`: the stretches in frames, where each stands in the split, the backdrop tone each opens on, `filmFrame` /
+  `filmSeconds` (a split's second → the film's), `coverAt` (the dip between two stretches: the picture goes into the next stretch's backdrop, `SPLIT.dip`
+  0.3 s, and stays covered while that stretch's own backdrop flip ends).
+- `components/remotion/CutSplit.jsx`: the film's component in nested `<Sequence>`s (outer: where the stretch stands; inner `from={-film frame}`: the film's
+  clock), `only` = the stretch (its voice lines alone), `premountFor`, the dip over them, and a `<Freeze>` on the last frame for `hold`.
+- The drawing: `MotionSilos` in `components/remotion/MicroTrainingMotion.jsx` (`.rc-wmm-tt-silo`, `.rc-wmm-tt-step`), no words: over the title the work's
+  steps in one dashed enclosure and the lessons in another; at "not" the enclosures go and their contents dim; under the title one line with the work's
+  steps on it, a lesson with Taskmaverick's logo dropping INTO it, the steps before it checked. Listed as an illustration clip too (`silos`).
+- The page: `SPLITS`, `splitsOf`, `splitsRowName`, `clipNameOf`, `SPLIT_MARK` in `lib/storyboardIllustrations.mjs`; `layoutAll`
+  (`lib/storyboardAllVideos.mjs`) puts the line under the films; `components/StoryboardRemotionCut.jsx` plays a `clip.split` with `CutSplit`, its own
+  frames and seconds (it does not loop; its poster is 3.2 s in); a split is a clip as an illustration is: its own bar, comments kept under
+  "<film> · Split · <name>" whatever variation plays, listed in the film's inspector, NO script box, no Export.
+
+**What follows the film by itself:** a split reads the film's words, voice and art, so a script line retyped on the main video, a voice made again or a scene
+fixed in the film is in the splits at once. Not the two new titles: retyped only in the plan (`SPLIT_TITLES`, `NARRATION`), then
+`node scripts/generate-voice.mjs --video website-micro-training --layout narrator-motion-split --line silos,incorporate`.
+
+**To look:** `node exports/mt-frames/splits.mjs` (each split's stretches and length, in real seconds);
+`node exports/mt-frames/shots.mjs --layout narrator-motion-split --split integrated --out <folder> --times 59,59.4,59.8,60.2 --sheet 2x2` (the times are
+the SPLIT's own seconds; `/cut-stage`'s `window.__cut.show` takes the split as a sixth argument);
+`node exports/mt-frames/pageshot.mjs --url "/storyboard?video=website-videos" --out <file.png> --wheel 800` (the page, muted, nothing played).
+
+**Not done:** no composition in the render project (no MP4 of a split), not on the landing page, no vertical telling. Between the checklist and the
+Knowledge Base the picture is the pale backdrop alone for about 0.6 s (the dip, then the tablet's own entrance).
+
+**Another film split the same way:** its plan says `splits` (in a layout of its own if it needs extra titles), its board gets rows in `SPLITS`; the rest is shared.
+
+## Workflow Automation in three shorter videos (2026-12-09)
+
+The user, after Training Innovation's: "do the same to workflow, split it to three". Looked at as stills (each split's start, every cut, its end, frames
+through its middle; the page in a muted headless Chrome). NOT played in motion, listened to or rendered. No voice was made: nothing was added to the film.
+
+On `/storyboard?video=website-videos`, the line "Workflow Automation · in three shorter videos", under Training Innovation's line. The three use EVERY scene
+of the film once, and the main video is untouched (its plan only gained the list `splits`).
+
+| Video | Idea | Made of (the film's own seconds) | Length |
+| --- | --- | --- | --- |
+| 1 of 3 · Self-Guided Teams | teams take the initiative: nobody has to guide or remind them | the film's title, "There is no need for managers ..." and "Taskmaverick automatically guides ..." (0 → 14.7) → what guides them as they work: Knowledge Base, checklist on a phone, translation, training in the workflow (69.1 → 91.1) → the film's own end from "Taskmaverick empowers bottom-up leadership ..." (152.8 → 177.3) | 61.2 s |
+| 2 of 3 · Measured Performance | every mission is assigned, timed and credited | "Work missions can be automatically assigned to individuals ..." to "Reward points ..." (15.1 → 68.4), held on the scoreboard | 54.9 s |
+| 3 of 3 · Planning And Processes | how work is planned and posted | "Managers are provided with Planning Dashboards ..." to "Or a Process can post missions in a sequence ..." (91.4 → 152.3) | 62.2 s |
+
+The three names are the page's labels (mine); they are not in the videos. **No title and no word was added**: video 1 opens on the film's title; videos 2 and 3
+open straight on their first sentence (there is no line of the user's script to make a title of; a title each would be words of mine).
+
+- `lib/remotion/workflowCut.mjs`: `splits` in the plan of the motion look itself (`guided`, `measured`, `planned`): no layout of its own, since nothing is added.
+  `components/remotion/WorkflowCut.jsx` takes `only`.
+- `lib/storyboardIllustrations.mjs` `SPLITS['website-workflow']` (layout 'narrator-motion'; `poster`: the second a split's still picture is taken at).
+- **Every film's line of splits starts at the left, beside its label**, one line under the other (`layoutAll`).
+- **The narrator's voice is the split's own now, for every split** (`SplitVoice`, components/remotion/CutSplit.jsx; the films are told to play none, `NO_VOICE`):
+  a line that starts in a stretch is played to its end, also over the held last picture. Why: `measured` ends ON THE SCOREBOARD, which the film takes away 0.33 s
+  before the last word of "... with gamification" (`B.gameEnd`); sound under a `<Freeze>` halts, so the word would have been lost. Its `hold` is that 0.33 s + 1.2 s.
+  What is HEARD inside a scene (a lesson read aloud) is still the film's.
+- To look: `node exports/mt-frames/splits.mjs website-workflow`; `shots.mjs --board website-workflow --layout narrator-motion --split guided|measured|planned`;
+  `pageshot.mjs --url "/storyboard?video=website-videos" --wheel 1230`.
+
+Not done: no MP4 of a split (no composition in the render project), not on the landing page.
+
+### The same evening: a title card on videos 2 and 3, a drawing round video 1's title, and no pill on a split's head
+
+The user, asked whether videos 2 and 3 should open on a title card: "yes sure", and "remove this [the "Split · Workflow Automation" pill] so I can read the text
+of the slide on top of video easily"; then "add illustration to first title in first video: self-guided teams". Looked at as stills; NOT played, listened to
+or rendered. Two voice lines made (Marie). **What this section says replaces "No title and no word was added" and "no layout of its own" above.**
+
+| Video | Opens on | Length |
+| --- | --- | --- |
+| 1 of 3 · Self-Guided Teams | the film's title, now with a drawing round it (`MotionInitiative`) | 61.2 s |
+| 2 of 3 · Measured Performance | "Every Contribution Should Be / Measured And Recognized" (`MotionMeasure`) | 59.0 s |
+| 3 of 3 · Planning And Processes | "Work Should Be Planned / And Posted Automatically" (`MotionPost`) | 66.2 s |
+
+- **The two titles' words are MINE**, in the films' hand (what should be): the script has no line for them. `SPLIT_TITLES`, `NARRATION.measured` /
+  `NARRATION.planned` (lib/remotion/workflowCut.mjs). To change one: its lines and its narrator's line there, then
+  `node scripts/generate-voice.mjs --video website-workflow --layout narrator-motion-split --line measured,planned`.
+- **All of it is in the layout `'narrator-motion-split'` only** (`SPLIT_LAYOUT`, `motionLike`, `splitting`): the two titles (`splitTitle`, before `personal` and before
+  `planning`), `plan.splits`, the three drawings, and the art shown from the first frame (`told.artAt`: the film hides its art under its opening title). The main
+  film's plan was checked equal to the committed one in the tellings 'narrator-motion', 'narrator' and plain (every key, states every 5 frames; two beats were
+  added with the values they had, `B.dialOut`, `B.workEnd`).
+- **What a title put before a scene needs** (found on the stills): what the scene before gives way to has to give way to the TITLE (`B.dialOut`: the dial went as
+  the phones came; `B.workEnd`: the checklist as the planning page came), the camera is set whole for it, and the title has gone before a camera key with no length
+  (the planning page's window: the title was seen jumping down while it faded; `planning` now starts 0.4 s later there).
+- **The drawings** (components/remotion/WorkflowMotion.jsx + .css; no words; beats in `motionScenes`: `initiative`, `measure`, `post`; clips in
+  `ILLUSTRATIONS['website-workflow']`):
+  - `MotionInitiative`, on the pale: four missions wait under the title; at "teams" the team pops as a group; from "take" on each goes to a mission BY ITSELF in a
+    hop and stands at its left end, the mission checked; over the title four bars fill as the missions are checked, a star on the last. Its beats are the title's
+    words as measured in the narrator's audio (`told.titleSaid.starts`).
+  - `MotionMeasure`: three missions over the title, who did each under it; at "measured" the product's green timer pops on each and counts in real seconds; at
+    "recognized" a yellow star on each person, a ring going out of it.
+  - `MotionPost`: a day as a white track with its hours ticked, a block of work landing in each part at "planned"; at "posted" a line is drawn under the title and a
+    mission pops on it under each block.
+- **No pill on a split's head** (components/StoryboardAllVideos.jsx): "Split · <film>" is gone, the split's name is read whole; its line's label says the film. An
+  illustration clip keeps its "Illustration · <film>" pill.
+
+## Training's three shorter videos: the comments of 2026-12-09
+
+The user: "fix the 3 videos of trainign based on comments". Three pins, two on "1 of 3 · Micro-Training", one on "3 of 3 · Reactive Training". Looked at as stills
+(`exports/mt-frames/mt-split-fix/`); NOT played in motion, listened to or rendered. The three comments are marked done.
+
+**Everything is in the splits' own telling** (`splitting`, the layout 'narrator-motion-split', lib/remotion/microTrainingCut.mjs). The main film's plan was checked equal
+to the committed one in the tellings 'narrator-motion', 'narrator-swipe', 'narrator' and plain (every key, states and cursor every 5 frames).
+
+| Comment | What was done |
+| --- | --- |
+| Video 1, 34 s: "add this to text: the following is the proper way to use a fire extinguisher. Please follow the steps carefully." | The micro-lesson's text opens on those two sentences (`SPLIT_LESSON.intro`), and they are what is heard when its play is pressed (5.1 s; it was "Pull the pin, then aim at the base of the fire."). |
+| Video 1, 34 s: "change the voiceover of the phone's voice over to a male" | Every lesson heard on a phone in the three videos is read by a man: `MALE_AUDIO` (four clips: the micro-lesson in English and in Spanish, the checklist's training in English and in Spanish), `HEAR_M`, `LIFT_HEAR_M`. scripts/generate-lesson-audio.mjs: a clip can say its own `voice`; `LESSON_VOICE_MALE` is ElevenLabs' "Brian", the same steady settings. Picked by its description: Claude cannot hear it. Video 2's training too is my reading of "the phone's voice over". |
+| Video 1, 38.7 s: "add translation scene here" | A scene after the lesson is heard: the sentence `microEs`, whose narrator's line is the user's own `translate` line said again ("In support of multi-lingual environments, anything displayed can be instantly translated, at a press of a button."), key words "Instantly Translated". At "press" the cursor presses ES in the mission's header: the text is in Spanish (`SPLIT_LESSON.es`), "Spanish" over it, its title "Cómo usarlo", outlined; once he has stopped the cursor presses the play bar and the lesson is heard in Spanish, its first sentence; then Back as before. |
+| Video 3, 3.3 s: "change voice to say, and change illustrations: So, we talked about how training can be planned. But what if ..." | The video opens on the sentence `plannedAsk`, a voice line of its own (13.3 s) saying the user's words; "Wouldn't be nice" as typed is said "Wouldn't it be nice". The words in the middle change with the voice, and the drawing is new (below). |
+
+The lengths: video 1 92.7 s (it was 79.8 s), video 2 80.5 s, video 3 85.3 s (it was 75.8 s).
+
+**Words in the middle that change with the voice** (`look.motion.titleSteps[<sentence id>]`: [{at, lines, em}], plan seconds; `MotionTitleSteps` in
+components/remotion/MotionLook.jsx; opt-in, any motion look): a long line the narrator says over a title in the middle is shown part by part, each part his own words,
+typed as a title is, the part before going as the next comes. Here: "We Talked About How / Training Can Be Planned", "But What If Training / Can Also Be Reactive?",
+"Wouldn't It Be Nice If People Can Be / Assigned Training Automatically", "Based On Their Actions, Without A / Need For Management Interference". The title that stood
+there, "In Addition To Being Planned, Training Can Also Be Reactive", is still the main film's.
+
+**The drawing, `MotionAsk`** (components/remotion/MicroTrainingMotion.jsx, `.rc-wmm-tt-*`; beats `askArt` in the plan, each at its word; no words in it; the clip `ask`):
+
+1. Planned: over the words the week, its lessons landing day after day; under them one steady line, a lesson at each of its marks.
+2. Reactive: those go; the film's four events land round the words, each raising a lesson (`EVENT_PAIRS`).
+3. Assigned automatically: those go; three people under the words, a line drawn from each to a lesson that lands beside them.
+4. Based on their actions, without management: what each did pops on their face; a manager's megaphone lands over the words, is struck in red and grays; each lesson is checked.
+
+**To change them:** the two narrator's lines are `NARRATION.microEs` and `NARRATION.plannedAsk`, then
+`node scripts/generate-voice.mjs --video website-micro-training --layout narrator-motion-split --line microEs,plannedAsk`; the lesson's text and what is heard:
+`SPLIT_LESSON`, `MALE_AUDIO`, then `node scripts/generate-lesson-audio.mjs`; the parts' words: `askArt`'s `steps`.
+
+Not done: the same changes in the main video (the user asked to keep it as it is, to compare).

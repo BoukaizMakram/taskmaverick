@@ -64,7 +64,7 @@ import './OversightCut.css';               // .rc-lo-board: the web page edge to
 import './CoachingCut.css';                // .rc-co-*: the tags, the rows, a face on a phone
 import './QualityCut.css';                 // .rc-iq-kb, .rc-iq-tablet: the tablet's menu and the Knowledge Base over its board
 import './MicroTrainingCut.css';
-import {MotionBoth, MotionEvents, MotionOrbit, MotionPile, MotionUseful, MotionYear} from './MicroTrainingMotion'; // (the motion look's own scenes: the pile of pills, the logo and its lessons, the year of lessons, what the records are useful for)
+import {MotionAsk, MotionBoth, MotionEvents, MotionOrbit, MotionPile, MotionSilos, MotionUseful, MotionYear} from './MicroTrainingMotion'; // (the motion look's own scenes: the pile of pills, the logo and its lessons, the year of lessons, what the records are useful for)
 
 const PURPLE = '#7b3cf0'; // (the arrows of the flows: components/sections/parts.jsx)
 const round = n => Math.round(n * 100) / 100;
@@ -660,7 +660,10 @@ export default function MicroTrainingCut({words = null, hide = null, layout = nu
     {mo?.useful && <Layer id="useful"><MotionUseful sc={mo.useful} t={t}/></Layer>}
     {/* (the motion look's two titles in the middle have a drawing round them, with no words: events raising lessons; a week filling with lessons and one event raising two) */}
     {mo?.titleArt && <Layer id="title-events"><MotionEvents sc={mo.titleArt.events} t={t}/></Layer>}
-    {mo?.titleArt && <Layer id="title-both"><MotionBoth sc={mo.titleArt.both} t={t}/></Layer>}
+    {mo?.titleArt?.both && <Layer id="title-both"><MotionBoth sc={mo.titleArt.both} t={t}/></Layer>}
+    {mo?.titleArt?.ask && <Layer id="title-ask"><MotionAsk sc={mo.titleArt.ask} t={t}/></Layer>}
+    {/* (the three shorter videos, the layout 'narrator-motion-split': the drawing round the title the second one opens on) */}
+    {mo?.titleArt?.silos && <Layer id="title-silos"><MotionSilos sc={mo.titleArt.silos} t={t}/></Layer>}
     {/* (7 · repetition and the critical lesson are on the same Timeline: the two missions side by side that were here are gone, the user, 2026-11-27: "no need for this art,
         show dashboard") */}
     {/* 8, 9 · the test, the lessons its wrong answers raise and their arrows */}

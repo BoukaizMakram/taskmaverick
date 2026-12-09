@@ -22,6 +22,7 @@
 //   6 · THE TEAM TAKES THE LEAD ("Taskmaverick empowers bottom-up leadership, by eliminating the need for micro-management": a title alone too): the megaphone of scene 1
 //       over the title; "bottom-up": the team pops under it, yellow arrows rising from each of them; "eliminating": the megaphone is struck and grays, each of them is checked
 // 1, 2, 4, 5 and 6 are placed by the clock from the plan's beats (`look.motion.scenes`: lib/remotion/workflowCut.mjs `motionScenes`). Classes: .rc-wam-* (WorkflowMotion.css).
+import {Fragment} from 'react';
 import {Img} from 'remotion';
 import {clamp, mix} from '@/lib/remotion/cutCore.mjs';
 import {inOut, spring} from '@/lib/remotion/motionCore.mjs';
@@ -260,6 +261,102 @@ export function MotionRise({sc, t}) {
         })}
         <Img src={AVATAR[LEAD.who[i]]} alt="" style={{width: LEAD.s, height: LEAD.s, transform: `translate(-50%, -50%) scale(${mix(0.4, 1, p).toFixed(4)})`}}/>
         {led > 0 ? <b style={{transform: `scale(${up.toFixed(4)})`}}>{ICON.check}</b> : null}
+      </div>;
+    })}
+  </div>;
+}
+// ---- THE THREE SHORTER VIDEOS' TWO TITLES (the user, 2026-12-09: "do the same to workflow, split it to three", then "yes sure" to a title card on the second and the
+// third; the layout 'narrator-motion-split', lib/remotion/workflowCut.mjs `SPLIT_TITLES`, `motionScenes`). A drawing round each, in the room over and under the title,
+// NO WORDS, as `MotionFlow` and `MotionRise` are ----
+// 7 · EVERY CONTRIBUTION, MEASURED AND RECOGNIZED: three missions over the title, who did each under it; "measured": the product's green timer pops on each mission and
+//     counts (real seconds); "recognized": a yellow star on each person, a ring going out of it
+const MEAS = {xs: [380, 800, 1220], y: 146, ty: 232, fy: 676, s: 108, who: ['ben', 'anna', 'carla'], base: [252, 167, 365]};
+const two = n => String(n).padStart(2, '0'), clockOf = s => `00:${two(Math.floor(s / 60))}:${two(s % 60)}`;
+// `sc`: {from, nodes, faces, timers, stars, out, gone} (the plan's seconds)
+export function MotionMeasure({sc, t}) {
+  if (t < sc.from || t > sc.gone) return null;
+  const out = clamp((t - sc.out) / Math.max(0.05, sc.gone - sc.out)), drift = 1 + 0.03 * clamp((t - sc.from) / (sc.gone - sc.from));
+  return <div className="rc-wam-scene" data-cut-part="Every contribution, measured and recognized" style={{opacity: 1 - out, transform: `scale(${drift.toFixed(4)})`, transformOrigin: '800px 450px'}}>
+    {MEAS.xs.map((x, i) => {
+      const n = t - sc.nodes - i * 0.1, f = t - sc.faces - i * 0.1, tm = t - sc.timers - i * 0.12, star = t - sc.stars - i * 0.14, p = spring(f / 0.6), ring = clamp(star / 0.7), r = MEAS.s / 2 + 4 + ring * 34;
+      return <Fragment key={i}>
+        {n > 0 ? <div className="rc-wam-node" data-cut-part="Mission" style={{left: x, top: MEAS.y, width: NODE.w, height: NODE.h, opacity: clamp(n / 0.12), transform: `translate(-50%, -50%) scale(${mix(0.3, 1, spring(n / 0.55)).toFixed(4)})`}}>
+          <Img src="/mission-logo.png" alt=""/><span><i/><i/></span>
+        </div> : null}
+        {tm > 0 ? <div className="rc-wam-timer" data-cut-part="Timer" style={{left: x, top: MEAS.ty, opacity: clamp(tm / 0.12), transform: `translate(-50%, -50%) scale(${mix(0.4, 1, spring(tm / 0.5)).toFixed(4)})`}}>{clockOf(MEAS.base[i] + Math.floor(tm))}</div> : null}
+        {f > 0 ? <div className="rc-wam-lead" data-cut-part={`Team ${MEAS.who[i]}`} style={{left: x, top: MEAS.fy + (1 - p) * 70, opacity: clamp(f / 0.12)}}>
+          {star > 0 && ring < 1 ? <i className="rc-wam-ring" style={{left: -r, top: -r, width: 2 * r, height: 2 * r, opacity: (1 - ring).toFixed(3)}}/> : null}
+          <Img src={AVATAR[MEAS.who[i]]} alt="" style={{width: MEAS.s, height: MEAS.s, transform: `translate(-50%, -50%) scale(${mix(0.4, 1, p).toFixed(4)})`}}/>
+          {star > 0 ? <b className="is-star" style={{transform: `scale(${spring(star / 0.5).toFixed(4)})`}}>{ICON.star}</b> : null}
+        </div> : null}
+      </Fragment>;
+    })}
+  </div>;
+}
+
+// 8 · WORK PLANNED, THEN POSTED BY ITSELF: over the title a day as a white track with its hours ticked; "planned": a block of work lands in each part of the day; "posted":
+//     under the title a line is drawn from left to right and a mission pops on it under each block, one after the other, the block over it beating once; yellow dots
+//     run along the line for as long as it stays
+const PLANNED = {xs: [350, 650, 950, 1250], track: {x: 200, y: 108, w: 1200, h: 84}, tones: ['navy', 'blue', 'soft', 'navy'], widths: [236, 190, 250, 208], y: 690, line: 'M170 690H1430'};
+// `sc`: {from, strip, slots, posts, out, gone} (the plan's seconds)
+export function MotionPost({sc, t}) {
+  if (t < sc.from || t > sc.gone) return null;
+  const P = PLANNED, T = P.track, out = clamp((t - sc.out) / Math.max(0.05, sc.gone - sc.out)), drift = 1 + 0.03 * clamp((t - sc.from) / (sc.gone - sc.from));
+  const strip = spring((t - sc.strip) / 0.6), line = inOut(clamp((t - sc.posts) / 0.9)), run = t - sc.posts - 0.9;
+  return <div className="rc-wam-scene" data-cut-part="Work planned, then posted by itself" style={{opacity: 1 - out, transform: `scale(${drift.toFixed(4)})`, transformOrigin: '800px 450px'}}>
+    {t > sc.strip ? <div className="rc-wam-plan" data-cut-part="The day" style={{left: T.x, top: T.y, width: T.w, height: T.h, opacity: clamp((t - sc.strip) / 0.12), transform: `scaleX(${mix(0.5, 1, strip).toFixed(4)})`}}>
+      {[0, 1, 2, 3, 4, 5, 6, 7, 8].map(k => <u key={k} style={{left: 50 + (k * (T.w - 100)) / 8}}/>)}
+      {P.xs.map((x, i) => {
+        const s0 = t - sc.slots - i * 0.14;
+        if (s0 <= 0) return null;
+        const beat = clamp((t - sc.posts - 0.2 - i * 0.2) / 0.45), w = P.widths[i];
+        return <i key={i} className={`is-${P.tones[i]}`} style={{left: x - T.x - w / 2, width: w, opacity: clamp(s0 / 0.1), transform: `translateY(${((1 - spring(s0 / 0.5)) * -46).toFixed(2)}px) scale(${(1 + 0.1 * Math.sin(Math.PI * beat)).toFixed(4)})`}}/>;
+      })}
+    </div> : null}
+    <svg className="rc-wam-flow" viewBox="0 0 1600 900" aria-hidden="true">
+      {line > 0 ? <path d={P.line} pathLength="1" strokeDasharray="1" strokeDashoffset={(1 - line).toFixed(4)}/> : null}
+      {run > 0 ? <path className="is-dots" d={P.line} strokeDasharray="0.1 30" strokeDashoffset={(-((t - sc.posts) * 70) % 30.1).toFixed(2)} opacity={clamp(run / 0.3).toFixed(3)}/> : null}
+    </svg>
+    {P.xs.map((x, i) => {
+      const s0 = t - sc.posts - 0.2 - i * 0.2;
+      return s0 > 0 ? <div key={i} className="rc-wam-node" data-cut-part="Mission posted" style={{left: x, top: P.y, width: NODE.w, height: NODE.h, opacity: clamp(s0 / 0.12), transform: `translate(-50%, -50%) scale(${mix(0.3, 1, spring(s0 / 0.55)).toFixed(4)})`}}>
+        <Img src="/mission-logo.png" alt=""/><span><i/><i/></span>
+      </div> : null;
+    })}
+  </div>;
+}
+// 9 · THE TEAM TAKES ITS MISSIONS BY ITSELF, round the film's OPENING title in the first of the three shorter videos ("Success Is Optimized When Teams Take Initiatives On
+//     Their Own"; the user, 2026-12-09: "add illustration to first title in first video: self-guided teams"; on the pale, in the split layout only: the film's own opening is
+//     as it was). Under the title four missions wait in a row; at "teams" the team pops as a group between the title and them; at "take initiatives" each of them goes to a
+//     mission BY ITSELF, one after the other, in a hop, and stands at its left end, clear of its logo; the mission is checked. Over the title four bars stand empty; each fills as its mission is
+//     checked, each taller than the one before, and a star pops on the last: success. No words
+const INIT = {xs: [350, 650, 950, 1250], y: 708, who: ['ben', 'anna', 'carla', 'leo'], from: [710, 770, 830, 890], fy: 596, s: [70, 58],
+  bars: {xs: [716, 772, 828, 884], w: 40, base: 288, hs: [56, 92, 128, 168]}};
+// `sc`: {from, nodes, bars, team, hops: [a second a person], hop, star, out, gone} (the plan's seconds)
+export function MotionInitiative({sc, t}) {
+  if (t < sc.from || t > sc.gone) return null;
+  const I = INIT, Bz = I.bars, out = clamp((t - sc.out) / Math.max(0.05, sc.gone - sc.out)), ghost = clamp((t - sc.bars) / 0.3), star = t - sc.star;
+  return <div className="rc-wam-scene" data-cut-part="The team takes its missions by itself" style={{opacity: 1 - out}}>
+    <i className="rc-wam-base" style={{left: Bz.xs[0] - Bz.w / 2 - 16, top: Bz.base + 5, width: Bz.xs.at(-1) - Bz.xs[0] + Bz.w + 32, opacity: ghost.toFixed(3)}}/>
+    {Bz.xs.map((x, i) => {
+      const fill = inOut(clamp((t - sc.hops[i] - sc.hop - 0.08) / 0.45)), h = Bz.hs[i];
+      return <div key={i} className="rc-wam-bar" style={{left: x - Bz.w / 2, top: Bz.base - h, width: Bz.w, height: h, opacity: ghost.toFixed(3)}}><i style={{transform: `scaleY(${fill.toFixed(4)})`}}/></div>;
+    })}
+    {star > 0 ? <b className="rc-wam-gold" style={{left: Bz.xs.at(-1), top: Bz.base - Bz.hs.at(-1) - 34, transform: `translate(-50%, -50%) scale(${spring(star / 0.5).toFixed(4)})`}}>{ICON.star}</b> : null}
+    {I.xs.map((x, i) => {
+      const n = t - sc.nodes - i * 0.08, done = t - sc.hops[i] - sc.hop - 0.05;
+      return n > 0 ? <div key={i} className="rc-wam-node is-pale" data-cut-part="Mission" style={{left: x, top: I.y, width: NODE.w, height: NODE.h, opacity: clamp(n / 0.12), transform: `translate(-50%, -50%) scale(${(mix(0.3, 1, spring(n / 0.55)) * (1 + 0.06 * Math.sin(Math.PI * clamp(done / 0.35)))).toFixed(4)})`}}>
+        <Img src="/mission-logo.png" alt=""/><span><i/><i/></span>
+        {done > 0 ? <b style={{transform: `scale(${spring(done / 0.5).toFixed(4)})`}}>{ICON.check}</b> : null}
+      </div> : null;
+    })}
+    {I.who.map((who, i) => {
+      const f = t - sc.team - i * 0.07;
+      if (f <= 0) return null;
+      // (from the group to its mission: a hop, the face a little smaller once it stands at the mission's left end)
+      const p = inOut(clamp((t - sc.hops[i]) / sc.hop)), x = mix(I.from[i], I.xs[i] - NODE.w / 2 - 20, p), y = mix(I.fy, I.y - 2, p) - Math.sin(Math.PI * p) * 46, s = mix(I.s[0], I.s[1], p);
+      return <div key={who} className="rc-wam-lead" data-cut-part={`Team ${who}`} style={{left: x, top: y, zIndex: 3, opacity: clamp(f / 0.12)}}>
+        <Img src={AVATAR[who]} alt="" style={{width: s, height: s, transform: `translate(-50%, -50%) scale(${mix(0.4, 1, spring(f / 0.55)).toFixed(4)})`}}/>
       </div>;
     })}
   </div>;

@@ -31,6 +31,8 @@ import {wrapVoice} from '@/lib/remotion/cutTitles.mjs';
 import {voiceLinesOf} from '@/lib/remotion/efficiencyVoice.mjs';
 import {leaveFloor, takeFloor} from '@/lib/storyboardOnePlays.mjs';
 import {illustrationPart} from '@/lib/storyboardIllustrations.mjs';
+import CutSplit from './remotion/CutSplit';
+import {SPLIT, splitOf} from '@/lib/remotion/cutSplit.mjs'; // (a film's shorter videos, each a clip under the film: lib/storyboardIllustrations.mjs `SPLITS`)
 import './StoryboardRemotionCut.css';
 
 const Icon = {
@@ -59,7 +61,7 @@ const kindOf = key => (UI_KEY.test(key) ? 'ui' : key === 'title' ? 'title' : key
 // variation the board plays), played only from the illustration's first second to its last (the plan's `illustrations`; the Player's `inFrame` / `outFrame`), round and round.
 // Its bar is the clip's (its seek bar and its clock are the clip's own seconds), its comments are its own (`illustrationPart`: their seconds are the film's), it has no script
 // box and its words are not retyped there. Held, it shows a picture well into it (`CLIP_POSTER` of its way); its first play starts at its beginning.
-const CLIP_POSTER = 0.62;
+const CLIP_POSTER = 0.62, SPLIT_POSTER = 3.2;
 // THE BAR IS PLAY, THE SEEK BAR AND ONE MENU (the user, 2026-12-02: "put all properties like volume caption whatever as expandable menu and the time make it also outside that
 // place, since I need to make the timeline much more precise, in order for me to go over every scene slowely"; written, NOT run in a browser). The volume, the speed, the
 // captions and fullscreen are in the menu at the bar's end (components/StoryboardVideoMenu.jsx); THE TIME IS UNDER THE BAR, at its right end (over it in fullscreen), to the
@@ -78,7 +80,9 @@ const FINE = 0.1;
 const VOICE_LEAD = 1, VOICE_AGAIN = 8000, VOICED_KEY = board => `storyboard:voiced:${board}`;
 export default function StoryboardRemotionCut({entry, cut, edits, onTotal, io, clip = null, selected = false}) {
   const board = entry.board, {commentTool, pinSel, ops, onPin, onMenu, onPinMenu, videos, onTiming, onCutText, reveal} = io;
-  const part = useMemo(() => (clip ? illustrationPart(entry.of ?? entry.name, clip) : cutPartOf(board)), [board, clip, entry.of, entry.name]), Comp = CUT_COMPONENTS[board];
+  // (A SPLIT, `clip.split`: one of the film's shorter videos, the user, 2026-12-09. A clip as an illustration is, its own bar and comments, no script box; but it is not a
+  // stretch of the film: components/remotion/CutSplit.jsx plays the film's stretches the plan lists for it, `sp`, so its seconds are ITS OWN, from 0; it does not loop)
+  const part = useMemo(() => (clip ? illustrationPart(entry.of ?? entry.name, clip) : cutPartOf(board)), [board, clip, entry.of, entry.name]), Comp = clip?.split ? CutSplit : CUT_COMPONENTS[board];
   const player = useRef(null), trackEl = useRef(null), fillEl = useRef(null), knobEl = useRef(null), clockEl = useRef(null), screenEl = useRef(null), pinsEl = useRef(null), scrub = useRef(null), editEl = useRef(null);
   const again = useRef(null), rate = useSpeed(); // (`again`: the line whose voice was just made {id, till}; `rate`: the page's playback speed, the menu's)
   const [playing, setPlaying] = useState(false), [started, setStarted] = useState(false);
@@ -90,11 +94,13 @@ export default function StoryboardRemotionCut({entry, cut, edits, onTotal, io, c
   const size = clip ? {width: cut.width, height: cut.height} : cutSizeOf(cut, edits), tall = size.height > size.width;
   const plan = useMemo(() => cut.make(words, {layout}), [cut, words, layout]);
   // the seconds the bar runs over: the whole film, or a clip's own (the film's real seconds: the plan says a clip's in its own, `realAt`)
+  const sp = useMemo(() => (clip?.split ? splitOf(plan, clip.key) : null), [clip, plan]), frames = sp ? sp.frames : plan.frames;
   const span = useMemo(() => {
+    if (sp) return {from: 0, to: sp.seconds};
     const it = clip ? plan.illustrations?.find(x => x.id === clip.id) : null, real = s => (plan.realAt ? plan.realAt(s) : s);
     return it ? {from: Math.max(0, real(it.from)), to: Math.min(plan.seconds, real(it.to))} : {from: 0, to: plan.seconds};
-  }, [clip, plan]);
-  const total = span.to - span.from, inFrame = clip ? Math.max(0, Math.round(span.from * cut.fps)) : null, outFrame = clip ? Math.min(plan.frames - 1, Math.max((inFrame ?? 0) + 1, Math.round(span.to * cut.fps))) : null;
+  }, [clip, plan, sp]);
+  const total = span.to - span.from, inFrame = clip && !sp ? Math.max(0, Math.round(span.from * cut.fps)) : null, outFrame = clip && !sp ? Math.min(plan.frames - 1, Math.max((inFrame ?? 0) + 1, Math.round(span.to * cut.fps))) : null;
   // the text being retyped: {key, kind, lines, original, box}
   const [editing, setEditing] = useState(null), editingRef = useRef(null); editingRef.current = editing;
   // THE EDITABLE VERSION (components/StoryboardCutStill.jsx; a film of `EDITABLE_FILMS`, the horizontal film): {frame} while it is open above the video. It shows the
@@ -106,7 +112,7 @@ export default function StoryboardRemotionCut({entry, cut, edits, onTotal, io, c
   const hasCc = !!plan.look?.captions, [cc, setCc] = useState(true);
   useEffect(() => { try { const kept = localStorage.getItem(`storyboard:cc:${board}`); if (kept != null) setCc(kept !== '0'); } catch {} }, [board]);
   const flipCc = () => setCc(on => { try { localStorage.setItem(`storyboard:cc:${board}`, on ? '0' : '1'); } catch {} return !on; });
-  const inputProps = useMemo(() => ({words, layout, hide: editing?.key ?? null, captions: hasCc && cc, only: clip ? [span.from, span.to] : null}), [words, layout, editing?.key, hasCc, cc, clip, span]);
+  const inputProps = useMemo(() => (sp ? {board, split: clip.key, words, layout, hide: null, captions: hasCc && cc} : {words, layout, hide: editing?.key ?? null, captions: hasCc && cc, only: clip ? [span.from, span.to] : null}), [board, sp, words, layout, editing?.key, hasCc, cc, clip, span]);
   const comments = commentsOf(edits, part.title), picked = pinSel && pinSel.board === board && pinSel.title === part.title ? pinSel.id : null;
   const numbered = useMemo(() => stitchedComments([part], edits), [part, edits?.comments, edits?.variations]); // eslint-disable-line react-hooks/exhaustive-deps
   // a narrator's variation: the film's scenes in order (the opening title, then each title from the second its label comes in), with what the narrator says for each, and the one the video is on
@@ -116,7 +122,7 @@ export default function StoryboardRemotionCut({entry, cut, edits, onTotal, io, c
     ...[...plan.captions].sort((a, b) => a.at - b.at).map(c => ({id: c.id, at: plan.realAt ? plan.realAt(c.at) : c.at, says: c.voice ?? '', screen: c.lines.join(' '),
       label: c.closing ? null : plan.look?.keywords ? (c.key ?? []).join(' ') || null : (c.kickerLines ?? [c.kicker ?? '']).join(' ') || null, labelKey: plan.look?.keywords ? `${c.id}:key` : null, titleKey: c.closing ? c.id : null}))] : null), [plan, clip]); // (`realAt`: the video's own second for a plan's; a narrator's film plays each scene in the time his line takes, lib/remotion/cutCore.mjs `FIT`)
   const [scene, setScene] = useState('title'), sceneRef = useRef('title');
-  const live = useRef(null); live.current = {comments, picked, started, plan, rows, span};
+  const live = useRef(null); live.current = {comments, picked, started, plan, rows, span, frames, sp};
   useEffect(() => { onTotal?.(total); }, [total]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (!clip) onTiming(board, {[part.id]: 0}); }, [board, part]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -124,7 +130,7 @@ export default function StoryboardRemotionCut({entry, cut, edits, onTotal, io, c
   // the pins of the scene the video is on (the picked one always), the bar, the knob, the clock. NO PIN WHILE THE FILM PLAYS by itself (the user, 2026-11-19: "don't show comments when
   // playing normal, if I move the timeline manually show it it's fine"; `rolling`): held, or moved by hand on the bar, they are there
   const paint = useCallback(() => {
-    const t = now(), {comments: list, picked: id, plan: p, rows: scenes, span: sp} = live.current, root = pinsEl.current, planOf = s => (p.planAt ? p.planAt(s) : s), scene = p.sceneAt(planOf(t)), rolling = !!player.current?.isPlaying() && !scrub.current;
+    const t = now(), {comments: list, picked: id, plan: p, rows: scenes, span: sp, sp: split} = live.current, root = pinsEl.current, filmOf = s => (split ? split.filmSeconds(s) : s), planOf = s => (p.planAt ? p.planAt(filmOf(s)) : filmOf(s)), scene = p.sceneAt(planOf(t)), rolling = !!player.current?.isPlaying() && !scrub.current;
     if (scenes) { // (the script bar follows the video: drawn again only when the scene changes)
       let on = scenes[0].id; for (const r of scenes) if (r.at - 0.05 <= t) on = r.id;
       // (held a little before the line whose voice was just made: the box stays on THAT line; played past it, it is an ordinary line again)
@@ -151,7 +157,7 @@ export default function StoryboardRemotionCut({entry, cut, edits, onTotal, io, c
   useEffect(() => () => leaveFloor(stop), [stop]);
   // (the line just voiced is let go: played, the video is no longer put back before it, but the script box holds it until it is passed; moved by hand, it is forgotten)
   const letGo = useCallback(playing => { if (playing) { if (again.current) again.current.till = 0; } else again.current = null; try { sessionStorage.removeItem(VOICED_KEY(board)); } catch {} }, [board]);
-  const seekTo = useCallback(seconds => { const {plan: p, span: sp} = live.current, f = Math.round(Math.max(sp.from, Math.min(sp.to, seconds)) * cut.fps); player.current?.seekTo(Math.max(0, Math.min(p.frames - 1, f))); setStarted(true); paint(); }, [cut.fps, paint]);
+  const seekTo = useCallback(seconds => { const {frames: n, span: sp} = live.current, f = Math.round(Math.max(sp.from, Math.min(sp.to, seconds)) * cut.fps); player.current?.seekTo(Math.max(0, Math.min(n - 1, f))); setStarted(true); paint(); }, [cut.fps, paint]);
   // a little before the line `id` (see `VOICE_LEAD`), held
   const backTo = useCallback(id => {
     const {plan: p, rows: scenes, span: sp} = live.current, line = voiceLinesOf(p).find(l => l.id === id), row = scenes?.find(r => r.id === id);
@@ -177,7 +183,8 @@ export default function StoryboardRemotionCut({entry, cut, edits, onTotal, io, c
   // A reload keeps the video on the second it was at (as a stitched video: placeKeyOf)
   useEffect(() => {
     // (a clip: its poster picture, well into it; its place is not kept)
-    if (clip) { const sp = live.current.span, f = Math.round((sp.from + (sp.to - sp.from) * CLIP_POSTER) * cut.fps); player.current?.seekTo(Math.max(0, Math.min(live.current.plan.frames - 1, f))); paint(); return undefined; }
+    // (a split's poster: its opening title, `SPLIT_POSTER` seconds in, or the second its row says, `clip.poster`)
+    if (clip) { const sp = live.current.span, f = Math.round((live.current.sp ? Math.min(sp.to, clip.poster ?? SPLIT_POSTER) : sp.from + (sp.to - sp.from) * CLIP_POSTER) * cut.fps); player.current?.seekTo(Math.max(0, Math.min(live.current.frames - 1, f))); paint(); return undefined; }
     let place = null;
     try { place = JSON.parse(localStorage.getItem(placeKeyOf(board))); } catch {}
     let voiced = null;
@@ -288,7 +295,7 @@ export default function StoryboardRemotionCut({entry, cut, edits, onTotal, io, c
   const grow = event => { const el = event.currentTarget; el.style.height = 'auto'; el.style.height = `${el.scrollHeight}px`; };
 
   // (NO HINT WHEN THE POINTER IS OVER A VIDEO, the user, 2026-12-01: "when I hover over video don't show that play. double click ...": the picture has no `title`; only the comment tool still says what a click does)
-  const hint = commentTool ? 'Click to put a comment here' : clip ? `${playing ? 'Pause' : 'Play'} this illustration · C, then a click: a comment on it · right-click: a comment here` : undefined;
+  const hint = commentTool ? 'Click to put a comment here' : clip ? `${playing ? 'Pause' : 'Play'} this ${sp ? 'video' : 'illustration'} · C, then a click: a comment on it · right-click: a comment here` : undefined;
   return <div ref={fs.box} className="sb-av-fs">{/* (what goes fullscreen: the picture and its bar; a plain block on the page) */}
     {still && editable ? <StoryboardCutStill board={board} cut={cut} Comp={Comp} plan={plan} size={size} words={words} layout={layout} captions={hasCc && cc} frame={still.frame} stops={stops}
       onCutText={onCutText} onSeek={seconds => { stop(); seekTo(seconds); }} onClose={closeStill} onReveal={reveal}/> : null}
@@ -296,8 +303,8 @@ export default function StoryboardRemotionCut({entry, cut, edits, onTotal, io, c
       {rows && <StoryboardScriptBar board={board} cut={cut} plan={plan} layout={layout} edits={edits} rows={rows} scene={scene} onCutText={onCutText} stop={stop} voicing={voicing}/>}
       {/* (A FILM THAT HAS PLAYED TO ITS END STAYS ON ITS LAST FRAME, `moveToBeginningWhenEnded` false: the user, 2026-12-07, of the Website videos page: "when video is done
           playing ... stop at last frame do not reset". Play pressed there starts it again from the beginning, as the Player does by itself; an illustration's clip loops) */}
-      {Comp ? <Player ref={player} component={Comp} inputProps={inputProps} durationInFrames={plan.frames} fps={cut.fps} compositionWidth={size.width} compositionHeight={size.height} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}}
-        controls={false} clickToPlay={false} doubleClickToFullscreen={false} spaceKeyToPlayOrPause={false} numberOfSharedAudioTags={cutAudioTagsOf(board)} inFrame={inFrame} outFrame={outFrame} loop={!!clip} moveToBeginningWhenEnded={false} playbackRate={rate}/> : <span className="sb-av-wait">This board has no Remotion cut</span>}
+      {Comp ? <Player ref={player} component={Comp} inputProps={inputProps} durationInFrames={frames} fps={cut.fps} compositionWidth={size.width} compositionHeight={size.height} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}}
+        controls={false} clickToPlay={false} doubleClickToFullscreen={false} spaceKeyToPlayOrPause={false} numberOfSharedAudioTags={sp ? SPLIT.tags : cutAudioTagsOf(board)} inFrame={inFrame} outFrame={outFrame} loop={!!clip && !sp} moveToBeginningWhenEnded={false} playbackRate={rate}/> : <span className="sb-av-wait">This board has no Remotion cut</span>}
       <div className={`sb-av-hit${commentTool ? ' is-comment' : ''}`} onClick={click} onDoubleClick={editable ? openStill : retype} onContextMenu={menu} title={hint}/>
       <StoryboardPins rootRef={pinsEl} className="sb-av-pins" screen={() => screenEl.current} list={comments} picked={picked} number={c => numbered.find(r => r.comment.id === c.id)?.number}
         pick={pickPin} move={(c, xy) => ops.changeIn(board, part.title, c.id, xy)} menu={(event, c) => onPinMenu(event, part, c)}/>
